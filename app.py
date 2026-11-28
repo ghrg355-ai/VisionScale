@@ -9,6 +9,7 @@ from knowledge_management import LEVELS as KNOWLEDGE_LEVELS, valid_source, retri
 from reasoning_intelligence import infer
 from planning_intelligence import build_plan
 from decision_intelligence import evaluate
+from multi_agent_intelligence import ROLES as AGENT_ROLES, coordinate
 from automation_intelligence import validate as validate_automation, preview as preview_automation
 import json
 from mathematical_intelligence import calculate
@@ -53,6 +54,9 @@ def db():
     con.execute("CREATE TABLE IF NOT EXISTS decisions (id INTEGER PRIMARY KEY, goal TEXT NOT NULL, input TEXT NOT NULL, result TEXT NOT NULL, approved INTEGER NOT NULL DEFAULT 0 CHECK(approved IN (0,1)), created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
     con.execute("CREATE TABLE IF NOT EXISTS automation_tasks (id INTEGER PRIMARY KEY, spec TEXT NOT NULL, approved INTEGER NOT NULL DEFAULT 0 CHECK(approved IN (0,1)), created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
     con.execute("CREATE TABLE IF NOT EXISTS automation_events (id INTEGER PRIMARY KEY, task_id INTEGER NOT NULL REFERENCES automation_tasks(id), event TEXT NOT NULL, detail TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
+    con.execute("CREATE TABLE IF NOT EXISTS agents (id INTEGER PRIMARY KEY, name TEXT UNIQUE NOT NULL, role TEXT NOT NULL, enabled INTEGER NOT NULL DEFAULT 0 CHECK(enabled IN (0,1)))")
+    con.execute("CREATE TABLE IF NOT EXISTS agent_runs (id INTEGER PRIMARY KEY, input TEXT NOT NULL, result TEXT NOT NULL, approved INTEGER NOT NULL DEFAULT 0 CHECK(approved IN (0,1)), created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
+    con.execute("CREATE TABLE IF NOT EXISTS agent_events (id INTEGER PRIMARY KEY, event TEXT NOT NULL, detail TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
     con.commit()
     return con
 
@@ -569,6 +573,86 @@ def automation_history():
     with closing(db()) as con:
         con.row_factory=sqlite3.Row
         return jsonify(events=[dict(row) for row in con.execute("SELECT * FROM automation_events ORDER BY id DESC LIMIT 100")])
+
+def agent_event(con,event,detail):
+    con.execute("INSERT INTO agent_events(event,detail) VALUES (?,?)",(event,json.dumps(detail)))
+
+@app.route("/api/agents",methods=["GET","POST"])
+@admin
+def agents_api():
+    with closing(db()) as con, con:
+        if request.method=="GET":
+            con.row_factory=sqlite3.Row
+            return jsonify(agents=[dict(row) for row in con.execute("SELECT * FROM agents ORDER BY id DESC LIMIT 100")],roles=AGENT_ROLES)
+        if request.headers.get("X-Vision-Request")!="1": return jsonify(error="Required request header missing"),403
+        d=request.get_json(silent=True)
+        if not isinstance(d,dict) or not isinstance(d.get("name"),str) or not 1<=len(d["name"].strip())<=100 or d.get("role") not in AGENT_ROLES: return jsonify(error="Invalid agent"),400
+        try: cur=con.execute("INSERT INTO agents(name,role) VALUES (?,?)",(d["name"].strip(),d["role"]))
+        except sqlite3.IntegrityError: return jsonify(error="Duplicate agent"),409
+        agent_event(con,"registered",{"agent_id":cur.lastrowid})
+        return jsonify(id=cur.lastrowid,enabled=False),201
+
+@app.patch("/api/agents/<int:aid>")
+@admin
+def agent_control(aid):
+    if request.headers.get("X-Vision-Request")!="1": return jsonify(error="Required request header missing"),403
+    d=request.get_json(silent=True)
+    if not isinstance(d,dict) or type(d.get("enabled")) is not bool: return jsonify(error="Boolean enabled required"),400
+    with closing(db()) as con, con:
+        cur=con.execute("UPDATE agents SET enabled=? WHERE id=?",(int(d["enabled"]),aid))
+        if not cur.rowcount: return jsonify(error="Agent not found"),404
+        agent_event(con,"permission_changed",{"agent_id":aid,"enabled":d["enabled"]})
+    return jsonify(id=aid,enabled=d["enabled"])
+
+@app.route("/api/agents/runs",methods=["GET","POST"])
+@admin
+def agent_runs():
+    if request.method=="GET":
+        with closing(db()) as con:
+            con.row_factory=sqlite3.Row
+            return jsonify(runs=[dict(row) for row in con.execute("SELECT * FROM agent_runs ORDER BY id DESC LIMIT 50")])
+    if request.headers.get("X-Vision-Request")!="1": return jsonify(error="Required request header missing"),403
+    d=request.get_json(silent=True)
+    if not isinstance(d,dict): return jsonify(error="Invalid run"),400
+    ids=d.get("agent_ids"); auto=d.get("automation_id")
+    if not isinstance(ids,list) or not 1<=len(ids)<=4 or any(type(i) is not int or not 1<=i<=2**63-1 for i in ids) or len(set(ids))!=len(ids): return jsonify(error="Invalid agent IDs"),400
+    with closing(db()) as con:
+        enabled={row[0] for row in con.execute("SELECT name FROM departments WHERE enabled=1")}
+        if "Agents" not in enabled or con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0]: return jsonify(error="Agents disabled or AI paused"),403
+        agents=[]
+        for i in ids:
+            row=con.execute("SELECT id,name,role FROM agents WHERE id=? AND enabled=1",(i,)).fetchone()
+            if not row or row[2] not in enabled: return jsonify(error="Agent or role department disabled"),403
+            agents.append(row)
+        if auto is not None:
+            if type(auto) is not int or not 1<=auto<=2**63-1 or "Automation" not in enabled or not con.execute("SELECT 1 FROM automation_tasks WHERE id=? AND approved=1",(auto,)).fetchone(): return jsonify(error="Approved automation reference required"),403
+        model=selected_model(con)
+    try: result=coordinate(agents,d.get("task"),d.get("mode","sequential"),lambda prompt:respond(prompt,model))
+    except ValueError as exc: return jsonify(error=str(exc)),400
+    result["automation_id"]=auto
+    with closing(db()) as con, con:
+        cur=con.execute("INSERT INTO agent_runs(input,result) VALUES (?,?)",(json.dumps(d),json.dumps(result)))
+        agent_event(con,"run_completed",{"run_id":cur.lastrowid})
+        return jsonify(id=cur.lastrowid,approved=False,**result),201
+
+@app.patch("/api/agents/runs/<int:rid>")
+@admin
+def agent_review(rid):
+    if request.headers.get("X-Vision-Request")!="1": return jsonify(error="Required request header missing"),403
+    d=request.get_json(silent=True)
+    if not isinstance(d,dict) or type(d.get("approved")) is not bool: return jsonify(error="Boolean approved required"),400
+    with closing(db()) as con, con:
+        cur=con.execute("UPDATE agent_runs SET approved=? WHERE id=?",(int(d["approved"]),rid))
+        if not cur.rowcount: return jsonify(error="Run not found"),404
+        agent_event(con,"review_changed",{"run_id":rid,"approved":d["approved"]})
+    return jsonify(id=rid,approved=d["approved"],execution_enabled=False)
+
+@app.get("/api/agents/events")
+@admin
+def agent_history():
+    with closing(db()) as con:
+        con.row_factory=sqlite3.Row
+        return jsonify(events=[dict(row) for row in con.execute("SELECT * FROM agent_events ORDER BY id DESC LIMIT 100")])
 
 @app.post("/api/ai")
 @admin
