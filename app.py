@@ -9,6 +9,7 @@ from knowledge_management import LEVELS as KNOWLEDGE_LEVELS, valid_source, retri
 from reasoning_intelligence import infer
 from planning_intelligence import build_plan
 from decision_intelligence import evaluate
+from tool_execution import TOOLS, execute as execute_tool
 from multi_agent_intelligence import ROLES as AGENT_ROLES, coordinate
 from automation_intelligence import validate as validate_automation, preview as preview_automation
 import json
@@ -57,6 +58,10 @@ def db():
     con.execute("CREATE TABLE IF NOT EXISTS agents (id INTEGER PRIMARY KEY, name TEXT UNIQUE NOT NULL, role TEXT NOT NULL, enabled INTEGER NOT NULL DEFAULT 0 CHECK(enabled IN (0,1)))")
     con.execute("CREATE TABLE IF NOT EXISTS agent_runs (id INTEGER PRIMARY KEY, input TEXT NOT NULL, result TEXT NOT NULL, approved INTEGER NOT NULL DEFAULT 0 CHECK(approved IN (0,1)), created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
     con.execute("CREATE TABLE IF NOT EXISTS agent_events (id INTEGER PRIMARY KEY, event TEXT NOT NULL, detail TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
+    con.execute("INSERT OR IGNORE INTO departments(name) VALUES ('Tools')")
+    con.execute("CREATE TABLE IF NOT EXISTS tool_registry (name TEXT PRIMARY KEY, enabled INTEGER NOT NULL DEFAULT 0 CHECK(enabled IN (0,1)))")
+    con.executemany("INSERT OR IGNORE INTO tool_registry(name) VALUES (?)",[(name,) for name in TOOLS])
+    con.execute("CREATE TABLE IF NOT EXISTS tool_runs (id INTEGER PRIMARY KEY, name TEXT NOT NULL REFERENCES tool_registry(name), status TEXT NOT NULL, detail TEXT NOT NULL, duration_ms INTEGER NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
     con.commit()
     return con
 
@@ -653,6 +658,52 @@ def agent_history():
     with closing(db()) as con:
         con.row_factory=sqlite3.Row
         return jsonify(events=[dict(row) for row in con.execute("SELECT * FROM agent_events ORDER BY id DESC LIMIT 100")])
+
+@app.get("/api/tools")
+@admin
+def tools_registry():
+    with closing(db()) as con:
+        return jsonify(tools=[dict(name=n,enabled=bool(e),department=TOOLS[n]) for n,e in con.execute("SELECT name,enabled FROM tool_registry") if n in TOOLS])
+
+@app.patch("/api/tools/<name>")
+@admin
+def tool_permission(name):
+    if request.headers.get("X-Vision-Request")!="1": return jsonify(error="Required request header missing"),403
+    d=request.get_json(silent=True)
+    if name not in TOOLS or not isinstance(d,dict) or type(d.get("enabled")) is not bool: return jsonify(error="Invalid tool or permission"),400
+    with closing(db()) as con, con:
+        con.execute("UPDATE tool_registry SET enabled=? WHERE name=?",(int(d["enabled"]),name))
+        con.execute("INSERT INTO tool_runs(name,status,detail,duration_ms) VALUES (?,?,?,0)",(name,"permission_changed",json.dumps(d["enabled"])))
+    return jsonify(name=name,enabled=d["enabled"])
+
+@app.post("/api/tools/<name>/run")
+@admin
+def tool_run(name):
+    if request.headers.get("X-Vision-Request")!="1": return jsonify(error="Required request header missing"),403
+    d=request.get_json(silent=True)
+    if name not in TOOLS or not isinstance(d,dict) or d.get("approved") is not True: return jsonify(error="Known tool and explicit approval required"),400
+    started=time.monotonic()
+    with closing(db()) as con, con:
+        enabled={row[0] for row in con.execute("SELECT name FROM departments WHERE enabled=1")}
+        if "Tools" not in enabled or con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0] or not con.execute("SELECT 1 FROM tool_registry WHERE name=? AND enabled=1",(name,)).fetchone(): return jsonify(error="Tool disabled or AI paused"),403
+        try:
+            result=execute_tool(con,name,d.get("input"),enabled)
+            status="ok"; detail={"result":result}; http=200
+        except PermissionError:
+            status="denied"; detail={"error":"Required department disabled"}; http=403
+        except (ValueError,ArithmeticError,RecursionError,TypeError,KeyError):
+            status="invalid"; detail={"error":"Invalid tool input or output"}; http=400
+        except Exception:
+            status="error"; detail={"error":"Internal tool failed"}; http=500
+        cur=con.execute("INSERT INTO tool_runs(name,status,detail,duration_ms) VALUES (?,?,?,?)",(name,status,json.dumps(detail),int((time.monotonic()-started)*1000)))
+        return jsonify(id=cur.lastrowid,status=status,**detail),http
+
+@app.get("/api/tools/history")
+@admin
+def tool_history():
+    with closing(db()) as con:
+        con.row_factory=sqlite3.Row
+        return jsonify(history=[dict(row) for row in con.execute("SELECT * FROM tool_runs ORDER BY id DESC LIMIT 20")])
 
 @app.post("/api/ai")
 @admin
