@@ -13,6 +13,11 @@ def verify(con):
             for size,digest,data in con.execute("SELECT a.size,a.sha256,b.content FROM attachments a LEFT JOIN attachment_blobs b ON b.id=a.id"):
                 if data is None or len(data)!=size or hashlib.sha256(data).hexdigest()!=digest: raise ValueError("Attachment integrity failure")
 
+    if con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='generated_documents'").fetchone():
+        for size,digest,data in con.execute("SELECT size,digest,content FROM generated_documents"):
+            if not isinstance(data,bytes) or len(data)!=size or hashlib.sha256(data).hexdigest()!=digest:
+                raise ValueError("Generated document integrity failure")
+
 def copy_database(source,destination,restore=False):
     src,dst=Path(source).resolve(),Path(destination).absolute()
     if not src.is_file(): raise ValueError("Missing source")
