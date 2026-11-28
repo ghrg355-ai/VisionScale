@@ -17,15 +17,55 @@ def admin(f):
 def db():
     con=sqlite3.connect(os.environ.get("VISION_DB","vision.db"))
     con.execute("CREATE TABLE IF NOT EXISTS history (id INTEGER PRIMARY KEY, prompt TEXT, status TEXT)")
+    con.execute("CREATE TABLE IF NOT EXISTS departments (id INTEGER PRIMARY KEY, name TEXT UNIQUE NOT NULL, enabled INTEGER NOT NULL DEFAULT 0 CHECK(enabled IN (0,1)))")
+    con.executemany("INSERT OR IGNORE INTO departments(name) VALUES (?)", [(name,) for name in ["Central Intelligence","Communication","Memory","Knowledge","Research","Reasoning","Planning","Decision Making","Mathematics","Machine Learning","Deep Learning","Automation","Agents","Image","Video","Voice","Music","Face Editing","Animation","Education","Graphics","3D","Programming","Evaluation","Learning","Self Improvement"]])
+    con.commit()
     return con
 @app.get("/")
 @admin
 def dashboard():
     with closing(db()) as con:
         stats=dict(con.execute("SELECT status, COUNT(*) FROM history GROUP BY status"))
+        departments=con.execute("SELECT id,name,enabled FROM departments ORDER BY id").fetchall()
         recent=con.execute("SELECT id,status FROM history ORDER BY id DESC LIMIT 10").fetchall()
     disk=shutil.disk_usage(os.path.dirname(os.path.abspath(os.environ.get("VISION_DB","vision.db"))))
-    return render_template("admin.html",levels=LEVELS,count=sum(stats.values()),configured=bool(os.environ.get("VISION_MODEL")),stats=stats,recent=recent,disk_free=round(disk.free/1024**3,1),uptime=int(time.monotonic()-STARTED))
+    return render_template("admin.html",levels=LEVELS,count=sum(stats.values()),configured=bool(os.environ.get("VISION_MODEL")),stats=stats,recent=recent,departments=departments,disk_free=round(disk.free/1024**3,1),uptime=int(time.monotonic()-STARTED))
+@app.get("/api/departments")
+@admin
+def list_departments():
+    with closing(db()) as con:
+        return jsonify([dict(id=i,name=n,enabled=bool(e)) for i,n,e in con.execute("SELECT id,name,enabled FROM departments ORDER BY id")])
+
+@app.post("/api/departments")
+@admin
+def create_department():
+    if request.headers.get("X-Vision-Request")!="1":
+        return jsonify(error="Required request header missing"),403
+    data=request.get_json(silent=True)
+    name=data.get("name") if isinstance(data,dict) else None
+    if not isinstance(name,str) or not 1<=len(name.strip())<=80:
+        return jsonify(error="Invalid department name"),400
+    try:
+        with closing(db()) as con, con:
+            cur=con.execute("INSERT INTO departments(name) VALUES (?)",(name.strip(),))
+            return jsonify(id=cur.lastrowid,name=name.strip(),enabled=False),201
+    except sqlite3.IntegrityError:
+        return jsonify(error="Department already exists"),409
+
+@app.patch("/api/departments/<int:department_id>")
+@admin
+def update_department(department_id):
+    if request.headers.get("X-Vision-Request")!="1":
+        return jsonify(error="Required request header missing"),403
+    data=request.get_json(silent=True)
+    if not isinstance(data,dict) or type(data.get("enabled")) is not bool:
+        return jsonify(error="Boolean enabled required"),400
+    with closing(db()) as con, con:
+        cur=con.execute("UPDATE departments SET enabled=? WHERE id=?",(int(data["enabled"]),department_id))
+        if not cur.rowcount:
+            return jsonify(error="Department not found"),404
+    return jsonify(id=department_id,enabled=data["enabled"])
+
 @app.post("/api/ai")
 @admin
 def chat():
