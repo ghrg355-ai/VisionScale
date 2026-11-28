@@ -11,6 +11,7 @@ def schema(con):
     con.execute("CREATE TABLE IF NOT EXISTS generated_documents(id TEXT PRIMARY KEY, owner INTEGER NOT NULL REFERENCES auth_accounts(id), conversation_id TEXT NOT NULL REFERENCES conversations(id), filename TEXT NOT NULL, format TEXT NOT NULL, source_id TEXT NOT NULL, source_digest TEXT NOT NULL, size INTEGER NOT NULL, digest TEXT NOT NULL, content BLOB NOT NULL, expires_at TEXT NOT NULL)")
     con.execute("CREATE TABLE IF NOT EXISTS generated_document_audit(id INTEGER PRIMARY KEY, owner INTEGER NOT NULL, document_id TEXT, event TEXT NOT NULL, created_at TEXT DEFAULT CURRENT_TIMESTAMP)")
 def audit(con,uid,did,event):
+    did=did if isinstance(did,str) and re.fullmatch(r"[0-9a-f]{32}",did) else None
     con.execute("INSERT INTO generated_document_audit(owner,document_id,event) VALUES (?,?,?)",(uid,did,event))
 def digest(data): return hashlib.sha256(data).hexdigest()
 def source(con,uid,cid,rid):

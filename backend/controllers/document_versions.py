@@ -20,7 +20,8 @@ def install(app,db,admin,quota,audit):
         with closing(db()) as con,con:
             schema(con)
             row=owned(con,uid,did)
-            if not row: return jsonify(error="Unavailable"),404
+            if not row:
+                audit(con,uid,None,"version_history_denied");return jsonify(error="Unavailable"),404
             rows=con.execute("SELECT d.id,v.version,v.parent_id,d.filename,d.digest,d.size,d.expires_at FROM generated_documents d JOIN document_versions v ON v.document_id=d.id JOIN conversation_metadata m ON m.conversation_id=d.conversation_id WHERE v.family_id=? AND d.owner=? AND m.owner_account_id=? AND m.deleted_at IS NULL AND d.expires_at>CURRENT_TIMESTAMP ORDER BY v.version DESC LIMIT 200",(row[-2],uid,uid)).fetchall()
             history=con.execute("SELECT version,parent_id,document_id FROM document_version_ledger WHERE family_id=? ORDER BY version DESC LIMIT 200",(row[-2],)).fetchall()
             return jsonify(versions=[dict(zip(("id","version","parent_id","filename","sha256","size","expires_at"),x)) for x in rows],history=[dict(version=n,parent_id=p,id=i,available=any(x[0]==i for x in rows)) for n,p,i in history])
@@ -28,13 +29,13 @@ def install(app,db,admin,quota,audit):
     @admin
     def restore_document_version(did):
         uid=g.identity[0]
-        if request.get_json(silent=True)!={"confirmed":True}: return jsonify(error="Confirmation required"),400
+        if not isinstance(request.get_json(silent=True),dict) or set(request.get_json())!={"confirmed"} or request.get_json()["confirmed"] is not True: return jsonify(error="Confirmation required"),400
         with closing(db()) as con,con:
             con.execute("BEGIN IMMEDIATE")
             schema(con)
             row=owned(con,uid,did)
             if not row:
-                audit(con,uid,did,"version_restore_denied");return jsonify(error="Unavailable"),404
+                audit(con,uid,None,"version_restore_denied");return jsonify(error="Unavailable"),404
             _,owner,cid,filename,fmt,source_id,source_digest,size,digest,content,expiry,family,version=row
             if len(content)!=size or hashlib.sha256(content).hexdigest()!=digest:
                 audit(con,uid,did,"version_integrity_failed");return jsonify(error="Integrity failure"),409
@@ -56,7 +57,7 @@ def install(app,db,admin,quota,audit):
             schema(con)
             left=owned(con,uid,did);right=owned(con,uid,data["other_id"])
             if not left or not right or left[-2]!=right[-2]:
-                audit(con,uid,did,"version_compare_denied");return jsonify(error="Unavailable"),404
+                audit(con,uid,None,"version_compare_denied");return jsonify(error="Unavailable"),404
             for row in (left,right):
                 if len(row[9])!=row[7] or hashlib.sha256(row[9]).hexdigest()!=row[8]:
                     audit(con,uid,did,"version_integrity_failed");return jsonify(error="Integrity failure"),409
@@ -81,7 +82,7 @@ def install(app,db,admin,quota,audit):
             schema(con)
             row=owned(con,uid,did)
             if not row:
-                audit(con,uid,did,"revision_denied");return jsonify(error="Unavailable"),404
+                audit(con,uid,None,"revision_denied");return jsonify(error="Unavailable"),404
             if len(row[9])!=row[7] or hashlib.sha256(row[9]).hexdigest()!=row[8]:
                 audit(con,uid,did,"version_integrity_failed");return jsonify(error="Integrity failure"),409
             if mode=="ai" and (row[4]!="txt" or row[7]>7000 or not ai_allowed(con,uid)):
