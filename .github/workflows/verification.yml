@@ -17,8 +17,8 @@ jobs:
       - run: python -m pip install -r requirements.txt pytest pip-audit
       - run: python -m compileall -q .
       - run: python -m pytest -v --junitxml=test-results.xml
-      - run: python -c "import re,pathlib; pathlib.Path('/tmp/admin.js').write_text(re.search(r'<script[^>]*>(.*?)</script>',pathlib.Path('templates/admin.html').read_text(),re.S).group(1))"
-      - run: node --check /tmp/admin.js
+      - run: node --check apps/static/admin_panel/js/admin.js
+      - run: node --check apps/static/assistant/js/assistant.js
       - run: pip-audit
       - uses: actions/upload-artifact@v4
         if: always()

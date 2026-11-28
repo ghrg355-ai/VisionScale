@@ -65,7 +65,7 @@ def install(app,db,admin):
     @app.get("/assistant")
     @admin
     def assistant_page():
-        return render_template("assistant.html")
+        return render_template("assistant/templates/assistant.html")
     @app.route("/api/assistant/requests",methods=["GET","POST"])
     @admin
     def assistant_requests():

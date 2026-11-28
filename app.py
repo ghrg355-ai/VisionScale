@@ -22,7 +22,7 @@ from mathematical_intelligence import calculate
 from research_intelligence import build_report
 from long_term_memory import CATEGORIES, retrieve, inject
 from short_term_memory import load_context, contextualize, MAX_EXCHANGES, MAX_CHARS
-app=Flask(__name__)
+app=Flask(__name__, template_folder="apps", static_folder="apps/static", static_url_path="/static")
 from assistant_workspace import schema as assistant_schema, install as install_assistant
 from security_controller import schema as security_schema, install as install_security
 from authentication import schema as auth_schema, install as install_auth, password_ok
@@ -109,7 +109,7 @@ def dashboard():
         departments=con.execute("SELECT id,name,enabled FROM departments ORDER BY id").fetchall()
         recent=con.execute("SELECT id,status FROM history ORDER BY id DESC LIMIT 10").fetchall()
     disk=shutil.disk_usage(os.path.dirname(os.path.abspath(os.environ.get("VISION_DB","vision.db"))))
-    return render_template("admin.html",levels=LEVELS,count=sum(stats.values()),configured=bool(model),model=model,stats=stats,recent=recent,departments=departments,paused=paused,disk_free=round(disk.free/1024**3,1),uptime=int(time.monotonic()-STARTED))
+    return render_template("admin_panel/templates/admin.html",levels=LEVELS,count=sum(stats.values()),configured=bool(model),model=model,stats=stats,recent=recent,departments=departments,paused=paused,disk_free=round(disk.free/1024**3,1),uptime=int(time.monotonic()-STARTED))
 @app.get("/api/departments")
 @admin
 def list_departments():
