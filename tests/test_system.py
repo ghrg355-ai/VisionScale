@@ -77,7 +77,7 @@ class SystemTests(unittest.TestCase):
         self.assertEqual(self.client.patch("/api/assistant/pins",json={"conversation_id":cid,"pinned":False},headers=H).status_code,200)
         self.assertNotIn(cid,self.client.get("/api/assistant/pins").json["pins"])
     def test_intent_confirmation(self):
-        from conversational_intelligence import interpret
+        from private_ai.communication.conversational_intelligence import interpret
         self.assertEqual(interpret("Please improve your reasoning")["intent"],"update")
         self.assertEqual(interpret("Explain how to update software")["intent"],"chat")
         self.assertEqual(self.login().status_code,200)

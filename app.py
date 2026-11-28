@@ -3,8 +3,8 @@ from contextlib import closing
 STARTED = time.monotonic()
 from functools import wraps
 from flask import Flask, request, jsonify, render_template
-from private_ai import LEVELS, respond, installed_models
-from central_intelligence import dispatch, classify
+from private_ai.models.private_ai import LEVELS, respond, installed_models
+from private_ai.core.central_intelligence import dispatch, classify
 from knowledge_management import LEVELS as KNOWLEDGE_LEVELS, valid_source, retrieve_knowledge, knowledge_context
 from reasoning_intelligence import infer
 from planning_intelligence import build_plan
@@ -23,9 +23,9 @@ from research_intelligence import build_report
 from long_term_memory import CATEGORIES, retrieve, inject
 from short_term_memory import load_context, contextualize, MAX_EXCHANGES, MAX_CHARS
 app=Flask(__name__, template_folder="apps", static_folder="apps/static", static_url_path="/static")
-from assistant_workspace import schema as assistant_schema, install as install_assistant
-from security_controller import schema as security_schema, install as install_security
-from authentication import schema as auth_schema, install as install_auth, password_ok
+from backend.controllers.assistant_workspace import schema as assistant_schema, install as install_assistant
+from security.security_controller import schema as security_schema, install as install_security
+from security.authentication import schema as auth_schema, install as install_auth, password_ok
 from werkzeug.security import generate_password_hash
 def db():
     con=sqlite3.connect(os.environ.get("VISION_DB","vision.db"))
