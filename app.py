@@ -24,6 +24,7 @@ from private_ai.memory.long_term_memory import CATEGORIES, retrieve, inject
 from private_ai.memory.short_term_memory import load_context, contextualize, MAX_EXCHANGES, MAX_CHARS
 app=Flask(__name__, template_folder="apps", static_folder="apps/static", static_url_path="/static")
 from database.migration_manager import migrate
+from backend.controllers.generated_documents import schema as generated_schema, install as install_generated
 from backend.controllers.attachments import schema as attachment_schema, install as install_attachments
 from security.admin_hierarchy import schema as hierarchy_schema, install as install_hierarchy, auto_proposal, permitted
 from backend.controllers.specialized_assistants import schema as specialized_schema, install as install_specialized
@@ -97,6 +98,7 @@ def db():
         migrate(con)
         hierarchy_schema(con)
         attachment_schema(con)
+        generated_schema(con)
         con.commit()
     except Exception:
         con.close()
@@ -114,6 +116,7 @@ install_library(app,db,admin)
 install_database(app,db,admin)
 install_hierarchy(app,db,admin)
 install_attachments(app,db,admin)
+install_generated(app,db,admin)
 install_specialized(app,db,admin)
 @app.cli.command("bootstrap-admin")
 def bootstrap_admin():
