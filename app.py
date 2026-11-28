@@ -11,6 +11,7 @@ from planning_intelligence import build_plan
 from decision_intelligence import evaluate
 from tool_execution import TOOLS, execute as execute_tool
 from learning_intelligence import assess as assess_learning, clean as learning_text, fingerprint
+from correction_intelligence import assess as assess_correction
 from workflow_intelligence import validate as validate_workflow, run as run_workflow
 from multi_agent_intelligence import ROLES as AGENT_ROLES, coordinate
 from automation_intelligence import validate as validate_automation, preview as preview_automation
@@ -69,6 +70,9 @@ def db():
     con.execute("CREATE TABLE IF NOT EXISTS workflow_events (id INTEGER PRIMARY KEY, workflow_id INTEGER NOT NULL REFERENCES workflows(id), event TEXT NOT NULL, detail TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
     con.execute("CREATE TABLE IF NOT EXISTS learning_proposals (id INTEGER PRIMARY KEY, spec TEXT NOT NULL, digest TEXT NOT NULL, version INTEGER NOT NULL DEFAULT 1, parent_id INTEGER REFERENCES learning_proposals(id), status TEXT NOT NULL DEFAULT 'pending', knowledge_id INTEGER REFERENCES knowledge(id) ON DELETE SET NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
     con.execute("CREATE TABLE IF NOT EXISTS learning_events (id INTEGER PRIMARY KEY, proposal_id INTEGER NOT NULL REFERENCES learning_proposals(id), event TEXT NOT NULL, detail TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
+    con.execute("INSERT OR IGNORE INTO departments(name) VALUES ('Self Correction')")
+    con.execute("CREATE TABLE IF NOT EXISTS corrections (id INTEGER PRIMARY KEY, spec TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending', version INTEGER NOT NULL DEFAULT 1, parent_id INTEGER REFERENCES corrections(id), created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
+    con.execute("CREATE TABLE IF NOT EXISTS correction_events (id INTEGER PRIMARY KEY, correction_id INTEGER NOT NULL REFERENCES corrections(id), event TEXT NOT NULL, note TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
     con.commit()
     return con
 
@@ -834,6 +838,73 @@ def learning_history():
     with closing(db()) as con:
         con.row_factory=sqlite3.Row
         return jsonify(events=[dict(row) for row in con.execute("SELECT * FROM learning_events ORDER BY id DESC LIMIT 100")])
+
+@app.route("/api/corrections",methods=["GET","POST"])
+@admin
+def corrections_api():
+    with closing(db()) as con, con:
+        if request.method=="GET":
+            con.row_factory=sqlite3.Row
+            return jsonify(corrections=[dict(r) for r in con.execute("SELECT * FROM corrections ORDER BY id DESC LIMIT 20")])
+        if request.headers.get("X-Vision-Request")!="1": return jsonify(error="Required request header missing"),403
+        enabled={r[0] for r in con.execute("SELECT name FROM departments WHERE enabled=1")}
+        if "Self Correction" not in enabled or con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0]: return jsonify(error="Correction disabled or AI paused"),403
+        d=request.get_json(silent=True)
+        try: spec=assess_correction(con,d,enabled)
+        except (ValueError,TypeError,ArithmeticError,RecursionError,KeyError): return jsonify(error="Invalid correction or checks"),400
+        parent=d.get("parent_id"); version=1
+        if parent is not None:
+            if type(parent) is not int or not 1<=parent<=2**63-1: return jsonify(error="Invalid parent"),400
+            row=con.execute("SELECT spec,version FROM corrections WHERE id=?",(parent,)).fetchone()
+            if not row: return jsonify(error="Parent unavailable"),404
+            old=json.loads(row[0])
+            if (old["target"],old["record_id"])!=(spec["target"],spec["record_id"]): return jsonify(error="Parent target mismatch"),400
+            version=row[1]+1
+        cur=con.execute("INSERT INTO corrections(spec,version,parent_id) VALUES (?,?,?)",(json.dumps(spec),version,parent))
+        con.execute("INSERT INTO correction_events(correction_id,event,note) VALUES (?,?,?)",(cur.lastrowid,"registered","Proposal registered"))
+        return jsonify(id=cur.lastrowid,status="pending",version=version,spec=spec),201
+
+@app.patch("/api/corrections/<int:cid>")
+@admin
+def correction_review(cid):
+    if request.headers.get("X-Vision-Request")!="1": return jsonify(error="Required request header missing"),403
+    d=request.get_json(silent=True)
+    if not isinstance(d,dict) or d.get("action") not in ("approve","reject","apply","rollback"): return jsonify(error="Invalid action"),400
+    try: note=learning_text(d.get("note"),1000)
+    except ValueError: return jsonify(error="Review note required"),400
+    action=d["action"]
+    with closing(db()) as con, con:
+        con.execute("BEGIN IMMEDIATE")
+        row=con.execute("SELECT spec,status FROM corrections WHERE id=?",(cid,)).fetchone()
+        if not row: return jsonify(error="Correction unavailable"),404
+        spec,status=json.loads(row[0]),row[1]
+        if action in ("approve","apply"):
+            enabled={r[0] for r in con.execute("SELECT name FROM departments WHERE enabled=1")}
+            if "Self Correction" not in enabled or con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0]: return jsonify(error="Correction disabled or AI paused"),403
+        if action=="approve":
+            if status!="pending" or spec["checks"].get("math_equal") is False or spec["checks"].get("contradictions"): return jsonify(error="Pending correction with passing checks required"),409
+            status="approved"
+        elif action=="reject":
+            if status!="pending": return jsonify(error="Pending correction required"),409
+            status="rejected"
+        else:
+            if spec["target"]!="knowledge": return jsonify(error="Only knowledge corrections can be applied or rolled back"),403
+            if action=="apply" and "Knowledge" not in enabled: return jsonify(error="Knowledge disabled"),403
+            if status!=("approved" if action=="apply" else "applied"): return jsonify(error="Invalid correction state"),409
+            before,after=(spec["original"],spec["replacement"]) if action=="apply" else (spec["replacement"],spec["original"])
+            cur=con.execute("UPDATE knowledge SET content=?,approved=0,reviewed_at=NULL WHERE id=? AND content=?",(after,spec["record_id"],before))
+            if not cur.rowcount: return jsonify(error="Knowledge changed; review required"),409
+            status="applied" if action=="apply" else "rolled_back"
+        con.execute("UPDATE corrections SET status=? WHERE id=?",(status,cid))
+        con.execute("INSERT INTO correction_events(correction_id,event,note) VALUES (?,?,?)",(cid,action,note))
+        return jsonify(id=cid,status=status)
+
+@app.get("/api/corrections/history")
+@admin
+def correction_history():
+    with closing(db()) as con:
+        con.row_factory=sqlite3.Row
+        return jsonify(events=[dict(r) for r in con.execute("SELECT * FROM correction_events ORDER BY id DESC LIMIT 100")])
 
 @app.post("/api/ai")
 @admin
