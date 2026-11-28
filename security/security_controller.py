@@ -43,6 +43,12 @@ def install(app,db,admin):
                     con.execute("INSERT INTO security_events(event,path) VALUES (?,?)",("http_"+str(response.status_code),request.url_rule.rule if request.url_rule else "unmatched"))
                     con.execute("DELETE FROM security_events WHERE id <= (SELECT COALESCE(MAX(id),0)-10000 FROM security_events)")
             except Exception: app.logger.warning("Security event persistence failed")
+        if response.status_code>=400 and request.path.startswith(("/api/internal/ai/","/api/administration/")):
+            try:
+                with closing(db()) as con, con:
+                    import json
+                    con.execute("INSERT INTO ai_admin_audit(actor,event,detail) VALUES ('request_boundary','request_denied',?)",(json.dumps({"status":response.status_code,"route":request.url_rule.rule if request.url_rule else "unmatched","method":request.method}),))
+            except Exception: app.logger.warning("AI denial audit persistence failed")
         return response
     @app.get("/api/security/status")
     @admin

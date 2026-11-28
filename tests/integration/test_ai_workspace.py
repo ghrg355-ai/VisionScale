@@ -37,3 +37,24 @@ class WorkspaceTests(unittest.TestCase):
             self.assertEqual(sorted(outcomes),[False,True])
             with closing(db()) as con:
                 self.assertEqual(con.execute("SELECT COUNT(*) FROM ai_admin_execution WHERE approval_id=?",(second,)).fetchone()[0],1)
+            self.assertEqual(c.post(url,json={},headers={}).status_code,403)
+            with closing(db()) as con:
+                self.assertTrue(con.execute("SELECT 1 FROM ai_admin_audit WHERE actor='request_boundary' AND event='request_denied'").fetchone())
+            # Hold the write transaction while rotating; old-token execution must
+            # observe the new digest after acquiring the lock.
+            import hashlib,time,threading
+            third=c.post("/api/administration/approvals",json={"capability":"diagnostics","instruction":"Rotation check"},headers=H).get_json()["id"]
+            c.patch("/api/administration/approvals/"+str(third),json={"status":"approved"},headers=H)
+            started=threading.Event()
+            def attempt():
+                started.set()
+                return app.test_client().post("/api/internal/ai/execute/"+str(third),json={},headers={**H,"Authorization":"Bearer "+token}).status_code
+            with ThreadPoolExecutor(max_workers=1) as pool:
+                with closing(db()) as con, con:
+                    con.execute("BEGIN IMMEDIATE")
+                    con.execute("UPDATE ai_service_credentials SET digest=?,expires=? WHERE id=1",(hashlib.sha256(b"replacement-token").hexdigest(),int(time.time())+3600))
+                    future=pool.submit(attempt)
+                    self.assertTrue(started.wait(2))
+                self.assertEqual(future.result(timeout=10),401)
+            with closing(db()) as con:
+                self.assertFalse(con.execute("SELECT 1 FROM ai_admin_execution WHERE approval_id=?",(third,)).fetchone())

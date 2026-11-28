@@ -1,0 +1,51 @@
+"""Real Chromium regression against an ephemeral local Flask server."""
+import os, tempfile, threading, json
+from contextlib import closing
+from unittest.mock import patch
+from werkzeug.serving import make_server
+from werkzeug.security import generate_password_hash
+from app import app,db
+from security.admin_hierarchy import auto_proposal,dispatch_approved
+from playwright.sync_api import sync_playwright,expect
+
+def main():
+    with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ,{"VISION_DB":tmp+"/db","VISION_LOCAL_HTTP":"1"}):
+        with closing(db()) as con, con:
+            con.execute("INSERT INTO auth_accounts(username,password_hash,role) VALUES ('admin',?,'admin')",(generate_password_hash("browser-test-password"),))
+        c=app.test_client()
+        h={"X-Vision-Request":"1"}
+        assert c.post("/api/auth/login",json={"username":"admin","password":"browser-test-password"},headers=h).status_code==200
+        cid=c.post("/api/conversations",json={"title":"Browser workspace"},headers=h).get_json()["id"]
+        assert c.patch("/api/administration/ai",json={"enabled":True,"permissions":{"diagnostics":True}},headers=h).status_code==200
+        with closing(db()) as con, con:
+            for rid in ("browser-approve","browser-reject"):
+                output=json.dumps({"capability":"diagnostics","instruction":rid})
+                con.execute("INSERT INTO communications(request_id,prompt,response,department,model,status,duration_ms) VALUES (?,'Check',?,'Communication','test','ok',1)",(rid,output))
+                con.execute("INSERT INTO conversation_messages VALUES (?,?)",(cid,rid))
+                auto_proposal(con,cid,1,rid,output)
+        server=make_server("127.0.0.1",0,app,threaded=True)
+        thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
+        base="http://127.0.0.1:"+str(server.server_port)
+        try:
+            with sync_playwright() as p:
+                browser=p.chromium.launch()
+                page=browser.new_page()
+                page.goto(base+"/login")
+                page.locator("#u").fill("admin")
+                page.locator("#p").fill("browser-test-password")
+                page.get_by_role("button",name="Login").click()
+                page.wait_for_url(base+"/")
+                page.goto(base+"/assistant")
+                page.get_by_role("button",name="Browser workspace",exact=True).click()
+                approve=page.locator("#chat-proposals .bubble").filter(has_text="browser-approve")
+                reject=page.locator("#chat-proposals .bubble").filter(has_text="browser-reject")
+                approve.get_by_role("button",name="Approve diagnostics").click()
+                expect(approve).to_contain_text("approved")
+                reject.get_by_role("button",name="Reject",exact=True).click()
+                expect(reject).to_contain_text("rejected")
+                assert dispatch_approved(db)
+                expect(approve).to_contain_text("database_ok",timeout=15000)
+                browser.close()
+        finally:
+            server.shutdown();thread.join()
+if __name__=="__main__": main()

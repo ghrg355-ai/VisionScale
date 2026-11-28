@@ -51,3 +51,37 @@ jobs:
         run: docker compose -f compose.staging.yml ps && docker compose -f compose.staging.yml logs --tail=100
       - if: always()
         run: docker compose -f compose.staging.yml down -v --remove-orphans
+
+  private-browser:
+    if: ${{ github.event.repository.private && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m tests.browser_workspace
+  private-live-model:
+    if: ${{ github.event.repository.private && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: docker run -d --name vision-ollama -p 127.0.0.1:11434:11434 ollama/ollama:0.11.10
+      - run: |
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:11434/api/tags; then break; fi
+            sleep 2
+          done
+          docker exec vision-ollama ollama pull qwen2.5:0.5b
+      - run: python -m tests.live_model
+        env:
+          VISION_MODEL: qwen2.5:0.5b
+      - if: always()
+        run: docker rm -f vision-ollama
