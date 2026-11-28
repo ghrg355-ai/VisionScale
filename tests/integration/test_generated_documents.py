@@ -51,6 +51,30 @@ def test_generated_document_lifecycle():
         v3=c.post(url+"/restore-version",headers=h,json={"confirmed":True})
         assert v3.status_code==201 and v3.get_json()["version"]==3
         assert c.delete("/api/generated-documents/"+v3.get_json()["id"],headers=h,json={}).status_code==200
+        revision=c.post(url+"/revise",headers=h,json={"confirmed":True,"mode":"manual","text":"Revised ORCHID"})
+        assert revision.status_code==201,revision.get_json()
+        revised=revision.get_json()["id"]
+        revised_url="/api/generated-documents/"+revised
+        assert b"Revised ORCHID" in c.get(revised_url+"/download").data
+        diff=c.post(url+"/compare-version",headers=h,json={"other_id":revised}).get_json()
+        assert not diff["identical"] and "Revised ORCHID" in diff["diff"]
+        with closing(db()) as con,con:
+            import sqlite3
+            import pytest
+            with pytest.raises(sqlite3.IntegrityError):
+                con.execute("DELETE FROM document_version_ledger WHERE document_id=?",(revised,))
+            con.execute("UPDATE conversation_metadata SET owner_account_id=? WHERE conversation_id=?",(other,cid))
+        assert c.get(revised_url+"/versions").status_code==404
+        assert c.post(revised_url+"/restore-version",headers=h,json={"confirmed":True}).status_code==404
+        assert c.post(revised_url+"/revise",headers=h,json={"confirmed":True,"mode":"manual","text":"Denied"}).status_code==404
+        assert c.post(url+"/compare-version",headers=h,json={"other_id":revised}).status_code==404
+        with closing(db()) as con,con:
+            events={x[0] for x in con.execute("SELECT event FROM generated_document_audit")}
+            assert {"revision_denied","version_restore_denied","version_compare_denied"}<=events
+            con.execute("UPDATE conversation_metadata SET owner_account_id=? WHERE conversation_id=?",(uid,cid))
+        assert c.delete(revised_url,headers=h,json={}).status_code==200
+        history=c.get(url+"/versions").get_json()["history"]
+        assert any(x["id"]==revised and not x["available"] for x in history)
         with closing(db()) as con,con: con.execute("UPDATE generated_documents SET content=? WHERE id=?",(b"tampered",d["id"]))
         assert c.get(url+"/download").status_code==409
         with closing(db()) as con,con: con.execute("UPDATE generated_documents SET expires_at='2000-01-01' WHERE id=?",(d["id"],))
