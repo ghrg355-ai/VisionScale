@@ -26,6 +26,8 @@ def cleanup_generated(db):
             audit(con,uid,did,"expired")
         return len(rows)
 def install(app,db,admin):
+    from backend.controllers.document_versions import install as install_versions
+    install_versions(app,db,admin,QUOTA,audit)
     @app.get("/api/generated-documents")
     @admin
     def list_generated_documents():
