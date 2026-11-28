@@ -1,6 +1,6 @@
 import json, sqlite3
 from contextlib import closing
-from flask import jsonify, request
+from flask import jsonify, request, g
 
 def install(app,db,admin):
     @app.get("/api/conversation-library")
@@ -11,7 +11,7 @@ def install(app,db,admin):
         if state not in ("active","archived","trash"): return jsonify(error="Invalid state"),400
         with closing(db()) as con:
             con.row_factory=sqlite3.Row
-            rows=con.execute("""SELECT c.id,c.title,c.archived,m.deleted_at,COALESCE(o.folder,'') AS folder,COALESCE(o.tags,'[]') AS tags FROM conversations c JOIN conversation_metadata m ON m.conversation_id=c.id LEFT JOIN conversation_organization o ON o.conversation_id=c.id WHERE ((?='trash' AND m.deleted_at IS NOT NULL) OR (?!='trash' AND m.deleted_at IS NULL AND c.archived=?)) AND (instr(lower(c.title),lower(?))>0 OR instr(lower(COALESCE(o.folder,'')),lower(?))>0 OR instr(lower(COALESCE(o.tags,'')),lower(?))>0 OR EXISTS (SELECT 1 FROM conversation_message_details d WHERE d.conversation_id=c.id AND instr(lower(d.content),lower(?))>0)) ORDER BY m.updated_at DESC,c.id LIMIT 200""",(state,state,int(state=="archived"),term,term,term,term)).fetchall()
+            rows=con.execute("""SELECT c.id,c.title,c.archived,m.deleted_at,COALESCE(o.folder,'') AS folder,COALESCE(o.tags,'[]') AS tags FROM conversations c JOIN conversation_metadata m ON m.conversation_id=c.id LEFT JOIN conversation_organization o ON o.conversation_id=c.id WHERE (m.owner_account_id IS NULL OR m.owner_account_id=?) AND ((?='trash' AND m.deleted_at IS NOT NULL) OR (?!='trash' AND m.deleted_at IS NULL AND c.archived=?)) AND (instr(lower(c.title),lower(?))>0 OR instr(lower(COALESCE(o.folder,'')),lower(?))>0 OR instr(lower(COALESCE(o.tags,'')),lower(?))>0 OR EXISTS (SELECT 1 FROM conversation_message_details d WHERE d.conversation_id=c.id AND instr(lower(d.content),lower(?))>0)) ORDER BY m.updated_at DESC,c.id LIMIT 200""",(g.identity[0],state,state,int(state=="archived"),term,term,term,term)).fetchall()
             return jsonify(conversations=[{**dict(row),"tags":json.loads(row["tags"])} for row in rows])
 
     @app.patch("/api/conversations/<cid>/organization")

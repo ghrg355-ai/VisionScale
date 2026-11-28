@@ -25,6 +25,13 @@ def install(app,db):
                 if not user: return redirect("/login") if request.path=="/" else (jsonify(error="Authentication required"),401)
                 if role and user[2]!=role: return jsonify(error="Forbidden"),403
                 if request.method not in ("GET","HEAD","OPTIONS") and request.headers.get("X-Vision-Request")!="1": return jsonify(error="Request header required"),403
+                cid=kwargs.get("cid")
+                if cid is None and request.path in ("/api/ai","/api/messaging/jobs","/api/assistant/interpret","/api/assistant/pins","/api/assistant/requests"):
+                    payload=request.get_json(silent=True)
+                    if isinstance(payload,dict): cid=payload.get("conversation_id")
+                if isinstance(cid,str):
+                    with closing(db()) as con:
+                        if not con.execute("SELECT 1 FROM conversation_metadata WHERE conversation_id=? AND (owner_account_id IS NULL OR owner_account_id=?)",(cid,user[0])).fetchone(): return jsonify(error="Conversation unavailable"),404
                 g.identity=user
                 return f(*args,**kwargs)
             return wrapped

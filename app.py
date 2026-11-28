@@ -2,7 +2,7 @@ import os, secrets, sqlite3, shutil, time
 from contextlib import closing
 STARTED = time.monotonic()
 from functools import wraps
-from flask import Flask, request, jsonify, render_template
+from flask import Flask, request, jsonify, render_template, g, has_request_context
 from private_ai.models.private_ai import LEVELS, respond, installed_models
 from private_ai.core.central_intelligence import dispatch, classify
 from private_ai.knowledge.knowledge_management import LEVELS as KNOWLEDGE_LEVELS, valid_source, retrieve_knowledge, knowledge_context
@@ -219,7 +219,7 @@ def select_model():
 def messages():
     with closing(db()) as con:
         con.row_factory=sqlite3.Row
-        rows=con.execute("SELECT request_id,prompt,response,department,model,status,duration_ms,created_at FROM communications ORDER BY id DESC LIMIT 20").fetchall()
+        rows=con.execute("SELECT request_id,prompt,response,department,model,status,duration_ms,created_at FROM communications c WHERE NOT EXISTS (SELECT 1 FROM conversation_messages cm JOIN conversation_metadata m ON m.conversation_id=cm.conversation_id WHERE cm.request_id=c.request_id AND m.owner_account_id IS NOT NULL AND m.owner_account_id!=?) ORDER BY id DESC LIMIT 20",(g.identity[0],)).fetchall()
         return jsonify(messages=[dict(row) for row in rows])
 
 @app.get("/api/conversations")
@@ -227,7 +227,7 @@ def messages():
 def conversations():
     with closing(db()) as con:
         con.row_factory=sqlite3.Row
-        return jsonify(conversations=[dict(r) for r in con.execute("SELECT id,title,created_at,archived FROM conversations WHERE NOT EXISTS (SELECT 1 FROM conversation_metadata m WHERE m.conversation_id=conversations.id AND m.deleted_at IS NOT NULL) ORDER BY created_at DESC,id DESC LIMIT 200")])
+        return jsonify(conversations=[dict(r) for r in con.execute("SELECT id,title,created_at,archived FROM conversations WHERE NOT EXISTS (SELECT 1 FROM conversation_metadata m WHERE m.conversation_id=conversations.id AND m.deleted_at IS NOT NULL) AND EXISTS (SELECT 1 FROM conversation_metadata m WHERE m.conversation_id=conversations.id AND (m.owner_account_id IS NULL OR m.owner_account_id=?)) ORDER BY created_at DESC,id DESC LIMIT 200",(g.identity[0],))])
 
 @app.post("/api/conversations")
 @admin
@@ -241,6 +241,7 @@ def new_conversation():
     cid=secrets.token_hex(16)
     with closing(db()) as con, con:
         con.execute("INSERT INTO conversations(id,title) VALUES (?,?)",(cid,title.strip()))
+        con.execute("UPDATE conversation_metadata SET owner_account_id=? WHERE conversation_id=?",(g.identity[0],cid))
     return jsonify(id=cid,title=title.strip()),201
 
 @app.patch("/api/conversations/<cid>")
@@ -1092,8 +1093,9 @@ def chat():
 
 def process_chat(prompt,cid,model_response=None,job_scope=None):
     model_response=model_response or respond
+    account=job_scope[0] if job_scope else (g.identity[0] if has_request_context() and getattr(g,"identity",None) else None)
     with closing(db()) as con:
-        if cid is not None and not con.execute("SELECT 1 FROM conversations WHERE id=? AND archived=0",(cid,)).fetchone():
+        if cid is not None and not con.execute("SELECT 1 FROM conversations c JOIN conversation_metadata m ON m.conversation_id=c.id WHERE c.id=? AND c.archived=0 AND (m.owner_account_id IS NULL OR m.owner_account_id=?)",(cid,account)).fetchone():
             return jsonify(error="Conversation unavailable"),404
         if con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0]:
             return jsonify(error="Private AI is paused"),503
@@ -1120,7 +1122,7 @@ def process_chat(prompt,cid,model_response=None,job_scope=None):
         if job_scope:
             account,job=job_scope
             con.execute("BEGIN IMMEDIATE")
-            allowed=con.execute("SELECT 1 FROM messaging_jobs j JOIN auth_accounts a ON a.id=j.account_id WHERE j.id=? AND j.account_id=? AND j.status='processing' AND a.disabled=0 AND a.role='admin' AND j.conversation_id=? AND j.prompt=? AND EXISTS (SELECT 1 FROM conversations WHERE id=j.conversation_id AND archived=0) AND EXISTS (SELECT 1 FROM ai_control WHERE id=1 AND paused=0)",(job,account,cid,prompt)).fetchone()
+            allowed=con.execute("SELECT 1 FROM messaging_jobs j JOIN auth_accounts a ON a.id=j.account_id WHERE j.id=? AND j.account_id=? AND j.status='processing' AND a.disabled=0 AND a.role='admin' AND j.conversation_id=? AND j.prompt=? AND EXISTS (SELECT 1 FROM conversations WHERE id=j.conversation_id AND archived=0 AND EXISTS (SELECT 1 FROM conversation_metadata m WHERE m.conversation_id=j.conversation_id AND (m.owner_account_id IS NULL OR m.owner_account_id=j.account_id))) AND EXISTS (SELECT 1 FROM ai_control WHERE id=1 AND paused=0)",(job,account,cid,prompt)).fetchone()
             if not allowed:
                 return jsonify(error="Job no longer active"),409
         con.execute("INSERT INTO history(prompt,status) VALUES (?,?)",(prompt,result["status"]))
