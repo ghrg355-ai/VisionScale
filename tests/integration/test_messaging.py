@@ -58,3 +58,23 @@ class MessagingTests(unittest.TestCase):
             self.assertEqual(c.get(url).get_json()["job"]["status"],"uncertain")
             self.assertEqual(c.post(url+"/retry",json={},headers=H).status_code,409)
             self.assertFalse(tick())
+
+    def test_sse_session_revocation(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ,{"VISION_DB":tmp+"/db","VISION_LOCAL_HTTP":"1"}):
+            c=app.test_client()
+            with closing(db()) as con, con:
+                con.execute("INSERT INTO auth_accounts(username,password_hash,role) VALUES ('admin',?,'admin')",(generate_password_hash("test-password-123"),))
+            self.assertEqual(c.post("/api/auth/login",json={"username":"admin","password":"test-password-123"},headers=H).status_code,200)
+            cid=c.post("/api/conversations",json={"title":"Revocation"},headers=H).get_json()["id"]
+            job=c.post("/api/messaging/jobs",json={"conversation_id":cid,"client_id":"revocation-123456789","prompt":"Hello"},headers=H).get_json()["job"]
+            url="/api/messaging/jobs/"+job["id"]+"/events"
+            stream=c.get(url,buffered=False)
+            try:
+                iterator=iter(stream.response)
+                self.assertIn(b"message_status",next(iterator))
+                with closing(db()) as con, con:
+                    con.execute("DELETE FROM auth_sessions")
+                self.assertRaises(StopIteration,next,iterator)
+            finally:
+                stream.close()
+            self.assertIn(c.get(url).status_code,(401,403))
