@@ -75,6 +75,14 @@ def main():
                 page.set_viewport_size({"width":390,"height":844})
                 card.get_by_role("button",name="Delete attachment").click()
                 expect(card).to_have_count(0)
+                response=page.request.post(base+"/api/generated-documents",headers=h,data={"conversation_id":cid,"request_id":"browser-approve","format":"txt","title":"Browser Report","confirmed":True})
+                assert response.status==201,response.text()
+                page.locator("#generated-library").click()
+                with page.expect_download() as event:
+                    page.get_by_role("link",name="Download",exact=True).click()
+                download=event.value
+                assert download.suggested_filename=="Browser Report.txt"
+                assert b"browser-approve" in download.path().read_bytes()
                 browser.close()
         finally:
             server.shutdown();thread.join()

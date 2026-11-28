@@ -47,3 +47,11 @@ if __name__=="__main__":
     from tests.integration.test_document_analysis import lifecycle
     lifecycle(live=True)
     print("Live document analysis lifecycle verified")
+
+    from backend.services.structured_model import generate_structured
+    from backend.services.structured_documents import validate,render_structured
+    raw=generate_structured("The project code is ORCHID. Create one short section with this exact fact and no tables.")
+    assert "orchid" in raw.casefold()
+    validate(raw)
+    assert render_structured("docx","Live Report",raw,"live test").startswith(b"PK")
+    print("Live structured model inference and DOCX rendering verified")
