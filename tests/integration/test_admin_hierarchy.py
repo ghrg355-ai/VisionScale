@@ -1,0 +1,18 @@
+import os,tempfile,unittest
+from contextlib import closing
+from unittest.mock import patch
+from werkzeug.security import generate_password_hash
+from app import app,db
+H={"X-Vision-Request":"1"}
+class HierarchyTests(unittest.TestCase):
+    def test_authority(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ,{"VISION_DB":tmp+"/db","VISION_LOCAL_HTTP":"1"}):
+            with closing(db()) as con, con:
+                con.execute("INSERT INTO auth_accounts(username,password_hash,role) VALUES ('admin',?,'admin')",(generate_password_hash("test-password-123"),))
+            c=app.test_client()
+            self.assertEqual(c.post("/api/auth/login",json={"username":"admin","password":"test-password-123"},headers=H).status_code,200)
+            self.assertFalse(c.get("/api/administration/hierarchy").get_json()["ai_admin"]["enabled"])
+            self.assertEqual(c.patch("/api/administration/ai",json={"enabled":True,"permissions":{"research":True}},headers=H).status_code,200)
+            aid=c.post("/api/administration/approvals",json={"capability":"research","instruction":"Draft research"},headers=H).get_json()["id"]
+            self.assertFalse(c.patch("/api/administration/approvals/"+str(aid),json={"status":"approved"},headers=H).get_json()["executed"])
+            self.assertEqual(len(c.get("/api/administration/audit").get_json()["events"]),3)
