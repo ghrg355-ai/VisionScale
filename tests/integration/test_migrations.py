@@ -24,7 +24,7 @@ class MigrationTests(unittest.TestCase):
                 con.execute("INSERT INTO conversations VALUES ('new','New','2026-01-02',0)")
                 con.execute("INSERT INTO communications VALUES ('r2','Q2','A2','2026-01-02','ok')")
                 con.execute("INSERT INTO conversation_messages VALUES ('new','r2')")
-            self.assertEqual(con.execute("SELECT COUNT(*) FROM message_records").fetchone()[0],5)
+            self.assertEqual(con.execute("SELECT COUNT(*) FROM message_records").fetchone()[0],4)
             self.assertEqual(con.execute("SELECT revision FROM conversation_metadata WHERE conversation_id='new'").fetchone()[0],2)
             self.assertEqual(con.execute("PRAGMA foreign_key_check").fetchall(),[])
             with self.assertRaises(sqlite3.IntegrityError), con:

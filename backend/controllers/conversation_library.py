@@ -18,15 +18,17 @@ def install(app,db,admin):
     @admin
     def organize(cid):
         d=request.get_json(silent=True)
-        if not isinstance(d,dict) or not d or set(d)-{"folder","tags","trash"}: return jsonify(error="Invalid update"),400
+        if not isinstance(d,dict) or not d or set(d)-{"folder","tags","trash","revision"}: return jsonify(error="Invalid update"),400
+        if "revision" in d and (type(d["revision"]) is not int or d["revision"]<1): return jsonify(error="Invalid revision"),400
         folder,tags,trash=d.get("folder"),d.get("tags"),d.get("trash")
         if "folder" in d and (not isinstance(folder,str) or len(folder)>80): return jsonify(error="Invalid folder"),400
         if "tags" in d and (not isinstance(tags,list) or len(tags)>12 or any(not isinstance(t,str) or not 1<=len(t.strip())<=40 for t in tags)): return jsonify(error="Invalid tags"),400
         if "trash" in d and type(trash) is not bool: return jsonify(error="Invalid trash state"),400
         with closing(db()) as con, con:
             con.execute("BEGIN IMMEDIATE")
-            row=con.execute("SELECT c.archived,m.deleted_at FROM conversations c JOIN conversation_metadata m ON m.conversation_id=c.id WHERE c.id=?",(cid,)).fetchone()
+            row=con.execute("SELECT c.archived,m.deleted_at,m.revision FROM conversations c JOIN conversation_metadata m ON m.conversation_id=c.id WHERE c.id=?",(cid,)).fetchone()
             if not row: return jsonify(error="Not found"),404
+            if "revision" in d and d["revision"]!=row[2]: return jsonify(error="Revision conflict"),409
             con.execute("INSERT OR IGNORE INTO conversation_organization(conversation_id) VALUES (?)",(cid,))
             con.execute("UPDATE conversation_organization SET folder=COALESCE(?,folder),tags=COALESCE(?,tags) WHERE conversation_id=?",(folder.strip() if folder is not None else None,json.dumps(list(dict.fromkeys(t.strip() for t in tags))) if tags is not None else None,cid))
             if trash is True and row[1] is None:

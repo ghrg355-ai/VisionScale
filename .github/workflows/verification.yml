@@ -29,3 +29,23 @@ jobs:
         with:
           name: test-results-${{ matrix.python }}
           path: test-results.xml
+
+  private-staging:
+    if: ${{ github.event.repository.private && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - run: docker compose -f compose.staging.yml config --quiet
+      - run: docker compose -f compose.staging.yml up -d --build
+      - run: |
+          for i in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:18000/healthz >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          exit 1
+      - run: |
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:18000/api/database/integrity)" = 401
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:18000/api/conversations)" = 401
+      - if: always()
+        run: docker compose -f compose.staging.yml down -v --remove-orphans
