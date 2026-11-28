@@ -1,0 +1,3 @@
+Step 36F automated acceptance
+Verified implementation: fe86c8620f315e64140ab6d32ba06d8bcf673fb2
+CI run 46152445389: all five jobs successful. Python 3.12 job 141001795711 and Python 3.13 job 141001795755 each passed 52 tests and 79 subtests, including generated document ownership/audit lifecycle, Indic embedded fonts and raster smoke tests. Browser 141001795567, live model 141001795741, staging 141001795831 all successful. Automated acceptance recorded; visual native-reader typography review remains outstanding. Raster smoke test is not a golden-image comparison. No public deployment authorized. Proceed to 36G private development.
