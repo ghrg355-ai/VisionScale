@@ -1,10 +1,48 @@
 """Administrator chat workspace and non-executable change requests."""
 from contextlib import closing
+from conversational_intelligence import interpret
+import secrets, time
 from flask import request, jsonify, render_template, g
 def schema(con):
     con.execute("CREATE TABLE IF NOT EXISTS assistant_requests(id INTEGER PRIMARY KEY, conversation_id TEXT NOT NULL REFERENCES conversations(id), account_id INTEGER NOT NULL REFERENCES auth_accounts(id), kind TEXT NOT NULL, instruction TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending', created_at TEXT DEFAULT CURRENT_TIMESTAMP)")
     con.execute("CREATE TABLE IF NOT EXISTS assistant_pins(account_id INTEGER NOT NULL REFERENCES auth_accounts(id), conversation_id TEXT NOT NULL REFERENCES conversations(id), PRIMARY KEY(account_id,conversation_id))")
+    con.execute("CREATE TABLE IF NOT EXISTS assistant_intents(token TEXT PRIMARY KEY, account_id INTEGER NOT NULL REFERENCES auth_accounts(id), conversation_id TEXT NOT NULL REFERENCES conversations(id), instruction TEXT NOT NULL, kind TEXT NOT NULL, expires INTEGER NOT NULL, consumed INTEGER NOT NULL DEFAULT 0)")
 def install(app,db,admin):
+    @app.post("/api/assistant/interpret")
+    @admin
+    def assistant_interpret():
+        d=request.get_json(silent=True)
+        if not isinstance(d,dict): return jsonify(error="Invalid instruction"),400
+        cid=d.get("conversation_id")
+        if not isinstance(cid,str) or len(cid)!=32: return jsonify(error="Invalid conversation"),400
+        try: result=interpret(d.get("prompt"))
+        except ValueError as exc: return jsonify(error=str(exc)),400
+        with closing(db()) as con, con:
+            if not con.execute("SELECT 1 FROM conversations WHERE id=? AND archived=0",(cid,)).fetchone(): return jsonify(error="Conversation unavailable"),404
+            if con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0]: return jsonify(error="AI paused"),503
+            if result["confirmation_required"]:
+                token=secrets.token_urlsafe(32)
+                now=int(time.time())
+                con.execute("DELETE FROM assistant_intents WHERE expires<=?",(now,))
+                con.execute("INSERT INTO assistant_intents(token,account_id,conversation_id,instruction,kind,expires) VALUES (?,?,?,?,?,?)",(token,g.identity[0],cid,d["prompt"],result["intent"],now+300))
+                result["confirmation_token"]=token
+        return jsonify(**result)
+    @app.post("/api/assistant/confirm")
+    @admin
+    def assistant_confirm():
+        d=request.get_json(silent=True)
+        if not isinstance(d,dict) or d.get("confirmed") is not True or not isinstance(d.get("token"),str) or len(d["token"])>100: return jsonify(error="Explicit confirmation required"),400
+        with closing(db()) as con, con:
+            con.execute("BEGIN IMMEDIATE")
+            row=con.execute("SELECT conversation_id,instruction,kind FROM assistant_intents WHERE token=? AND account_id=? AND consumed=0 AND expires>?",(d["token"],g.identity[0],int(time.time()))).fetchone()
+            if not row: return jsonify(error="Confirmation unavailable"),404
+            cid,instruction,kind=row
+            if not con.execute("SELECT 1 FROM conversations WHERE id=? AND archived=0",(cid,)).fetchone(): return jsonify(error="Conversation unavailable"),404
+            if con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0]: return jsonify(error="AI paused"),503
+            con.execute("UPDATE assistant_intents SET consumed=1 WHERE token=?",(d["token"],))
+            cur=con.execute("INSERT INTO assistant_requests(conversation_id,account_id,kind,instruction) VALUES (?,?,?,?)",(cid,g.identity[0],kind,instruction))
+            return jsonify(id=cur.lastrowid,status="pending",execution_enabled=False),201
+
     @app.route("/api/assistant/pins",methods=["GET","PATCH"])
     @admin
     def assistant_pins():
