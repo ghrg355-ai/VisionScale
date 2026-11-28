@@ -56,6 +56,22 @@ def test_file_pipeline():
         rev=c.post(durl+"/revise",headers=h,json={"confirmed":True,"mode":"manual","text":"Revised ORCHID"})
         assert rev.status_code==201
         assert c.post(durl+"/restore-version",headers=h,json={"confirmed":True}).status_code==201
+        # Simulate a pre-antivirus database using a private copy, not production data.
+        legacy=Path(tmp)/"legacy.db"
+        copy_database(Path(tmp)/"source.db",legacy)
+        with closing(sqlite3.connect(legacy)) as con,con:
+            for table in ("attachment_reviews","attachment_scan_leases","attachment_scans"):
+                con.execute("DROP TABLE "+table)
+        with patch.dict(os.environ,{"VISION_DB":str(legacy)}):
+            with closing(db()) as con:
+                assert con.execute("SELECT content FROM attachment_blobs WHERE id=?",(aid,)).fetchone()==(original,)
+                assert con.execute("SELECT COUNT(*) FROM attachment_scans").fetchone()[0]==0
+                assert con.execute("SELECT COUNT(*) FROM generated_documents").fetchone()[0]==9
+                assert con.execute("PRAGMA foreign_key_check").fetchall()==[]
+            legacy_client=app.test_client()
+            assert legacy_client.post("/api/auth/login",headers=h,json={"username":"admin","password":"test-password-123"}).status_code==200
+            assert legacy_client.post(url+"/inspect",headers=h,json={}).status_code==409
+            assert legacy_client.post(url+"/authorize-analysis",headers=h,json={"confirm_reviewed_text":True}).status_code==409
         with closing(db()) as con:
             assert con.execute("PRAGMA foreign_key_check").fetchall()==[]
             assert con.execute("SELECT COUNT(*) FROM schema_migrations").fetchone()[0]==5
