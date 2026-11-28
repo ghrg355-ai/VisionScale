@@ -6,6 +6,8 @@ from flask import Flask, request, jsonify, render_template
 from private_ai import LEVELS, respond, installed_models
 from central_intelligence import dispatch, classify
 from knowledge_management import LEVELS as KNOWLEDGE_LEVELS, valid_source, retrieve_knowledge, knowledge_context
+from reasoning_intelligence import infer
+import json
 from mathematical_intelligence import calculate
 from research_intelligence import build_report
 from long_term_memory import CATEGORIES, retrieve, inject
@@ -43,6 +45,7 @@ def db():
     con.execute("CREATE TABLE IF NOT EXISTS research_evidence (id INTEGER PRIMARY KEY, task_id INTEGER NOT NULL REFERENCES research_tasks(id), source_id INTEGER NOT NULL REFERENCES knowledge_sources(id), excerpt TEXT NOT NULL, reliability INTEGER NOT NULL CHECK(reliability BETWEEN 1 AND 5), assessment TEXT NOT NULL, approved INTEGER NOT NULL DEFAULT 0 CHECK(approved IN (0,1)))")
     con.execute("CREATE INDEX IF NOT EXISTS research_evidence_task ON research_evidence(task_id,approved)")
     con.execute("CREATE TABLE IF NOT EXISTS calculations (id INTEGER PRIMARY KEY, expression TEXT NOT NULL, operation TEXT NOT NULL, result TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
+    con.execute("CREATE TABLE IF NOT EXISTS reasoning_history (id INTEGER PRIMARY KEY, input TEXT NOT NULL, result TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
     con.commit()
     return con
 
@@ -410,6 +413,34 @@ def math_api():
             return jsonify(error=str(exc)),400
         cur=con.execute("INSERT INTO calculations(expression,operation,result) VALUES (?,?,?)",(expression,operation,result))
         return jsonify(id=cur.lastrowid,result=result),201
+
+@app.route("/api/reasoning",methods=["GET","POST"])
+@admin
+def reasoning_api():
+    with closing(db()) as con, con:
+        if request.method=="GET":
+            con.row_factory=sqlite3.Row
+            return jsonify(history=[dict(row) for row in con.execute("SELECT * FROM reasoning_history ORDER BY id DESC LIMIT 50")])
+        if request.headers.get("X-Vision-Request")!="1":
+            return jsonify(error="Required request header missing"),403
+        enabled={row[0] for row in con.execute("SELECT name FROM departments WHERE enabled=1")}
+        if "Reasoning" not in enabled:
+            return jsonify(error="Enable Reasoning department first"),403
+        d=request.get_json(silent=True)
+        if not isinstance(d,dict):
+            return jsonify(error="Invalid input"),400
+        if d.get("math_checks") and "Mathematics" not in enabled:
+            return jsonify(error="Enable Mathematics department first"),403
+        query=d.get("knowledge_query","")
+        if not isinstance(query,str) or len(query)>200:
+            return jsonify(error="Invalid knowledge query"),400
+        try:
+            result=infer(d)
+        except (ValueError,ArithmeticError,RecursionError) as exc:
+            return jsonify(error=str(exc)),400
+        result["knowledge_references"]=retrieve_knowledge(con,query) if query and "Knowledge" in enabled else []
+        cur=con.execute("INSERT INTO reasoning_history(input,result) VALUES (?,?)",(json.dumps(d),json.dumps(result)))
+        return jsonify(id=cur.lastrowid,**result),201
 
 @app.post("/api/ai")
 @admin
