@@ -92,7 +92,7 @@ def install(app,db,admin,quota,audit):
             title=row[3].rsplit(".",1)[0]
             provenance="Parent snapshot "+did+" SHA-256 "+row[8]
             if mode=="ai":
-                raw=generate_structured(json.dumps({"previous":row[9].decode("utf-8"),"requested_revision":data["text"]},ensure_ascii=False))
+                raw=generate_structured(row[9].decode("utf-8"),revision=data["text"])
                 content=render_structured(row[4],title,raw,provenance)
             else:
                 content=render(row[4],title,data["text"],provenance)

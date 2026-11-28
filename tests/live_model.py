@@ -51,7 +51,8 @@ def main():
         assert revised.status_code==201,revised.get_json()
         assert revised.get_json()["version"]==2
         result=c.get("/api/generated-documents/"+revised.get_json()["id"]+"/download")
-        assert result.status_code==200 and b"orchid" in result.data.lower()
+        assert result.status_code==200,result.status_code
+        assert b"orchid" in result.data.lower(),"AI revision omitted required project code"
         print("Live AI revision API and download verified")
         print("Live model -> queued chat -> proposal -> human approval -> worker -> durable result verified")
 if __name__=="__main__":
