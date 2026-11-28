@@ -1091,6 +1091,15 @@ def chat():
         if cid is not None:
             con.execute("INSERT INTO conversation_messages(conversation_id,request_id) VALUES (?,?)",(cid,request_id))
     return jsonify(**result,request_id=request_id,model=model,duration_ms=duration_ms,conversation_id=cid,context_exchanges=len(context),long_memory_count=len(durable),knowledge_candidates=[{"id":k["id"],"url":k["url"]} for k in knowledge])
+@app.get("/healthz")
+def healthz():
+    try:
+        with closing(db()) as con:
+            con.execute("SELECT 1").fetchone()
+        return jsonify(status="ok")
+    except Exception:
+        return jsonify(status="unavailable"),503
+
 app.config["MAX_CONTENT_LENGTH"]=32768
 if __name__=="__main__":
     app.run(host="127.0.0.1",port=5000,debug=False)
