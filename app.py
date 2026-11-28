@@ -5,6 +5,7 @@ from functools import wraps
 from flask import Flask, request, jsonify, render_template
 from private_ai import LEVELS, respond, installed_models
 from central_intelligence import dispatch, classify
+from knowledge_management import LEVELS as KNOWLEDGE_LEVELS, valid_source, retrieve_knowledge, knowledge_context
 from long_term_memory import CATEGORIES, retrieve, inject
 from short_term_memory import load_context, contextualize, MAX_EXCHANGES, MAX_CHARS
 app=Flask(__name__)
@@ -34,6 +35,8 @@ def db():
     con.execute("INSERT OR IGNORE INTO memory_config(id) VALUES (1)")
     con.execute("CREATE TABLE IF NOT EXISTS long_memory (id INTEGER PRIMARY KEY, conversation_id TEXT NOT NULL REFERENCES conversations(id), category TEXT NOT NULL, content TEXT NOT NULL, priority INTEGER NOT NULL DEFAULT 1 CHECK(priority BETWEEN 1 AND 5), approved INTEGER NOT NULL DEFAULT 0 CHECK(approved IN (0,1)), created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
     con.execute("CREATE INDEX IF NOT EXISTS long_memory_scope ON long_memory(conversation_id,approved)")
+    con.execute("CREATE TABLE IF NOT EXISTS knowledge_sources (id INTEGER PRIMARY KEY, title TEXT NOT NULL, url TEXT UNIQUE NOT NULL)")
+    con.execute("CREATE TABLE IF NOT EXISTS knowledge (id INTEGER PRIMARY KEY, source_id INTEGER NOT NULL REFERENCES knowledge_sources(id), title TEXT NOT NULL, category TEXT NOT NULL, level TEXT NOT NULL, content TEXT NOT NULL, approved INTEGER NOT NULL DEFAULT 0, reviewed_at TEXT)")
     con.commit()
     return con
 
@@ -256,6 +259,66 @@ def manage_long_memory(cid,mid):
             return jsonify(error="Memory not found"),404
     return jsonify(id=mid)
 
+@app.route("/api/knowledge/sources",methods=["GET","POST"])
+@admin
+def knowledge_sources():
+    with closing(db()) as con, con:
+        if request.method=="GET":
+            con.row_factory=sqlite3.Row
+            return jsonify(sources=[dict(r) for r in con.execute("SELECT * FROM knowledge_sources ORDER BY id DESC LIMIT 300")])
+        if request.headers.get("X-Vision-Request")!="1":
+            return jsonify(error="Required request header missing"),403
+        d=request.get_json(silent=True)
+        if not isinstance(d,dict):
+            return jsonify(error="Invalid source"),400
+        title,url=d.get("title"),d.get("url")
+        if not isinstance(title,str) or not 1<=len(title.strip())<=200 or not isinstance(url,str) or len(url)>1000 or not valid_source(url):
+            return jsonify(error="Invalid source"),400
+        try:
+            cur=con.execute("INSERT INTO knowledge_sources(title,url) VALUES (?,?)",(title.strip(),url))
+        except sqlite3.IntegrityError:
+            return jsonify(error="Source already registered"),409
+        return jsonify(id=cur.lastrowid),201
+
+@app.route("/api/knowledge",methods=["GET","POST"])
+@admin
+def knowledge_entries():
+    with closing(db()) as con, con:
+        if request.method=="GET":
+            q=request.args.get("q","")[:200]
+            con.row_factory=sqlite3.Row
+            rows=con.execute("SELECT k.*,s.url AS source_url FROM knowledge k JOIN knowledge_sources s ON s.id=k.source_id WHERE instr(lower(k.title||' '||k.category||' '||k.content),lower(?))>0 ORDER BY k.id DESC LIMIT 200",(q,))
+            return jsonify(entries=[dict(r) for r in rows])
+        if request.headers.get("X-Vision-Request")!="1":
+            return jsonify(error="Required request header missing"),403
+        d=request.get_json(silent=True)
+        if not isinstance(d,dict):
+            return jsonify(error="Invalid entry"),400
+        title,category,content,level,sid=(d.get(k) for k in ("title","category","content","level","source_id"))
+        if any(not isinstance(v,str) or not 1<=len(v.strip())<=n for v,n in ((title,200),(category,100),(content,2000))) or level not in KNOWLEDGE_LEVELS or type(sid) is not int:
+            return jsonify(error="Invalid entry"),400
+        if not con.execute("SELECT 1 FROM knowledge_sources WHERE id=?",(sid,)).fetchone():
+            return jsonify(error="Source not found"),404
+        cur=con.execute("INSERT INTO knowledge(source_id,title,category,level,content) VALUES (?,?,?,?,?)",(sid,title.strip(),category.strip(),level,content.strip()))
+        return jsonify(id=cur.lastrowid,approved=False),201
+
+@app.route("/api/knowledge/<int:kid>",methods=["PATCH","DELETE"])
+@admin
+def knowledge_review(kid):
+    if request.headers.get("X-Vision-Request")!="1":
+        return jsonify(error="Required request header missing"),403
+    with closing(db()) as con, con:
+        if request.method=="DELETE":
+            cur=con.execute("DELETE FROM knowledge WHERE id=?",(kid,))
+        else:
+            d=request.get_json(silent=True)
+            if not isinstance(d,dict) or type(d.get("approved")) is not bool:
+                return jsonify(error="Boolean approved required"),400
+            cur=con.execute("UPDATE knowledge SET approved=?,reviewed_at=CURRENT_TIMESTAMP WHERE id=?",(int(d["approved"]),kid))
+        if not cur.rowcount:
+            return jsonify(error="Entry not found"),404
+    return jsonify(id=kid)
+
 @app.post("/api/ai")
 @admin
 def chat():
@@ -278,10 +341,11 @@ def chat():
         context=load_context(con,cid) if memory_on else []
         durable=retrieve(con,cid,prompt) if memory_on else []
         enabled={row[0] for row in con.execute("SELECT name FROM departments WHERE enabled=1")}
+        knowledge=retrieve_knowledge(con,prompt) if "Knowledge" in enabled else []
     request_id=secrets.token_hex(16)
     started=time.monotonic()
     try:
-        result=dispatch(prompt,enabled,lambda instruction: respond(inject(contextualize(instruction,context),durable),model))
+        result=dispatch(prompt,enabled,lambda instruction: respond(knowledge_context(inject(contextualize(instruction,context),durable),knowledge),model))
     except Exception:
         result={"status":"error","message":"Local model unavailable.","department":classify(prompt)}
     duration_ms=int((time.monotonic()-started)*1000)
@@ -290,7 +354,7 @@ def chat():
         con.execute("INSERT INTO communications(request_id,prompt,response,department,model,status,duration_ms) VALUES (?,?,?,?,?,?,?)",(request_id,prompt,result["message"],result["department"],model,result["status"],duration_ms))
         if cid is not None:
             con.execute("INSERT INTO conversation_messages(conversation_id,request_id) VALUES (?,?)",(cid,request_id))
-    return jsonify(**result,request_id=request_id,model=model,duration_ms=duration_ms,conversation_id=cid,context_exchanges=len(context),long_memory_count=len(durable))
+    return jsonify(**result,request_id=request_id,model=model,duration_ms=duration_ms,conversation_id=cid,context_exchanges=len(context),long_memory_count=len(durable),knowledge_candidates=[{"id":k["id"],"url":k["url"]} for k in knowledge])
 app.config["MAX_CONTENT_LENGTH"]=32768
 if __name__=="__main__":
     app.run(host="127.0.0.1",port=5000,debug=False)
