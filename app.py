@@ -10,6 +10,7 @@ from reasoning_intelligence import infer
 from planning_intelligence import build_plan
 from decision_intelligence import evaluate
 from tool_execution import TOOLS, execute as execute_tool
+from workflow_intelligence import validate as validate_workflow, run as run_workflow
 from multi_agent_intelligence import ROLES as AGENT_ROLES, coordinate
 from automation_intelligence import validate as validate_automation, preview as preview_automation
 import json
@@ -62,6 +63,9 @@ def db():
     con.execute("CREATE TABLE IF NOT EXISTS tool_registry (name TEXT PRIMARY KEY, enabled INTEGER NOT NULL DEFAULT 0 CHECK(enabled IN (0,1)))")
     con.executemany("INSERT OR IGNORE INTO tool_registry(name) VALUES (?)",[(name,) for name in TOOLS])
     con.execute("CREATE TABLE IF NOT EXISTS tool_runs (id INTEGER PRIMARY KEY, name TEXT NOT NULL REFERENCES tool_registry(name), status TEXT NOT NULL, detail TEXT NOT NULL, duration_ms INTEGER NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
+    con.execute("INSERT OR IGNORE INTO departments(name) VALUES ('Workflow')")
+    con.execute("CREATE TABLE IF NOT EXISTS workflows (id INTEGER PRIMARY KEY, spec TEXT NOT NULL, approved INTEGER NOT NULL DEFAULT 0 CHECK(approved IN (0,1)), created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
+    con.execute("CREATE TABLE IF NOT EXISTS workflow_events (id INTEGER PRIMARY KEY, workflow_id INTEGER NOT NULL REFERENCES workflows(id), event TEXT NOT NULL, detail TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
     con.commit()
     return con
 
@@ -704,6 +708,64 @@ def tool_history():
     with closing(db()) as con:
         con.row_factory=sqlite3.Row
         return jsonify(history=[dict(row) for row in con.execute("SELECT * FROM tool_runs ORDER BY id DESC LIMIT 20")])
+
+def workflow_event(con,wid,event,detail):
+    con.execute("INSERT INTO workflow_events(workflow_id,event,detail) VALUES (?,?,?)",(wid,event,json.dumps(detail)))
+
+@app.route("/api/workflows",methods=["GET","POST"])
+@admin
+def workflows_api():
+    with closing(db()) as con, con:
+        if request.method=="GET":
+            con.row_factory=sqlite3.Row
+            return jsonify(workflows=[dict(row) for row in con.execute("SELECT * FROM workflows ORDER BY id DESC LIMIT 50")])
+        if request.headers.get("X-Vision-Request")!="1": return jsonify(error="Required request header missing"),403
+        try: spec=validate_workflow(request.get_json(silent=True))
+        except ValueError as exc: return jsonify(error=str(exc)),400
+        cur=con.execute("INSERT INTO workflows(spec) VALUES (?)",(json.dumps(spec),))
+        workflow_event(con,cur.lastrowid,"registered",{})
+        return jsonify(id=cur.lastrowid,spec=spec,approved=False),201
+
+@app.patch("/api/workflows/<int:wid>")
+@admin
+def workflow_review(wid):
+    if request.headers.get("X-Vision-Request")!="1": return jsonify(error="Required request header missing"),403
+    d=request.get_json(silent=True)
+    if not isinstance(d,dict) or type(d.get("approved")) is not bool: return jsonify(error="Boolean approved required"),400
+    with closing(db()) as con, con:
+        cur=con.execute("UPDATE workflows SET approved=? WHERE id=?",(int(d["approved"]),wid))
+        if not cur.rowcount: return jsonify(error="Workflow not found"),404
+        workflow_event(con,wid,"approval_changed",d)
+    return jsonify(id=wid,approved=d["approved"])
+
+@app.post("/api/workflows/<int:wid>/run")
+@admin
+def workflow_execute(wid):
+    if request.headers.get("X-Vision-Request")!="1": return jsonify(error="Required request header missing"),403
+    d=request.get_json(silent=True)
+    if not isinstance(d,dict) or d.get("approved") is not True: return jsonify(error="Explicit run approval required"),400
+    with closing(db()) as con:
+        row=con.execute("SELECT spec FROM workflows WHERE id=? AND approved=1",(wid,)).fetchone()
+        if not row: return jsonify(error="Approved workflow required"),403
+        spec=json.loads(row[0])
+    def call(name,inp):
+        with closing(db()) as con:
+            enabled={r[0] for r in con.execute("SELECT name FROM departments WHERE enabled=1")}
+            if not {"Workflow","Tools"}<=enabled or con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0] or not con.execute("SELECT 1 FROM workflows WHERE id=? AND approved=1",(wid,)).fetchone() or not con.execute("SELECT 1 FROM tool_registry WHERE name=? AND enabled=1",(name,)).fetchone(): raise PermissionError("Execution denied")
+            return execute_tool(con,name,inp,enabled)
+    started=time.monotonic()
+    result=run_workflow(spec,call)
+    result["duration_ms"]=int((time.monotonic()-started)*1000)
+    with closing(db()) as con, con:
+        workflow_event(con,wid,"run_completed",result)
+    return jsonify(result)
+
+@app.get("/api/workflows/history")
+@admin
+def workflow_history():
+    with closing(db()) as con:
+        con.row_factory=sqlite3.Row
+        return jsonify(events=[dict(row) for row in con.execute("SELECT * FROM workflow_events ORDER BY id DESC LIMIT 10")])
 
 @app.post("/api/ai")
 @admin
