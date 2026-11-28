@@ -9,6 +9,7 @@ from knowledge_management import LEVELS as KNOWLEDGE_LEVELS, valid_source, retri
 from reasoning_intelligence import infer
 from planning_intelligence import build_plan
 from decision_intelligence import evaluate
+from automation_intelligence import validate as validate_automation, preview as preview_automation
 import json
 from mathematical_intelligence import calculate
 from research_intelligence import build_report
@@ -50,6 +51,8 @@ def db():
     con.execute("CREATE TABLE IF NOT EXISTS reasoning_history (id INTEGER PRIMARY KEY, input TEXT NOT NULL, result TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
     con.execute("CREATE TABLE IF NOT EXISTS plans (id INTEGER PRIMARY KEY, goal TEXT NOT NULL, input TEXT NOT NULL, result TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
     con.execute("CREATE TABLE IF NOT EXISTS decisions (id INTEGER PRIMARY KEY, goal TEXT NOT NULL, input TEXT NOT NULL, result TEXT NOT NULL, approved INTEGER NOT NULL DEFAULT 0 CHECK(approved IN (0,1)), created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
+    con.execute("CREATE TABLE IF NOT EXISTS automation_tasks (id INTEGER PRIMARY KEY, spec TEXT NOT NULL, approved INTEGER NOT NULL DEFAULT 0 CHECK(approved IN (0,1)), created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
+    con.execute("CREATE TABLE IF NOT EXISTS automation_events (id INTEGER PRIMARY KEY, task_id INTEGER NOT NULL REFERENCES automation_tasks(id), event TEXT NOT NULL, detail TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
     con.commit()
     return con
 
@@ -511,6 +514,61 @@ def review_decision(did):
         if not cur.rowcount:
             return jsonify(error="Decision not found"),404
     return jsonify(id=did,approved=d["approved"],execution_enabled=False)
+
+def automation_event(con,tid,event,detail):
+    con.execute("INSERT INTO automation_events(task_id,event,detail) VALUES (?,?,?)",(tid,event,json.dumps(detail)))
+
+@app.route("/api/automations",methods=["GET","POST"])
+@admin
+def automation_registry():
+    with closing(db()) as con, con:
+        if request.method=="GET":
+            con.row_factory=sqlite3.Row
+            return jsonify(tasks=[dict(row) for row in con.execute("SELECT * FROM automation_tasks ORDER BY id DESC LIMIT 100")],levels=list(enumerate(LEVELS)),execution_enabled=False)
+        if request.headers.get("X-Vision-Request")!="1": return jsonify(error="Required request header missing"),403
+        if not con.execute("SELECT 1 FROM departments WHERE name='Automation' AND enabled=1").fetchone(): return jsonify(error="Enable Automation department first"),403
+        try: spec=validate_automation(request.get_json(silent=True))
+        except ValueError as exc: return jsonify(error=str(exc)),400
+        for key,table in (("plan_id","plans"),("decision_id","decisions")):
+            if spec[key] is not None and not con.execute("SELECT 1 FROM "+table+" WHERE id=?",(spec[key],)).fetchone(): return jsonify(error="Reference not found: "+key),404
+        cur=con.execute("INSERT INTO automation_tasks(spec) VALUES (?)",(json.dumps(spec),))
+        automation_event(con,cur.lastrowid,"registered",spec)
+        return jsonify(id=cur.lastrowid,spec=spec,approved=False,execution_enabled=False),201
+
+@app.patch("/api/automations/<int:tid>")
+@admin
+def automation_review(tid):
+    if request.headers.get("X-Vision-Request")!="1": return jsonify(error="Required request header missing"),403
+    d=request.get_json(silent=True)
+    if not isinstance(d,dict) or type(d.get("approved")) is not bool: return jsonify(error="Boolean approved required"),400
+    with closing(db()) as con, con:
+        cur=con.execute("UPDATE automation_tasks SET approved=? WHERE id=?",(int(d["approved"]),tid))
+        if not cur.rowcount: return jsonify(error="Automation not found"),404
+        automation_event(con,tid,"approval_changed",d["approved"])
+    return jsonify(id=tid,approved=d["approved"],execution_enabled=False)
+
+@app.post("/api/automations/<int:tid>/preview")
+@admin
+def automation_preview(tid):
+    if request.headers.get("X-Vision-Request")!="1": return jsonify(error="Required request header missing"),403
+    with closing(db()) as con, con:
+        if not con.execute("SELECT 1 FROM departments WHERE name='Automation' AND enabled=1").fetchone(): return jsonify(error="Enable Automation department first"),403
+        row=con.execute("SELECT spec,approved FROM automation_tasks WHERE id=?",(tid,)).fetchone()
+        if not row: return jsonify(error="Automation not found"),404
+        spec=json.loads(row[0])
+        try: result=preview_automation(spec,request.get_json(silent=True))
+        except ValueError as exc: return jsonify(error=str(exc)),400
+        decision=con.execute("SELECT approved FROM decisions WHERE id=?",(spec["decision_id"],)).fetchone() if spec["decision_id"] is not None else None
+        result.update(approved=bool(row[1]),decision_approved=bool(decision[0]) if decision else None,plan_id=spec["plan_id"],trigger=spec["trigger"])
+        automation_event(con,tid,"preview",result)
+        return jsonify(result)
+
+@app.get("/api/automations/events")
+@admin
+def automation_history():
+    with closing(db()) as con:
+        con.row_factory=sqlite3.Row
+        return jsonify(events=[dict(row) for row in con.execute("SELECT * FROM automation_events ORDER BY id DESC LIMIT 100")])
 
 @app.post("/api/ai")
 @admin
