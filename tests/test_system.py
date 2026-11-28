@@ -58,4 +58,15 @@ class SystemTests(unittest.TestCase):
         self.assertEqual(result["goal_status"],"supported")
     def test_workflow_cycle(self):
         with self.assertRaises(ValueError): validate({"name":"cycle","steps":[{"id":"a","tool":"math","depends_on":["a"]}]})
+    def test_assistant_workspace(self):
+        self.assertEqual(self.client.get("/assistant").status_code,401)
+        self.assertEqual(self.login().status_code,200)
+        self.assertEqual(self.client.get("/assistant").status_code,200)
+        cid=self.client.post("/api/conversations",json={"title":"Test chat"},headers=H).json["id"]
+        response=self.client.post("/api/assistant/requests",json={"conversation_id":cid,"kind":"update","instruction":"Review math tests"},headers=H)
+        self.assertEqual(response.status_code,201)
+        self.assertFalse(response.json["execution_enabled"])
+        rid=response.json["id"]
+        self.assertEqual(self.client.patch("/api/assistant/requests/"+str(rid),json={"action":"reviewed"},headers=H).status_code,200)
+        self.assertEqual(self.client.patch("/api/assistant/requests/"+str(rid),json={"action":"reviewed"},headers=H).status_code,404)
 if __name__=="__main__": unittest.main()
