@@ -3,7 +3,27 @@ from contextlib import closing
 from flask import request, jsonify, render_template, g
 def schema(con):
     con.execute("CREATE TABLE IF NOT EXISTS assistant_requests(id INTEGER PRIMARY KEY, conversation_id TEXT NOT NULL REFERENCES conversations(id), account_id INTEGER NOT NULL REFERENCES auth_accounts(id), kind TEXT NOT NULL, instruction TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending', created_at TEXT DEFAULT CURRENT_TIMESTAMP)")
+    con.execute("CREATE TABLE IF NOT EXISTS assistant_pins(account_id INTEGER NOT NULL REFERENCES auth_accounts(id), conversation_id TEXT NOT NULL REFERENCES conversations(id), PRIMARY KEY(account_id,conversation_id))")
 def install(app,db,admin):
+    @app.route("/api/assistant/pins",methods=["GET","PATCH"])
+    @admin
+    def assistant_pins():
+        with closing(db()) as con, con:
+            uid=g.identity[0]
+            if request.method=="GET":
+                return jsonify(pins=[r[0] for r in con.execute("SELECT conversation_id FROM assistant_pins WHERE account_id=?",(uid,))])
+            d=request.get_json(silent=True)
+            if not isinstance(d,dict) or not isinstance(d.get("conversation_id"),str) or len(d["conversation_id"])!=32 or type(d.get("pinned")) is not bool:
+                return jsonify(error="Invalid pin"),400
+            cid=d["conversation_id"]
+            if not con.execute("SELECT 1 FROM conversations WHERE id=?",(cid,)).fetchone():
+                return jsonify(error="Conversation unavailable"),404
+            if d["pinned"]:
+                con.execute("INSERT OR IGNORE INTO assistant_pins VALUES (?,?)",(uid,cid))
+            else:
+                con.execute("DELETE FROM assistant_pins WHERE account_id=? AND conversation_id=?",(uid,cid))
+            return jsonify(pinned=d["pinned"])
+
     @app.get("/assistant")
     @admin
     def assistant_page():
