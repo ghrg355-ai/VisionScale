@@ -4,6 +4,7 @@ from contextlib import closing
 from flask import request,g,jsonify,send_file
 from backend.services.generated_render import render,FORMATS
 from backend.services.structured_documents import render_structured
+from backend.services.structured_model import generate_structured
 LIMIT=5*1024*1024
 QUOTA=50*1024*1024
 def schema(con):
@@ -14,6 +15,8 @@ def audit(con,uid,did,event):
 def digest(data): return hashlib.sha256(data).hexdigest()
 def source(con,uid,cid,rid):
     return con.execute("SELECT x.response FROM communications x JOIN conversation_messages cm ON cm.request_id=x.request_id JOIN conversation_metadata m ON m.conversation_id=cm.conversation_id JOIN conversations c ON c.id=m.conversation_id WHERE cm.conversation_id=? AND x.request_id=? AND m.owner_account_id=? AND m.deleted_at IS NULL AND c.archived=0 AND x.status='ok'",(cid,rid,uid)).fetchone()
+def ai_allowed(con,uid):
+    return con.execute("SELECT 1 FROM main_admin_identity m JOIN auth_accounts a ON a.id=m.account_id WHERE a.id=? AND a.disabled=0 AND a.role='admin' AND EXISTS (SELECT 1 FROM ai_control WHERE id=1 AND paused=0) AND EXISTS (SELECT 1 FROM departments WHERE name='Communication' AND enabled=1)",(uid,)).fetchone()
 def cleanup_generated(db):
     with closing(db()) as con,con:
         con.execute("BEGIN IMMEDIATE")
@@ -47,7 +50,14 @@ def install(app,db,admin):
             row=source(con,uid,cid,rid)
         if not row: return jsonify(error="Source unavailable"),404
         body=row[0];sd=digest(body.encode())
-        try: data=(render_structured if d.get("structured") is True else render)(fmt,title,body,"Conversation "+cid+" / response "+rid+" / SHA-256 "+sd)
+        try:
+            if d.get("structured") is True:
+                with closing(db()) as con,con:
+                    if not ai_allowed(con,uid): return jsonify(error="AI unavailable"),409
+                    audit(con,uid,None,"structured_generation_authorized")
+                content=generate_structured(body)
+            else: content=body
+            data=(render_structured if d.get("structured") is True else render)(fmt,title,content,"Conversation "+cid+" / response "+rid+" / SHA-256 "+sd)
         except Exception:
             with closing(db()) as con,con: audit(con,uid,None,"generation_failed")
             return jsonify(error="Generation failed"),422
@@ -55,6 +65,8 @@ def install(app,db,admin):
         did=uuid.uuid4().hex;name=title+"."+fmt;sha=digest(data)
         with closing(db()) as con,con:
             con.execute("BEGIN IMMEDIATE")
+            if d.get("structured") is True and not ai_allowed(con,uid):
+                audit(con,uid,None,"generation_revoked");return jsonify(error="AI unavailable"),409
             if source(con,uid,cid,rid)!=row: return jsonify(error="Source changed"),409
             if con.execute("SELECT COALESCE(SUM(size),0) FROM generated_documents WHERE owner=?",(uid,)).fetchone()[0]+len(data)>QUOTA:
                 audit(con,uid,None,"quota_denied");return jsonify(error="Quota exceeded"),409
