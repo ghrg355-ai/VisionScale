@@ -24,6 +24,7 @@ from private_ai.memory.long_term_memory import CATEGORIES, retrieve, inject
 from private_ai.memory.short_term_memory import load_context, contextualize, MAX_EXCHANGES, MAX_CHARS
 app=Flask(__name__, template_folder="apps", static_folder="apps/static", static_url_path="/static")
 from database.migration_manager import migrate
+from backend.controllers.conversation_library import install as install_library
 from backend.controllers.conversation_controller import install as install_conversations
 from backend.repositories.message_repository import schema as messaging_schema
 from backend.controllers.messaging_controller import install as install_messaging
@@ -101,6 +102,7 @@ admin=install_auth(app,db)
 install_security(app,db,admin)
 install_assistant(app,db,admin)
 install_conversations(app,db,admin)
+install_library(app,db,admin)
 @app.cli.command("bootstrap-admin")
 def bootstrap_admin():
     import getpass
@@ -220,7 +222,7 @@ def messages():
 def conversations():
     with closing(db()) as con:
         con.row_factory=sqlite3.Row
-        return jsonify(conversations=[dict(r) for r in con.execute("SELECT id,title,created_at,archived FROM conversations ORDER BY created_at DESC,id DESC LIMIT 200")])
+        return jsonify(conversations=[dict(r) for r in con.execute("SELECT id,title,created_at,archived FROM conversations WHERE NOT EXISTS (SELECT 1 FROM conversation_metadata m WHERE m.conversation_id=conversations.id AND m.deleted_at IS NOT NULL) ORDER BY created_at DESC,id DESC LIMIT 200")])
 
 @app.post("/api/conversations")
 @admin
@@ -249,7 +251,7 @@ def edit_conversation(cid):
     if ("title" in data and (not isinstance(title,str) or not 1<=len(title.strip())<=120)) or ("archived" in data and type(archived) is not bool):
         return jsonify(error="Invalid update"),400
     with closing(db()) as con, con:
-        cur=con.execute("UPDATE conversations SET title=COALESCE(?,title),archived=COALESCE(?,archived) WHERE id=?",(title.strip() if title is not None else None,archived,cid))
+        cur=con.execute("UPDATE conversations SET title=COALESCE(?,title),archived=COALESCE(?,archived) WHERE id=? AND NOT EXISTS (SELECT 1 FROM conversation_metadata m WHERE m.conversation_id=conversations.id AND m.deleted_at IS NOT NULL)",(title.strip() if title is not None else None,archived,cid))
         if not cur.rowcount:
             return jsonify(error="Conversation not found"),404
     return jsonify(id=cid)

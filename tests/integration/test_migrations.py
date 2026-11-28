@@ -18,13 +18,13 @@ class MigrationTests(unittest.TestCase):
             """)
             migrate(con)
             migrate(con)
-            self.assertEqual(con.execute("SELECT COUNT(*) FROM schema_migrations").fetchone()[0],4)
+            self.assertEqual(con.execute("SELECT COUNT(*) FROM schema_migrations").fetchone()[0],5)
             self.assertEqual(con.execute("SELECT role,content FROM conversation_message_details ORDER BY role").fetchall(),[("assistant","Answer"),("user","Question")])
             with con:
                 con.execute("INSERT INTO conversations VALUES ('new','New','2026-01-02',0)")
                 con.execute("INSERT INTO communications VALUES ('r2','Q2','A2','2026-01-02','ok')")
                 con.execute("INSERT INTO conversation_messages VALUES ('new','r2')")
-            self.assertEqual(con.execute("SELECT COUNT(*) FROM message_records").fetchone()[0],4)
+            self.assertEqual(con.execute("SELECT COUNT(*) FROM message_records").fetchone()[0],5)
             self.assertEqual(con.execute("SELECT revision FROM conversation_metadata WHERE conversation_id='new'").fetchone()[0],2)
             self.assertEqual(con.execute("PRAGMA foreign_key_check").fetchall(),[])
             with self.assertRaises(sqlite3.IntegrityError), con:
@@ -52,7 +52,7 @@ class MigrationTests(unittest.TestCase):
         from unittest.mock import patch
         from app import db
         with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ,{"VISION_DB":tmp+"/db"}), closing(db()) as con:
-            self.assertEqual(con.execute("SELECT COUNT(*) FROM schema_migrations").fetchone()[0],4)
+            self.assertEqual(con.execute("SELECT COUNT(*) FROM schema_migrations").fetchone()[0],5)
             self.assertEqual(con.execute("PRAGMA foreign_keys").fetchone()[0],1)
 
     def test_concurrent_initialization(self):
@@ -65,4 +65,4 @@ class MigrationTests(unittest.TestCase):
                 return con.execute("SELECT COUNT(*) FROM schema_migrations").fetchone()[0]
         with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ,{"VISION_DB":tmp+"/db"}):
             with ThreadPoolExecutor(max_workers=4) as pool:
-                self.assertEqual(list(pool.map(open_db,range(8))),[4]*8)
+                self.assertEqual(list(pool.map(open_db,range(8))),[5]*8)

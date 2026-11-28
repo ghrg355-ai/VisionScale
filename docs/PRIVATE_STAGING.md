@@ -1,0 +1,2 @@
+# Private staging
+Local host only: docker compose -f compose.staging.yml up -d --build. Bootstrap with docker compose -f compose.staging.yml exec app flask --app app bootstrap-admin. Access http://127.0.0.1:18000 only on trusted host. No public tunnel, registry push or production data. HTTP cookies only for loopback; remote staging requires TLS and secure cookies. No model service configured; model integration requires separately provisioned private Ollama. No live deployment performed. Stop with docker compose -f compose.staging.yml down (preserves data).
