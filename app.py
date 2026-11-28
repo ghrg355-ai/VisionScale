@@ -24,7 +24,7 @@ from private_ai.memory.long_term_memory import CATEGORIES, retrieve, inject
 from private_ai.memory.short_term_memory import load_context, contextualize, MAX_EXCHANGES, MAX_CHARS
 app=Flask(__name__, template_folder="apps", static_folder="apps/static", static_url_path="/static")
 from database.migration_manager import migrate
-from security.admin_hierarchy import schema as hierarchy_schema, install as install_hierarchy
+from security.admin_hierarchy import schema as hierarchy_schema, install as install_hierarchy, auto_proposal, permitted
 from backend.controllers.specialized_assistants import schema as specialized_schema, install as install_specialized
 from backend.controllers.database_controller import install as install_database
 from backend.controllers.conversation_library import install as install_library
@@ -1104,6 +1104,7 @@ def process_chat(prompt,cid,model_response=None,job_scope=None):
         if con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0]:
             return jsonify(error="Private AI is paused"),503
         model=selected_model(con)
+        proposal_mode=cid is not None and permitted(con,'diagnostics')
         route=None
         if job_scope:
             route=con.execute("SELECT assistant_id,department,model FROM job_assistant_config WHERE job_id=?",(job_scope[1],)).fetchone()
@@ -1118,7 +1119,7 @@ def process_chat(prompt,cid,model_response=None,job_scope=None):
     request_id=secrets.token_hex(16)
     started=time.monotonic()
     try:
-        result=dispatch(prompt,enabled,lambda instruction: model_response(knowledge_context(inject(contextualize(instruction,context),durable),knowledge),model),department=route[1] if route else None)
+        result=dispatch(prompt,enabled,lambda instruction: model_response(knowledge_context(inject(contextualize(instruction+ ('\nIf a read-only system diagnostic is needed, return only JSON with keys capability (diagnostics) and instruction (brief explanation). Otherwise answer normally. No approval is implied.' if proposal_mode else ''),context),durable),knowledge),model),department=route[1] if route else None)
     except Exception:
         result={"status":"error","message":"Local model unavailable.","department":classify(prompt)}
     duration_ms=int((time.monotonic()-started)*1000)
@@ -1133,6 +1134,7 @@ def process_chat(prompt,cid,model_response=None,job_scope=None):
         con.execute("INSERT INTO communications(request_id,prompt,response,department,model,status,duration_ms) VALUES (?,?,?,?,?,?,?)",(request_id,prompt,result["message"],result["department"],model,result["status"],duration_ms))
         if cid is not None:
             con.execute("INSERT INTO conversation_messages(conversation_id,request_id) VALUES (?,?)",(cid,request_id))
+            if result["status"]=="ok": auto_proposal(con,cid,account,request_id,result["message"])
         if job_scope:
             con.execute("UPDATE messaging_jobs SET status=?,response=?,request_id=?,updated_at=CURRENT_TIMESTAMP WHERE id=? AND account_id=?",("completed" if result["status"]=="ok" else "failed",result["message"],request_id,job,account))
     return jsonify(**result,request_id=request_id,model=model,duration_ms=duration_ms,conversation_id=cid,context_exchanges=len(context),long_memory_count=len(durable),knowledge_candidates=[{"id":k["id"],"url":k["url"]} for k in knowledge])

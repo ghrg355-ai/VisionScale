@@ -22,9 +22,8 @@ def audit(con,event,detail):
     con.execute("INSERT INTO ai_admin_audit(actor,event,detail) VALUES ('main_admin',?,?)",(event,json.dumps(detail)))
 def permitted(con,capability):
     return bool(con.execute("SELECT 1 FROM ai_admin_identity a JOIN ai_admin_permissions p ON p.capability=? WHERE a.id=1 AND a.enabled=1 AND p.enabled=1",(capability,)).fetchone())
-def service_authenticated(db):
-    with closing(db()) as con:
-        row=con.execute('SELECT digest,expires FROM ai_service_credentials WHERE id=1').fetchone()
+def service_authenticated(con):
+    row=con.execute('SELECT digest,expires FROM ai_service_credentials WHERE id=1').fetchone()
     supplied=request.headers.get('Authorization','')
     if row:
         return len(supplied)<=4096 and supplied.startswith('Bearer ') and row[1]>int(time.time()) and hmac.compare_digest(hashlib.sha256(supplied[7:].encode()).hexdigest(),row[0])
@@ -36,6 +35,16 @@ def service_authenticated(db):
             if int(expiry)<=int(time.time()): return False
         except ValueError: return False
     return len(secret)>=32 and len(supplied)<=4096 and hmac.compare_digest(supplied.encode(),("Bearer "+secret).encode())
+
+def auto_proposal(con,cid,account,rid,response):
+    if not permitted(con,"diagnostics"): return
+    if not con.execute("SELECT 1 FROM conversation_metadata m JOIN main_admin_identity a ON a.account_id=m.owner_account_id WHERE m.conversation_id=? AND a.account_id=? AND m.deleted_at IS NULL",(cid,account)).fetchone(): return
+    try: p=json.loads(response)
+    except (TypeError,ValueError): return
+    if not isinstance(p,dict) or set(p)!={"capability","instruction"} or p["capability"]!="diagnostics" or not isinstance(p["instruction"],str) or not 1<=len(p["instruction"])<=2000: return
+    cur=con.execute("INSERT INTO ai_admin_approvals(capability,instruction,requested_by) VALUES ('diagnostics',?,?)",(p["instruction"],account))
+    con.execute("INSERT INTO ai_conversation_proposals VALUES (?,?)",(cur.lastrowid,rid))
+    con.execute("INSERT INTO ai_admin_audit(actor,event,detail) VALUES ('ai_admin','chat_proposal',?)",(json.dumps({"id":cur.lastrowid,"request_id":rid}),))
 
 def record_denial(con,event,status):
     con.execute("INSERT INTO ai_admin_audit(actor,event,detail) VALUES ('ai_admin',?,?)",(event,json.dumps({"status":status})))
@@ -102,33 +111,39 @@ def install(app,db,admin):
             return jsonify(approvals=[dict(zip(("id","capability","instruction","status"),r)) for r in con.execute("SELECT id,capability,instruction,status FROM ai_admin_approvals ORDER BY id DESC LIMIT 100")])
     @app.post("/api/internal/ai/proposals")
     def hierarchy_service_proposal():
-        if not service_authenticated(db):
-            with closing(db()) as con, con: record_denial(con,"authentication_denied",401)
-            return jsonify(error="Authentication required"),401
         d=request.get_json(silent=True)
         if not isinstance(d,dict) or d.get("capability") not in CAPABILITIES or not isinstance(d.get("instruction"),str) or not 1<=len(d["instruction"])<=2000:
             return jsonify(error="Invalid proposal"),400
         with closing(db()) as con, con:
             con.execute("BEGIN IMMEDIATE")
+            if not service_authenticated(con):
+                record_denial(con,"authentication_denied",401)
+                return jsonify(error="Authentication required"),401
             owner=con.execute("SELECT m.account_id FROM main_admin_identity m JOIN auth_accounts a ON a.id=m.account_id WHERE a.disabled=0 AND a.role='admin'").fetchone()
-            if not owner or not permitted(con,d["capability"]): return jsonify(error="Capability unavailable"),403
+            if not owner or not permitted(con,d["capability"]):
+                record_denial(con,"proposal_denied",403)
+                return jsonify(error="Capability unavailable"),403
             cur=con.execute("INSERT INTO ai_admin_approvals(capability,instruction,requested_by) VALUES (?,?,?)",(d["capability"],d["instruction"],owner[0]))
             con.execute("INSERT INTO ai_admin_audit(actor,event,detail) VALUES ('ai_admin','proposal',?)",(json.dumps({"id":cur.lastrowid,"capability":d["capability"]}),))
             return jsonify(id=cur.lastrowid,status="pending",executed=False),201
 
     @app.post("/api/internal/ai/execute/<int:aid>")
     def hierarchy_execute(aid):
-        if not service_authenticated(db):
-            with closing(db()) as con, con: record_denial(con,"authentication_denied",401)
-            return jsonify(error="Authentication required"),401
         with closing(db()) as con, con:
             con.execute("BEGIN IMMEDIATE")
+            if not service_authenticated(con):
+                record_denial(con,"authentication_denied",401)
+                return jsonify(error="Authentication required"),401
             row=con.execute("SELECT p.capability FROM ai_admin_approvals p JOIN main_admin_identity m ON m.account_id=p.reviewed_by JOIN auth_accounts a ON a.id=m.account_id WHERE p.id=? AND p.status='approved' AND a.disabled=0 AND a.role='admin'",(aid,)).fetchone()
             if not row or not permitted(con,row[0]) or con.execute("SELECT 1 FROM ai_admin_execution WHERE approval_id=?",(aid,)).fetchone():
                 record_denial(con,"execution_denied",409)
                 return jsonify(error="Approval unavailable"),409
-            if row[0]!="diagnostics": return jsonify(error="Capability executor unavailable"),409
-            if con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0]: return jsonify(error="AI paused"),503
+            if row[0]!="diagnostics":
+                record_denial(con,"unsupported_execution",409)
+                return jsonify(error="Capability executor unavailable"),409
+            if con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0]:
+                record_denial(con,"paused_execution",503)
+                return jsonify(error="AI paused"),503
             result={"database_ok":con.execute("PRAGMA quick_check").fetchone()[0]=="ok","enabled_departments":con.execute("SELECT COUNT(*) FROM departments WHERE enabled=1").fetchone()[0]}
             con.execute("INSERT INTO ai_admin_execution(approval_id,result) VALUES (?,?)",(aid,json.dumps(result)))
             con.execute("INSERT INTO ai_admin_audit(actor,event,detail) VALUES ('ai_admin','executed',?)",(json.dumps({"id":aid,"capability":row[0]}),))

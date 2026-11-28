@@ -1,0 +1,29 @@
+import os,tempfile,unittest,json
+from contextlib import closing
+from unittest.mock import patch
+from werkzeug.security import generate_password_hash
+from app import app,db,process_chat
+H={"X-Vision-Request":"1"}
+class WorkspaceTests(unittest.TestCase):
+    def test_proposal_lifecycle(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ,{"VISION_DB":tmp+"/db","VISION_LOCAL_HTTP":"1","VISION_AI_SERVICE_TOKEN":"x"*40}):
+            with closing(db()) as con, con:
+                con.execute("INSERT INTO auth_accounts(username,password_hash,role) VALUES ('admin',?,'admin')",(generate_password_hash("test-password-123"),))
+                con.execute("UPDATE departments SET enabled=1 WHERE name='Communication'")
+            c=app.test_client()
+            self.assertEqual(c.post("/api/auth/login",json={"username":"admin","password":"test-password-123"},headers=H).status_code,200)
+            cid=c.post("/api/conversations",json={"title":"Workspace"},headers=H).get_json()["id"]
+            c.patch("/api/administration/ai",json={"enabled":True,"permissions":{"diagnostics":True}},headers=H)
+            from security.admin_hierarchy import auto_proposal
+            with closing(db()) as con, con:
+                con.execute("INSERT INTO communications(request_id,prompt,response,department,model,status,duration_ms) VALUES ('test-rid','Check',?,'Communication','test','ok',1)",(json.dumps({"capability":"diagnostics","instruction":"Check database"}),))
+                con.execute("INSERT INTO conversation_messages VALUES (?,'test-rid')",(cid,))
+                auto_proposal(con,cid,1,"test-rid",json.dumps({"capability":"diagnostics","instruction":"Check database"}))
+            p="/api/administration/conversation-proposals/"+cid
+            aid=c.get(p).get_json()["proposals"][0]["id"]
+            self.assertEqual(c.patch("/api/administration/approvals/"+str(aid),json={"status":"approved"},headers=H).status_code,200)
+            token=c.post("/api/administration/service-token/rotate",json={},headers=H).get_json()["token"]
+            url="/api/internal/ai/execute/"+str(aid)
+            self.assertEqual(c.post(url,json={},headers={**H,"Authorization":"Bearer "+"x"*40}).status_code,401)
+            self.assertEqual(c.post(url,json={},headers={**H,"Authorization":"Bearer "+token}).status_code,200)
+            self.assertTrue(json.loads(c.get(p).get_json()["proposals"][0]["result"])["database_ok"])
