@@ -13,9 +13,9 @@ def process(db,process_chat,account,job,stream=False):
         if stream:
             from private_ai.communication.token_streamer import stream_response
             from backend.services.streaming_service import checkpoint
-            response=make_response(process_chat(row["prompt"],row["conversation_id"],lambda prompt,model: stream_response(prompt,model,lambda text: checkpoint(db,account,job,text))))
+            response=make_response(process_chat(row["prompt"],row["conversation_id"],lambda prompt,model: stream_response(prompt,model,lambda text: checkpoint(db,account,job,text)),job_scope=(account,job)))
         else:
-            response=make_response(process_chat(row["prompt"],row["conversation_id"]))
+            response=make_response(process_chat(row["prompt"],row["conversation_id"],job_scope=(account,job)))
         data=response.get_json()
         status="completed" if response.status_code==200 and data.get("status")=="ok" else "failed"
         message=data.get("message",data.get("error","Processing failed"))
@@ -30,4 +30,4 @@ def process(db,process_chat,account,job,stream=False):
 def recover(db):
     # Never replay an ambiguous model call automatically.
     with closing(db()) as con, con:
-        con.execute("UPDATE messaging_jobs SET status='uncertain',response='Interrupted processing; manual review required',updated_at=CURRENT_TIMESTAMP WHERE status='processing' AND updated_at < datetime('now','-10 minutes')")
+        con.execute("UPDATE messaging_jobs SET status='uncertain',response=COALESCE(response,'Interrupted processing; manual review required'),updated_at=CURRENT_TIMESTAMP WHERE status='processing' AND updated_at < datetime('now','-10 minutes')")

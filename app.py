@@ -1075,7 +1075,8 @@ def chat():
         return jsonify(error="Invalid conversation ID"),400
     return process_chat(prompt,cid)
 
-def process_chat(prompt,cid,model_response=respond):
+def process_chat(prompt,cid,model_response=None,job_scope=None):
+    model_response=model_response or respond
     with closing(db()) as con:
         if cid is not None and not con.execute("SELECT 1 FROM conversations WHERE id=? AND archived=0",(cid,)).fetchone():
             return jsonify(error="Conversation unavailable"),404
@@ -1095,10 +1096,18 @@ def process_chat(prompt,cid,model_response=respond):
         result={"status":"error","message":"Local model unavailable.","department":classify(prompt)}
     duration_ms=int((time.monotonic()-started)*1000)
     with closing(db()) as con, con:
+        if job_scope:
+            account,job=job_scope
+            con.execute("BEGIN IMMEDIATE")
+            allowed=con.execute("SELECT 1 FROM messaging_jobs j JOIN auth_accounts a ON a.id=j.account_id WHERE j.id=? AND j.account_id=? AND j.status='processing' AND a.disabled=0 AND a.role='admin'",(job,account)).fetchone()
+            if not allowed:
+                return jsonify(error="Job no longer active"),409
         con.execute("INSERT INTO history(prompt,status) VALUES (?,?)",(prompt,result["status"]))
         con.execute("INSERT INTO communications(request_id,prompt,response,department,model,status,duration_ms) VALUES (?,?,?,?,?,?,?)",(request_id,prompt,result["message"],result["department"],model,result["status"],duration_ms))
         if cid is not None:
             con.execute("INSERT INTO conversation_messages(conversation_id,request_id) VALUES (?,?)",(cid,request_id))
+        if job_scope:
+            con.execute("UPDATE messaging_jobs SET status=?,response=?,request_id=?,updated_at=CURRENT_TIMESTAMP WHERE id=? AND account_id=?",("completed" if result["status"]=="ok" else "failed",result["message"],request_id,job,account))
     return jsonify(**result,request_id=request_id,model=model,duration_ms=duration_ms,conversation_id=cid,context_exchanges=len(context),long_memory_count=len(durable),knowledge_candidates=[{"id":k["id"],"url":k["url"]} for k in knowledge])
 install_messaging(app,db,admin,process_chat)
 
