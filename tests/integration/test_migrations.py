@@ -18,7 +18,7 @@ class MigrationTests(unittest.TestCase):
             """)
             migrate(con)
             migrate(con)
-            self.assertEqual(con.execute("SELECT COUNT(*) FROM schema_migrations").fetchone()[0],3)
+            self.assertEqual(con.execute("SELECT COUNT(*) FROM schema_migrations").fetchone()[0],4)
             self.assertEqual(con.execute("SELECT role,content FROM conversation_message_details ORDER BY role").fetchall(),[("assistant","Answer"),("user","Question")])
             with con:
                 con.execute("INSERT INTO conversations VALUES ('new','New','2026-01-02',0)")
@@ -52,5 +52,17 @@ class MigrationTests(unittest.TestCase):
         from unittest.mock import patch
         from app import db
         with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ,{"VISION_DB":tmp+"/db"}), closing(db()) as con:
-            self.assertEqual(con.execute("SELECT COUNT(*) FROM schema_migrations").fetchone()[0],3)
+            self.assertEqual(con.execute("SELECT COUNT(*) FROM schema_migrations").fetchone()[0],4)
             self.assertEqual(con.execute("PRAGMA foreign_keys").fetchone()[0],1)
+
+    def test_concurrent_initialization(self):
+        import os
+        from concurrent.futures import ThreadPoolExecutor
+        from unittest.mock import patch
+        from app import db
+        def open_db(_):
+            with closing(db()) as con:
+                return con.execute("SELECT COUNT(*) FROM schema_migrations").fetchone()[0]
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ,{"VISION_DB":tmp+"/db"}):
+            with ThreadPoolExecutor(max_workers=4) as pool:
+                self.assertEqual(list(pool.map(open_db,range(8))),[4]*8)

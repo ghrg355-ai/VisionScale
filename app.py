@@ -24,6 +24,7 @@ from private_ai.memory.long_term_memory import CATEGORIES, retrieve, inject
 from private_ai.memory.short_term_memory import load_context, contextualize, MAX_EXCHANGES, MAX_CHARS
 app=Flask(__name__, template_folder="apps", static_folder="apps/static", static_url_path="/static")
 from database.migration_manager import migrate
+from backend.controllers.conversation_controller import install as install_conversations
 from backend.repositories.message_repository import schema as messaging_schema
 from backend.controllers.messaging_controller import install as install_messaging
 from backend.controllers.assistant_workspace import schema as assistant_schema, install as install_assistant
@@ -99,6 +100,7 @@ def selected_model(con):
 admin=install_auth(app,db)
 install_security(app,db,admin)
 install_assistant(app,db,admin)
+install_conversations(app,db,admin)
 @app.cli.command("bootstrap-admin")
 def bootstrap_admin():
     import getpass
