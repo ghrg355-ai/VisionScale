@@ -31,7 +31,7 @@ def install(app,db):
         return deco
     @app.get("/login")
     def login_page():
-        return """<!doctype html><meta charset=utf-8><title>VisionScale login</title><h1>VisionScale Pro</h1><form id=f><label>Username <input id=u autocomplete=username required></label><label>Password <input id=p type=password autocomplete=current-password required></label><button>Login</button></form><p id=o role=status></p><script>f.onsubmit=async e=>{e.preventDefault();try{const r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json','X-Vision-Request':'1'},body:JSON.stringify({username:u.value,password:p.value})});const d=await r.json();if(r.ok)location.href=d.role==='admin'?'/':'/api/auth/me';else o.textContent=d.error}catch(e){o.textContent='Login unavailable'}}</script>"""
+        return """<!doctype html><meta charset=utf-8><title>VisionScale login</title><h1>VisionScale Pro</h1><form id=f><label>Username <input id=u autocomplete=username required></label><label>Password <input id=p type=password autocomplete=current-password required></label><button>Login</button></form><p id=o role=status></p><script nonce="NONCE_PLACEHOLDER">f.onsubmit=async e=>{e.preventDefault();try{const r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json','X-Vision-Request':'1'},body:JSON.stringify({username:u.value,password:p.value})});const d=await r.json();if(r.ok)location.href=d.role==='admin'?'/':'/api/auth/me';else o.textContent=d.error}catch(e){o.textContent='Login unavailable'}}</script>""".replace("NONCE_PLACEHOLDER",g.csp_nonce)
     @app.post("/api/auth/register")
     def register():
         if request.headers.get("X-Vision-Request")!="1": return jsonify(error="Request header required"),403
@@ -75,7 +75,7 @@ def install(app,db):
         with closing(db()) as con, con:
             con.execute("DELETE FROM auth_sessions WHERE token_hash=?",(digest(request.cookies["vision_session"]),))
             event(con,g.identity[0],"logout")
-        response=jsonify(status="logged_out"); response.delete_cookie("vision_session"); return response
+        response=jsonify(status="logged_out"); response.delete_cookie("vision_session",secure=os.environ.get("VISION_LOCAL_HTTP")!="1",httponly=True,samesite="Strict"); return response
     @app.post("/api/auth/password")
     @protected()
     def change_password():
