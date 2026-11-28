@@ -29,7 +29,8 @@ def valid(name,data):
     if ext==".pdf": return data.startswith(b"%PDF-")
     if ext==".png": return data.startswith(bytes.fromhex("89504e470d0a1a0a"))
     if ext in (".jpg",".jpeg"): return data.startswith(bytes.fromhex("ffd8ff"))
-    if ext==".txt":
+    if ext in (".docx",".xlsx",".pptx"): return data.startswith(b"PK\x03\x04")
+    if ext in (".txt",".csv"):
         try: return "\x00" not in data.decode("utf-8")
         except UnicodeError: return False
     return False
@@ -107,3 +108,24 @@ def install(app,db,admin):
             con.execute("UPDATE attachment_retention SET expires_at=datetime('now',?) WHERE id=?",("+"+str(d["retention_days"])+" days",aid))
             con.execute("INSERT INTO attachment_audit(owner_account_id,attachment_id,event) VALUES (?,?,'retention_changed')",(g.identity[0],aid))
             return jsonify(saved=True)
+
+    @app.post("/api/attachments/<aid>/inspect")
+    @admin
+    def inspect_attachment(aid):
+        from backend.services.document_inspection import inspect
+        uid=g.identity[0]
+        with closing(db()) as con:
+            row=owned(con,uid,aid)
+            if not row or not con.execute("SELECT 1 FROM attachments a JOIN conversation_metadata m ON m.conversation_id=a.conversation_id JOIN attachment_retention r ON r.id=a.id WHERE a.id=? AND m.deleted_at IS NULL AND r.expires_at>CURRENT_TIMESTAMP",(aid,)).fetchone(): return jsonify(error="Unavailable"),404
+            if not intact(row): return jsonify(error="Integrity failure"),409
+        try:
+            result=inspect(row[0],row[3])
+        except ValueError:
+            with closing(db()) as con,con:
+                con.execute("INSERT INTO attachment_audit(owner_account_id,attachment_id,event) VALUES (?,?,'inspection_failed')",(uid,aid))
+            return jsonify(error="Inspection rejected"),422
+        with closing(db()) as con,con:
+            con.execute("BEGIN IMMEDIATE")
+            if not owned(con,uid,aid) or not con.execute("SELECT 1 FROM attachments a JOIN conversation_metadata m ON m.conversation_id=a.conversation_id JOIN attachment_retention r ON r.id=a.id WHERE a.id=? AND m.deleted_at IS NULL AND r.expires_at>CURRENT_TIMESTAMP",(aid,)).fetchone(): return jsonify(error="Unavailable"),404
+            con.execute("INSERT INTO attachment_audit(owner_account_id,attachment_id,event) VALUES (?,?,'inspected')",(uid,aid))
+        return jsonify(status="quarantined",inspection=result)
