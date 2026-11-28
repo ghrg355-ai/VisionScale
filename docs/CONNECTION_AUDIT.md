@@ -1,0 +1,3 @@
+# Step 31B connection audit
+
+Baseline d9c9244: GitHub Actions run 46111136264 recorded 14 passing tests on Python 3.10 and 3.12, successful compile and both JS checks. Python 3.10 pip-audit reported 20 findings in filelock and setuptools; Python 3.12 audit passed. CI now uses a clean virtual environment, upgrades packaging tools and checks deployment dependencies as well. No vulnerability exclusions. New integration tests cover package imports, served frontend assets, route methods and foreign keys. New run results pending. Live Ollama, Docker and browser tests remain pending. No public deployment.
