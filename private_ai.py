@@ -1,0 +1,11 @@
+"""VisionScale Pro private AI foundation."""
+import json, os, urllib.request
+LEVELS = ["Manual","Assisted","Rule-based","Task","Workflow","Context-aware","Intelligent","Adaptive","Predictive","Multi-agent","Research","Learning","Development","Self-correction","Self-improvement","Controlled autonomous"]
+def respond(prompt):
+    model=os.environ.get("VISION_MODEL")
+    if not model:
+        return {"status":"unconfigured","message":"Configure VISION_MODEL and start local Ollama."}
+    payload=json.dumps({"model":model,"prompt":prompt,"stream":False}).encode()
+    req=urllib.request.Request("http://127.0.0.1:11434/api/generate",data=payload,headers={"Content-Type":"application/json"})
+    with urllib.request.urlopen(req,timeout=60) as response:
+        return {"status":"ok","message":json.load(response)["response"]}
