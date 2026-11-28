@@ -5,7 +5,7 @@ from backend.repositories.message_repository import read
 
 def process(db,process_chat,account,job):
     with closing(db()) as con, con:
-        changed=con.execute("UPDATE messaging_jobs SET status='processing',attempts=attempts+1,updated_at=CURRENT_TIMESTAMP WHERE id=? AND account_id=? AND status='queued' AND attempts<3",(job,account)).rowcount
+        changed=con.execute("UPDATE messaging_jobs SET status='processing',attempts=attempts+1,updated_at=CURRENT_TIMESTAMP WHERE id=? AND account_id=? AND status='queued' AND attempts<3 AND EXISTS (SELECT 1 FROM auth_accounts WHERE id=messaging_jobs.account_id AND disabled=0 AND role='admin')",(job,account)).rowcount
         row=read(con,account,job)
     if not row: return None,404
     if not changed: return row,409
@@ -18,7 +18,7 @@ def process(db,process_chat,account,job):
     except Exception:
         status,message,request_id="uncertain","Processing interrupted; manual review required",None
     with closing(db()) as con, con:
-        con.execute("UPDATE messaging_jobs SET status=?,response=?,request_id=?,updated_at=CURRENT_TIMESTAMP WHERE id=? AND account_id=?",(status,message,request_id,job,account))
+        con.execute("UPDATE messaging_jobs SET status=?,response=?,request_id=?,updated_at=CURRENT_TIMESTAMP WHERE id=? AND account_id=? AND status='processing'",(status,message,request_id,job,account))
         row=read(con,account,job)
     return row,200
 

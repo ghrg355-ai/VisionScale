@@ -28,3 +28,33 @@ class MessagingTests(unittest.TestCase):
             self.assertEqual(c.post(url+"/process",json={},headers=H).status_code,200)
             self.assertEqual(c.post(url+"/process",json={},headers=H).status_code,409)
             self.assertIn(app.test_client().get(url).status_code,(401,403))
+
+    def test_worker_recovery_retry_and_scope(self):
+        from workers.messaging_worker import tick
+        from backend.services.messaging_service import recover
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ,{"VISION_DB":tmp+"/db","VISION_LOCAL_HTTP":"1"}):
+            c=app.test_client()
+            with closing(db()) as con, con:
+                for name in ("admin","other"):
+                    con.execute("INSERT INTO auth_accounts(username,password_hash,role) VALUES (?,?,'admin')",(name,generate_password_hash("test-password-123")))
+            def login(client,name):
+                self.assertEqual(client.post("/api/auth/login",json={"username":name,"password":"test-password-123"},headers=H).status_code,200)
+            login(c,"admin")
+            cid=c.post("/api/conversations",json={"title":"Worker"},headers=H).get_json()["id"]
+            p="/api/messaging/jobs"
+            job=c.post(p,json={"conversation_id":cid,"client_id":"worker-message-123456","prompt":"Hello"},headers=H).get_json()["job"]
+            url=p+"/"+job["id"]
+            other=app.test_client()
+            login(other,"other")
+            self.assertEqual(other.get(url).status_code,404)
+            self.assertEqual(other.get(url+"/events").status_code,404)
+            with patch("workers.messaging_worker.process_chat",return_value=({"error":"Paused"},503)):
+                self.assertTrue(tick())
+            self.assertEqual(c.get(url).get_json()["job"]["status"],"failed")
+            self.assertEqual(c.post(url+"/retry",json={},headers=H).status_code,202)
+            with closing(db()) as con, con:
+                con.execute("UPDATE messaging_jobs SET status='processing',updated_at=datetime('now','-11 minutes') WHERE id=?",(job["id"],))
+            recover(db)
+            self.assertEqual(c.get(url).get_json()["job"]["status"],"uncertain")
+            self.assertEqual(c.post(url+"/retry",json={},headers=H).status_code,409)
+            self.assertFalse(tick())
