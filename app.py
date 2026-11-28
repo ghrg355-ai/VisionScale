@@ -5,6 +5,7 @@ from functools import wraps
 from flask import Flask, request, jsonify, render_template
 from private_ai import LEVELS, respond, installed_models
 from central_intelligence import dispatch, classify
+from short_term_memory import load_context, contextualize, MAX_EXCHANGES, MAX_CHARS
 app=Flask(__name__)
 def admin(f):
     @wraps(f)
@@ -17,6 +18,7 @@ def admin(f):
     return wrapped
 def db():
     con=sqlite3.connect(os.environ.get("VISION_DB","vision.db"))
+    con.execute("PRAGMA foreign_keys=ON")
     con.execute("CREATE TABLE IF NOT EXISTS history (id INTEGER PRIMARY KEY, prompt TEXT, status TEXT)")
     con.execute("CREATE TABLE IF NOT EXISTS departments (id INTEGER PRIMARY KEY, name TEXT UNIQUE NOT NULL, enabled INTEGER NOT NULL DEFAULT 0 CHECK(enabled IN (0,1)))")
     con.executemany("INSERT OR IGNORE INTO departments(name) VALUES (?)", [(name,) for name in ["Central Intelligence","Communication","Memory","Knowledge","Research","Reasoning","Planning","Decision Making","Mathematics","Machine Learning","Deep Learning","Automation","Agents","Image","Video","Voice","Music","Face Editing","Animation","Education","Graphics","3D","Programming","Evaluation","Learning","Self Improvement"]])
@@ -27,6 +29,8 @@ def db():
     con.execute("CREATE TABLE IF NOT EXISTS conversations (id TEXT PRIMARY KEY, title TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, archived INTEGER NOT NULL DEFAULT 0)")
     con.execute("CREATE TABLE IF NOT EXISTS conversation_messages (conversation_id TEXT NOT NULL REFERENCES conversations(id), request_id TEXT UNIQUE NOT NULL REFERENCES communications(request_id))")
     con.execute("CREATE INDEX IF NOT EXISTS conversation_lookup ON conversation_messages(conversation_id)")
+    con.execute("CREATE TABLE IF NOT EXISTS memory_config (id INTEGER PRIMARY KEY CHECK(id=1), enabled INTEGER NOT NULL DEFAULT 1 CHECK(enabled IN (0,1)))")
+    con.execute("INSERT OR IGNORE INTO memory_config(id) VALUES (1)")
     con.commit()
     return con
 
@@ -187,6 +191,25 @@ def conversation_history(cid):
         rows=con.execute("SELECT c.request_id,c.prompt,c.response,c.status,c.department,c.created_at FROM communications c JOIN conversation_messages m ON m.request_id=c.request_id WHERE m.conversation_id=? ORDER BY c.id DESC LIMIT 100",(cid,)).fetchall()
         return jsonify(messages=[dict(r) for r in reversed(rows)])
 
+@app.get("/api/ai/memory")
+@admin
+def memory_status():
+    with closing(db()) as con:
+        enabled=bool(con.execute("SELECT enabled FROM memory_config WHERE id=1").fetchone()[0])
+    return jsonify(enabled=enabled,max_exchanges=MAX_EXCHANGES,max_chars=MAX_CHARS)
+
+@app.patch("/api/ai/memory")
+@admin
+def memory_update():
+    if request.headers.get("X-Vision-Request")!="1":
+        return jsonify(error="Required request header missing"),403
+    data=request.get_json(silent=True)
+    if not isinstance(data,dict) or type(data.get("enabled")) is not bool:
+        return jsonify(error="Boolean enabled required"),400
+    with closing(db()) as con, con:
+        con.execute("UPDATE memory_config SET enabled=? WHERE id=1",(int(data["enabled"]),))
+    return jsonify(enabled=data["enabled"])
+
 @app.post("/api/ai")
 @admin
 def chat():
@@ -205,11 +228,12 @@ def chat():
         if con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0]:
             return jsonify(error="Private AI is paused"),503
         model=selected_model(con)
+        context=load_context(con,cid) if con.execute("SELECT enabled FROM memory_config WHERE id=1").fetchone()[0] else []
         enabled={row[0] for row in con.execute("SELECT name FROM departments WHERE enabled=1")}
     request_id=secrets.token_hex(16)
     started=time.monotonic()
     try:
-        result=dispatch(prompt,enabled,lambda instruction: respond(instruction,model))
+        result=dispatch(prompt,enabled,lambda instruction: respond(contextualize(instruction,context),model))
     except Exception:
         result={"status":"error","message":"Local model unavailable.","department":classify(prompt)}
     duration_ms=int((time.monotonic()-started)*1000)
@@ -218,7 +242,7 @@ def chat():
         con.execute("INSERT INTO communications(request_id,prompt,response,department,model,status,duration_ms) VALUES (?,?,?,?,?,?,?)",(request_id,prompt,result["message"],result["department"],model,result["status"],duration_ms))
         if cid is not None:
             con.execute("INSERT INTO conversation_messages(conversation_id,request_id) VALUES (?,?)",(cid,request_id))
-    return jsonify(**result,request_id=request_id,model=model,duration_ms=duration_ms,conversation_id=cid)
+    return jsonify(**result,request_id=request_id,model=model,duration_ms=duration_ms,conversation_id=cid,context_exchanges=len(context))
 app.config["MAX_CONTENT_LENGTH"]=32768
 if __name__=="__main__":
     app.run(host="127.0.0.1",port=5000,debug=False)
