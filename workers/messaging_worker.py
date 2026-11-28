@@ -10,7 +10,7 @@ def tick():
         row=con.execute("SELECT j.account_id,j.id FROM messaging_jobs j JOIN auth_accounts a ON a.id=j.account_id WHERE j.status='queued' AND j.attempts<3 AND a.disabled=0 AND a.role='admin' ORDER BY j.created_at,j.id LIMIT 1").fetchone()
     if not row: return False
     with app.app_context():
-        process(db,process_chat,*row)
+        process(db,process_chat,*row,stream=True)
     return True
 
 if __name__=="__main__":

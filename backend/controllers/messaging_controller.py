@@ -72,6 +72,15 @@ def install(app,db,admin,process_chat):
         row,code=process(db,process_chat,account,job)
         return (jsonify(job=row),code) if row else (jsonify(error="Not found"),404)
 
+    @app.post("/api/messaging/jobs/<job>/cancel")
+    @admin
+    def cancel_message(job):
+        with closing(db()) as con, con:
+            changed=con.execute("UPDATE messaging_jobs SET status='cancelled',updated_at=CURRENT_TIMESTAMP WHERE id=? AND account_id=? AND status IN ('queued','processing')",(job,g.identity[0])).rowcount
+            row=read(con,g.identity[0],job)
+        if not row: return jsonify(error="Not found"),404
+        return (jsonify(job=row),200) if changed else (jsonify(error="Job already terminal"),409)
+
     @app.post("/api/messaging/jobs/<job>/retry")
     @admin
     def retry_message(job):

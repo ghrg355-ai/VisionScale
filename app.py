@@ -1075,7 +1075,7 @@ def chat():
         return jsonify(error="Invalid conversation ID"),400
     return process_chat(prompt,cid)
 
-def process_chat(prompt,cid):
+def process_chat(prompt,cid,model_response=respond):
     with closing(db()) as con:
         if cid is not None and not con.execute("SELECT 1 FROM conversations WHERE id=? AND archived=0",(cid,)).fetchone():
             return jsonify(error="Conversation unavailable"),404
@@ -1090,7 +1090,7 @@ def process_chat(prompt,cid):
     request_id=secrets.token_hex(16)
     started=time.monotonic()
     try:
-        result=dispatch(prompt,enabled,lambda instruction: respond(knowledge_context(inject(contextualize(instruction,context),durable),knowledge),model))
+        result=dispatch(prompt,enabled,lambda instruction: model_response(knowledge_context(inject(contextualize(instruction,context),durable),knowledge),model))
     except Exception:
         result={"status":"error","message":"Local model unavailable.","department":classify(prompt)}
     duration_ms=int((time.monotonic()-started)*1000)

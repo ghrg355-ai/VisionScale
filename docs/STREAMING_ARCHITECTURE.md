@@ -1,0 +1,2 @@
+# Step 33
+Worker consumes Ollama NDJSON response chunks; cumulative text persisted in existing job row and delivered via existing authenticated SSE snapshots. Cancellation marks job terminal and is observed at next model chunk; upstream socket closes then, not immediately during blocking read. Final normal result uses existing communication history pipeline. Cancelled or interrupted outputs remain in job records; cancellation may still write a partial/error communication record. No live Ollama/browser testing yet. No deployment. Baseline CI run 46112234552 successful.
