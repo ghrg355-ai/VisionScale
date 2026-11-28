@@ -59,6 +59,15 @@ def parse(ext,data):
         return {"text":"","metadata":meta}
     raise ValueError()
 if __name__=="__main__":
+    # Defense in depth: prevent privilege elevation and deny Python-level networking
+    # and process creation. This is not a native-code sandbox.
+    import ctypes
+    if ctypes.CDLL(None,use_errno=True).prctl(38,1,0,0,0)!=0: sys.exit(2)
+    def guard(event,args):
+        if event.startswith("socket.") or event in ("subprocess.Popen","os.system","os.exec","os.posix_spawn","os.fork","os.forkpty"):
+            raise PermissionError("Parser operation denied")
+    sys.addaudithook(guard)
+    resource.setrlimit(resource.RLIMIT_NOFILE,(64,64))
     resource.setrlimit(resource.RLIMIT_AS,(512*1024**2,512*1024**2))
     resource.setrlimit(resource.RLIMIT_CPU,(5,5))
     resource.setrlimit(resource.RLIMIT_CORE,(0,0))

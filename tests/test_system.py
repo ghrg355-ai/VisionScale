@@ -48,8 +48,11 @@ class SystemTests(unittest.TestCase):
         self.assertIn("nonce-",response.headers["Content-Security-Policy"])
         self.assertEqual(response.headers["X-Frame-Options"],"DENY")
     def test_rate_limit(self):
-        for _ in range(10): self.client.post("/api/auth/login",json={},headers=H)
-        self.assertEqual(self.client.post("/api/auth/login",json={},headers=H).status_code,429)
+        with patch("security.security_controller.time.time",return_value=1800000000):
+            for _ in range(10): self.assertEqual(self.client.post("/api/auth/login",json={},headers=H).status_code,401)
+            self.assertEqual(self.client.post("/api/auth/login",json={},headers=H).status_code,429)
+        with patch("security.security_controller.time.time",return_value=1800000060):
+            self.assertEqual(self.client.post("/api/auth/login",json={},headers=H).status_code,401)
     def test_math(self):
         self.assertEqual(calculate("2+3","simplify"),"5")
         with self.assertRaises(ValueError): calculate("__import__('os')","simplify")
