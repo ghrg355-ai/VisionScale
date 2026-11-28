@@ -53,6 +53,8 @@ def main():
                 card=page.locator(".attachment-card").filter(has_text="browser.txt")
                 expect(card).to_contain_text("Quarantined")
                 expect(page.locator("#attachment-progress")).to_have_js_property("value",100)
+                card.get_by_role("button",name="Scan attachment").click()
+                expect(page.locator("#attachment-status")).to_have_text("Scan: clean",timeout=100000)
                 card.get_by_role("button",name="Inspect and preview").click()
                 expect(card.locator("pre")).to_contain_text("<script>unsafe</script>")
                 assert card.locator("script").count()==0

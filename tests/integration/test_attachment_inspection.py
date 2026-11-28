@@ -27,6 +27,9 @@ class IntakeInspectionTests(unittest.TestCase):
                     self.assertEqual(response.status_code,201)
                     aid=response.get_json()["id"]
                     url="/api/attachments/"+aid+"/inspect"
+                    self.assertEqual(c.post(url,headers=H,json={}).status_code,409)
+                    with patch("backend.services.malware_scan.scan",return_value="clean"):
+                        self.assertEqual(c.post(url.rsplit("/",1)[0]+"/scan",headers=H,json={"confirmed":True}).status_code,200)
                     result=c.post(url,headers=H,json={})
                     self.assertEqual(result.status_code,200)
                     self.assertEqual(result.get_json()["status"],"quarantined")

@@ -1,7 +1,7 @@
 FROM python:3.12-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /app
-RUN apt-get update && apt-get install -y --no-install-recommends fonts-noto-core && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends fonts-noto-core clamav clamav-freshclam && rm -rf /var/lib/apt/lists/*
 COPY requirements.txt requirements-deploy.txt ./
 RUN pip install --no-cache-dir -r requirements.txt -r requirements-deploy.txt && groupadd -g 10001 vision && useradd -u 10001 -g vision -M vision && mkdir /data && chown vision:vision /data
 COPY *.py ./

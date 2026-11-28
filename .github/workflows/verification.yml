@@ -65,6 +65,7 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install -r requirements.txt playwright
       - run: python -m playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y clamav clamav-freshclam && sudo systemctl stop clamav-freshclam && sudo freshclam
       - run: python -m tests.browser_workspace
   private-live-model:
     if: ${{ github.event.repository.private && github.event_name != 'pull_request' }}
@@ -83,6 +84,7 @@ jobs:
           done
           docker exec vision-ollama ollama pull qwen2.5:0.5b
       - run: python -m pip install -r requirements.txt
+      - run: sudo apt-get update && sudo apt-get install -y clamav clamav-freshclam && sudo systemctl stop clamav-freshclam && sudo freshclam
       - run: python -m tests.live_model
         env:
           VISION_MODEL: qwen2.5:0.5b
