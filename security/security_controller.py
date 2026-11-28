@@ -12,7 +12,10 @@ def install(app,db,admin):
         if request.method not in ("GET","HEAD","OPTIONS"):
             if request.headers.get("Sec-Fetch-Site")=="cross-site" or request.headers.get("X-Vision-Request")!="1":
                 return jsonify(error="Request rejected"),403
-            if not request.is_json: return jsonify(error="JSON required"),415
+            if request.path=="/api/attachments" and request.method=="POST":
+                request.max_content_length=6*1024*1024
+                if request.mimetype!="multipart/form-data": return jsonify(error="Multipart required"),415
+            elif not request.is_json: return jsonify(error="JSON required"),415
         if request.path.startswith("/api/"):
             now=int(time.time())//60
             sensitive=request.path in ("/api/auth/login","/api/auth/register","/api/auth/password")
@@ -43,7 +46,7 @@ def install(app,db,admin):
                     con.execute("INSERT INTO security_events(event,path) VALUES (?,?)",("http_"+str(response.status_code),request.url_rule.rule if request.url_rule else "unmatched"))
                     con.execute("DELETE FROM security_events WHERE id <= (SELECT COALESCE(MAX(id),0)-10000 FROM security_events)")
             except Exception: app.logger.warning("Security event persistence failed")
-        if response.status_code>=400 and request.path.startswith(("/api/internal/ai/","/api/administration/")):
+        if response.status_code>=400 and request.path.startswith(("/api/internal/ai/","/api/administration/","/api/attachments")):
             try:
                 with closing(db()) as con, con:
                     import json
