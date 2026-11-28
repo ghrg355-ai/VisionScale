@@ -30,6 +30,7 @@ services:
       VISION_ALLOW_REGISTRATION: "0"
     volumes:
       - staging_data:/data
+      - antivirus_db:/var/lib/clamav:ro
     networks: [private]
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
