@@ -7,6 +7,22 @@ QUOTA=50*1024*1024
 def schema(con):
     con.execute("CREATE TABLE IF NOT EXISTS attachments (id TEXT PRIMARY KEY, owner_account_id INTEGER NOT NULL REFERENCES auth_accounts(id), conversation_id TEXT NOT NULL REFERENCES conversations(id), filename TEXT NOT NULL, size INTEGER NOT NULL, sha256 TEXT NOT NULL, status TEXT NOT NULL CHECK(status='quarantined'), created_at TEXT DEFAULT CURRENT_TIMESTAMP)")
     con.execute("CREATE TABLE IF NOT EXISTS attachment_audit (id INTEGER PRIMARY KEY, owner_account_id INTEGER NOT NULL REFERENCES auth_accounts(id), attachment_id TEXT, event TEXT NOT NULL, created_at TEXT DEFAULT CURRENT_TIMESTAMP)")
+    con.execute("CREATE TABLE IF NOT EXISTS attachment_blobs (id TEXT PRIMARY KEY REFERENCES attachments(id), content BLOB NOT NULL)")
+    con.execute("CREATE TABLE IF NOT EXISTS attachment_retention (id TEXT PRIMARY KEY REFERENCES attachments(id), expires_at TEXT NOT NULL)")
+    con.execute("INSERT OR IGNORE INTO attachment_retention SELECT id,datetime(created_at,'+30 days') FROM attachments")
+def purge(con,uid):
+    ids=con.execute("SELECT a.id FROM attachments a JOIN attachment_retention r ON r.id=a.id JOIN conversation_metadata m ON m.conversation_id=a.conversation_id WHERE a.owner_account_id=? AND m.owner_account_id=? AND r.expires_at<=CURRENT_TIMESTAMP LIMIT 100",(uid,uid)).fetchall()
+    for (aid,) in ids: remove(con,uid,aid,"expired")
+    return len(ids)
+def remove(con,uid,aid,event):
+    con.execute("DELETE FROM attachment_blobs WHERE id=?",(aid,))
+    con.execute("DELETE FROM attachment_retention WHERE id=?",(aid,))
+    con.execute("DELETE FROM attachments WHERE id=? AND owner_account_id=?",(aid,uid))
+    con.execute("INSERT INTO attachment_audit(owner_account_id,attachment_id,event) VALUES (?,?,?)",(uid,aid,event))
+def owned(con,uid,aid):
+    return con.execute("SELECT a.filename,a.size,a.sha256,b.content FROM attachments a JOIN conversation_metadata m ON m.conversation_id=a.conversation_id LEFT JOIN attachment_blobs b ON b.id=a.id WHERE a.id=? AND a.owner_account_id=? AND m.owner_account_id=?",(aid,uid,uid)).fetchone()
+def intact(row):
+    return row[3] is not None and len(row[3])==row[1] and hashlib.sha256(row[3]).hexdigest()==row[2]
 def valid(name,data):
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 _.-]{0,119}",name) or ".." in name: return False
     ext=os.path.splitext(name)[1].lower()
@@ -40,6 +56,7 @@ def install(app,db,admin):
             con.execute("CREATE TABLE IF NOT EXISTS attachment_blobs (id TEXT PRIMARY KEY REFERENCES attachments(id), content BLOB NOT NULL)")
             con.execute("INSERT INTO attachments(id,owner_account_id,conversation_id,filename,size,sha256,status) VALUES (?,?,?,?,?,?,'quarantined')",(aid,uid,cid,f.filename,len(data),hashlib.sha256(data).hexdigest()))
             con.execute("INSERT INTO attachment_blobs VALUES (?,?)",(aid,data))
+            con.execute("INSERT INTO attachment_retention VALUES (?,datetime(\u0027now\u0027,\u0027+30 days\u0027))",(aid,))
             con.execute("INSERT INTO attachment_audit(owner_account_id,attachment_id,event) VALUES (?,?,'quarantined')",(uid,aid))
             return jsonify(id=aid,status="quarantined",size=len(data)),201
     @app.get("/api/attachments")
@@ -48,3 +65,45 @@ def install(app,db,admin):
         with closing(db()) as con:
             rows=con.execute("SELECT a.id,a.filename,a.size,a.status FROM attachments a JOIN conversation_metadata m ON m.conversation_id=a.conversation_id WHERE a.owner_account_id=? AND m.owner_account_id=? AND m.deleted_at IS NULL AND a.conversation_id=? ORDER BY a.created_at DESC LIMIT 100",(g.identity[0],g.identity[0],request.args.get("conversation_id","")))
             return jsonify(attachments=[dict(zip(("id","filename","size","status"),r)) for r in rows])
+
+    @app.get("/api/attachments/quota")
+    @admin
+    def quota():
+        with closing(db()) as con:
+            used=con.execute("SELECT COALESCE(SUM(size),0) FROM attachments WHERE owner_account_id=?",(g.identity[0],)).fetchone()[0]
+            return jsonify(used=used,limit=QUOTA)
+    @app.post("/api/attachments/purge-expired")
+    @admin
+    def purge_expired():
+        with closing(db()) as con, con:
+            con.execute("BEGIN IMMEDIATE")
+            return jsonify(deleted=purge(con,g.identity[0]))
+    @app.delete("/api/attachments/<aid>")
+    @admin
+    def delete_attachment(aid):
+        with closing(db()) as con, con:
+            con.execute("BEGIN IMMEDIATE")
+            if not owned(con,g.identity[0],aid): return jsonify(error="Unavailable"),404
+            remove(con,g.identity[0],aid,"deleted")
+            return jsonify(deleted=True)
+    @app.post("/api/attachments/<aid>/verify")
+    @admin
+    def verify_attachment(aid):
+        with closing(db()) as con, con:
+            con.execute("BEGIN IMMEDIATE")
+            row=owned(con,g.identity[0],aid)
+            if not row: return jsonify(error="Unavailable"),404
+            ok=intact(row)
+            con.execute("INSERT INTO attachment_audit(owner_account_id,attachment_id,event) VALUES (?,?,?)",(g.identity[0],aid,"integrity_ok" if ok else "integrity_failed"))
+            return jsonify(integrity_ok=ok),200 if ok else 409
+    @app.patch("/api/attachments/<aid>")
+    @admin
+    def metadata(aid):
+        d=request.get_json(silent=True)
+        if not isinstance(d,dict) or set(d)!={"retention_days"} or type(d["retention_days"]) is not int or not 1<=d["retention_days"]<=365: return jsonify(error="Invalid retention"),400
+        with closing(db()) as con, con:
+            con.execute("BEGIN IMMEDIATE")
+            if not owned(con,g.identity[0],aid): return jsonify(error="Unavailable"),404
+            con.execute("UPDATE attachment_retention SET expires_at=datetime('now',?) WHERE id=?",("+"+str(d["retention_days"])+" days",aid))
+            con.execute("INSERT INTO attachment_audit(owner_account_id,attachment_id,event) VALUES (?,?,'retention_changed')",(g.identity[0],aid))
+            return jsonify(saved=True)

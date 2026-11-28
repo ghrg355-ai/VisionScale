@@ -27,3 +27,23 @@ class AttachmentTests(unittest.TestCase):
             with closing(db()) as con:
                 self.assertEqual(con.execute("SELECT content FROM attachment_blobs WHERE id=?",(aid,)).fetchone()[0],b"hello")
                 self.assertEqual(con.execute("SELECT COUNT(*) FROM attachments").fetchone()[0],1)
+
+            url="/api/attachments/"+aid
+            self.assertEqual(c.post(url+"/verify",headers=H,json={}).status_code,200)
+            self.assertEqual(c.get("/api/attachments/quota").get_json()["used"],5)
+            self.assertEqual(c.patch(url,headers=H,json={"retention_days":7}).status_code,200)
+            from database.recovery import copy_database
+            import sqlite3
+            copy_database(tmp+"/db",tmp+"/backup")
+            with closing(sqlite3.connect(tmp+"/backup")) as con:
+                self.assertEqual(con.execute("SELECT content FROM attachment_blobs WHERE id=?",(aid,)).fetchone()[0],b"hello")
+            with closing(db()) as con,con:
+                con.execute("UPDATE attachment_blobs SET content=? WHERE id=?",(b"wrong",aid))
+            self.assertEqual(c.post(url+"/verify",headers=H,json={}).status_code,409)
+            with self.assertRaises(ValueError): copy_database(tmp+"/db",tmp+"/bad-backup")
+            self.assertEqual(c.delete(url,headers=H,json={}).status_code,200)
+            self.assertEqual(c.get("/api/attachments/quota").get_json()["used"],0)
+            aid=upload("expiry.txt",b"hello").get_json()["id"]
+            with closing(db()) as con,con:
+                con.execute("UPDATE attachment_retention SET expires_at='2000-01-01' WHERE id=?",(aid,))
+            self.assertEqual(c.post("/api/attachments/purge-expired",headers=H,json={}).get_json()["deleted"],1)
