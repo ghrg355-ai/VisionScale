@@ -47,5 +47,7 @@ jobs:
       - run: |
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:18000/api/database/integrity)" = 401
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:18000/api/conversations)" = 401
+      - if: failure()
+        run: docker compose -f compose.staging.yml ps && docker compose -f compose.staging.yml logs --tail=100
       - if: always()
         run: docker compose -f compose.staging.yml down -v --remove-orphans

@@ -9,7 +9,7 @@ services:
       - "127.0.0.1:18000:8000"
     volumes:
       - staging_data:/data
-    networks: [private]
+    networks: [private, ingress]
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
   worker:
@@ -26,5 +26,7 @@ services:
 volumes:
   staging_data:
 networks:
+  ingress:
+    driver: bridge
   private:
     internal: true
