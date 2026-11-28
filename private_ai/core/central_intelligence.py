@@ -6,8 +6,8 @@ def classify(prompt):
     scores={name:len(words.intersection(keys)) for name,keys in ROUTES.items()}
     best=max(scores,key=scores.get)
     return best if scores[best] else "Communication"
-def dispatch(prompt, enabled, model):
-    department=classify(prompt)
+def dispatch(prompt, enabled, model, department=None):
+    department=department or classify(prompt)
     if department not in enabled:
         return {"status":"department_disabled","message":"Enable the suggested department in the registry first.","department":department}
     result=model("Advisory response only. Do not claim to execute tools.\nDepartment: "+department+"\nInstruction:\n"+prompt)

@@ -1,0 +1,2 @@
+# Step 35B
+Queued jobs snapshot selected assistant, department and model at creation. Worker uses existing streaming callback and validates enabled assistant and department at inference admission. Empty model falls back to saved global model (not environment default). Direct console remains automatic. Admin registry controls are available. Shared conversation ownership enforcement remains outstanding; no claim of isolation. No public deployment.

@@ -1098,6 +1098,12 @@ def process_chat(prompt,cid,model_response=None,job_scope=None):
         if con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0]:
             return jsonify(error="Private AI is paused"),503
         model=selected_model(con)
+        route=None
+        if job_scope:
+            route=con.execute("SELECT assistant_id,department,model FROM job_assistant_config WHERE job_id=?",(job_scope[1],)).fetchone()
+            if route:
+                if not con.execute("SELECT 1 FROM specialized_assistants a JOIN departments d ON d.name=a.department WHERE a.id=? AND a.department=? AND a.enabled=1 AND d.enabled=1",(route[0],route[1])).fetchone(): return jsonify(error="Assistant unavailable"),409
+                model=route[2]
         memory_on=con.execute("SELECT enabled FROM memory_config WHERE id=1").fetchone()[0]
         context=load_context(con,cid) if memory_on else []
         durable=retrieve(con,cid,prompt) if memory_on else []
@@ -1106,7 +1112,7 @@ def process_chat(prompt,cid,model_response=None,job_scope=None):
     request_id=secrets.token_hex(16)
     started=time.monotonic()
     try:
-        result=dispatch(prompt,enabled,lambda instruction: model_response(knowledge_context(inject(contextualize(instruction,context),durable),knowledge),model))
+        result=dispatch(prompt,enabled,lambda instruction: model_response(knowledge_context(inject(contextualize(instruction,context),durable),knowledge),model),department=route[1] if route else None)
     except Exception:
         result={"status":"error","message":"Local model unavailable.","department":classify(prompt)}
     duration_ms=int((time.monotonic()-started)*1000)

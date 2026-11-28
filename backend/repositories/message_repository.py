@@ -9,11 +9,13 @@ def schema(con):
         created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
         UNIQUE(account_id,client_id))""")
     con.execute("CREATE INDEX IF NOT EXISTS messaging_scope ON messaging_jobs(account_id,conversation_id,created_at)")
+    con.execute("CREATE TABLE IF NOT EXISTS job_assistant_config (job_id TEXT PRIMARY KEY REFERENCES messaging_jobs(id), assistant_id TEXT NOT NULL, department TEXT NOT NULL, model TEXT NOT NULL)")
 def read(con,account,job):
     con.row_factory=__import__("sqlite3").Row
     row=con.execute("SELECT * FROM messaging_jobs WHERE account_id=? AND id=?",(account,job)).fetchone()
     return dict(row) if row else None
 def enqueue(con,account,cid,client,prompt):
-    con.execute("INSERT OR IGNORE INTO messaging_jobs(id,account_id,conversation_id,client_id,prompt) VALUES (?,?,?,?,?)",(secrets.token_hex(16),account,cid,client,prompt))
+    created=con.execute("INSERT OR IGNORE INTO messaging_jobs(id,account_id,conversation_id,client_id,prompt) VALUES (?,?,?,?,?)",(secrets.token_hex(16),account,cid,client,prompt)).rowcount
     job=con.execute("SELECT id FROM messaging_jobs WHERE account_id=? AND client_id=?",(account,client)).fetchone()[0]
+    if created: con.execute("""INSERT OR IGNORE INTO job_assistant_config(job_id,assistant_id,department,model) SELECT j.id,a.id,a.department,COALESCE(NULLIF(a.model,\'\'),(SELECT name FROM model_config WHERE id=1),\'\') FROM messaging_jobs j JOIN assistant_selection s ON s.account_id=j.account_id JOIN specialized_assistants a ON a.id=s.assistant_id WHERE j.id=? AND j.attempts=0""",(job,))
     return read(con,account,job)
