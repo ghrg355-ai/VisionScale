@@ -7,6 +7,7 @@ from private_ai import LEVELS, respond, installed_models
 from central_intelligence import dispatch, classify
 from knowledge_management import LEVELS as KNOWLEDGE_LEVELS, valid_source, retrieve_knowledge, knowledge_context
 from reasoning_intelligence import infer
+from planning_intelligence import build_plan
 import json
 from mathematical_intelligence import calculate
 from research_intelligence import build_report
@@ -46,6 +47,7 @@ def db():
     con.execute("CREATE INDEX IF NOT EXISTS research_evidence_task ON research_evidence(task_id,approved)")
     con.execute("CREATE TABLE IF NOT EXISTS calculations (id INTEGER PRIMARY KEY, expression TEXT NOT NULL, operation TEXT NOT NULL, result TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
     con.execute("CREATE TABLE IF NOT EXISTS reasoning_history (id INTEGER PRIMARY KEY, input TEXT NOT NULL, result TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
+    con.execute("CREATE TABLE IF NOT EXISTS plans (id INTEGER PRIMARY KEY, goal TEXT NOT NULL, input TEXT NOT NULL, result TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
     con.commit()
     return con
 
@@ -440,6 +442,33 @@ def reasoning_api():
             return jsonify(error=str(exc)),400
         result["knowledge_references"]=retrieve_knowledge(con,query) if query and "Knowledge" in enabled else []
         cur=con.execute("INSERT INTO reasoning_history(input,result) VALUES (?,?)",(json.dumps(d),json.dumps(result)))
+        return jsonify(id=cur.lastrowid,**result),201
+
+@app.route("/api/plans",methods=["GET","POST"])
+@admin
+def plans_api():
+    with closing(db()) as con, con:
+        if request.method=="GET":
+            con.row_factory=sqlite3.Row
+            return jsonify(plans=[dict(row) for row in con.execute("SELECT * FROM plans ORDER BY id DESC LIMIT 50")])
+        if request.headers.get("X-Vision-Request")!="1":
+            return jsonify(error="Required request header missing"),403
+        enabled={row[0] for row in con.execute("SELECT name FROM departments WHERE enabled=1")}
+        if "Planning" not in enabled:
+            return jsonify(error="Enable Planning department first"),403
+        d=request.get_json(silent=True)
+        if not isinstance(d,dict):
+            return jsonify(error="Invalid plan"),400
+        reasoning=d.get("reasoning")
+        if reasoning is not None and "Reasoning" not in enabled:
+            return jsonify(error="Enable Reasoning department first"),403
+        if isinstance(reasoning,dict) and reasoning.get("math_checks") and "Mathematics" not in enabled:
+            return jsonify(error="Enable Mathematics department first"),403
+        try:
+            result=build_plan(d)
+        except (ValueError,ArithmeticError,RecursionError) as exc:
+            return jsonify(error=str(exc)),400
+        cur=con.execute("INSERT INTO plans(goal,input,result) VALUES (?,?,?)",(result["goal"],json.dumps(d),json.dumps(result)))
         return jsonify(id=cur.lastrowid,**result),201
 
 @app.post("/api/ai")
