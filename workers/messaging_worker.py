@@ -7,7 +7,7 @@ from backend.services.messaging_service import process, recover
 def tick():
     recover(db)
     with closing(db()) as con:
-        row=con.execute("SELECT j.account_id,j.id FROM messaging_jobs j JOIN auth_accounts a ON a.id=j.account_id WHERE j.status='queued' AND j.attempts<3 AND a.disabled=0 AND a.role='admin' ORDER BY j.created_at,j.id LIMIT 1").fetchone()
+        row=con.execute("SELECT j.account_id,j.id FROM messaging_jobs j JOIN auth_accounts a ON a.id=j.account_id WHERE j.status='queued' AND j.attempts<3 AND a.disabled=0 AND a.role='admin' AND EXISTS (SELECT 1 FROM main_admin_identity m WHERE m.account_id=a.id) ORDER BY j.created_at,j.id LIMIT 1").fetchone()
     if not row: return False
     with app.app_context():
         process(db,process_chat,*row,stream=True)

@@ -1,6 +1,6 @@
 """Singleton administrator authority; AI has no browser credentials."""
 from contextlib import closing
-from flask import jsonify, request, g
+from flask import json, os, hmac, hashlibify, request, g
 import json
 CAPABILITIES=("research","draft_update","diagnostics","conversation_assistance")
 def schema(con):
@@ -12,6 +12,8 @@ def schema(con):
     con.execute("CREATE TABLE IF NOT EXISTS ai_admin_approvals (id INTEGER PRIMARY KEY, capability TEXT NOT NULL REFERENCES ai_admin_permissions(capability), instruction TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','approved','rejected')), requested_by INTEGER NOT NULL REFERENCES auth_accounts(id), reviewed_by INTEGER REFERENCES auth_accounts(id))")
     con.execute("CREATE TABLE IF NOT EXISTS ai_admin_audit (id INTEGER PRIMARY KEY, actor TEXT NOT NULL, event TEXT NOT NULL, detail TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
     con.execute("INSERT OR IGNORE INTO main_admin_identity SELECT 1,MIN(id) FROM auth_accounts WHERE role='admin' AND disabled=0 HAVING COUNT(*)=1")
+    con.execute("CREATE TRIGGER IF NOT EXISTS singleton_main_admin BEFORE INSERT ON auth_accounts WHEN NEW.role=\'admin\' AND EXISTS (SELECT 1 FROM auth_accounts WHERE role=\'admin\') BEGIN SELECT RAISE(ABORT,\'Main administrator already exists\'); END")
+    con.execute("CREATE TRIGGER IF NOT EXISTS singleton_main_promote BEFORE UPDATE OF role ON auth_accounts WHEN NEW.role=\'admin\' AND OLD.role!=\'admin\' AND EXISTS (SELECT 1 FROM auth_accounts WHERE role=\'admin\') BEGIN SELECT RAISE(ABORT,\'Main administrator already exists\'); END")
     con.execute("UPDATE conversation_metadata SET owner_account_id=(SELECT account_id FROM main_admin_identity) WHERE owner_account_id IS NULL AND EXISTS (SELECT 1 FROM main_admin_identity)")
 def audit(con,event,detail):
     con.execute("INSERT INTO ai_admin_audit(actor,event,detail) VALUES ('main_admin',?,?)",(event,json.dumps(detail)))
@@ -20,12 +22,12 @@ def permitted(con,capability):
 def install(app,db,admin):
     @app.get("/api/administration/hierarchy")
     @admin
-    def hierarchy():
+    def hierarchy_hierarchy():
         with closing(db()) as con:
             return jsonify(main_admin=g.identity[0],ai_admin={"identity":"central_private_ai","enabled":bool(con.execute("SELECT enabled FROM ai_admin_identity").fetchone()[0]),"permissions":dict(con.execute("SELECT capability,enabled FROM ai_admin_permissions"))})
     @app.patch("/api/administration/ai")
     @admin
-    def configure():
+    def hierarchy_configure():
         d=request.get_json(silent=True)
         if not isinstance(d,dict) or set(d)!={"enabled","permissions"} or type(d["enabled"]) is not bool or not isinstance(d["permissions"],dict) or any(k not in CAPABILITIES or type(v) is not bool for k,v in d["permissions"].items()): return jsonify(error="Invalid configuration"),400
         with closing(db()) as con, con:
@@ -35,7 +37,7 @@ def install(app,db,admin):
         return jsonify(status="saved")
     @app.post("/api/administration/approvals")
     @admin
-    def propose():
+    def hierarchy_propose():
         d=request.get_json(silent=True)
         if not isinstance(d,dict) or d.get("capability") not in CAPABILITIES or not isinstance(d.get("instruction"),str) or not 1<=len(d["instruction"])<=2000: return jsonify(error="Invalid request"),400
         with closing(db()) as con, con:
@@ -44,7 +46,7 @@ def install(app,db,admin):
             return jsonify(id=cur.lastrowid,status="pending"),201
     @app.patch("/api/administration/approvals/<int:aid>")
     @admin
-    def review(aid):
+    def hierarchy_review(aid):
         d=request.get_json(silent=True)
         if not isinstance(d,dict) or d.get("status") not in ("approved","rejected"): return jsonify(error="Invalid decision"),400
         with closing(db()) as con, con:
@@ -56,6 +58,28 @@ def install(app,db,admin):
         return jsonify(status=d["status"],executed=False)
     @app.get("/api/administration/audit")
     @admin
-    def logs():
+    def hierarchy_logs():
         with closing(db()) as con:
             return jsonify(events=[dict(zip(("id","actor","event","detail","created_at"),r)) for r in con.execute("SELECT * FROM ai_admin_audit ORDER BY id DESC LIMIT 100")])
+
+    @app.get("/api/administration/approvals")
+    @admin
+    def hierarchy_list_approvals():
+        with closing(db()) as con:
+            return jsonify(approvals=[dict(zip(("id","capability","instruction","status"),r)) for r in con.execute("SELECT id,capability,instruction,status FROM ai_admin_approvals ORDER BY id DESC LIMIT 100")])
+    @app.post("/api/internal/ai/proposals")
+    def hierarchy_service_proposal():
+        secret=os.environ.get("VISION_AI_SERVICE_TOKEN","")
+        supplied=request.headers.get("Authorization","")
+        if len(secret)<32 or len(supplied)>4096 or not hmac.compare_digest(supplied.encode(),("Bearer "+secret).encode()):
+            return jsonify(error="Authentication required"),401
+        d=request.get_json(silent=True)
+        if not isinstance(d,dict) or d.get("capability") not in CAPABILITIES or not isinstance(d.get("instruction"),str) or not 1<=len(d["instruction"])<=2000:
+            return jsonify(error="Invalid proposal"),400
+        with closing(db()) as con, con:
+            con.execute("BEGIN IMMEDIATE")
+            owner=con.execute("SELECT m.account_id FROM main_admin_identity m JOIN auth_accounts a ON a.id=m.account_id WHERE a.disabled=0 AND a.role='admin'").fetchone()
+            if not owner or not permitted(con,d["capability"]): return jsonify(error="Capability unavailable"),403
+            cur=con.execute("INSERT INTO ai_admin_approvals(capability,instruction,requested_by) VALUES (?,?,?)",(d["capability"],d["instruction"],owner[0]))
+            con.execute("INSERT INTO ai_admin_audit(actor,event,detail) VALUES ('ai_admin','proposal',?)",(json.dumps({"id":cur.lastrowid,"capability":d["capability"]}),))
+            return jsonify(id=cur.lastrowid,status="pending",executed=False),201

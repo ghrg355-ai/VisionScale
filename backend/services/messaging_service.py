@@ -5,7 +5,7 @@ from backend.repositories.message_repository import read
 
 def process(db,process_chat,account,job,stream=False):
     with closing(db()) as con, con:
-        changed=con.execute("UPDATE messaging_jobs SET status='processing',attempts=attempts+1,updated_at=CURRENT_TIMESTAMP WHERE id=? AND account_id=? AND status='queued' AND attempts<3 AND EXISTS (SELECT 1 FROM auth_accounts WHERE id=messaging_jobs.account_id AND disabled=0 AND role='admin')",(job,account)).rowcount
+        changed=con.execute("UPDATE messaging_jobs SET status='processing',attempts=attempts+1,updated_at=CURRENT_TIMESTAMP WHERE id=? AND account_id=? AND status='queued' AND attempts<3 AND EXISTS (SELECT 1 FROM auth_accounts WHERE id=messaging_jobs.account_id AND disabled=0 AND role='admin' AND EXISTS (SELECT 1 FROM main_admin_identity m WHERE m.account_id=messaging_jobs.account_id))",(job,account)).rowcount
         row=read(con,account,job)
     if not row: return None,404
     if not changed: return row,409

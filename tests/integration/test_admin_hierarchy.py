@@ -1,4 +1,4 @@
-import os,tempfile,unittest
+import os,tempfile,unittest,sqlite3
 from contextlib import closing
 from unittest.mock import patch
 from werkzeug.security import generate_password_hash
@@ -9,6 +9,8 @@ class HierarchyTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ,{"VISION_DB":tmp+"/db","VISION_LOCAL_HTTP":"1"}):
             with closing(db()) as con, con:
                 con.execute("INSERT INTO auth_accounts(username,password_hash,role) VALUES ('admin',?,'admin')",(generate_password_hash("test-password-123"),))
+                with self.assertRaises(sqlite3.IntegrityError):
+                    con.execute("INSERT INTO auth_accounts(username,password_hash,role) VALUES ('other','unused','admin')")
             c=app.test_client()
             self.assertEqual(c.post("/api/auth/login",json={"username":"admin","password":"test-password-123"},headers=H).status_code,200)
             self.assertFalse(c.get("/api/administration/hierarchy").get_json()["ai_admin"]["enabled"])
@@ -16,3 +18,6 @@ class HierarchyTests(unittest.TestCase):
             aid=c.post("/api/administration/approvals",json={"capability":"research","instruction":"Draft research"},headers=H).get_json()["id"]
             self.assertFalse(c.patch("/api/administration/approvals/"+str(aid),json={"status":"approved"},headers=H).get_json()["executed"])
             self.assertEqual(len(c.get("/api/administration/audit").get_json()["events"]),3)
+            with patch.dict(os.environ,{"VISION_AI_SERVICE_TOKEN":"x"*40}):
+                self.assertEqual(c.post("/api/internal/ai/proposals",json={"capability":"research","instruction":"test"},headers=H).status_code,401)
+                self.assertEqual(c.post("/api/internal/ai/proposals",json={"capability":"research","instruction":"test"},headers={**H,"Authorization":"Bearer "+"x"*40}).status_code,201)
