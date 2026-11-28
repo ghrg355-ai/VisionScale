@@ -6,6 +6,7 @@ from flask import Flask, request, jsonify, render_template
 from private_ai import LEVELS, respond, installed_models
 from central_intelligence import dispatch, classify
 from knowledge_management import LEVELS as KNOWLEDGE_LEVELS, valid_source, retrieve_knowledge, knowledge_context
+from mathematical_intelligence import calculate
 from research_intelligence import build_report
 from long_term_memory import CATEGORIES, retrieve, inject
 from short_term_memory import load_context, contextualize, MAX_EXCHANGES, MAX_CHARS
@@ -41,6 +42,7 @@ def db():
     con.execute("CREATE TABLE IF NOT EXISTS research_tasks (id INTEGER PRIMARY KEY, question TEXT NOT NULL, category TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
     con.execute("CREATE TABLE IF NOT EXISTS research_evidence (id INTEGER PRIMARY KEY, task_id INTEGER NOT NULL REFERENCES research_tasks(id), source_id INTEGER NOT NULL REFERENCES knowledge_sources(id), excerpt TEXT NOT NULL, reliability INTEGER NOT NULL CHECK(reliability BETWEEN 1 AND 5), assessment TEXT NOT NULL, approved INTEGER NOT NULL DEFAULT 0 CHECK(approved IN (0,1)))")
     con.execute("CREATE INDEX IF NOT EXISTS research_evidence_task ON research_evidence(task_id,approved)")
+    con.execute("CREATE TABLE IF NOT EXISTS calculations (id INTEGER PRIMARY KEY, expression TEXT NOT NULL, operation TEXT NOT NULL, result TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
     con.commit()
     return con
 
@@ -386,6 +388,28 @@ def research_report(tid):
             return jsonify(error="Task not found"),404
         rows=con.execute("SELECT e.id,s.title,s.url,e.excerpt,e.reliability,e.assessment FROM research_evidence e JOIN knowledge_sources s ON s.id=e.source_id WHERE e.task_id=? AND e.approved=1 ORDER BY e.reliability DESC,e.id LIMIT 50",(tid,)).fetchall()
     return jsonify(build_report(task[0],rows))
+
+@app.route("/api/math",methods=["GET","POST"])
+@admin
+def math_api():
+    with closing(db()) as con, con:
+        if request.method=="GET":
+            con.row_factory=sqlite3.Row
+            return jsonify(calculations=[dict(row) for row in con.execute("SELECT * FROM calculations ORDER BY id DESC LIMIT 100")])
+        if request.headers.get("X-Vision-Request")!="1":
+            return jsonify(error="Required request header missing"),403
+        if not con.execute("SELECT enabled FROM departments WHERE name='Mathematics'").fetchone()[0]:
+            return jsonify(error="Enable Mathematics department first"),403
+        d=request.get_json(silent=True)
+        if not isinstance(d,dict):
+            return jsonify(error="Invalid calculation"),400
+        expression,operation=d.get("expression"),d.get("operation")
+        try:
+            result=calculate(expression,operation)
+        except (ValueError,ArithmeticError,RecursionError) as exc:
+            return jsonify(error=str(exc)),400
+        cur=con.execute("INSERT INTO calculations(expression,operation,result) VALUES (?,?,?)",(expression,operation,result))
+        return jsonify(id=cur.lastrowid,result=result),201
 
 @app.post("/api/ai")
 @admin
