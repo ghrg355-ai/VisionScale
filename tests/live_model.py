@@ -1,9 +1,45 @@
-"""Real local Ollama smoke check; no mock responses."""
-import os
+"""Real Ollama inference through queued conversation and approved worker execution."""
+import os,json,tempfile
+from contextlib import closing
+from unittest.mock import patch
+from werkzeug.security import generate_password_hash
 from private_ai.models.private_ai import installed_models,respond
+from app import app,db
+from workers.messaging_worker import tick
+H={"X-Vision-Request":"1"}
+
 def main():
     model=os.environ["VISION_MODEL"]
     assert model in installed_models()
     result=respond("Reply with a short greeting.",model)
-    assert result["status"]=="ok" and isinstance(result["message"],str) and result["message"].strip()
+    assert result["status"]=="ok" and result["message"].strip()
+    with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ,{"VISION_DB":tmp+"/db","VISION_LOCAL_HTTP":"1"}):
+        with closing(db()) as con, con:
+            con.execute("INSERT INTO auth_accounts(username,password_hash,role) VALUES ('admin',?,'admin')",(generate_password_hash("live-test-password"),))
+            con.execute("UPDATE departments SET enabled=1 WHERE name='Communication'")
+        c=app.test_client()
+        assert c.post("/api/auth/login",json={"username":"admin","password":"live-test-password"},headers=H).status_code==200
+        cid=c.post("/api/conversations",json={"title":"Live lifecycle"},headers=H).get_json()["id"]
+        assert c.patch("/api/administration/ai",json={"enabled":True,"permissions":{"diagnostics":True}},headers=H).status_code==200
+        prompt="Please return a diagnostic proposal as JSON with capability diagnostics and instruction Check database integrity. Do not execute."
+        response=c.post("/api/messaging/jobs",json={"conversation_id":cid,"client_id":"live-proposal-123456789","prompt":prompt},headers=H)
+        assert response.status_code==202,response.status_code
+        jid=response.get_json()["job"]["id"]
+        assert tick()
+        job=c.get("/api/messaging/jobs/"+jid).get_json()["job"]
+        assert job["status"]=="completed",job["status"]
+        proposals="/api/administration/conversation-proposals/"+cid
+        rows=c.get(proposals).get_json()["proposals"]
+        assert len(rows)==1 and rows[0]["status"]=="pending" and rows[0]["result"] is None
+        aid=rows[0]["id"]
+        assert not tick()
+        assert c.patch("/api/administration/approvals/"+str(aid),json={"status":"approved"},headers=H).status_code==200
+        assert tick()
+        row=c.get(proposals).get_json()["proposals"][0]
+        assert json.loads(row["result"])["database_ok"]
+        assert not tick()
+        with closing(db()) as con:
+            assert con.execute("SELECT COUNT(*) FROM ai_admin_execution WHERE approval_id=?",(aid,)).fetchone()[0]==1
+            assert con.execute("SELECT request_id FROM ai_conversation_proposals WHERE approval_id=?",(aid,)).fetchone()[0]==job["request_id"]
+        print("Live model -> queued chat -> proposal -> human approval -> worker -> durable result verified")
 if __name__=="__main__": main()

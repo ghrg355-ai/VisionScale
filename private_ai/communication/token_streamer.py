@@ -1,12 +1,12 @@
 """Consume actual Ollama NDJSON chunks, preserving partial output."""
 import json, os, urllib.request
-from private_ai.models.private_ai import model_url
+from private_ai.models.private_ai import model_url, generation_payload
 
 def stream_response(prompt,model,checkpoint):
     model=model or os.environ.get("VISION_MODEL")
     if not model: return {"status":"unconfigured","message":"Configure local model."}
     text=""
-    req=urllib.request.Request(model_url("/api/generate"),data=json.dumps({"model":model,"prompt":prompt,"stream":True}).encode(),headers={"Content-Type":"application/json"})
+    req=urllib.request.Request(model_url("/api/generate"),data=json.dumps(generation_payload(prompt,model,True)).encode(),headers={"Content-Type":"application/json"})
     try:
         with urllib.request.urlopen(req,timeout=60) as response:
             while True:
