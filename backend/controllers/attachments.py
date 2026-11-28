@@ -11,6 +11,8 @@ def schema(con):
     con.execute("CREATE TABLE IF NOT EXISTS attachment_retention (id TEXT PRIMARY KEY REFERENCES attachments(id), expires_at TEXT NOT NULL)")
     con.execute("INSERT OR IGNORE INTO attachment_retention SELECT id,datetime(created_at,'+30 days') FROM attachments")
     con.execute("CREATE TABLE IF NOT EXISTS attachment_analysis_grants (id TEXT PRIMARY KEY, attachment_id TEXT NOT NULL REFERENCES attachments(id) ON DELETE CASCADE, owner_account_id INTEGER NOT NULL REFERENCES auth_accounts(id), digest TEXT NOT NULL, expires_at TEXT NOT NULL, consumed INTEGER NOT NULL DEFAULT 0)")
+    from backend.services.malware_scan import schema as scan_schema
+    scan_schema(con)
 def purge(con,uid):
     ids=con.execute("SELECT a.id FROM attachments a JOIN attachment_retention r ON r.id=a.id JOIN conversation_metadata m ON m.conversation_id=a.conversation_id WHERE a.owner_account_id=? AND m.owner_account_id=? AND r.expires_at<=CURRENT_TIMESTAMP LIMIT 100",(uid,uid)).fetchall()
     for (aid,) in ids: remove(con,uid,aid,"expired")
@@ -131,6 +133,28 @@ def install(app,db,admin):
             if not owned(con,uid,aid) or not con.execute("SELECT 1 FROM attachments a JOIN conversation_metadata m ON m.conversation_id=a.conversation_id JOIN attachment_retention r ON r.id=a.id WHERE a.id=? AND m.deleted_at IS NULL AND r.expires_at>CURRENT_TIMESTAMP",(aid,)).fetchone(): return jsonify(error="Unavailable"),404
             con.execute("INSERT INTO attachment_audit(owner_account_id,attachment_id,event) VALUES (?,?,'inspected')",(uid,aid))
         return jsonify(status="quarantined",inspection=result)
+
+    @app.post("/api/attachments/<aid>/scan")
+    @admin
+    def scan_attachment(aid):
+        from backend.services.malware_scan import scan
+        uid=g.identity[0]
+        if request.get_json(silent=True)!={"confirmed":True}: return jsonify(error="Confirmation required"),400
+        def active(con):
+            return con.execute("SELECT 1 FROM attachments a JOIN conversation_metadata m ON m.conversation_id=a.conversation_id JOIN attachment_retention r ON r.id=a.id JOIN conversations c ON c.id=a.conversation_id WHERE a.id=? AND a.owner_account_id=? AND m.owner_account_id=? AND m.deleted_at IS NULL AND c.archived=0 AND r.expires_at>CURRENT_TIMESTAMP",(aid,uid,uid)).fetchone()
+        with closing(db()) as con,con:
+            con.execute("BEGIN IMMEDIATE")
+            row=owned(con,uid,aid)
+            if not row or not active(con): return jsonify(error="Unavailable"),404
+            con.execute("DELETE FROM attachment_scans WHERE attachment_id=?",(aid,))
+            con.execute("DELETE FROM attachment_analysis_grants WHERE attachment_id=?",(aid,))
+        verdict=scan(row[3]) if intact(row) and valid(row[0],row[3]) else "error"
+        with closing(db()) as con,con:
+            con.execute("BEGIN IMMEDIATE")
+            if owned(con,uid,aid)!=row or not active(con): return jsonify(error="Unavailable"),404
+            con.execute("INSERT OR REPLACE INTO attachment_scans(attachment_id,owner,digest,verdict) VALUES (?,?,?,?)",(aid,uid,row[2],verdict))
+            con.execute("INSERT INTO attachment_audit(owner_account_id,attachment_id,event) VALUES (?,?,?)",(uid,aid,"scan_"+verdict))
+        return jsonify(verdict=verdict,sha256=row[2]),200 if verdict!="error" else 503
 
     from backend.controllers.document_analysis import install_analysis
     install_analysis(app,db,admin,owned,intact)
