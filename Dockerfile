@@ -8,6 +8,8 @@ COPY apps ./apps
 COPY backend ./backend
 COPY private_ai ./private_ai
 COPY security ./security
+COPY automation ./automation
+COPY multimedia ./multimedia
 USER vision
 ENV VISION_DB=/data/vision.db
 EXPOSE 8000

@@ -9,14 +9,14 @@ from private_ai.knowledge.knowledge_management import LEVELS as KNOWLEDGE_LEVELS
 from private_ai.reasoning.reasoning_intelligence import infer
 from private_ai.planning.planning_intelligence import build_plan
 from private_ai.decision_making.decision_intelligence import evaluate
-from tool_execution import TOOLS, execute as execute_tool
-from learning_intelligence import assess as assess_learning, clean as learning_text, fingerprint
-from correction_intelligence import assess as assess_correction
-from improvement_intelligence import assess as assess_improvement, observed as improvement_metrics
-from multimedia_intelligence import CAPABILITIES, validate as validate_media
-from workflow_intelligence import validate as validate_workflow, run as run_workflow
-from multi_agent_intelligence import ROLES as AGENT_ROLES, coordinate
-from automation_intelligence import validate as validate_automation, preview as preview_automation
+from private_ai.tools.tool_execution import TOOLS, execute as execute_tool
+from private_ai.learning.learning_intelligence import assess as assess_learning, clean as learning_text, fingerprint
+from private_ai.self_correction.correction_intelligence import assess as assess_correction
+from private_ai.self_improvement.improvement_intelligence import assess as assess_improvement, observed as improvement_metrics
+from multimedia.multimedia_intelligence import CAPABILITIES, validate as validate_media
+from automation.workflows.workflow_intelligence import validate as validate_workflow, run as run_workflow
+from private_ai.agents.multi_agent_intelligence import ROLES as AGENT_ROLES, coordinate
+from automation.engines.automation_intelligence import validate as validate_automation, preview as preview_automation
 import json
 from private_ai.mathematics.mathematical_intelligence import calculate
 from private_ai.research.research_intelligence import build_report
