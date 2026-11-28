@@ -1,0 +1,1 @@
+CI 46142213944: both Python jobs failed dependency audit with 42 findings in Pillow 12.3.0. Upgrade to 13.0.0 as recommended by audit, restrict image decoder selection to the expected format. No audit exceptions or disabled checks. New verification required before Step 36D.

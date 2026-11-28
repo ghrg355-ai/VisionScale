@@ -52,7 +52,7 @@ def parse(ext,data):
     if ext in (".png",".jpg",".jpeg"):
         from PIL import Image
         Image.MAX_IMAGE_PIXELS=20000000
-        with Image.open(io.BytesIO(data)) as im:
+        with Image.open(io.BytesIO(data), formats=["PNG" if ext==".png" else "JPEG"]) as im:
             if im.format!=("PNG" if ext==".png" else "JPEG") or im.width*im.height>20000000: raise ValueError()
             meta={"width":im.width,"height":im.height,"format":im.format}
             im.verify()
