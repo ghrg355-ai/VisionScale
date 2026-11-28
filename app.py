@@ -13,6 +13,7 @@ from tool_execution import TOOLS, execute as execute_tool
 from learning_intelligence import assess as assess_learning, clean as learning_text, fingerprint
 from correction_intelligence import assess as assess_correction
 from improvement_intelligence import assess as assess_improvement, observed as improvement_metrics
+from multimedia_intelligence import CAPABILITIES, validate as validate_media
 from workflow_intelligence import validate as validate_workflow, run as run_workflow
 from multi_agent_intelligence import ROLES as AGENT_ROLES, coordinate
 from automation_intelligence import validate as validate_automation, preview as preview_automation
@@ -78,6 +79,10 @@ def db():
     con.execute("CREATE TABLE IF NOT EXISTS improvement_profile (id INTEGER PRIMARY KEY CHECK(id=1), active_id INTEGER REFERENCES improvements(id))")
     con.execute("INSERT OR IGNORE INTO improvement_profile(id) VALUES (1)")
     con.execute("CREATE TABLE IF NOT EXISTS improvement_events (id INTEGER PRIMARY KEY, improvement_id INTEGER NOT NULL REFERENCES improvements(id), event TEXT NOT NULL, note TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
+    con.execute("INSERT OR IGNORE INTO departments(name) VALUES ('Multimedia')")
+    con.execute("CREATE TABLE IF NOT EXISTS media_engines (id INTEGER PRIMARY KEY, name TEXT NOT NULL, model TEXT NOT NULL, capability TEXT NOT NULL, UNIQUE(name,model,capability))")
+    con.execute("CREATE TABLE IF NOT EXISTS media_jobs (id INTEGER PRIMARY KEY, spec TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending', created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
+    con.execute("CREATE TABLE IF NOT EXISTS media_events (id INTEGER PRIMARY KEY, job_id INTEGER NOT NULL REFERENCES media_jobs(id), event TEXT NOT NULL, note TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
     con.commit()
     return con
 
@@ -982,6 +987,66 @@ def improvement_history():
     with closing(db()) as con:
         con.row_factory=sqlite3.Row
         return jsonify(events=[dict(r) for r in con.execute("SELECT * FROM improvement_events ORDER BY id DESC LIMIT 100")])
+
+@app.route("/api/media/engines",methods=["GET","POST"])
+@admin
+def media_engines():
+    with closing(db()) as con, con:
+        if request.method=="GET":
+            con.row_factory=sqlite3.Row
+            return jsonify(capabilities=CAPABILITIES,engines=[dict(r) for r in con.execute("SELECT * FROM media_engines ORDER BY id DESC LIMIT 100")],execution_enabled=False)
+        if request.headers.get("X-Vision-Request")!="1": return jsonify(error="Required request header missing"),403
+        d=request.get_json(silent=True)
+        try:
+            if not isinstance(d,dict) or d.get("capability") not in CAPABILITIES: raise ValueError()
+            cur=con.execute("INSERT INTO media_engines(name,model,capability) VALUES (?,?,?)",(learning_text(d.get("name"),100),learning_text(d.get("model"),200),d["capability"]))
+        except (ValueError,TypeError,sqlite3.IntegrityError): return jsonify(error="Invalid or duplicate engine"),400
+        return jsonify(id=cur.lastrowid,execution_enabled=False),201
+
+@app.route("/api/media/jobs",methods=["GET","POST"])
+@admin
+def media_jobs():
+    with closing(db()) as con, con:
+        if request.method=="GET":
+            con.row_factory=sqlite3.Row
+            return jsonify(jobs=[dict(r) for r in con.execute("SELECT * FROM media_jobs ORDER BY id DESC LIMIT 50")])
+        if request.headers.get("X-Vision-Request")!="1": return jsonify(error="Required request header missing"),403
+        if not con.execute("SELECT 1 FROM departments WHERE name='Multimedia' AND enabled=1").fetchone() or con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0]: return jsonify(error="Multimedia disabled or AI paused"),403
+        try: spec=validate_media(con,request.get_json(silent=True))
+        except (ValueError,TypeError): return jsonify(error="Invalid multimedia manifest"),400
+        cur=con.execute("INSERT INTO media_jobs(spec) VALUES (?)",(json.dumps(spec),))
+        con.execute("INSERT INTO media_events(job_id,event,note) VALUES (?,?,?)",(cur.lastrowid,"registered","Manifest registered"))
+        return jsonify(id=cur.lastrowid,status="pending",spec=spec),201
+
+@app.patch("/api/media/jobs/<int:jid>")
+@admin
+def media_review(jid):
+    if request.headers.get("X-Vision-Request")!="1": return jsonify(error="Required request header missing"),403
+    d=request.get_json(silent=True)
+    if not isinstance(d,dict) or d.get("action") not in ("approve","reject","cancel"): return jsonify(error="Invalid action"),400
+    try: note=learning_text(d.get("note"),1000)
+    except ValueError: return jsonify(error="Review note required"),400
+    with closing(db()) as con, con:
+        con.execute("BEGIN IMMEDIATE")
+        row=con.execute("SELECT spec,status FROM media_jobs WHERE id=?",(jid,)).fetchone()
+        if not row: return jsonify(error="Job unavailable"),404
+        spec,status=json.loads(row[0]),row[1]
+        action=d["action"]
+        if action=="approve":
+            if not con.execute("SELECT 1 FROM departments WHERE name='Multimedia' AND enabled=1").fetchone() or con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0]: return jsonify(error="Multimedia disabled or AI paused"),403
+            if spec["consent_required"]: return jsonify(error="Consent verification not implemented; approval blocked"),403
+        if status!="pending" and not (status=="approved" and action=="cancel"): return jsonify(error="Invalid state"),409
+        status={"approve":"approved","reject":"rejected","cancel":"cancelled"}[action]
+        con.execute("UPDATE media_jobs SET status=? WHERE id=?",(status,jid))
+        con.execute("INSERT INTO media_events(job_id,event,note) VALUES (?,?,?)",(jid,action,note))
+        return jsonify(id=jid,status=status,execution_enabled=False)
+
+@app.get("/api/media/history")
+@admin
+def media_history():
+    with closing(db()) as con:
+        con.row_factory=sqlite3.Row
+        return jsonify(events=[dict(r) for r in con.execute("SELECT * FROM media_events ORDER BY id DESC LIMIT 100")])
 
 @app.post("/api/ai")
 @admin
