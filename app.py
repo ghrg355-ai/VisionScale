@@ -4,6 +4,7 @@ STARTED = time.monotonic()
 from functools import wraps
 from flask import Flask, request, jsonify, render_template
 from private_ai import LEVELS, respond
+from central_intelligence import dispatch, classify
 app=Flask(__name__)
 def admin(f):
     @wraps(f)
@@ -100,10 +101,11 @@ def chat():
     with closing(db()) as con:
         if con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0]:
             return jsonify(error="Private AI is paused"),503
+        enabled={row[0] for row in con.execute("SELECT name FROM departments WHERE enabled=1")}
     try:
-        result=respond(prompt)
+        result=dispatch(prompt,enabled,respond)
     except Exception:
-        result={"status":"error","message":"Local model unavailable."}
+        result={"status":"error","message":"Local model unavailable.","department":classify(prompt)}
     with closing(db()) as con:
         with con:
             con.execute("INSERT INTO history(prompt,status) VALUES (?,?)",(prompt,result["status"]))
