@@ -18,6 +18,7 @@ def main():
         cid=c.post("/api/conversations",json={"title":"Browser workspace"},headers=h).get_json()["id"]
         assert c.patch("/api/administration/ai",json={"enabled":True,"permissions":{"diagnostics":True}},headers=h).status_code==200
         with closing(db()) as con, con:
+            con.execute("UPDATE departments SET enabled=1 WHERE name='Communication'")
             for rid in ("browser-approve","browser-reject"):
                 output=json.dumps({"capability":"diagnostics","instruction":rid})
                 con.execute("INSERT INTO communications(request_id,prompt,response,department,model,status,duration_ms) VALUES (?,'Check',?,'Communication','test','ok',1)",(rid,output))
@@ -45,6 +46,32 @@ def main():
                 expect(reject).to_contain_text("rejected")
                 assert dispatch_approved(db)
                 expect(approve).to_contain_text("database_ok",timeout=15000)
+                page.locator("#attach").click()
+                page.locator("#attachment-file").set_input_files({"name":"browser.txt","mimeType":"text/plain","buffer":b"Project ORCHID <script>unsafe</script>"})
+                card=page.locator(".attachment-card").filter(has_text="browser.txt")
+                expect(card).to_contain_text("Quarantined")
+                expect(page.locator("#attachment-progress")).to_have_js_property("value",100)
+                card.get_by_role("button",name="Inspect and preview").click()
+                expect(card.locator("pre")).to_contain_text("<script>unsafe</script>")
+                assert card.locator("script").count()==0
+                page.on("dialog",lambda d:d.accept())
+                card.get_by_role("button",name="Authorize analysis").click()
+                expect(page.locator("#attachment-status")).to_contain_text("authorized")
+                card.get_by_role("button",name="Revoke authorization").click()
+                expect(page.locator("#attachment-status")).to_contain_text("revoked")
+                with patch("backend.controllers.document_analysis.generate",return_value="ORCHID"):
+                    card.get_by_role("button",name="Authorize analysis").click()
+                    expect(page.locator("#attachment-status")).to_contain_text("authorized")
+                    card.get_by_role("button",name="Summarize").click()
+                    expect(card).to_contain_text("Source: browser.txt")
+                    card.get_by_role("button",name="Authorize analysis").click()
+                    expect(page.locator("#attachment-status")).to_contain_text("authorized")
+                    card.get_by_role("textbox",name="Document question").fill("Project code?")
+                    card.get_by_role("button",name="Ask question").click()
+                    expect(card).to_contain_text("ORCHID")
+                page.set_viewport_size({"width":390,"height":844})
+                card.get_by_role("button",name="Delete attachment").click()
+                expect(card).to_have_count(0)
                 browser.close()
         finally:
             server.shutdown();thread.join()
