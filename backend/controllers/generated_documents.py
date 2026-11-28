@@ -13,7 +13,29 @@ def audit(con,uid,did,event):
 def digest(data): return hashlib.sha256(data).hexdigest()
 def source(con,uid,cid,rid):
     return con.execute("SELECT x.response FROM communications x JOIN conversation_messages cm ON cm.request_id=x.request_id JOIN conversation_metadata m ON m.conversation_id=cm.conversation_id JOIN conversations c ON c.id=m.conversation_id WHERE cm.conversation_id=? AND x.request_id=? AND m.owner_account_id=? AND m.deleted_at IS NULL AND c.archived=0 AND x.status='ok'",(cid,rid,uid)).fetchone()
+def cleanup_generated(db):
+    with closing(db()) as con,con:
+        con.execute("BEGIN IMMEDIATE")
+        rows=con.execute("SELECT id,owner FROM generated_documents WHERE expires_at<=CURRENT_TIMESTAMP LIMIT 100").fetchall()
+        for did,uid in rows:
+            con.execute("DELETE FROM generated_documents WHERE id=?",(did,))
+            audit(con,uid,did,"expired")
+        return len(rows)
 def install(app,db,admin):
+    @app.get("/api/generated-documents")
+    @admin
+    def list_generated_documents():
+        uid=g.identity[0]
+        with closing(db()) as con:
+            rows=con.execute("SELECT d.id,d.filename,d.format,d.size,d.digest,d.source_id,d.expires_at FROM generated_documents d JOIN conversation_metadata m ON m.conversation_id=d.conversation_id WHERE d.owner=? AND m.owner_account_id=? AND m.deleted_at IS NULL AND d.expires_at>CURRENT_TIMESTAMP ORDER BY d.expires_at DESC LIMIT 200",(uid,uid)).fetchall()
+            return jsonify(documents=[dict(zip(("id","filename","format","size","sha256","source_request_id","expires_at"),row)) for row in rows])
+    @app.get("/api/generated-documents/quota")
+    @admin
+    def generated_document_quota():
+        with closing(db()) as con:
+            used=con.execute("SELECT COALESCE(SUM(size),0) FROM generated_documents WHERE owner=?",(g.identity[0],)).fetchone()[0]
+            return jsonify(used=used,limit=QUOTA)
+
     @app.post("/api/generated-documents")
     @admin
     def create_generated_document():

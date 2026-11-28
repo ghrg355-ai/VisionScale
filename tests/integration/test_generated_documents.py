@@ -16,10 +16,15 @@ def test_generated_document_lifecycle():
         payload={"conversation_id":cid,"request_id":"export-test","format":"txt","title":"Report","confirmed":False}
         assert c.post("/api/generated-documents",headers=h,json=payload).status_code==400
         payload["confirmed"]=True
+        with patch("backend.controllers.generated_documents.QUOTA",1):
+            assert c.post("/api/generated-documents",headers=h,json=payload).status_code==409
+        assert c.post("/api/generated-documents",headers=h,json={**payload,"conversation_id":"missing"}).status_code==404
         result=c.post("/api/generated-documents",headers=h,json=payload)
         assert result.status_code==201,result.get_json()
         d=result.get_json();url="/api/generated-documents/"+d["id"]
         assert app.test_client().get(url+"/download").status_code==401
+        assert c.get("/api/generated-documents").get_json()["documents"][0]["id"]==d["id"]
+        assert c.get("/api/generated-documents/quota").get_json()["used"]>0
         response=c.get(url+"/download")
         assert response.status_code==200 and b"ORCHID" in response.data
         assert hashlib.sha256(response.data).hexdigest()==d["sha256"]
@@ -28,4 +33,6 @@ def test_generated_document_lifecycle():
         assert c.get(url+"/download").status_code==409
         with closing(db()) as con,con: con.execute("UPDATE generated_documents SET expires_at='2000-01-01' WHERE id=?",(d["id"],))
         assert c.get(url+"/download").status_code==404
-        assert c.post("/api/generated-documents/purge-expired",headers=h,json={}).get_json()["deleted"]==1
+        from backend.controllers.generated_documents import cleanup_generated
+        assert cleanup_generated(db)==1
+        assert c.get("/api/generated-documents").get_json()["documents"]==[]

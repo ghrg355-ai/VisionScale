@@ -5,7 +5,13 @@ from app import app, db, process_chat
 from backend.services.messaging_service import process, recover
 from security.admin_hierarchy import dispatch_approved
 
+from backend.controllers.generated_documents import cleanup_generated
+_last_cleanup=0.0
 def tick():
+    global _last_cleanup
+    if time.monotonic()-_last_cleanup>=60 or not _last_cleanup:
+        cleanup_generated(db)
+        _last_cleanup=time.monotonic()
     recover(db)
     dispatched=dispatch_approved(db)
     with closing(db()) as con:
