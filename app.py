@@ -24,6 +24,9 @@ def db():
     con.execute("INSERT OR IGNORE INTO ai_control(id) VALUES (1)")
     con.execute("CREATE TABLE IF NOT EXISTS model_config (id INTEGER PRIMARY KEY CHECK(id=1), name TEXT NOT NULL)")
     con.execute("CREATE TABLE IF NOT EXISTS communications (id INTEGER PRIMARY KEY, request_id TEXT UNIQUE NOT NULL, prompt TEXT NOT NULL, response TEXT NOT NULL, department TEXT NOT NULL, model TEXT NOT NULL, status TEXT NOT NULL, duration_ms INTEGER NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
+    con.execute("CREATE TABLE IF NOT EXISTS conversations (id TEXT PRIMARY KEY, title TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, archived INTEGER NOT NULL DEFAULT 0)")
+    con.execute("CREATE TABLE IF NOT EXISTS conversation_messages (conversation_id TEXT NOT NULL REFERENCES conversations(id), request_id TEXT UNIQUE NOT NULL REFERENCES communications(request_id))")
+    con.execute("CREATE INDEX IF NOT EXISTS conversation_lookup ON conversation_messages(conversation_id)")
     con.commit()
     return con
 
@@ -135,6 +138,55 @@ def messages():
         rows=con.execute("SELECT request_id,prompt,response,department,model,status,duration_ms,created_at FROM communications ORDER BY id DESC LIMIT 20").fetchall()
         return jsonify(messages=[dict(row) for row in rows])
 
+@app.get("/api/conversations")
+@admin
+def conversations():
+    with closing(db()) as con:
+        con.row_factory=sqlite3.Row
+        return jsonify(conversations=[dict(r) for r in con.execute("SELECT id,title,created_at,archived FROM conversations ORDER BY created_at DESC,id DESC LIMIT 200")])
+
+@app.post("/api/conversations")
+@admin
+def new_conversation():
+    if request.headers.get("X-Vision-Request")!="1":
+        return jsonify(error="Required request header missing"),403
+    data=request.get_json(silent=True)
+    title=data.get("title") if isinstance(data,dict) else None
+    if not isinstance(title,str) or not 1<=len(title.strip())<=120:
+        return jsonify(error="Invalid title"),400
+    cid=secrets.token_hex(16)
+    with closing(db()) as con, con:
+        con.execute("INSERT INTO conversations(id,title) VALUES (?,?)",(cid,title.strip()))
+    return jsonify(id=cid,title=title.strip()),201
+
+@app.patch("/api/conversations/<cid>")
+@admin
+def edit_conversation(cid):
+    if request.headers.get("X-Vision-Request")!="1":
+        return jsonify(error="Required request header missing"),403
+    data=request.get_json(silent=True)
+    if not isinstance(data,dict) or not data or set(data)-{"title","archived"}:
+        return jsonify(error="Invalid update"),400
+    title=data.get("title")
+    archived=data.get("archived")
+    if ("title" in data and (not isinstance(title,str) or not 1<=len(title.strip())<=120)) or ("archived" in data and type(archived) is not bool):
+        return jsonify(error="Invalid update"),400
+    with closing(db()) as con, con:
+        cur=con.execute("UPDATE conversations SET title=COALESCE(?,title),archived=COALESCE(?,archived) WHERE id=?",(title.strip() if title is not None else None,archived,cid))
+        if not cur.rowcount:
+            return jsonify(error="Conversation not found"),404
+    return jsonify(id=cid)
+
+@app.get("/api/conversations/<cid>/messages")
+@admin
+def conversation_history(cid):
+    with closing(db()) as con:
+        con.row_factory=sqlite3.Row
+        if not con.execute("SELECT 1 FROM conversations WHERE id=?",(cid,)).fetchone():
+            return jsonify(error="Conversation not found"),404
+        rows=con.execute("SELECT c.request_id,c.prompt,c.response,c.status,c.department,c.created_at FROM communications c JOIN conversation_messages m ON m.request_id=c.request_id WHERE m.conversation_id=? ORDER BY c.id DESC LIMIT 100",(cid,)).fetchall()
+        return jsonify(messages=[dict(r) for r in reversed(rows)])
+
 @app.post("/api/ai")
 @admin
 def chat():
@@ -144,7 +196,12 @@ def chat():
     prompt=data.get("prompt") if isinstance(data,dict) else None
     if not isinstance(prompt,str) or not prompt.strip() or len(prompt)>8000:
         return jsonify(error="Invalid prompt"),400
+    cid=data.get("conversation_id")
+    if cid is not None and (not isinstance(cid,str) or len(cid)!=32):
+        return jsonify(error="Invalid conversation ID"),400
     with closing(db()) as con:
+        if cid is not None and not con.execute("SELECT 1 FROM conversations WHERE id=? AND archived=0",(cid,)).fetchone():
+            return jsonify(error="Conversation unavailable"),404
         if con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0]:
             return jsonify(error="Private AI is paused"),503
         model=selected_model(con)
@@ -159,7 +216,9 @@ def chat():
     with closing(db()) as con, con:
         con.execute("INSERT INTO history(prompt,status) VALUES (?,?)",(prompt,result["status"]))
         con.execute("INSERT INTO communications(request_id,prompt,response,department,model,status,duration_ms) VALUES (?,?,?,?,?,?,?)",(request_id,prompt,result["message"],result["department"],model,result["status"],duration_ms))
-    return jsonify(**result,request_id=request_id,model=model,duration_ms=duration_ms)
+        if cid is not None:
+            con.execute("INSERT INTO conversation_messages(conversation_id,request_id) VALUES (?,?)",(cid,request_id))
+    return jsonify(**result,request_id=request_id,model=model,duration_ms=duration_ms,conversation_id=cid)
 app.config["MAX_CONTENT_LENGTH"]=32768
 if __name__=="__main__":
     app.run(host="127.0.0.1",port=5000,debug=False)
