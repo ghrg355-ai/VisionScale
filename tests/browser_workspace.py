@@ -83,6 +83,19 @@ def main():
                 download=event.value
                 assert download.suggested_filename=="Browser Report.txt"
                 assert b"browser-approve" in download.path().read_bytes()
+                page.get_by_role("button",name="Version history",exact=True).click()
+                panel=page.locator(".version-panel")
+                expect(panel).to_contain_text("Version 1")
+                panel.get_by_role("textbox",name="Revision text").fill("Browser revised ORCHID")
+                panel.get_by_role("button",name="Save manual revision").click()
+                expect(panel).to_contain_text("Version 2")
+                panel.get_by_role("button",name="Compare version 2").click()
+                expect(panel.locator("pre")).to_contain_text("Browser revised ORCHID")
+                panel.get_by_role("button",name="Restore version 1").click()
+                expect(panel).to_contain_text("Version 3")
+                with page.expect_download() as revised_event:
+                    panel.get_by_role("link",name="Download version 2",exact=True).click()
+                assert b"Browser revised ORCHID" in revised_event.value.path().read_bytes()
                 browser.close()
         finally:
             server.shutdown();thread.join()

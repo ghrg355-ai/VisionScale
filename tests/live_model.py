@@ -41,6 +41,18 @@ def main():
         with closing(db()) as con:
             assert con.execute("SELECT COUNT(*) FROM ai_admin_execution WHERE approval_id=?",(aid,)).fetchone()[0]==1
             assert con.execute("SELECT request_id FROM ai_conversation_proposals WHERE approval_id=?",(aid,)).fetchone()[0]==job["request_id"]
+        with closing(db()) as con,con:
+            con.execute("INSERT INTO communications(request_id,prompt,response,department,model,status,duration_ms) VALUES ('live-revision','Report','Project code ORCHID','Communication','test','ok',1)")
+            con.execute("INSERT INTO conversation_messages VALUES (?,?)",(cid,"live-revision"))
+        created=c.post("/api/generated-documents",headers=H,json={"conversation_id":cid,"request_id":"live-revision","format":"txt","title":"Live Revision","confirmed":True})
+        assert created.status_code==201,created.get_json()
+        url="/api/generated-documents/"+created.get_json()["id"]
+        revised=c.post(url+"/revise",headers=H,json={"confirmed":True,"mode":"ai","text":"Keep project code ORCHID in one short section."})
+        assert revised.status_code==201,revised.get_json()
+        assert revised.get_json()["version"]==2
+        result=c.get("/api/generated-documents/"+revised.get_json()["id"]+"/download")
+        assert result.status_code==200 and b"orchid" in result.data.lower()
+        print("Live AI revision API and download verified")
         print("Live model -> queued chat -> proposal -> human approval -> worker -> durable result verified")
 if __name__=="__main__":
     main()
