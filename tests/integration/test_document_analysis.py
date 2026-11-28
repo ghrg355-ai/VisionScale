@@ -16,6 +16,17 @@ def lifecycle(live=False):
         url="/api/attachments/"+aid
         assert c.post(url+"/authorize-analysis",headers=H,json={"confirm_reviewed_text":True}).status_code==409
         assert c.post(url+"/inspect",headers=H,json={}).status_code==409
+        with closing(db()) as con,con:
+            uid=con.execute("SELECT owner_account_id FROM attachments WHERE id=?",(aid,)).fetchone()[0]
+            other=con.execute("INSERT INTO auth_accounts(username,password_hash,role) VALUES ('other',?,'user')",(generate_password_hash("other-password-123"),)).lastrowid
+            con.execute("UPDATE conversation_metadata SET owner_account_id=? WHERE conversation_id=?",(other,cid))
+        assert c.post(url+"/scan",headers=H,json={"confirmed":True}).status_code==404
+        with closing(db()) as con,con:
+            con.execute("UPDATE conversation_metadata SET owner_account_id=? WHERE conversation_id=?",(uid,cid))
+            con.execute("INSERT INTO attachment_scan_leases VALUES (?, 'test-lease',datetime('now','+3 minutes'))",(aid,))
+        assert c.post(url+"/scan",headers=H,json={"confirmed":True}).status_code==409
+        with closing(db()) as con,con:
+            con.execute("UPDATE attachment_scan_leases SET expires_at='2000-01-01' WHERE attachment_id=?",(aid,))
         if live:
             assert c.post(url+"/scan",headers=H,json={"confirmed":True}).status_code==200
         else:

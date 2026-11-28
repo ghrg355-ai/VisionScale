@@ -4,6 +4,7 @@ WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends fonts-noto-core clamav clamav-freshclam && rm -rf /var/lib/apt/lists/*
 COPY requirements.txt requirements-deploy.txt ./
 RUN pip install --no-cache-dir -r requirements.txt -r requirements-deploy.txt && groupadd -g 10001 vision && useradd -u 10001 -g vision -M vision && mkdir /data && chown vision:vision /data
+RUN chown -R vision:vision /var/lib/clamav && sed -i '/^DatabaseOwner /d; /^UpdateLogFile /d' /etc/clamav/freshclam.conf
 COPY *.py ./
 COPY apps ./apps
 COPY backend ./backend
