@@ -76,6 +76,7 @@ def main():
                     card.get_by_role("button",name="Ask question").click()
                     expect(card).to_contain_text("Source: browser.txt")
                     expect(card.get_by_role("button",name="Ask question")).to_be_enabled()
+                    expect(card.get_by_role("button",name="Delete attachment")).to_be_enabled()
                 page.set_viewport_size({"width":390,"height":844})
                 card.get_by_role("button",name="Delete attachment").click()
                 expect(card).to_have_count(0)
