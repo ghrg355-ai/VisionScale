@@ -30,20 +30,28 @@ def test_file_pipeline():
         with patch("backend.controllers.document_analysis.generate",return_value="ORCHID"):
             ans=c.post(url+"/analyze",headers=h,json={"token":grant.get_json()["token"],"mode":"summary","question":""})
         assert ans.status_code==200 and ans.get_json()["answer"]=="ORCHID"
-        # Seed a distinct conversation response for the export API; attachment analysis
-        # does not itself create a conversation communication record.
+        rid=ans.get_json()["request_id"]
+        assert ans.get_json()["conversation_id"]==cid
         with closing(db()) as con,con:
-            con.execute("INSERT INTO communications(request_id,prompt,response,department,model,status,duration_ms) VALUES ('integrated-export','Report',?,'Communication','test','ok',1)",(ans.get_json()["answer"],))
-            con.execute("INSERT INTO conversation_messages VALUES (?,?)",(cid,"integrated-export"))
+            assert con.execute("SELECT response FROM communications WHERE request_id=?",(rid,)).fetchone()==("ORCHID",)
+            assert con.execute("SELECT conversation_id FROM conversation_messages WHERE request_id=?",(rid,)).fetchone()==(cid,)
+            con.execute("INSERT INTO auth_accounts(username,password_hash,role) VALUES ('other',?,'user')",(generate_password_hash("other-password-123"),))
+        other=app.test_client()
+        assert other.post("/api/auth/login",headers=h,json={"username":"other","password":"other-password-123"}).status_code==200
+        assert other.post(url+"/scan",headers=h,json={"confirmed":True}).status_code==403
+        assert other.post(url+"/inspect",headers=h,json={}).status_code==403
+        assert other.post(url+"/authorize-analysis",headers=h,json={"confirm_reviewed_text":True}).status_code==403
+        assert other.post(url+"/analyze",headers=h,json={"token":grant.get_json()["token"],"mode":"summary","question":""}).status_code==403
         docs={}
         for fmt in ("txt","csv","json","pdf","docx","xlsx","pptx"):
-            result=c.post("/api/generated-documents",headers=h,json={"conversation_id":cid,"request_id":"integrated-export","format":fmt,"title":"Integrated report","confirmed":True})
+            result=c.post("/api/generated-documents",headers=h,json={"conversation_id":cid,"request_id":rid,"format":fmt,"title":"Integrated report","confirmed":True})
             assert result.status_code==201,(fmt,result.get_json())
             item=result.get_json(); did=item["id"]; docs[fmt]=did
             response=c.get("/api/generated-documents/"+did+"/download")
             assert response.status_code==200
             assert hashlib.sha256(response.data).hexdigest()==item["sha256"]
             assert app.test_client().get("/api/generated-documents/"+did+"/download").status_code==401
+            assert other.get("/api/generated-documents/"+did+"/download").status_code==403
         durl="/api/generated-documents/"+docs["txt"]
         rev=c.post(durl+"/revise",headers=h,json={"confirmed":True,"mode":"manual","text":"Revised ORCHID"})
         assert rev.status_code==201
@@ -61,6 +69,10 @@ def test_file_pipeline():
             con.execute("UPDATE generated_documents SET content=? WHERE id=?",(b"corrupted",docs["txt"]))
             with pytest.raises(ValueError,match="Generated document integrity"):
                 verify(con)
+            con.commit()
+        with pytest.raises(ValueError,match="Generated document integrity"):
+            copy_database(Path(tmp)/"restored.db",Path(tmp)/"rejected.db")
+        assert not Path(tmp,"rejected.db").exists()
         with closing(db()) as con,con:
             con.execute("UPDATE attachment_retention SET expires_at='2000-01-01' WHERE id=?",(aid,))
             con.execute("UPDATE generated_documents SET expires_at='2000-01-01'")

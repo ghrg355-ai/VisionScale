@@ -78,5 +78,11 @@ def install_analysis(app,db,admin,owned,intact):
                 audit(con,uid,aid,"analysis_result_denied");return jsonify(error="Unavailable"),404
             if not con.execute("SELECT 1 FROM attachment_analysis_grants WHERE id=? AND attachment_id=? AND owner_account_id=? AND consumed=1 AND expires_at>CURRENT_TIMESTAMP",(key,aid,uid)).fetchone():
                 audit(con,uid,aid,"analysis_result_revoked");return jsonify(error="Authorization expired or revoked"),403
+            rid=uuid.uuid4().hex
+            cid=con.execute("SELECT conversation_id FROM attachments WHERE id=?",(aid,)).fetchone()[0]
+            # Store only the approved answer and source digest, never the raw excerpt or token.
+            prompt="Attachment analysis (SHA-256: "+row[2]+"). "+("Summary" if d["mode"]=="summary" else d["question"])
+            con.execute("INSERT INTO communications(request_id,prompt,response,department,model,status,duration_ms) VALUES (?,?,?,?,?,?,?)",(rid,prompt,answer,"Communication",os.environ.get("VISION_MODEL") or "document-analysis","ok",0))
+            con.execute("INSERT INTO conversation_messages VALUES (?,?)",(cid,rid))
             audit(con,uid,aid,"analysis_completed")
-        return jsonify(answer=answer,source={"attachment_id":aid,"filename":row[0],"sha256":row[2],"scope":"bounded extracted text","characters":len(excerpt),"offset_start":0,"offset_end":len(excerpt),"excerpt_sha256":hashlib.sha256(excerpt.encode()).hexdigest()},status="quarantined",advisory=True)
+        return jsonify(request_id=rid,conversation_id=cid,answer=answer,source={"attachment_id":aid,"filename":row[0],"sha256":row[2],"scope":"bounded extracted text","characters":len(excerpt),"offset_start":0,"offset_end":len(excerpt),"excerpt_sha256":hashlib.sha256(excerpt.encode()).hexdigest()},status="quarantined",advisory=True)
