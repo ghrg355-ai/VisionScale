@@ -47,6 +47,8 @@ def main():
                 assert dispatch_approved(db)
                 expect(approve).to_contain_text("database_ok",timeout=15000)
                 page.locator("#attach").click()
+                expect(page.locator("#attachment-status")).to_have_text("Ready to upload")
+                expect(page.locator("#attachment-file")).to_be_enabled()
                 page.locator("#attachment-file").set_input_files({"name":"browser.txt","mimeType":"text/plain","buffer":b"Project ORCHID <script>unsafe</script>"})
                 card=page.locator(".attachment-card").filter(has_text="browser.txt")
                 expect(card).to_contain_text("Quarantined")
