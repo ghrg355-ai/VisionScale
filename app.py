@@ -24,6 +24,7 @@ from private_ai.memory.long_term_memory import CATEGORIES, retrieve, inject
 from private_ai.memory.short_term_memory import load_context, contextualize, MAX_EXCHANGES, MAX_CHARS
 app=Flask(__name__, template_folder="apps", static_folder="apps/static", static_url_path="/static")
 from database.migration_manager import migrate
+from backend.controllers.specialized_assistants import schema as specialized_schema, install as install_specialized
 from backend.controllers.database_controller import install as install_database
 from backend.controllers.conversation_library import install as install_library
 from backend.controllers.conversation_controller import install as install_conversations
@@ -88,6 +89,7 @@ def db():
     security_schema(con)
     assistant_schema(con)
     messaging_schema(con)
+    specialized_schema(con)
     con.commit()
     try:
         migrate(con)
@@ -105,6 +107,7 @@ install_assistant(app,db,admin)
 install_conversations(app,db,admin)
 install_library(app,db,admin)
 install_database(app,db,admin)
+install_specialized(app,db,admin)
 @app.cli.command("bootstrap-admin")
 def bootstrap_admin():
     import getpass

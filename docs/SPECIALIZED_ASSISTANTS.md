@@ -1,0 +1,2 @@
+# Step 35A registry foundation
+Twelve seeded profiles map to existing departments. Admin APIs configure enabled and model and save per-account selection. Both assistant and department must be enabled to select. Selection is preference only; no inference routing or multimedia execution changed. Model names are configuration labels, not verified installed models. Existing shared admin conversation scope is retained; full permission isolation remains pending. Revision conflict regression added. Private staging only.

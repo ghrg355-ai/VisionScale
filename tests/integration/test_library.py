@@ -15,6 +15,9 @@ class LibraryTests(unittest.TestCase):
             url="/api/conversations/"+cid
             self.assertEqual(c.patch(url+"/organization",json={"folder":"Work","tags":["alpha"]},headers=H).status_code,200)
             self.assertEqual(c.get("/api/conversation-library?q=alpha").get_json()["conversations"][0]["id"],cid)
+            revision=c.get(url+"/revision").get_json()["revision"]
+            self.assertEqual(c.patch(url+"/organization",json={"folder":"New","revision":revision},headers=H).status_code,200)
+            self.assertEqual(c.patch(url+"/organization",json={"folder":"Stale","revision":revision},headers=H).status_code,409)
             self.assertEqual(c.get(url+"/export").status_code,200)
             self.assertEqual(c.patch(url+"/organization",json={"trash":True},headers=H).status_code,200)
             self.assertEqual(c.get("/api/conversations").get_json()["conversations"],[])
