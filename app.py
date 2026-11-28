@@ -23,6 +23,7 @@ def db():
     con.execute("CREATE TABLE IF NOT EXISTS ai_control (id INTEGER PRIMARY KEY CHECK(id=1), paused INTEGER NOT NULL DEFAULT 0 CHECK(paused IN (0,1)))")
     con.execute("INSERT OR IGNORE INTO ai_control(id) VALUES (1)")
     con.execute("CREATE TABLE IF NOT EXISTS model_config (id INTEGER PRIMARY KEY CHECK(id=1), name TEXT NOT NULL)")
+    con.execute("CREATE TABLE IF NOT EXISTS communications (id INTEGER PRIMARY KEY, request_id TEXT UNIQUE NOT NULL, prompt TEXT NOT NULL, response TEXT NOT NULL, department TEXT NOT NULL, model TEXT NOT NULL, status TEXT NOT NULL, duration_ms INTEGER NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
     con.commit()
     return con
 
@@ -126,6 +127,14 @@ def select_model():
         con.execute("INSERT INTO model_config(id,name) VALUES (1,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name",(name,))
     return jsonify(selected=name)
 
+@app.get("/api/ai/messages")
+@admin
+def messages():
+    with closing(db()) as con:
+        con.row_factory=sqlite3.Row
+        rows=con.execute("SELECT request_id,prompt,response,department,model,status,duration_ms,created_at FROM communications ORDER BY id DESC LIMIT 20").fetchall()
+        return jsonify(messages=[dict(row) for row in rows])
+
 @app.post("/api/ai")
 @admin
 def chat():
@@ -140,14 +149,17 @@ def chat():
             return jsonify(error="Private AI is paused"),503
         model=selected_model(con)
         enabled={row[0] for row in con.execute("SELECT name FROM departments WHERE enabled=1")}
+    request_id=secrets.token_hex(16)
+    started=time.monotonic()
     try:
         result=dispatch(prompt,enabled,lambda instruction: respond(instruction,model))
     except Exception:
         result={"status":"error","message":"Local model unavailable.","department":classify(prompt)}
-    with closing(db()) as con:
-        with con:
-            con.execute("INSERT INTO history(prompt,status) VALUES (?,?)",(prompt,result["status"]))
-    return jsonify(result)
+    duration_ms=int((time.monotonic()-started)*1000)
+    with closing(db()) as con, con:
+        con.execute("INSERT INTO history(prompt,status) VALUES (?,?)",(prompt,result["status"]))
+        con.execute("INSERT INTO communications(request_id,prompt,response,department,model,status,duration_ms) VALUES (?,?,?,?,?,?,?)",(request_id,prompt,result["message"],result["department"],model,result["status"],duration_ms))
+    return jsonify(**result,request_id=request_id,model=model,duration_ms=duration_ms)
 app.config["MAX_CONTENT_LENGTH"]=32768
 if __name__=="__main__":
     app.run(host="127.0.0.1",port=5000,debug=False)
