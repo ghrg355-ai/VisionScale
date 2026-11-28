@@ -1,7 +1,7 @@
 """Singleton administrator authority; AI has no browser credentials."""
 from contextlib import closing
 from flask import jsonify, request, g
-import json, os, hmac, time
+import json, os, hmac, time, secrets, hashlib
 CAPABILITIES=("research","draft_update","diagnostics","conversation_assistance")
 def schema(con):
     con.execute("CREATE TABLE IF NOT EXISTS main_admin_identity (id INTEGER PRIMARY KEY CHECK(id=1), account_id INTEGER UNIQUE NOT NULL REFERENCES auth_accounts(id))")
@@ -11,6 +11,8 @@ def schema(con):
     con.executemany("INSERT OR IGNORE INTO ai_admin_permissions(capability) VALUES (?)",[(c,) for c in CAPABILITIES])
     con.execute("CREATE TABLE IF NOT EXISTS ai_admin_approvals (id INTEGER PRIMARY KEY, capability TEXT NOT NULL REFERENCES ai_admin_permissions(capability), instruction TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','approved','rejected')), requested_by INTEGER NOT NULL REFERENCES auth_accounts(id), reviewed_by INTEGER REFERENCES auth_accounts(id))")
     con.execute("CREATE TABLE IF NOT EXISTS ai_admin_audit (id INTEGER PRIMARY KEY, actor TEXT NOT NULL, event TEXT NOT NULL, detail TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
+    con.execute("CREATE TABLE IF NOT EXISTS ai_service_credentials (id INTEGER PRIMARY KEY CHECK(id=1), digest TEXT NOT NULL, expires INTEGER NOT NULL)")
+    con.execute("CREATE TABLE IF NOT EXISTS ai_conversation_proposals (approval_id INTEGER PRIMARY KEY REFERENCES ai_admin_approvals(id), request_id TEXT UNIQUE NOT NULL REFERENCES communications(request_id))")
     con.execute("CREATE TABLE IF NOT EXISTS ai_admin_execution (approval_id INTEGER PRIMARY KEY REFERENCES ai_admin_approvals(id), result TEXT NOT NULL, created_at TEXT DEFAULT CURRENT_TIMESTAMP)")
     con.execute("INSERT OR IGNORE INTO main_admin_identity SELECT 1,MIN(id) FROM auth_accounts WHERE role='admin' AND disabled=0 HAVING COUNT(*)=1")
     con.execute("CREATE TRIGGER IF NOT EXISTS singleton_main_admin BEFORE INSERT ON auth_accounts WHEN NEW.role=\'admin\' AND EXISTS (SELECT 1 FROM auth_accounts WHERE role=\'admin\') BEGIN SELECT RAISE(ABORT,\'Main administrator already exists\'); END")
@@ -20,7 +22,12 @@ def audit(con,event,detail):
     con.execute("INSERT INTO ai_admin_audit(actor,event,detail) VALUES ('main_admin',?,?)",(event,json.dumps(detail)))
 def permitted(con,capability):
     return bool(con.execute("SELECT 1 FROM ai_admin_identity a JOIN ai_admin_permissions p ON p.capability=? WHERE a.id=1 AND a.enabled=1 AND p.enabled=1",(capability,)).fetchone())
-def service_authenticated():
+def service_authenticated(db):
+    with closing(db()) as con:
+        row=con.execute('SELECT digest,expires FROM ai_service_credentials WHERE id=1').fetchone()
+    supplied=request.headers.get('Authorization','')
+    if row:
+        return len(supplied)<=4096 and supplied.startswith('Bearer ') and row[1]>int(time.time()) and hmac.compare_digest(hashlib.sha256(supplied[7:].encode()).hexdigest(),row[0])
     secret=os.environ.get("VISION_AI_SERVICE_TOKEN","")
     supplied=request.headers.get("Authorization","")
     expiry=os.environ.get("VISION_AI_SERVICE_EXPIRY","")
@@ -30,7 +37,22 @@ def service_authenticated():
         except ValueError: return False
     return len(secret)>=32 and len(supplied)<=4096 and hmac.compare_digest(supplied.encode(),("Bearer "+secret).encode())
 
+def record_denial(con,event,status):
+    con.execute("INSERT INTO ai_admin_audit(actor,event,detail) VALUES ('ai_admin',?,?)",(event,json.dumps({"status":status})))
+
 def install(app,db,admin):
+    @app.post("/api/administration/service-token/rotate")
+    @admin
+    def hierarchy_rotate():
+        token=secrets.token_urlsafe(32)
+        expiry=int(time.time())+86400
+        with closing(db()) as con, con:
+            con.execute("INSERT INTO ai_service_credentials VALUES (1,?,?) ON CONFLICT(id) DO UPDATE SET digest=excluded.digest,expires=excluded.expires",(hashlib.sha256(token.encode()).hexdigest(),expiry))
+            audit(con,"token_rotated",{"expires":expiry})
+        response=jsonify(token=token,expires=expiry)
+        response.headers["Cache-Control"]="no-store"
+        return response
+
     @app.get("/api/administration/hierarchy")
     @admin
     def hierarchy_hierarchy():
@@ -80,7 +102,8 @@ def install(app,db,admin):
             return jsonify(approvals=[dict(zip(("id","capability","instruction","status"),r)) for r in con.execute("SELECT id,capability,instruction,status FROM ai_admin_approvals ORDER BY id DESC LIMIT 100")])
     @app.post("/api/internal/ai/proposals")
     def hierarchy_service_proposal():
-        if not service_authenticated():
+        if not service_authenticated(db):
+            with closing(db()) as con, con: record_denial(con,"authentication_denied",401)
             return jsonify(error="Authentication required"),401
         d=request.get_json(silent=True)
         if not isinstance(d,dict) or d.get("capability") not in CAPABILITIES or not isinstance(d.get("instruction"),str) or not 1<=len(d["instruction"])<=2000:
@@ -95,11 +118,14 @@ def install(app,db,admin):
 
     @app.post("/api/internal/ai/execute/<int:aid>")
     def hierarchy_execute(aid):
-        if not service_authenticated(): return jsonify(error="Authentication required"),401
+        if not service_authenticated(db):
+            with closing(db()) as con, con: record_denial(con,"authentication_denied",401)
+            return jsonify(error="Authentication required"),401
         with closing(db()) as con, con:
             con.execute("BEGIN IMMEDIATE")
             row=con.execute("SELECT p.capability FROM ai_admin_approvals p JOIN main_admin_identity m ON m.account_id=p.reviewed_by JOIN auth_accounts a ON a.id=m.account_id WHERE p.id=? AND p.status='approved' AND a.disabled=0 AND a.role='admin'",(aid,)).fetchone()
             if not row or not permitted(con,row[0]) or con.execute("SELECT 1 FROM ai_admin_execution WHERE approval_id=?",(aid,)).fetchone():
+                record_denial(con,"execution_denied",409)
                 return jsonify(error="Approval unavailable"),409
             if row[0]!="diagnostics": return jsonify(error="Capability executor unavailable"),409
             if con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0]: return jsonify(error="AI paused"),503
@@ -107,3 +133,29 @@ def install(app,db,admin):
             con.execute("INSERT INTO ai_admin_execution(approval_id,result) VALUES (?,?)",(aid,json.dumps(result)))
             con.execute("INSERT INTO ai_admin_audit(actor,event,detail) VALUES ('ai_admin','executed',?)",(json.dumps({"id":aid,"capability":row[0]}),))
             return jsonify(executed=True,result=result)
+
+    @app.get("/api/administration/conversation-proposals/<cid>")
+    @admin
+    def hierarchy_conversation_proposals(cid):
+        with closing(db()) as con:
+            rows=con.execute("SELECT p.id,p.capability,p.instruction,p.status,e.result FROM ai_conversation_proposals l JOIN ai_admin_approvals p ON p.id=l.approval_id JOIN conversation_messages cm ON cm.request_id=l.request_id JOIN conversation_metadata m ON m.conversation_id=cm.conversation_id LEFT JOIN ai_admin_execution e ON e.approval_id=p.id WHERE cm.conversation_id=? AND m.owner_account_id=? ORDER BY p.id DESC LIMIT 100",(cid,g.identity[0]))
+            return jsonify(proposals=[dict(zip(("id","capability","instruction","status","result"),r)) for r in rows])
+    @app.post("/api/administration/conversation-proposals/<cid>")
+    @admin
+    def hierarchy_chat_proposal(cid):
+        d=request.get_json(silent=True)
+        rid=d.get("request_id") if isinstance(d,dict) else None
+        if not isinstance(rid,str): return jsonify(error="Invalid request"),400
+        with closing(db()) as con, con:
+            con.execute("BEGIN IMMEDIATE")
+            row=con.execute("SELECT c.response FROM communications c JOIN conversation_messages cm ON cm.request_id=c.request_id JOIN conversation_metadata m ON m.conversation_id=cm.conversation_id WHERE c.request_id=? AND cm.conversation_id=? AND m.owner_account_id=? AND m.deleted_at IS NULL AND c.status='ok'",(rid,cid,g.identity[0])).fetchone()
+            if not row or not permitted(con,"diagnostics"): return jsonify(error="Unavailable"),409
+            # Model output is untrusted; accept only an exact structured diagnostic proposal.
+            try: proposal=json.loads(row[0])
+            except (ValueError,TypeError): return jsonify(error="No structured proposal"),400
+            if not isinstance(proposal,dict) or set(proposal)!={"capability","instruction"} or proposal["capability"]!="diagnostics" or not isinstance(proposal["instruction"],str) or not 1<=len(proposal["instruction"])<=2000: return jsonify(error="Invalid proposal"),400
+            if con.execute("SELECT 1 FROM ai_conversation_proposals WHERE request_id=?",(rid,)).fetchone(): return jsonify(error="Proposal already registered"),409
+            cur=con.execute("INSERT INTO ai_admin_approvals(capability,instruction,requested_by) VALUES ('diagnostics',?,?)",(proposal["instruction"],g.identity[0]))
+            con.execute("INSERT INTO ai_conversation_proposals VALUES (?,?)",(cur.lastrowid,rid))
+            con.execute("INSERT INTO ai_admin_audit(actor,event,detail) VALUES ('ai_admin','chat_proposal',?)",(json.dumps({"id":cur.lastrowid,"request_id":rid}),))
+            return jsonify(id=cur.lastrowid,status="pending"),201

@@ -36,7 +36,7 @@ class MessagingTests(unittest.TestCase):
             c=app.test_client()
             with closing(db()) as con, con:
                 for name in ("admin","other"):
-                    con.execute("INSERT INTO auth_accounts(username,password_hash,role) VALUES (?,?,'admin')",(name,generate_password_hash("test-password-123")))
+                    con.execute("INSERT INTO auth_accounts(username,password_hash,role) VALUES (?,?,?)",(name,generate_password_hash("test-password-123"),"admin" if name=="admin" else "user"))
             def login(client,name):
                 self.assertEqual(client.post("/api/auth/login",json={"username":name,"password":"test-password-123"},headers=H).status_code,200)
             login(c,"admin")
@@ -46,8 +46,8 @@ class MessagingTests(unittest.TestCase):
             url=p+"/"+job["id"]
             other=app.test_client()
             login(other,"other")
-            self.assertEqual(other.get(url).status_code,404)
-            self.assertEqual(other.get(url+"/events").status_code,404)
+            self.assertEqual(other.get(url).status_code,403)
+            self.assertEqual(other.get(url+"/events").status_code,403)
             with patch("workers.messaging_worker.process_chat",return_value=({"error":"Paused"},503)):
                 self.assertTrue(tick())
             self.assertEqual(c.get(url).get_json()["job"]["status"],"failed")

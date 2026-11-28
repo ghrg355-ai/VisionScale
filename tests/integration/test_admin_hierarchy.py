@@ -31,3 +31,6 @@ class HierarchyTests(unittest.TestCase):
                 self.assertEqual(c.post(url,json={},headers=sh).status_code,409)
                 with patch.dict(os.environ,{"VISION_AI_SERVICE_EXPIRY":"1"}):
                     self.assertEqual(c.post(url,json={},headers=sh).status_code,401)
+                token=c.post("/api/administration/service-token/rotate",json={},headers=H).get_json()["token"]
+                self.assertEqual(c.post(url,json={},headers=sh).status_code,401)
+                self.assertEqual(c.post(url,json={},headers={**H,"Authorization":"Bearer "+token}).status_code,409)
