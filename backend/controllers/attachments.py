@@ -70,7 +70,25 @@ def install(app,db,admin):
     def list_attachments():
         with closing(db()) as con:
             rows=con.execute("SELECT a.id,a.filename,a.size,a.status FROM attachments a JOIN conversation_metadata m ON m.conversation_id=a.conversation_id WHERE a.owner_account_id=? AND m.owner_account_id=? AND m.deleted_at IS NULL AND a.conversation_id=? ORDER BY a.created_at DESC LIMIT 100",(g.identity[0],g.identity[0],request.args.get("conversation_id","")))
-            return jsonify(attachments=[dict(zip(("id","filename","size","status"),r)) for r in rows])
+            items=[]
+            for r in rows:
+                item=dict(zip(("id","filename","size","status"),r))
+                record=con.execute("SELECT s.verdict,s.scanned_at,s.scanned_at>datetime('now','-24 hours') FROM attachment_scans s JOIN attachments a ON a.id=s.attachment_id WHERE a.id=? AND s.owner=a.owner_account_id AND s.digest=a.sha256",(r[0],)).fetchone()
+                row=owned(con,g.identity[0],r[0])
+                item["scan_status"]="unscanned"
+                if con.execute("SELECT 1 FROM attachment_scan_leases WHERE attachment_id=? AND expires_at>CURRENT_TIMESTAMP",(r[0],)).fetchone(): item["scan_status"]="scanning"
+                elif record and row and intact(row):
+                    item["scan_status"]=record[0] if record[2] else "expired"
+                    item["scanned_at"]=record[1]
+                items.append(item)
+            return jsonify(attachments=items)
+
+    @app.get("/api/attachments/scanner-health")
+    @admin
+    def scanner_health():
+        from backend.services.malware_scan import scan
+        verdict=scan(b"VisionScale health check")
+        return jsonify(ready=verdict=="clean",probe=verdict)
 
     @app.get("/api/attachments/quota")
     @admin
@@ -150,7 +168,9 @@ def install(app,db,admin):
         with closing(db()) as con,con:
             con.execute("BEGIN IMMEDIATE")
             row=owned(con,uid,aid)
-            if not row or not active(con): return jsonify(error="Unavailable"),404
+            if not row or not active(con):
+                con.execute("INSERT INTO attachment_audit(owner_account_id,event) VALUES (?,'scan_denied')",(uid,))
+                return jsonify(error="Unavailable"),404
             con.execute("DELETE FROM attachment_scan_leases WHERE attachment_id=? AND expires_at<=CURRENT_TIMESTAMP",(aid,))
             token=uuid.uuid4().hex
             if con.execute("INSERT OR IGNORE INTO attachment_scan_leases VALUES (?,?,datetime('now','+3 minutes'))",(aid,token)).rowcount!=1: return jsonify(error="Scan in progress"),409
