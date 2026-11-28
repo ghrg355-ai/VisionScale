@@ -27,6 +27,29 @@ def lifecycle(live=False):
         assert c.post(url+"/scan",headers=H,json={"confirmed":True}).status_code==409
         with closing(db()) as con,con:
             con.execute("UPDATE attachment_scan_leases SET expires_at='2000-01-01' WHERE attachment_id=?",(aid,))
+        if not live:
+            import threading
+            from concurrent.futures import ThreadPoolExecutor
+            entered=threading.Event()
+            release=threading.Event()
+            def slow_scan(data):
+                entered.set()
+                assert release.wait(10)
+                return "clean"
+            second=app.test_client()
+            assert second.post("/api/auth/login",headers=H,json={"username":"admin","password":"test-password-123"}).status_code==200
+            with patch("backend.services.malware_scan.scan",side_effect=slow_scan) as scanner:
+                with ThreadPoolExecutor(max_workers=1) as executor:
+                    future=executor.submit(c.post,url+"/scan",headers=H,json={"confirmed":True})
+                    try:
+                        assert entered.wait(10)
+                        assert second.post(url+"/scan",headers=H,json={"confirmed":True}).status_code==409
+                        assert second.post(url+"/inspect",headers=H,json={}).status_code==409
+                        assert second.post(url+"/authorize-analysis",headers=H,json={"confirm_reviewed_text":True}).status_code==409
+                    finally:
+                        release.set()
+                    assert future.result(timeout=10).status_code==200
+                assert scanner.call_count==1
         if live:
             assert c.post(url+"/scan",headers=H,json={"confirmed":True}).status_code==200
         else:
