@@ -6,6 +6,7 @@ RUN pip install --no-cache-dir -r requirements.txt -r requirements-deploy.txt &&
 COPY *.py ./
 COPY apps ./apps
 COPY backend ./backend
+COPY workers ./workers
 COPY private_ai ./private_ai
 COPY security ./security
 COPY automation ./automation

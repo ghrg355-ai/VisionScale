@@ -21,7 +21,9 @@ class MessagingTests(unittest.TestCase):
             self.assertEqual(c.post(p,json={**d,"prompt":"Changed"},headers=H).status_code,409)
             self.assertEqual(c.post(p,json={**d,"prompt":"Learn Python"},headers=H).status_code,409)
             url=p+"/"+job["id"]
-            self.assertIn(b"message_status",c.get(url+"/events").data)
+            stream=c.get(url+"/events",buffered=False)
+            self.assertIn(b"message_status",next(iter(stream.response)))
+            stream.close()
             self.assertEqual(c.get(p+"?conversation_id="+cid).get_json()["jobs"][0]["id"],job["id"])
             self.assertEqual(c.post(url+"/process",json={},headers=H).status_code,200)
             self.assertEqual(c.post(url+"/process",json={},headers=H).status_code,409)

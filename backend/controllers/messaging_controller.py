@@ -1,8 +1,11 @@
 """Authenticated queue, explicit processing, and finite SSE snapshots."""
 import json
 import re
+import time
+from backend.services.messaging_service import process
+from security.authentication import identity
 from contextlib import closing
-from flask import request, jsonify, g, Response, make_response
+from flask import request, jsonify, g, Response, stream_with_context
 from backend.repositories.message_repository import enqueue, read
 from private_ai.communication.conversational_intelligence import interpret
 
@@ -34,7 +37,24 @@ def install(app,db,admin,process_chat):
     def message_events(job):
         with closing(db()) as con: row=read(con,g.identity[0],job)
         if not row: return jsonify(error="Not found"),404
-        return Response("event: message_status\ndata: "+json.dumps(row)+"\n\n",mimetype="text/event-stream",headers={"Cache-Control":"no-store","X-Accel-Buffering":"no"})
+        account=g.identity[0]
+        @stream_with_context
+        def events():
+            previous=None
+            for _ in range(15):
+                with closing(db()) as con:
+                    user=identity(con)
+                    if not user or user[0]!=account or user[2]!="admin": return
+                    current=read(con,account,job)
+                if not current: return
+                if current!=previous:
+                    yield "event: message_status\ndata: "+json.dumps(current)+"\n\n"
+                    previous=current
+                else:
+                    yield ": heartbeat\n\n"
+                if current["status"] not in ("queued","processing"): return
+                time.sleep(1)
+        return Response(events(),mimetype="text/event-stream",headers={"Cache-Control":"no-store","X-Accel-Buffering":"no"})
 
     @app.get("/api/messaging/jobs")
     @admin
@@ -49,23 +69,8 @@ def install(app,db,admin,process_chat):
     @admin
     def process_message(job):
         account=g.identity[0]
-        with closing(db()) as con, con:
-            changed=con.execute("UPDATE messaging_jobs SET status='processing',attempts=attempts+1,updated_at=CURRENT_TIMESTAMP WHERE id=? AND account_id=? AND status='queued' AND attempts<3",(job,account)).rowcount
-            row=read(con,account,job)
-        if not row: return jsonify(error="Not found"),404
-        if not changed: return jsonify(job=row),409
-        try:
-            response=make_response(process_chat(row["prompt"],row["conversation_id"]))
-            data=response.get_json()
-            status="completed" if response.status_code==200 and data.get("status")=="ok" else "failed"
-            message=data.get("message",data.get("error","Processing failed"))
-            request_id=data.get("request_id")
-        except Exception:
-            status,message,request_id="uncertain","Processing interrupted; manual review required",None
-        with closing(db()) as con, con:
-            con.execute("UPDATE messaging_jobs SET status=?,response=?,request_id=?,updated_at=CURRENT_TIMESTAMP WHERE id=? AND account_id=?",(status,message,request_id,job,account))
-            row=read(con,account,job)
-        return jsonify(job=row)
+        row,code=process(db,process_chat,account,job)
+        return (jsonify(job=row),code) if row else (jsonify(error="Not found"),404)
 
     @app.post("/api/messaging/jobs/<job>/retry")
     @admin

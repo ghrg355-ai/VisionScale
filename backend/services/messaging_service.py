@@ -1,0 +1,28 @@
+"""Shared atomic queue claim and processing."""
+from contextlib import closing
+from flask import make_response
+from backend.repositories.message_repository import read
+
+def process(db,process_chat,account,job):
+    with closing(db()) as con, con:
+        changed=con.execute("UPDATE messaging_jobs SET status='processing',attempts=attempts+1,updated_at=CURRENT_TIMESTAMP WHERE id=? AND account_id=? AND status='queued' AND attempts<3",(job,account)).rowcount
+        row=read(con,account,job)
+    if not row: return None,404
+    if not changed: return row,409
+    try:
+        response=make_response(process_chat(row["prompt"],row["conversation_id"]))
+        data=response.get_json()
+        status="completed" if response.status_code==200 and data.get("status")=="ok" else "failed"
+        message=data.get("message",data.get("error","Processing failed"))
+        request_id=data.get("request_id")
+    except Exception:
+        status,message,request_id="uncertain","Processing interrupted; manual review required",None
+    with closing(db()) as con, con:
+        con.execute("UPDATE messaging_jobs SET status=?,response=?,request_id=?,updated_at=CURRENT_TIMESTAMP WHERE id=? AND account_id=?",(status,message,request_id,job,account))
+        row=read(con,account,job)
+    return row,200
+
+def recover(db):
+    # Never replay an ambiguous model call automatically.
+    with closing(db()) as con, con:
+        con.execute("UPDATE messaging_jobs SET status='uncertain',response='Interrupted processing; manual review required',updated_at=CURRENT_TIMESTAMP WHERE status='processing' AND updated_at < datetime('now','-10 minutes')")
