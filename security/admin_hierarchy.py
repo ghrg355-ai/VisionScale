@@ -49,6 +49,32 @@ def auto_proposal(con,cid,account,rid,response):
 def record_denial(con,event,status):
     con.execute("INSERT INTO ai_admin_audit(actor,event,detail) VALUES ('ai_admin',?,?)",(event,json.dumps({"status":status})))
 
+def execute_approved(con,aid):
+    row=con.execute("SELECT p.capability FROM ai_admin_approvals p JOIN main_admin_identity m ON m.account_id=p.reviewed_by JOIN auth_accounts a ON a.id=m.account_id WHERE p.id=? AND p.status='approved' AND a.disabled=0 AND a.role='admin'",(aid,)).fetchone()
+    if not row or not permitted(con,row[0]) or con.execute("SELECT 1 FROM ai_admin_execution WHERE approval_id=?",(aid,)).fetchone():
+        record_denial(con,"execution_denied",409)
+        return {"error":"Approval unavailable"},409
+    if row[0]!="diagnostics":
+        record_denial(con,"unsupported_execution",409)
+        return {"error":"Capability executor unavailable"},409
+    if con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0]:
+        record_denial(con,"paused_execution",503)
+        return {"error":"AI paused"},503
+    result={"database_ok":con.execute("PRAGMA quick_check").fetchone()[0]=="ok","enabled_departments":con.execute("SELECT COUNT(*) FROM departments WHERE enabled=1").fetchone()[0]}
+    con.execute("INSERT INTO ai_admin_execution(approval_id,result) VALUES (?,?)",(aid,json.dumps(result)))
+    con.execute("INSERT INTO ai_admin_audit(actor,event,detail) VALUES ('ai_admin','executed',?)",(json.dumps({"id":aid,"capability":row[0]}),))
+    return {"executed":True,"result":result},200
+
+def dispatch_approved(db):
+    # Trusted local worker, no HTTP credentials or arbitrary tool access.
+    with closing(db()) as con, con:
+        con.execute("BEGIN IMMEDIATE")
+        if not permitted(con,"diagnostics") or con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0]: return False
+        row=con.execute("SELECT p.id FROM ai_admin_approvals p JOIN main_admin_identity m ON m.account_id=p.reviewed_by JOIN auth_accounts a ON a.id=m.account_id WHERE p.status='approved' AND p.capability='diagnostics' AND a.disabled=0 AND a.role='admin' AND NOT EXISTS (SELECT 1 FROM ai_admin_execution e WHERE e.approval_id=p.id) ORDER BY p.id LIMIT 1").fetchone()
+        if not row: return False
+        _,status=execute_approved(con,row[0])
+        return status==200
+
 def install(app,db,admin):
     @app.post("/api/administration/service-token/rotate")
     @admin
@@ -113,6 +139,7 @@ def install(app,db,admin):
     def hierarchy_service_proposal():
         d=request.get_json(silent=True)
         if not isinstance(d,dict) or d.get("capability") not in CAPABILITIES or not isinstance(d.get("instruction"),str) or not 1<=len(d["instruction"])<=2000:
+            with closing(db()) as con, con: record_denial(con,"invalid_proposal",400)
             return jsonify(error="Invalid proposal"),400
         with closing(db()) as con, con:
             con.execute("BEGIN IMMEDIATE")
@@ -134,20 +161,8 @@ def install(app,db,admin):
             if not service_authenticated(con):
                 record_denial(con,"authentication_denied",401)
                 return jsonify(error="Authentication required"),401
-            row=con.execute("SELECT p.capability FROM ai_admin_approvals p JOIN main_admin_identity m ON m.account_id=p.reviewed_by JOIN auth_accounts a ON a.id=m.account_id WHERE p.id=? AND p.status='approved' AND a.disabled=0 AND a.role='admin'",(aid,)).fetchone()
-            if not row or not permitted(con,row[0]) or con.execute("SELECT 1 FROM ai_admin_execution WHERE approval_id=?",(aid,)).fetchone():
-                record_denial(con,"execution_denied",409)
-                return jsonify(error="Approval unavailable"),409
-            if row[0]!="diagnostics":
-                record_denial(con,"unsupported_execution",409)
-                return jsonify(error="Capability executor unavailable"),409
-            if con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0]:
-                record_denial(con,"paused_execution",503)
-                return jsonify(error="AI paused"),503
-            result={"database_ok":con.execute("PRAGMA quick_check").fetchone()[0]=="ok","enabled_departments":con.execute("SELECT COUNT(*) FROM departments WHERE enabled=1").fetchone()[0]}
-            con.execute("INSERT INTO ai_admin_execution(approval_id,result) VALUES (?,?)",(aid,json.dumps(result)))
-            con.execute("INSERT INTO ai_admin_audit(actor,event,detail) VALUES ('ai_admin','executed',?)",(json.dumps({"id":aid,"capability":row[0]}),))
-            return jsonify(executed=True,result=result)
+            result,status=execute_approved(con,aid)
+            return jsonify(result),status
 
     @app.get("/api/administration/conversation-proposals/<cid>")
     @admin

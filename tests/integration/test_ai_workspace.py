@@ -27,3 +27,13 @@ class WorkspaceTests(unittest.TestCase):
             self.assertEqual(c.post(url,json={},headers={**H,"Authorization":"Bearer "+"x"*40}).status_code,401)
             self.assertEqual(c.post(url,json={},headers={**H,"Authorization":"Bearer "+token}).status_code,200)
             self.assertTrue(json.loads(c.get(p).get_json()["proposals"][0]["result"])["database_ok"])
+            # The private worker uses the same atomic executor, without a browser token.
+            second=c.post("/api/administration/approvals",json={"capability":"diagnostics","instruction":"Worker check"},headers=H).get_json()["id"]
+            self.assertEqual(c.patch("/api/administration/approvals/"+str(second),json={"status":"approved"},headers=H).status_code,200)
+            from security.admin_hierarchy import dispatch_approved
+            from concurrent.futures import ThreadPoolExecutor
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                outcomes=list(pool.map(lambda _: dispatch_approved(db),range(2)))
+            self.assertEqual(sorted(outcomes),[False,True])
+            with closing(db()) as con:
+                self.assertEqual(con.execute("SELECT COUNT(*) FROM ai_admin_execution WHERE approval_id=?",(second,)).fetchone()[0],1)
