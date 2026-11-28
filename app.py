@@ -3,7 +3,7 @@ from contextlib import closing
 STARTED = time.monotonic()
 from functools import wraps
 from flask import Flask, request, jsonify, render_template
-from private_ai import LEVELS, respond
+from private_ai import LEVELS, respond, installed_models
 from central_intelligence import dispatch, classify
 app=Flask(__name__)
 def admin(f):
@@ -22,18 +22,24 @@ def db():
     con.executemany("INSERT OR IGNORE INTO departments(name) VALUES (?)", [(name,) for name in ["Central Intelligence","Communication","Memory","Knowledge","Research","Reasoning","Planning","Decision Making","Mathematics","Machine Learning","Deep Learning","Automation","Agents","Image","Video","Voice","Music","Face Editing","Animation","Education","Graphics","3D","Programming","Evaluation","Learning","Self Improvement"]])
     con.execute("CREATE TABLE IF NOT EXISTS ai_control (id INTEGER PRIMARY KEY CHECK(id=1), paused INTEGER NOT NULL DEFAULT 0 CHECK(paused IN (0,1)))")
     con.execute("INSERT OR IGNORE INTO ai_control(id) VALUES (1)")
+    con.execute("CREATE TABLE IF NOT EXISTS model_config (id INTEGER PRIMARY KEY CHECK(id=1), name TEXT NOT NULL)")
     con.commit()
     return con
+
+def selected_model(con):
+    row=con.execute("SELECT name FROM model_config WHERE id=1").fetchone()
+    return row[0] if row else os.environ.get("VISION_MODEL","")
 @app.get("/")
 @admin
 def dashboard():
     with closing(db()) as con:
+        model=selected_model(con)
         stats=dict(con.execute("SELECT status, COUNT(*) FROM history GROUP BY status"))
         paused=bool(con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0])
         departments=con.execute("SELECT id,name,enabled FROM departments ORDER BY id").fetchall()
         recent=con.execute("SELECT id,status FROM history ORDER BY id DESC LIMIT 10").fetchall()
     disk=shutil.disk_usage(os.path.dirname(os.path.abspath(os.environ.get("VISION_DB","vision.db"))))
-    return render_template("admin.html",levels=LEVELS,count=sum(stats.values()),configured=bool(os.environ.get("VISION_MODEL")),stats=stats,recent=recent,departments=departments,paused=paused,disk_free=round(disk.free/1024**3,1),uptime=int(time.monotonic()-STARTED))
+    return render_template("admin.html",levels=LEVELS,count=sum(stats.values()),configured=bool(model),model=model,stats=stats,recent=recent,departments=departments,paused=paused,disk_free=round(disk.free/1024**3,1),uptime=int(time.monotonic()-STARTED))
 @app.get("/api/departments")
 @admin
 def list_departments():
@@ -75,7 +81,8 @@ def update_department(department_id):
 def ai_control():
     with closing(db()) as con:
         paused=bool(con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0])
-    return jsonify(paused=paused,mode="advisory",autonomous_execution=False,model_configured=bool(os.environ.get("VISION_MODEL")))
+        model=selected_model(con)
+    return jsonify(paused=paused,mode="advisory",autonomous_execution=False,model_configured=bool(model))
 
 @app.patch("/api/ai/control")
 @admin
@@ -89,6 +96,36 @@ def change_ai_control():
         con.execute("UPDATE ai_control SET paused=? WHERE id=1",(int(data["paused"]),))
     return jsonify(paused=data["paused"])
 
+@app.get("/api/models")
+@admin
+def models():
+    with closing(db()) as con:
+        selected=selected_model(con)
+    try:
+        available=installed_models()
+    except Exception:
+        return jsonify(selected=selected,available=[],reachable=False)
+    return jsonify(selected=selected,available=available,reachable=True)
+
+@app.patch("/api/models")
+@admin
+def select_model():
+    if request.headers.get("X-Vision-Request")!="1":
+        return jsonify(error="Required request header missing"),403
+    data=request.get_json(silent=True)
+    name=data.get("name") if isinstance(data,dict) else None
+    if not isinstance(name,str) or not 1<=len(name)<=200:
+        return jsonify(error="Invalid model name"),400
+    try:
+        available=installed_models()
+    except Exception:
+        return jsonify(error="Local Ollama unavailable"),503
+    if name not in available:
+        return jsonify(error="Model not installed"),400
+    with closing(db()) as con, con:
+        con.execute("INSERT INTO model_config(id,name) VALUES (1,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name",(name,))
+    return jsonify(selected=name)
+
 @app.post("/api/ai")
 @admin
 def chat():
@@ -101,9 +138,10 @@ def chat():
     with closing(db()) as con:
         if con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0]:
             return jsonify(error="Private AI is paused"),503
+        model=selected_model(con)
         enabled={row[0] for row in con.execute("SELECT name FROM departments WHERE enabled=1")}
     try:
-        result=dispatch(prompt,enabled,respond)
+        result=dispatch(prompt,enabled,lambda instruction: respond(instruction,model))
     except Exception:
         result={"status":"error","message":"Local model unavailable.","department":classify(prompt)}
     with closing(db()) as con:
