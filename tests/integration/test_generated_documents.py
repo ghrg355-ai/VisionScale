@@ -35,7 +35,7 @@ def test_generated_document_lifecycle():
             con.execute("UPDATE conversation_metadata SET owner_account_id=? WHERE conversation_id=?",(other,cid))
         assert c.get(url+"/download").status_code==404
         assert c.get("/api/generated-documents").get_json()["documents"]==[]
-        assert c.delete(url,headers=h).status_code==404
+        assert c.delete(url,headers=h,json={}).status_code==404
         assert c.post("/api/generated-documents",headers=h,json=payload).status_code==404
         with closing(db()) as con,con:
             events={row[0] for row in con.execute("SELECT event FROM generated_document_audit")}
