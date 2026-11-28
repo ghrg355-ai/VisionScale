@@ -1099,7 +1099,7 @@ def process_chat(prompt,cid,model_response=None,job_scope=None):
         if job_scope:
             account,job=job_scope
             con.execute("BEGIN IMMEDIATE")
-            allowed=con.execute("SELECT 1 FROM messaging_jobs j JOIN auth_accounts a ON a.id=j.account_id WHERE j.id=? AND j.account_id=? AND j.status='processing' AND a.disabled=0 AND a.role='admin'",(job,account)).fetchone()
+            allowed=con.execute("SELECT 1 FROM messaging_jobs j JOIN auth_accounts a ON a.id=j.account_id WHERE j.id=? AND j.account_id=? AND j.status='processing' AND a.disabled=0 AND a.role='admin' AND j.conversation_id=? AND j.prompt=? AND EXISTS (SELECT 1 FROM conversations WHERE id=j.conversation_id AND archived=0) AND EXISTS (SELECT 1 FROM ai_control WHERE id=1 AND paused=0)",(job,account,cid,prompt)).fetchone()
             if not allowed:
                 return jsonify(error="Job no longer active"),409
         con.execute("INSERT INTO history(prompt,status) VALUES (?,?)",(prompt,result["status"]))

@@ -46,3 +46,26 @@ class StreamingTests(unittest.TestCase):
             self.assertEqual(process_chat("Hello",cid,lambda p,m: {"status":"ok","message":"late"},job_scope=(account,job2))[1],409)
             with closing(db()) as con:
                 self.assertEqual(con.execute("SELECT COUNT(*) FROM communications").fetchone()[0],1)
+
+    def test_finalization_rollback(self):
+        import os, tempfile, sqlite3
+        from contextlib import closing
+        from werkzeug.security import generate_password_hash
+        from app import app, db, process_chat
+        from backend.repositories.message_repository import enqueue
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ,{"VISION_DB":tmp+"/db"}), app.app_context():
+            cid="b"*32
+            with closing(db()) as con, con:
+                account=con.execute("INSERT INTO auth_accounts(username,password_hash,role) VALUES ('admin',?,'admin')",(generate_password_hash("test-password-123"),)).lastrowid
+                con.execute("INSERT INTO conversations(id,title) VALUES (?,?)",(cid,"Rollback"))
+                con.execute("UPDATE departments SET enabled=1 WHERE name='Communication'")
+                job=enqueue(con,account,cid,"rollback-client-123456","Hello")["id"]
+                con.execute("UPDATE messaging_jobs SET status='processing',response='partial' WHERE id=?",(job,))
+                before=[con.execute("SELECT COUNT(*) FROM "+table).fetchone()[0] for table in ("history","communications","conversation_messages")]
+                con.execute("CREATE TRIGGER test_abort_finish BEFORE UPDATE OF request_id ON messaging_jobs BEGIN SELECT RAISE(ABORT,'injected failure'); END")
+            with self.assertRaises(sqlite3.IntegrityError):
+                process_chat("Hello",cid,lambda p,m: {"status":"ok","message":"final"},job_scope=(account,job))
+            with closing(db()) as con:
+                self.assertEqual([con.execute("SELECT COUNT(*) FROM "+table).fetchone()[0] for table in ("history","communications","conversation_messages")],before)
+                self.assertEqual(con.execute("SELECT status,response,request_id FROM messaging_jobs WHERE id=?",(job,)).fetchone(),("processing","partial",None))
+                self.assertEqual(con.execute("PRAGMA foreign_key_check").fetchall(),[])
