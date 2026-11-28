@@ -3,6 +3,7 @@ import hashlib,uuid,io,re
 from contextlib import closing
 from flask import request,g,jsonify,send_file
 from backend.services.generated_render import render,FORMATS
+from backend.services.structured_documents import render_structured
 LIMIT=5*1024*1024
 QUOTA=50*1024*1024
 def schema(con):
@@ -40,13 +41,13 @@ def install(app,db,admin):
     @admin
     def create_generated_document():
         d=request.get_json(silent=True);uid=g.identity[0]
-        if not isinstance(d,dict) or set(d)!={"conversation_id","request_id","format","title","confirmed"} or d["confirmed"] is not True or not all(isinstance(d[k],str) for k in ("conversation_id","request_id","format","title")) or d["format"] not in FORMATS or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 _-]{0,79}",d["title"]): return jsonify(error="Invalid generation authorization"),400
+        if not isinstance(d,dict) or set(d) not in ({"conversation_id","request_id","format","title","confirmed"},{"conversation_id","request_id","format","title","confirmed","structured"}) or d["confirmed"] is not True or not all(isinstance(d[k],str) for k in ("conversation_id","request_id","format","title")) or d["format"] not in FORMATS or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 _-]{0,79}",d["title"]): return jsonify(error="Invalid generation authorization"),400
         cid,rid,fmt,title=(d[k] for k in ("conversation_id","request_id","format","title"))
         with closing(db()) as con:
             row=source(con,uid,cid,rid)
         if not row: return jsonify(error="Source unavailable"),404
         body=row[0];sd=digest(body.encode())
-        try: data=render(fmt,title,body,"Conversation "+cid+" / response "+rid+" / SHA-256 "+sd)
+        try: data=(render_structured if d.get("structured") is True else render)(fmt,title,body,"Conversation "+cid+" / response "+rid+" / SHA-256 "+sd)
         except Exception:
             with closing(db()) as con,con: audit(con,uid,None,"generation_failed")
             return jsonify(error="Generation failed"),422
