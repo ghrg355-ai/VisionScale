@@ -1,5 +1,6 @@
 """Quarantined attachment intake. No file parsing, serving or model access."""
 import os,re,uuid,hashlib
+from backend.services.malware_scan import eligible
 from contextlib import closing
 from flask import request,g,jsonify
 LIMIT=5*1024*1024
@@ -122,6 +123,7 @@ def install(app,db,admin):
             row=owned(con,uid,aid)
             if not row or not con.execute("SELECT 1 FROM attachments a JOIN conversation_metadata m ON m.conversation_id=a.conversation_id JOIN attachment_retention r ON r.id=a.id WHERE a.id=? AND m.deleted_at IS NULL AND r.expires_at>CURRENT_TIMESTAMP",(aid,)).fetchone(): return jsonify(error="Unavailable"),404
             if not intact(row): return jsonify(error="Integrity failure"),409
+            if not eligible(con,uid,aid,row[3]): return jsonify(error="Clean scan required"),409
         try:
             result=inspect(row[0],row[3])
         except ValueError:
@@ -131,6 +133,8 @@ def install(app,db,admin):
         with closing(db()) as con,con:
             con.execute("BEGIN IMMEDIATE")
             if not owned(con,uid,aid) or not con.execute("SELECT 1 FROM attachments a JOIN conversation_metadata m ON m.conversation_id=a.conversation_id JOIN attachment_retention r ON r.id=a.id WHERE a.id=? AND m.deleted_at IS NULL AND r.expires_at>CURRENT_TIMESTAMP",(aid,)).fetchone(): return jsonify(error="Unavailable"),404
+            if owned(con,uid,aid)!=row or not eligible(con,uid,aid,row[3]): return jsonify(error="Clean scan required"),409
+            con.execute("INSERT OR REPLACE INTO attachment_reviews VALUES (?,?)",(aid,row[2]))
             con.execute("INSERT INTO attachment_audit(owner_account_id,attachment_id,event) VALUES (?,?,'inspected')",(uid,aid))
         return jsonify(status="quarantined",inspection=result)
 
@@ -139,18 +143,24 @@ def install(app,db,admin):
     def scan_attachment(aid):
         from backend.services.malware_scan import scan
         uid=g.identity[0]
-        if request.get_json(silent=True)!={"confirmed":True}: return jsonify(error="Confirmation required"),400
+        payload=request.get_json(silent=True)
+        if not isinstance(payload,dict) or set(payload)!={"confirmed"} or payload["confirmed"] is not True: return jsonify(error="Confirmation required"),400
         def active(con):
             return con.execute("SELECT 1 FROM attachments a JOIN conversation_metadata m ON m.conversation_id=a.conversation_id JOIN attachment_retention r ON r.id=a.id JOIN conversations c ON c.id=a.conversation_id WHERE a.id=? AND a.owner_account_id=? AND m.owner_account_id=? AND m.deleted_at IS NULL AND c.archived=0 AND r.expires_at>CURRENT_TIMESTAMP",(aid,uid,uid)).fetchone()
         with closing(db()) as con,con:
             con.execute("BEGIN IMMEDIATE")
             row=owned(con,uid,aid)
             if not row or not active(con): return jsonify(error="Unavailable"),404
+            con.execute("DELETE FROM attachment_scan_leases WHERE attachment_id=? AND expires_at<=CURRENT_TIMESTAMP",(aid,))
+            token=uuid.uuid4().hex
+            if con.execute("INSERT OR IGNORE INTO attachment_scan_leases VALUES (?,?,datetime('now','+3 minutes'))",(aid,token)).rowcount!=1: return jsonify(error="Scan in progress"),409
+            con.execute("DELETE FROM attachment_reviews WHERE attachment_id=?",(aid,))
             con.execute("DELETE FROM attachment_scans WHERE attachment_id=?",(aid,))
             con.execute("DELETE FROM attachment_analysis_grants WHERE attachment_id=?",(aid,))
         verdict=scan(row[3]) if intact(row) and valid(row[0],row[3]) else "error"
         with closing(db()) as con,con:
             con.execute("BEGIN IMMEDIATE")
+            if con.execute("DELETE FROM attachment_scan_leases WHERE attachment_id=? AND token=? AND expires_at>CURRENT_TIMESTAMP",(aid,token)).rowcount!=1: return jsonify(error="Scan expired"),409
             if owned(con,uid,aid)!=row or not active(con): return jsonify(error="Unavailable"),404
             con.execute("INSERT OR REPLACE INTO attachment_scans(attachment_id,owner,digest,verdict) VALUES (?,?,?,?)",(aid,uid,row[2],verdict))
             con.execute("INSERT INTO attachment_audit(owner_account_id,attachment_id,event) VALUES (?,?,?)",(uid,aid,"scan_"+verdict))

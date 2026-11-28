@@ -1,5 +1,6 @@
 """Explicit one-use release of reviewed text, never raw quarantined files."""
 import uuid,json,hashlib
+from backend.services.malware_scan import eligible
 from contextlib import closing
 from flask import request,g,jsonify
 from backend.services.document_inspection import inspect
@@ -30,7 +31,7 @@ def install_analysis(app,db,admin,owned,intact):
             con.execute("BEGIN IMMEDIATE")
             row=owned(con,uid,aid)
             if not row or not active(con,uid,aid): return jsonify(error="Unavailable"),404
-            if not isinstance(d,dict) or set(d)!={"confirm_reviewed_text"} or d["confirm_reviewed_text"] is not True or not intact(row) or not con.execute("SELECT 1 FROM attachment_audit WHERE attachment_id=? AND owner_account_id=? AND event='inspected'",(aid,uid)).fetchone():
+            if not isinstance(d,dict) or set(d)!={"confirm_reviewed_text"} or d["confirm_reviewed_text"] is not True or not intact(row) or not eligible(con,uid,aid,row[3]) or not con.execute("SELECT 1 FROM attachment_reviews WHERE attachment_id=? AND digest=?",(aid,row[2])).fetchone():
                 audit(con,uid,aid,"analysis_authorization_denied");return jsonify(error="Review required"),409
             token=uuid.uuid4().hex
             con.execute("DELETE FROM attachment_analysis_grants WHERE attachment_id=?",(aid,))
@@ -57,7 +58,7 @@ def install_analysis(app,db,admin,owned,intact):
             con.execute("BEGIN IMMEDIATE")
             row=owned(con,uid,aid)
             if not row or not active(con,uid,aid): return jsonify(error="Unavailable"),404
-            if not intact(row) or con.execute("UPDATE attachment_analysis_grants SET consumed=1 WHERE id=? AND attachment_id=? AND owner_account_id=? AND digest=? AND consumed=0 AND expires_at>CURRENT_TIMESTAMP",(key,aid,uid,row[2])).rowcount!=1:
+            if not intact(row) or not eligible(con,uid,aid,row[3]) or con.execute("UPDATE attachment_analysis_grants SET consumed=1 WHERE id=? AND attachment_id=? AND owner_account_id=? AND digest=? AND consumed=0 AND expires_at>CURRENT_TIMESTAMP",(key,aid,uid,row[2])).rowcount!=1:
                 audit(con,uid,aid,"analysis_denied");return jsonify(error="Authorization required"),403
             audit(con,uid,aid,"analysis_started")
         try:
@@ -65,7 +66,7 @@ def install_analysis(app,db,admin,owned,intact):
             if not excerpt.strip(): raise ValueError("No text")
             with closing(db()) as con:
                 current=owned(con,uid,aid)
-                if not current or current[2]!=row[2] or not intact(current) or not active(con,uid,aid) or not con.execute("SELECT 1 FROM attachment_analysis_grants WHERE id=? AND consumed=1 AND expires_at>CURRENT_TIMESTAMP",(key,)).fetchone(): raise ValueError("Unavailable")
+                if not current or current[2]!=row[2] or not intact(current) or not eligible(con,uid,aid,current[3]) or not active(con,uid,aid) or not con.execute("SELECT 1 FROM attachment_analysis_grants WHERE id=? AND consumed=1 AND expires_at>CURRENT_TIMESTAMP",(key,)).fetchone(): raise ValueError("Unavailable")
             answer=generate(excerpt,"Summarize the excerpt." if d["mode"]=="summary" else d["question"])
         except Exception:
             with closing(db()) as con,con: audit(con,uid,aid,"analysis_failed")
@@ -73,7 +74,7 @@ def install_analysis(app,db,admin,owned,intact):
         with closing(db()) as con,con:
             con.execute("BEGIN IMMEDIATE")
             current=owned(con,uid,aid)
-            if not current or current[2]!=row[2] or not intact(current) or not active(con,uid,aid):
+            if not current or current[2]!=row[2] or not intact(current) or not eligible(con,uid,aid,current[3]) or not active(con,uid,aid):
                 audit(con,uid,aid,"analysis_result_denied");return jsonify(error="Unavailable"),404
             if not con.execute("SELECT 1 FROM attachment_analysis_grants WHERE id=? AND attachment_id=? AND owner_account_id=? AND consumed=1 AND expires_at>CURRENT_TIMESTAMP",(key,aid,uid)).fetchone():
                 audit(con,uid,aid,"analysis_result_revoked");return jsonify(error="Authorization expired or revoked"),403
