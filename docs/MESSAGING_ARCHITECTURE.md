@@ -1,0 +1,2 @@
+# Messaging foundation
+Account-scoped persistent jobs, client idempotency keys, explicit claim/process endpoint, finite SSE status snapshots, list for reconnect, bounded retry only before recorded communication. No background worker or token streaming yet. Interrupted processing requires manual review; legacy chat remains available. SQLite schema additive. No public deployment. Step 31B run 46111646229 passed both supported Python versions.

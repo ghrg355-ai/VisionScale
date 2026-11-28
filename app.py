@@ -23,6 +23,8 @@ from private_ai.research.research_intelligence import build_report
 from private_ai.memory.long_term_memory import CATEGORIES, retrieve, inject
 from private_ai.memory.short_term_memory import load_context, contextualize, MAX_EXCHANGES, MAX_CHARS
 app=Flask(__name__, template_folder="apps", static_folder="apps/static", static_url_path="/static")
+from backend.repositories.message_repository import schema as messaging_schema
+from backend.controllers.messaging_controller import install as install_messaging
 from backend.controllers.assistant_workspace import schema as assistant_schema, install as install_assistant
 from security.security_controller import schema as security_schema, install as install_security
 from security.authentication import schema as auth_schema, install as install_auth, password_ok
@@ -81,6 +83,7 @@ def db():
     auth_schema(con)
     security_schema(con)
     assistant_schema(con)
+    messaging_schema(con)
     con.commit()
     return con
 
@@ -1070,6 +1073,9 @@ def chat():
     cid=data.get("conversation_id")
     if cid is not None and (not isinstance(cid,str) or len(cid)!=32):
         return jsonify(error="Invalid conversation ID"),400
+    return process_chat(prompt,cid)
+
+def process_chat(prompt,cid):
     with closing(db()) as con:
         if cid is not None and not con.execute("SELECT 1 FROM conversations WHERE id=? AND archived=0",(cid,)).fetchone():
             return jsonify(error="Conversation unavailable"),404
@@ -1094,6 +1100,8 @@ def chat():
         if cid is not None:
             con.execute("INSERT INTO conversation_messages(conversation_id,request_id) VALUES (?,?)",(cid,request_id))
     return jsonify(**result,request_id=request_id,model=model,duration_ms=duration_ms,conversation_id=cid,context_exchanges=len(context),long_memory_count=len(durable),knowledge_candidates=[{"id":k["id"],"url":k["url"]} for k in knowledge])
+install_messaging(app,db,admin,process_chat)
+
 @app.get("/healthz")
 def healthz():
     try:
