@@ -1,0 +1,51 @@
+"""Request boundary controls for the local VisionScale application."""
+import os,time,secrets,hashlib
+from contextlib import closing
+from flask import request,g,jsonify
+def schema(con):
+    con.execute("CREATE TABLE IF NOT EXISTS security_limits(bucket TEXT PRIMARY KEY, window INTEGER NOT NULL, hits INTEGER NOT NULL)")
+    con.execute("CREATE TABLE IF NOT EXISTS security_events(id INTEGER PRIMARY KEY, event TEXT NOT NULL, path TEXT NOT NULL, created_at TEXT DEFAULT CURRENT_TIMESTAMP)")
+def install(app,db,admin):
+    @app.before_request
+    def boundary():
+        g.csp_nonce=secrets.token_urlsafe(24)
+        if request.method not in ("GET","HEAD","OPTIONS"):
+            if request.headers.get("Sec-Fetch-Site")=="cross-site" or request.headers.get("X-Vision-Request")!="1":
+                return jsonify(error="Request rejected"),403
+            if not request.is_json: return jsonify(error="JSON required"),415
+        if request.path.startswith("/api/"):
+            now=int(time.time())//60
+            sensitive=request.path in ("/api/auth/login","/api/auth/register","/api/auth/password")
+            group="auth" if sensitive else "api"
+            bucket=hashlib.sha256(((request.remote_addr or "unknown")+":"+group).encode()).hexdigest()
+            with closing(db()) as con, con:
+                con.execute("BEGIN IMMEDIATE")
+                con.execute("DELETE FROM security_limits WHERE window<?",(now-2,))
+                con.execute("INSERT INTO security_limits VALUES (?,?,1) ON CONFLICT(bucket) DO UPDATE SET hits=CASE WHEN window=excluded.window THEN hits+1 ELSE 1 END,window=excluded.window",(bucket,now))
+                hits=con.execute("SELECT hits FROM security_limits WHERE bucket=?",(bucket,)).fetchone()[0]
+                if hits>(10 if sensitive else 180):
+                    return jsonify(error="Rate limit exceeded"),429,{"Retry-After":str(60-int(time.time())%60)}
+    @app.after_request
+    def headers(response):
+        nonce=getattr(g,"csp_nonce","")
+        if response.mimetype=="text/html":
+            # Only trusted template script/style tags are marked in source.
+            response.headers["Content-Security-Policy"]="default-src 'none'; script-src 'nonce-"+nonce+"'; style-src 'nonce-"+nonce+"'; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
+        response.headers["X-Content-Type-Options"]="nosniff"
+        response.headers["X-Frame-Options"]="DENY"
+        response.headers["Referrer-Policy"]="no-referrer"
+        response.headers["Permissions-Policy"]="camera=(), microphone=(), geolocation=()"
+        response.headers["Cache-Control"]="no-store"
+        if request.is_secure: response.headers["Strict-Transport-Security"]="max-age=31536000"
+        if response.status_code in (401,403,413,415,429):
+            try:
+                with closing(db()) as con, con:
+                    con.execute("INSERT INTO security_events(event,path) VALUES (?,?)",("http_"+str(response.status_code),request.url_rule.rule if request.url_rule else "unmatched"))
+                    con.execute("DELETE FROM security_events WHERE id <= (SELECT COALESCE(MAX(id),0)-10000 FROM security_events)")
+            except Exception: app.logger.warning("Security event persistence failed")
+        return response
+    @app.get("/api/security/status")
+    @admin
+    def status():
+        with closing(db()) as con:
+            return jsonify(policy={"api_per_minute":180,"auth_per_minute":10,"max_request_bytes":app.config["MAX_CONTENT_LENGTH"],"secure_cookie":os.environ.get("VISION_LOCAL_HTTP")!="1","external_execution":False},events=[dict(id=x[0],event=x[1],path=x[2],created_at=x[3]) for x in con.execute("SELECT id,event,path,created_at FROM security_events ORDER BY id DESC LIMIT 100")])
