@@ -23,15 +23,8 @@ from research_intelligence import build_report
 from long_term_memory import CATEGORIES, retrieve, inject
 from short_term_memory import load_context, contextualize, MAX_EXCHANGES, MAX_CHARS
 app=Flask(__name__)
-def admin(f):
-    @wraps(f)
-    def wrapped(*args,**kwargs):
-        password=os.environ.get("VISION_ADMIN_PASSWORD","")
-        auth=request.authorization
-        if not password or not auth or auth.username!="admin" or not secrets.compare_digest(auth.password or "",password):
-            return "Admin authentication required",401,{"WWW-Authenticate":'Basic realm="VisionScale"'}
-        return f(*args,**kwargs)
-    return wrapped
+from authentication import schema as auth_schema, install as install_auth, password_ok
+from werkzeug.security import generate_password_hash
 def db():
     con=sqlite3.connect(os.environ.get("VISION_DB","vision.db"))
     con.execute("PRAGMA foreign_keys=ON")
@@ -83,12 +76,23 @@ def db():
     con.execute("CREATE TABLE IF NOT EXISTS media_engines (id INTEGER PRIMARY KEY, name TEXT NOT NULL, model TEXT NOT NULL, capability TEXT NOT NULL, UNIQUE(name,model,capability))")
     con.execute("CREATE TABLE IF NOT EXISTS media_jobs (id INTEGER PRIMARY KEY, spec TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending', created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
     con.execute("CREATE TABLE IF NOT EXISTS media_events (id INTEGER PRIMARY KEY, job_id INTEGER NOT NULL REFERENCES media_jobs(id), event TEXT NOT NULL, note TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
+    auth_schema(con)
     con.commit()
     return con
 
 def selected_model(con):
     row=con.execute("SELECT name FROM model_config WHERE id=1").fetchone()
     return row[0] if row else os.environ.get("VISION_MODEL","")
+admin=install_auth(app,db)
+@app.cli.command("bootstrap-admin")
+def bootstrap_admin():
+    import getpass
+    password=getpass.getpass("New administrator password: ")
+    if not password_ok(password): raise ValueError("Password must be 12–128 characters")
+    with closing(db()) as con, con:
+        con.execute("INSERT INTO auth_accounts(username,password_hash,role) VALUES ('admin',?,'admin')",(generate_password_hash(password),))
+    print("Administrator created")
+
 @app.get("/")
 @admin
 def dashboard():
