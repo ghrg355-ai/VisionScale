@@ -76,4 +76,18 @@ class SystemTests(unittest.TestCase):
         self.assertIn(cid,self.client.get("/api/assistant/pins").json["pins"])
         self.assertEqual(self.client.patch("/api/assistant/pins",json={"conversation_id":cid,"pinned":False},headers=H).status_code,200)
         self.assertNotIn(cid,self.client.get("/api/assistant/pins").json["pins"])
+    def test_intent_confirmation(self):
+        from conversational_intelligence import interpret
+        self.assertEqual(interpret("Please improve your reasoning")["intent"],"update")
+        self.assertEqual(interpret("Explain how to update software")["intent"],"chat")
+        self.assertEqual(self.login().status_code,200)
+        cid=self.client.post("/api/conversations",json={"title":"Intent test"},headers=H).json["id"]
+        d=self.client.post("/api/assistant/interpret",json={"conversation_id":cid,"prompt":"Learn Python"},headers=H).json
+        self.assertTrue(d["confirmation_required"])
+        token=d["confirmation_token"]
+        self.assertEqual(self.client.post("/api/assistant/confirm",json={"token":token},headers=H).status_code,400)
+        response=self.client.post("/api/assistant/confirm",json={"token":token,"confirmed":True},headers=H)
+        self.assertEqual(response.status_code,201)
+        self.assertFalse(response.json["execution_enabled"])
+        self.assertEqual(self.client.post("/api/assistant/confirm",json={"token":token,"confirmed":True},headers=H).status_code,404)
 if __name__=="__main__": unittest.main()
