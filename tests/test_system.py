@@ -69,4 +69,11 @@ class SystemTests(unittest.TestCase):
         rid=response.json["id"]
         self.assertEqual(self.client.patch("/api/assistant/requests/"+str(rid),json={"action":"reviewed"},headers=H).status_code,200)
         self.assertEqual(self.client.patch("/api/assistant/requests/"+str(rid),json={"action":"reviewed"},headers=H).status_code,404)
+    def test_assistant_pins(self):
+        self.assertEqual(self.login().status_code,200)
+        cid=self.client.post("/api/conversations",json={"title":"Pin test"},headers=H).json["id"]
+        self.assertEqual(self.client.patch("/api/assistant/pins",json={"conversation_id":cid,"pinned":True},headers=H).status_code,200)
+        self.assertIn(cid,self.client.get("/api/assistant/pins").json["pins"])
+        self.assertEqual(self.client.patch("/api/assistant/pins",json={"conversation_id":cid,"pinned":False},headers=H).status_code,200)
+        self.assertNotIn(cid,self.client.get("/api/assistant/pins").json["pins"])
 if __name__=="__main__": unittest.main()
