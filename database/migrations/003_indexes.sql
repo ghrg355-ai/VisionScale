@@ -1,0 +1,4 @@
+CREATE INDEX conversation_metadata_updated ON conversation_metadata(deleted_at,updated_at,conversation_id);
+CREATE INDEX conversation_metadata_owner ON conversation_metadata(owner_account_id,updated_at);
+CREATE INDEX message_records_created ON message_records(created_at,id);
+CREATE INDEX conversation_messages_request ON conversation_messages(conversation_id,request_id);

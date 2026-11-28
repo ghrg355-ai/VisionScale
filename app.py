@@ -23,6 +23,7 @@ from private_ai.research.research_intelligence import build_report
 from private_ai.memory.long_term_memory import CATEGORIES, retrieve, inject
 from private_ai.memory.short_term_memory import load_context, contextualize, MAX_EXCHANGES, MAX_CHARS
 app=Flask(__name__, template_folder="apps", static_folder="apps/static", static_url_path="/static")
+from database.migration_manager import migrate
 from backend.repositories.message_repository import schema as messaging_schema
 from backend.controllers.messaging_controller import install as install_messaging
 from backend.controllers.assistant_workspace import schema as assistant_schema, install as install_assistant
@@ -85,6 +86,11 @@ def db():
     assistant_schema(con)
     messaging_schema(con)
     con.commit()
+    try:
+        migrate(con)
+    except Exception:
+        con.close()
+        raise
     return con
 
 def selected_model(con):
