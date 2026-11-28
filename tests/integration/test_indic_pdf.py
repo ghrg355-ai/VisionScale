@@ -1,0 +1,16 @@
+import io,json
+from pypdf import PdfReader
+from backend.services.structured_documents import render_structured
+from backend.services.pdf_fonts import provision
+from reportlab.pdfbase import pdfmetrics
+def test_indic_pdf():
+    provision()
+    for name in ("Latin","Bengali","Hindi"):
+        assert pdfmetrics.getFont("Vision"+name).shapable
+    raw=json.dumps({"sections":[{"heading":"বাংলা हिन्दी English","paragraphs":["বাংলা যুক্তাক্ষর","हिन्दी क्षत्रिय","English report"],"rows":[["বাংলা","हिन्दी"],["শিক্ষা","शिक्षा"]],"sum_columns":[]}]},ensure_ascii=False)
+    pdf=PdfReader(io.BytesIO(render_structured("pdf","Report",raw,"source")))
+    assert len(pdf.pages)>=1
+    fonts=pdf.pages[0]["/Resources"]["/Font"].get_object()
+    names=[str(f.get_object().get("/BaseFont","")) for f in fonts.values()]
+    assert any("Bengali" in n for n in names)
+    assert any("Devanagari" in n for n in names)

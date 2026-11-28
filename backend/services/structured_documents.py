@@ -88,15 +88,14 @@ def render_structured(fmt,title,raw,source):
         from reportlab.lib.styles import getSampleStyleSheet
         from reportlab.lib import colors
         styles=getSampleStyleSheet()
-        # Fail closed rather than silently generate broken Indic glyphs.
-        if any(ord(ch)>255 for ch in title+raw): raise ValueError("Unicode PDF font configuration required")
-        story=[Paragraph(escape(title),styles["Title"])]
+        from backend.services.pdf_fonts import paragraph
+        story=[paragraph(title,styles["Title"])]
         for s in sections:
-            story.append(Paragraph(escape(s["heading"]),styles["Heading1"]))
-            story.extend(Paragraph(escape(p),styles["BodyText"]) for p in s["paragraphs"])
+            story.append(paragraph(s["heading"],styles["Heading1"]))
+            story.extend(paragraph(p,styles["BodyText"]) for p in s["paragraphs"])
             if s["rows"]:
-                table=Table([[Paragraph(escape(str(v)),styles["BodyText"]) for v in row] for row in s["rows"]],colWidths=[450/len(s["rows"][0])]*len(s["rows"][0]),repeatRows=1)
+                table=Table([[paragraph(str(v),styles["BodyText"]) for v in row] for row in s["rows"]],colWidths=[450/len(s["rows"][0])]*len(s["rows"][0]),repeatRows=1)
                 table.setStyle(TableStyle([("GRID",(0,0),(-1,-1),0.5,colors.grey)]));story.append(table)
-        story.append(Paragraph(escape(source),styles["BodyText"]));SimpleDocTemplate(out).build(story)
+        story.append(paragraph(source,styles["BodyText"]));SimpleDocTemplate(out).build(story)
     else: raise ValueError("Invalid format")
     return out.getvalue()
