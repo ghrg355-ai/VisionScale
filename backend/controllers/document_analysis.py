@@ -24,7 +24,7 @@ def generate(text,question):
 def install_analysis(app,db,admin,owned,intact):
     @app.post("/api/attachments/<aid>/authorize-analysis")
     @admin
-    def authorize(aid):
+    def authorize_attachment_analysis(aid):
         uid=g.identity[0];d=request.get_json(silent=True)
         with closing(db()) as con,con:
             con.execute("BEGIN IMMEDIATE")
@@ -39,7 +39,7 @@ def install_analysis(app,db,admin,owned,intact):
             return jsonify(token=token,scope="extracted_text_only",expires_in=300)
     @app.post("/api/attachments/<aid>/revoke-analysis")
     @admin
-    def revoke(aid):
+    def revoke_attachment_analysis(aid):
         uid=g.identity[0]
         with closing(db()) as con,con:
             con.execute("BEGIN IMMEDIATE")
@@ -49,7 +49,7 @@ def install_analysis(app,db,admin,owned,intact):
         return jsonify(revoked=True)
     @app.post("/api/attachments/<aid>/analyze")
     @admin
-    def analyze(aid):
+    def analyze_attachment_document(aid):
         uid=g.identity[0];d=request.get_json(silent=True)
         if not isinstance(d,dict) or set(d)!={"token","mode","question"} or not isinstance(d["token"],str) or len(d["token"])!=32 or d["mode"] not in ("summary","question") or not isinstance(d["question"],str) or len(d["question"])>1000 or (d["mode"]=="question" and not d["question"].strip()): return jsonify(error="Invalid analysis request"),400
         key=hashlib.sha256(d["token"].encode()).hexdigest()
