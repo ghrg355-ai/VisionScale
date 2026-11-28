@@ -5,10 +5,10 @@ from functools import wraps
 from flask import Flask, request, jsonify, render_template
 from private_ai.models.private_ai import LEVELS, respond, installed_models
 from private_ai.core.central_intelligence import dispatch, classify
-from knowledge_management import LEVELS as KNOWLEDGE_LEVELS, valid_source, retrieve_knowledge, knowledge_context
-from reasoning_intelligence import infer
-from planning_intelligence import build_plan
-from decision_intelligence import evaluate
+from private_ai.knowledge.knowledge_management import LEVELS as KNOWLEDGE_LEVELS, valid_source, retrieve_knowledge, knowledge_context
+from private_ai.reasoning.reasoning_intelligence import infer
+from private_ai.planning.planning_intelligence import build_plan
+from private_ai.decision_making.decision_intelligence import evaluate
 from tool_execution import TOOLS, execute as execute_tool
 from learning_intelligence import assess as assess_learning, clean as learning_text, fingerprint
 from correction_intelligence import assess as assess_correction
@@ -18,10 +18,10 @@ from workflow_intelligence import validate as validate_workflow, run as run_work
 from multi_agent_intelligence import ROLES as AGENT_ROLES, coordinate
 from automation_intelligence import validate as validate_automation, preview as preview_automation
 import json
-from mathematical_intelligence import calculate
-from research_intelligence import build_report
-from long_term_memory import CATEGORIES, retrieve, inject
-from short_term_memory import load_context, contextualize, MAX_EXCHANGES, MAX_CHARS
+from private_ai.mathematics.mathematical_intelligence import calculate
+from private_ai.research.research_intelligence import build_report
+from private_ai.memory.long_term_memory import CATEGORIES, retrieve, inject
+from private_ai.memory.short_term_memory import load_context, contextualize, MAX_EXCHANGES, MAX_CHARS
 app=Flask(__name__, template_folder="apps", static_folder="apps/static", static_url_path="/static")
 from backend.controllers.assistant_workspace import schema as assistant_schema, install as install_assistant
 from security.security_controller import schema as security_schema, install as install_security

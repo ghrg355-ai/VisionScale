@@ -3,8 +3,8 @@ from unittest.mock import patch
 from contextlib import closing
 from werkzeug.security import generate_password_hash
 from app import app, db
-from mathematical_intelligence import calculate
-from reasoning_intelligence import infer
+from private_ai.mathematics.mathematical_intelligence import calculate
+from private_ai.reasoning.reasoning_intelligence import infer
 from workflow_intelligence import validate
 H={"X-Vision-Request":"1"}
 class SystemTests(unittest.TestCase):
