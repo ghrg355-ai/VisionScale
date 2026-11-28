@@ -6,6 +6,7 @@ from flask import Flask, request, jsonify, render_template
 from private_ai import LEVELS, respond, installed_models
 from central_intelligence import dispatch, classify
 from knowledge_management import LEVELS as KNOWLEDGE_LEVELS, valid_source, retrieve_knowledge, knowledge_context
+from research_intelligence import build_report
 from long_term_memory import CATEGORIES, retrieve, inject
 from short_term_memory import load_context, contextualize, MAX_EXCHANGES, MAX_CHARS
 app=Flask(__name__)
@@ -37,6 +38,9 @@ def db():
     con.execute("CREATE INDEX IF NOT EXISTS long_memory_scope ON long_memory(conversation_id,approved)")
     con.execute("CREATE TABLE IF NOT EXISTS knowledge_sources (id INTEGER PRIMARY KEY, title TEXT NOT NULL, url TEXT UNIQUE NOT NULL)")
     con.execute("CREATE TABLE IF NOT EXISTS knowledge (id INTEGER PRIMARY KEY, source_id INTEGER NOT NULL REFERENCES knowledge_sources(id), title TEXT NOT NULL, category TEXT NOT NULL, level TEXT NOT NULL, content TEXT NOT NULL, approved INTEGER NOT NULL DEFAULT 0, reviewed_at TEXT)")
+    con.execute("CREATE TABLE IF NOT EXISTS research_tasks (id INTEGER PRIMARY KEY, question TEXT NOT NULL, category TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
+    con.execute("CREATE TABLE IF NOT EXISTS research_evidence (id INTEGER PRIMARY KEY, task_id INTEGER NOT NULL REFERENCES research_tasks(id), source_id INTEGER NOT NULL REFERENCES knowledge_sources(id), excerpt TEXT NOT NULL, reliability INTEGER NOT NULL CHECK(reliability BETWEEN 1 AND 5), assessment TEXT NOT NULL, approved INTEGER NOT NULL DEFAULT 0 CHECK(approved IN (0,1)))")
+    con.execute("CREATE INDEX IF NOT EXISTS research_evidence_task ON research_evidence(task_id,approved)")
     con.commit()
     return con
 
@@ -318,6 +322,70 @@ def knowledge_review(kid):
         if not cur.rowcount:
             return jsonify(error="Entry not found"),404
     return jsonify(id=kid)
+
+@app.route("/api/research",methods=["GET","POST"])
+@admin
+def research_tasks():
+    with closing(db()) as con, con:
+        if request.method=="GET":
+            con.row_factory=sqlite3.Row
+            return jsonify(tasks=[dict(r) for r in con.execute("SELECT * FROM research_tasks ORDER BY id DESC LIMIT 200")])
+        if request.headers.get("X-Vision-Request")!="1":
+            return jsonify(error="Required request header missing"),403
+        d=request.get_json(silent=True)
+        if not isinstance(d,dict):
+            return jsonify(error="Invalid task"),400
+        q,c=d.get("question"),d.get("category")
+        if any(not isinstance(v,str) or not 1<=len(v.strip())<=n for v,n in ((q,1000),(c,100))):
+            return jsonify(error="Invalid task"),400
+        cur=con.execute("INSERT INTO research_tasks(question,category) VALUES (?,?)",(q.strip(),c.strip()))
+        return jsonify(id=cur.lastrowid),201
+
+@app.route("/api/research/<int:tid>/evidence",methods=["GET","POST"])
+@admin
+def research_evidence(tid):
+    with closing(db()) as con, con:
+        if not con.execute("SELECT 1 FROM research_tasks WHERE id=?",(tid,)).fetchone():
+            return jsonify(error="Task not found"),404
+        if request.method=="GET":
+            con.row_factory=sqlite3.Row
+            return jsonify(evidence=[dict(r) for r in con.execute("SELECT e.*,s.title AS source_title,s.url FROM research_evidence e JOIN knowledge_sources s ON s.id=e.source_id WHERE e.task_id=? ORDER BY e.id DESC LIMIT 200",(tid,))])
+        if request.headers.get("X-Vision-Request")!="1":
+            return jsonify(error="Required request header missing"),403
+        d=request.get_json(silent=True)
+        if not isinstance(d,dict):
+            return jsonify(error="Invalid evidence"),400
+        sid,x,r,a=(d.get(k) for k in ("source_id","excerpt","reliability","assessment"))
+        if type(sid) is not int or type(r) is not int or not 1<=r<=5 or any(not isinstance(v,str) or not 1<=len(v.strip())<=n for v,n in ((x,2000),(a,1000))):
+            return jsonify(error="Invalid evidence"),400
+        if not con.execute("SELECT 1 FROM knowledge_sources WHERE id=?",(sid,)).fetchone():
+            return jsonify(error="Source not found"),404
+        cur=con.execute("INSERT INTO research_evidence(task_id,source_id,excerpt,reliability,assessment) VALUES (?,?,?,?,?)",(tid,sid,x.strip(),r,a.strip()))
+        return jsonify(id=cur.lastrowid,approved=False),201
+
+@app.patch("/api/research/<int:tid>/evidence/<int:eid>")
+@admin
+def review_evidence(tid,eid):
+    if request.headers.get("X-Vision-Request")!="1":
+        return jsonify(error="Required request header missing"),403
+    d=request.get_json(silent=True)
+    if not isinstance(d,dict) or type(d.get("approved")) is not bool:
+        return jsonify(error="Boolean approved required"),400
+    with closing(db()) as con, con:
+        cur=con.execute("UPDATE research_evidence SET approved=? WHERE task_id=? AND id=?",(int(d["approved"]),tid,eid))
+        if not cur.rowcount:
+            return jsonify(error="Evidence not found"),404
+    return jsonify(id=eid)
+
+@app.get("/api/research/<int:tid>/report")
+@admin
+def research_report(tid):
+    with closing(db()) as con:
+        task=con.execute("SELECT question FROM research_tasks WHERE id=?",(tid,)).fetchone()
+        if not task:
+            return jsonify(error="Task not found"),404
+        rows=con.execute("SELECT e.id,s.title,s.url,e.excerpt,e.reliability,e.assessment FROM research_evidence e JOIN knowledge_sources s ON s.id=e.source_id WHERE e.task_id=? AND e.approved=1 ORDER BY e.reliability DESC,e.id LIMIT 50",(tid,)).fetchall()
+    return jsonify(build_report(task[0],rows))
 
 @app.post("/api/ai")
 @admin
