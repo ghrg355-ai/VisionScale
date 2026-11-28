@@ -5,6 +5,7 @@ from functools import wraps
 from flask import Flask, request, jsonify, render_template
 from private_ai import LEVELS, respond, installed_models
 from central_intelligence import dispatch, classify
+from long_term_memory import CATEGORIES, retrieve, inject
 from short_term_memory import load_context, contextualize, MAX_EXCHANGES, MAX_CHARS
 app=Flask(__name__)
 def admin(f):
@@ -31,6 +32,8 @@ def db():
     con.execute("CREATE INDEX IF NOT EXISTS conversation_lookup ON conversation_messages(conversation_id)")
     con.execute("CREATE TABLE IF NOT EXISTS memory_config (id INTEGER PRIMARY KEY CHECK(id=1), enabled INTEGER NOT NULL DEFAULT 1 CHECK(enabled IN (0,1)))")
     con.execute("INSERT OR IGNORE INTO memory_config(id) VALUES (1)")
+    con.execute("CREATE TABLE IF NOT EXISTS long_memory (id INTEGER PRIMARY KEY, conversation_id TEXT NOT NULL REFERENCES conversations(id), category TEXT NOT NULL, content TEXT NOT NULL, priority INTEGER NOT NULL DEFAULT 1 CHECK(priority BETWEEN 1 AND 5), approved INTEGER NOT NULL DEFAULT 0 CHECK(approved IN (0,1)), created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
+    con.execute("CREATE INDEX IF NOT EXISTS long_memory_scope ON long_memory(conversation_id,approved)")
     con.commit()
     return con
 
@@ -210,6 +213,49 @@ def memory_update():
         con.execute("UPDATE memory_config SET enabled=? WHERE id=1",(int(data["enabled"]),))
     return jsonify(enabled=data["enabled"])
 
+@app.get("/api/conversations/<cid>/memory")
+@admin
+def list_long_memory(cid):
+    with closing(db()) as con:
+        con.row_factory=sqlite3.Row
+        if not con.execute("SELECT 1 FROM conversations WHERE id=?",(cid,)).fetchone():
+            return jsonify(error="Conversation not found"),404
+        return jsonify(memories=[dict(r) for r in con.execute("SELECT * FROM long_memory WHERE conversation_id=? ORDER BY id DESC LIMIT 200",(cid,))])
+
+@app.post("/api/conversations/<cid>/memory")
+@admin
+def create_long_memory(cid):
+    if request.headers.get("X-Vision-Request")!="1":
+        return jsonify(error="Required request header missing"),403
+    d=request.get_json(silent=True)
+    if not isinstance(d,dict):
+        return jsonify(error="Invalid memory"),400
+    category,content,priority=d.get("category"),d.get("content"),d.get("priority",1)
+    if category not in CATEGORIES or not isinstance(content,str) or not 1<=len(content.strip())<=1000 or type(priority) is not int or not 1<=priority<=5:
+        return jsonify(error="Invalid memory"),400
+    with closing(db()) as con, con:
+        if not con.execute("SELECT 1 FROM conversations WHERE id=? AND archived=0",(cid,)).fetchone():
+            return jsonify(error="Conversation unavailable"),404
+        cur=con.execute("INSERT INTO long_memory(conversation_id,category,content,priority) VALUES (?,?,?,?)",(cid,category,content.strip(),priority))
+        return jsonify(id=cur.lastrowid,approved=False),201
+
+@app.route("/api/conversations/<cid>/memory/<int:mid>",methods=["PATCH","DELETE"])
+@admin
+def manage_long_memory(cid,mid):
+    if request.headers.get("X-Vision-Request")!="1":
+        return jsonify(error="Required request header missing"),403
+    with closing(db()) as con, con:
+        if request.method=="DELETE":
+            cur=con.execute("DELETE FROM long_memory WHERE id=? AND conversation_id=?",(mid,cid))
+        else:
+            d=request.get_json(silent=True)
+            if not isinstance(d,dict) or type(d.get("approved")) is not bool:
+                return jsonify(error="Boolean approved required"),400
+            cur=con.execute("UPDATE long_memory SET approved=? WHERE id=? AND conversation_id=?",(int(d["approved"]),mid,cid))
+        if not cur.rowcount:
+            return jsonify(error="Memory not found"),404
+    return jsonify(id=mid)
+
 @app.post("/api/ai")
 @admin
 def chat():
@@ -228,12 +274,14 @@ def chat():
         if con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0]:
             return jsonify(error="Private AI is paused"),503
         model=selected_model(con)
-        context=load_context(con,cid) if con.execute("SELECT enabled FROM memory_config WHERE id=1").fetchone()[0] else []
+        memory_on=con.execute("SELECT enabled FROM memory_config WHERE id=1").fetchone()[0]
+        context=load_context(con,cid) if memory_on else []
+        durable=retrieve(con,cid,prompt) if memory_on else []
         enabled={row[0] for row in con.execute("SELECT name FROM departments WHERE enabled=1")}
     request_id=secrets.token_hex(16)
     started=time.monotonic()
     try:
-        result=dispatch(prompt,enabled,lambda instruction: respond(contextualize(instruction,context),model))
+        result=dispatch(prompt,enabled,lambda instruction: respond(inject(contextualize(instruction,context),durable),model))
     except Exception:
         result={"status":"error","message":"Local model unavailable.","department":classify(prompt)}
     duration_ms=int((time.monotonic()-started)*1000)
@@ -242,7 +290,7 @@ def chat():
         con.execute("INSERT INTO communications(request_id,prompt,response,department,model,status,duration_ms) VALUES (?,?,?,?,?,?,?)",(request_id,prompt,result["message"],result["department"],model,result["status"],duration_ms))
         if cid is not None:
             con.execute("INSERT INTO conversation_messages(conversation_id,request_id) VALUES (?,?)",(cid,request_id))
-    return jsonify(**result,request_id=request_id,model=model,duration_ms=duration_ms,conversation_id=cid,context_exchanges=len(context))
+    return jsonify(**result,request_id=request_id,model=model,duration_ms=duration_ms,conversation_id=cid,context_exchanges=len(context),long_memory_count=len(durable))
 app.config["MAX_CONTENT_LENGTH"]=32768
 if __name__=="__main__":
     app.run(host="127.0.0.1",port=5000,debug=False)
