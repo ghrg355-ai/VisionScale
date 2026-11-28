@@ -10,11 +10,13 @@ def schema(con):
     con.execute("CREATE TABLE IF NOT EXISTS attachment_blobs (id TEXT PRIMARY KEY REFERENCES attachments(id), content BLOB NOT NULL)")
     con.execute("CREATE TABLE IF NOT EXISTS attachment_retention (id TEXT PRIMARY KEY REFERENCES attachments(id), expires_at TEXT NOT NULL)")
     con.execute("INSERT OR IGNORE INTO attachment_retention SELECT id,datetime(created_at,'+30 days') FROM attachments")
+    con.execute("CREATE TABLE IF NOT EXISTS attachment_analysis_grants (id TEXT PRIMARY KEY, attachment_id TEXT NOT NULL REFERENCES attachments(id) ON DELETE CASCADE, owner_account_id INTEGER NOT NULL REFERENCES auth_accounts(id), digest TEXT NOT NULL, expires_at TEXT NOT NULL, consumed INTEGER NOT NULL DEFAULT 0)")
 def purge(con,uid):
     ids=con.execute("SELECT a.id FROM attachments a JOIN attachment_retention r ON r.id=a.id JOIN conversation_metadata m ON m.conversation_id=a.conversation_id WHERE a.owner_account_id=? AND m.owner_account_id=? AND r.expires_at<=CURRENT_TIMESTAMP LIMIT 100",(uid,uid)).fetchall()
     for (aid,) in ids: remove(con,uid,aid,"expired")
     return len(ids)
 def remove(con,uid,aid,event):
+    con.execute("DELETE FROM attachment_analysis_grants WHERE attachment_id=?",(aid,))
     con.execute("DELETE FROM attachment_blobs WHERE id=?",(aid,))
     con.execute("DELETE FROM attachment_retention WHERE id=?",(aid,))
     con.execute("DELETE FROM attachments WHERE id=? AND owner_account_id=?",(aid,uid))
@@ -47,7 +49,7 @@ def install(app,db,admin):
                 con.execute("INSERT INTO attachment_audit(owner_account_id,event) VALUES (?,?)",(uid,reason))
                 return jsonify(error=reason),status
             if not con.execute("SELECT 1 FROM conversation_metadata m JOIN conversations c ON c.id=m.conversation_id WHERE m.conversation_id=? AND m.owner_account_id=? AND m.deleted_at IS NULL AND c.archived=0",(cid,uid)).fetchone(): return deny("Conversation unavailable",404)
-            if not f or len(request.files)!=1: return deny("One file required",400)
+            if not f or len(list(request.files.items(multi=True)))!=1: return deny("One file required",400)
             data=f.stream.read(LIMIT+1)
             if len(data)>LIMIT: return deny("File too large",413)
             if not data or not valid(f.filename or "",data): return deny("Invalid file",400)
@@ -129,3 +131,6 @@ def install(app,db,admin):
             if not owned(con,uid,aid) or not con.execute("SELECT 1 FROM attachments a JOIN conversation_metadata m ON m.conversation_id=a.conversation_id JOIN attachment_retention r ON r.id=a.id WHERE a.id=? AND m.deleted_at IS NULL AND r.expires_at>CURRENT_TIMESTAMP",(aid,)).fetchone(): return jsonify(error="Unavailable"),404
             con.execute("INSERT INTO attachment_audit(owner_account_id,attachment_id,event) VALUES (?,?,'inspected')",(uid,aid))
         return jsonify(status="quarantined",inspection=result)
+
+    from backend.controllers.document_analysis import install_analysis
+    install_analysis(app,db,admin,owned,intact)

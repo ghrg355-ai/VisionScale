@@ -42,4 +42,8 @@ def main():
             assert con.execute("SELECT COUNT(*) FROM ai_admin_execution WHERE approval_id=?",(aid,)).fetchone()[0]==1
             assert con.execute("SELECT request_id FROM ai_conversation_proposals WHERE approval_id=?",(aid,)).fetchone()[0]==job["request_id"]
         print("Live model -> queued chat -> proposal -> human approval -> worker -> durable result verified")
-if __name__=="__main__": main()
+if __name__=="__main__":
+    main()
+    from tests.integration.test_document_analysis import lifecycle
+    lifecycle(live=True)
+    print("Live document analysis lifecycle verified")
