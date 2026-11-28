@@ -86,9 +86,8 @@ def install(app,db,admin):
     @app.get("/api/attachments/scanner-health")
     @admin
     def scanner_health():
-        from backend.services.malware_scan import scan
-        verdict=scan(b"VisionScale health check")
-        return jsonify(ready=verdict=="clean",probe=verdict)
+        from backend.services.malware_scan import health
+        return jsonify(health())
 
     @app.get("/api/attachments/quota")
     @admin

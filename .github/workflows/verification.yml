@@ -49,6 +49,17 @@ jobs:
       - run: |
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:18000/api/database/integrity)" = 401
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:18000/api/conversations)" = 401
+      - name: Verify actual shared signatures and permissions
+        run: |
+          docker compose -f compose.staging.yml exec -T signature-updater test -w /var/lib/clamav
+          for i in $(seq 1 30); do
+            if docker compose -f compose.staging.yml exec -T app sh -c 'test -s /var/lib/clamav/daily.cvd || test -s /var/lib/clamav/daily.cld'; then break; fi
+            sleep 5
+          done
+          for service in app worker; do
+            docker compose -f compose.staging.yml exec -T "$service" python -c 'from backend.services.malware_scan import scan; assert scan(b"staging harmless probe")=="clean"'
+            docker compose -f compose.staging.yml exec -T "$service" sh -c '! touch /var/lib/clamav/vision-write-probe'
+          done
       - if: failure()
         run: docker compose -f compose.staging.yml ps && docker compose -f compose.staging.yml logs --tail=100
       - if: always()

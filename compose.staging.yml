@@ -2,7 +2,7 @@ services:
   signature-updater:
     build: .
     user: '10001:10001'
-    command: ['freshclam','--foreground','--daemon','--datadir=/var/lib/clamav','--log=/dev/stdout']
+    command: ['freshclam','--foreground','--daemon','--datadir=/var/lib/clamav','--pid=/tmp/freshclam.pid']
     volumes:
       - antivirus_db:/var/lib/clamav
     networks: [ingress]

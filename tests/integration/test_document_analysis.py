@@ -37,6 +37,22 @@ def lifecycle(live=False):
         def authorize():
             return c.post(url+"/authorize-analysis",headers=H,json={"confirm_reviewed_text":True}).get_json()["token"]
         token=authorize()
+        with closing(db()) as con,con:
+            con.execute("UPDATE attachment_scans SET scanned_at='2000-01-01' WHERE attachment_id=?",(aid,))
+        assert c.post(url+"/inspect",headers=H,json={}).status_code==409
+        assert c.post(url+"/authorize-analysis",headers=H,json={"confirm_reviewed_text":True}).status_code==409
+        assert c.post(url+"/analyze",headers=H,json={"token":token,"mode":"summary","question":""}).status_code==403
+        with closing(db()) as con,con:
+            con.execute("UPDATE attachment_scans SET scanned_at=CURRENT_TIMESTAMP WHERE attachment_id=?",(aid,))
+            original=con.execute("SELECT content FROM attachment_blobs WHERE id=?",(aid,)).fetchone()[0]
+            con.execute("UPDATE attachment_blobs SET content=? WHERE id=?",(b"corrupted",aid))
+        assert c.post(url+"/inspect",headers=H,json={}).status_code==409
+        assert c.post(url+"/authorize-analysis",headers=H,json={"confirm_reviewed_text":True}).status_code==409
+        assert c.post(url+"/analyze",headers=H,json={"token":token,"mode":"summary","question":""}).status_code==403
+        with closing(db()) as con,con:
+            con.execute("UPDATE attachment_blobs SET content=? WHERE id=?",(original,aid))
+            assert con.execute("SELECT attachment_id FROM attachment_audit WHERE event='scan_denied' ORDER BY id DESC LIMIT 1").fetchone()==(None,)
+        token=authorize()
         with closing(db()) as con,con: con.execute("UPDATE attachment_analysis_grants SET expires_at='2000-01-01'")
         assert c.post(url+"/analyze",headers=H,json={"token":token,"mode":"summary","question":""}).status_code==403
         token=authorize()
