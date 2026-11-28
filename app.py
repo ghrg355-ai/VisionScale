@@ -19,6 +19,8 @@ def db():
     con.execute("CREATE TABLE IF NOT EXISTS history (id INTEGER PRIMARY KEY, prompt TEXT, status TEXT)")
     con.execute("CREATE TABLE IF NOT EXISTS departments (id INTEGER PRIMARY KEY, name TEXT UNIQUE NOT NULL, enabled INTEGER NOT NULL DEFAULT 0 CHECK(enabled IN (0,1)))")
     con.executemany("INSERT OR IGNORE INTO departments(name) VALUES (?)", [(name,) for name in ["Central Intelligence","Communication","Memory","Knowledge","Research","Reasoning","Planning","Decision Making","Mathematics","Machine Learning","Deep Learning","Automation","Agents","Image","Video","Voice","Music","Face Editing","Animation","Education","Graphics","3D","Programming","Evaluation","Learning","Self Improvement"]])
+    con.execute("CREATE TABLE IF NOT EXISTS ai_control (id INTEGER PRIMARY KEY CHECK(id=1), paused INTEGER NOT NULL DEFAULT 0 CHECK(paused IN (0,1)))")
+    con.execute("INSERT OR IGNORE INTO ai_control(id) VALUES (1)")
     con.commit()
     return con
 @app.get("/")
@@ -26,10 +28,11 @@ def db():
 def dashboard():
     with closing(db()) as con:
         stats=dict(con.execute("SELECT status, COUNT(*) FROM history GROUP BY status"))
+        paused=bool(con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0])
         departments=con.execute("SELECT id,name,enabled FROM departments ORDER BY id").fetchall()
         recent=con.execute("SELECT id,status FROM history ORDER BY id DESC LIMIT 10").fetchall()
     disk=shutil.disk_usage(os.path.dirname(os.path.abspath(os.environ.get("VISION_DB","vision.db"))))
-    return render_template("admin.html",levels=LEVELS,count=sum(stats.values()),configured=bool(os.environ.get("VISION_MODEL")),stats=stats,recent=recent,departments=departments,disk_free=round(disk.free/1024**3,1),uptime=int(time.monotonic()-STARTED))
+    return render_template("admin.html",levels=LEVELS,count=sum(stats.values()),configured=bool(os.environ.get("VISION_MODEL")),stats=stats,recent=recent,departments=departments,paused=paused,disk_free=round(disk.free/1024**3,1),uptime=int(time.monotonic()-STARTED))
 @app.get("/api/departments")
 @admin
 def list_departments():
@@ -66,6 +69,25 @@ def update_department(department_id):
             return jsonify(error="Department not found"),404
     return jsonify(id=department_id,enabled=data["enabled"])
 
+@app.get("/api/ai/control")
+@admin
+def ai_control():
+    with closing(db()) as con:
+        paused=bool(con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0])
+    return jsonify(paused=paused,mode="advisory",autonomous_execution=False,model_configured=bool(os.environ.get("VISION_MODEL")))
+
+@app.patch("/api/ai/control")
+@admin
+def change_ai_control():
+    if request.headers.get("X-Vision-Request")!="1":
+        return jsonify(error="Required request header missing"),403
+    data=request.get_json(silent=True)
+    if not isinstance(data,dict) or type(data.get("paused")) is not bool:
+        return jsonify(error="Boolean paused required"),400
+    with closing(db()) as con, con:
+        con.execute("UPDATE ai_control SET paused=? WHERE id=1",(int(data["paused"]),))
+    return jsonify(paused=data["paused"])
+
 @app.post("/api/ai")
 @admin
 def chat():
@@ -75,6 +97,9 @@ def chat():
     prompt=data.get("prompt") if isinstance(data,dict) else None
     if not isinstance(prompt,str) or not prompt.strip() or len(prompt)>8000:
         return jsonify(error="Invalid prompt"),400
+    with closing(db()) as con:
+        if con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0]:
+            return jsonify(error="Private AI is paused"),503
     try:
         result=respond(prompt)
     except Exception:
