@@ -41,6 +41,16 @@ def test_generated_document_lifecycle():
             events={row[0] for row in con.execute("SELECT event FROM generated_document_audit")}
             assert {"download_denied","delete_denied","source_denied"}<=events
             con.execute("UPDATE conversation_metadata SET owner_account_id=? WHERE conversation_id=?",(uid,cid))
+        assert c.get(url+"/versions").get_json()["versions"][0]["version"]==1
+        v2=c.post(url+"/restore-version",headers=h,json={"confirmed":True})
+        assert v2.status_code==201,v2.get_json()
+        second=v2.get_json()["id"]
+        assert v2.get_json()["version"]==2
+        assert c.post(url+"/compare-version",headers=h,json={"other_id":second}).get_json()["identical"]
+        assert c.delete("/api/generated-documents/"+second,headers=h,json={}).status_code==200
+        v3=c.post(url+"/restore-version",headers=h,json={"confirmed":True})
+        assert v3.status_code==201 and v3.get_json()["version"]==3
+        assert c.delete("/api/generated-documents/"+v3.get_json()["id"],headers=h,json={}).status_code==200
         with closing(db()) as con,con: con.execute("UPDATE generated_documents SET content=? WHERE id=?",(b"tampered",d["id"]))
         assert c.get(url+"/download").status_code==409
         with closing(db()) as con,con: con.execute("UPDATE generated_documents SET expires_at='2000-01-01' WHERE id=?",(d["id"],))
