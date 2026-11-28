@@ -1,7 +1,7 @@
 """Singleton administrator authority; AI has no browser credentials."""
 from contextlib import closing
-from flask import json, os, hmac, hashlibify, request, g
-import json
+from flask import jsonify, request, g
+import json, os, hmac, time
 CAPABILITIES=("research","draft_update","diagnostics","conversation_assistance")
 def schema(con):
     con.execute("CREATE TABLE IF NOT EXISTS main_admin_identity (id INTEGER PRIMARY KEY CHECK(id=1), account_id INTEGER UNIQUE NOT NULL REFERENCES auth_accounts(id))")
@@ -11,6 +11,7 @@ def schema(con):
     con.executemany("INSERT OR IGNORE INTO ai_admin_permissions(capability) VALUES (?)",[(c,) for c in CAPABILITIES])
     con.execute("CREATE TABLE IF NOT EXISTS ai_admin_approvals (id INTEGER PRIMARY KEY, capability TEXT NOT NULL REFERENCES ai_admin_permissions(capability), instruction TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','approved','rejected')), requested_by INTEGER NOT NULL REFERENCES auth_accounts(id), reviewed_by INTEGER REFERENCES auth_accounts(id))")
     con.execute("CREATE TABLE IF NOT EXISTS ai_admin_audit (id INTEGER PRIMARY KEY, actor TEXT NOT NULL, event TEXT NOT NULL, detail TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
+    con.execute("CREATE TABLE IF NOT EXISTS ai_admin_execution (approval_id INTEGER PRIMARY KEY REFERENCES ai_admin_approvals(id), result TEXT NOT NULL, created_at TEXT DEFAULT CURRENT_TIMESTAMP)")
     con.execute("INSERT OR IGNORE INTO main_admin_identity SELECT 1,MIN(id) FROM auth_accounts WHERE role='admin' AND disabled=0 HAVING COUNT(*)=1")
     con.execute("CREATE TRIGGER IF NOT EXISTS singleton_main_admin BEFORE INSERT ON auth_accounts WHEN NEW.role=\'admin\' AND EXISTS (SELECT 1 FROM auth_accounts WHERE role=\'admin\') BEGIN SELECT RAISE(ABORT,\'Main administrator already exists\'); END")
     con.execute("CREATE TRIGGER IF NOT EXISTS singleton_main_promote BEFORE UPDATE OF role ON auth_accounts WHEN NEW.role=\'admin\' AND OLD.role!=\'admin\' AND EXISTS (SELECT 1 FROM auth_accounts WHERE role=\'admin\') BEGIN SELECT RAISE(ABORT,\'Main administrator already exists\'); END")
@@ -19,6 +20,16 @@ def audit(con,event,detail):
     con.execute("INSERT INTO ai_admin_audit(actor,event,detail) VALUES ('main_admin',?,?)",(event,json.dumps(detail)))
 def permitted(con,capability):
     return bool(con.execute("SELECT 1 FROM ai_admin_identity a JOIN ai_admin_permissions p ON p.capability=? WHERE a.id=1 AND a.enabled=1 AND p.enabled=1",(capability,)).fetchone())
+def service_authenticated():
+    secret=os.environ.get("VISION_AI_SERVICE_TOKEN","")
+    supplied=request.headers.get("Authorization","")
+    expiry=os.environ.get("VISION_AI_SERVICE_EXPIRY","")
+    if expiry:
+        try:
+            if int(expiry)<=int(time.time()): return False
+        except ValueError: return False
+    return len(secret)>=32 and len(supplied)<=4096 and hmac.compare_digest(supplied.encode(),("Bearer "+secret).encode())
+
 def install(app,db,admin):
     @app.get("/api/administration/hierarchy")
     @admin
@@ -69,9 +80,7 @@ def install(app,db,admin):
             return jsonify(approvals=[dict(zip(("id","capability","instruction","status"),r)) for r in con.execute("SELECT id,capability,instruction,status FROM ai_admin_approvals ORDER BY id DESC LIMIT 100")])
     @app.post("/api/internal/ai/proposals")
     def hierarchy_service_proposal():
-        secret=os.environ.get("VISION_AI_SERVICE_TOKEN","")
-        supplied=request.headers.get("Authorization","")
-        if len(secret)<32 or len(supplied)>4096 or not hmac.compare_digest(supplied.encode(),("Bearer "+secret).encode()):
+        if not service_authenticated():
             return jsonify(error="Authentication required"),401
         d=request.get_json(silent=True)
         if not isinstance(d,dict) or d.get("capability") not in CAPABILITIES or not isinstance(d.get("instruction"),str) or not 1<=len(d["instruction"])<=2000:
@@ -83,3 +92,18 @@ def install(app,db,admin):
             cur=con.execute("INSERT INTO ai_admin_approvals(capability,instruction,requested_by) VALUES (?,?,?)",(d["capability"],d["instruction"],owner[0]))
             con.execute("INSERT INTO ai_admin_audit(actor,event,detail) VALUES ('ai_admin','proposal',?)",(json.dumps({"id":cur.lastrowid,"capability":d["capability"]}),))
             return jsonify(id=cur.lastrowid,status="pending",executed=False),201
+
+    @app.post("/api/internal/ai/execute/<int:aid>")
+    def hierarchy_execute(aid):
+        if not service_authenticated(): return jsonify(error="Authentication required"),401
+        with closing(db()) as con, con:
+            con.execute("BEGIN IMMEDIATE")
+            row=con.execute("SELECT p.capability FROM ai_admin_approvals p JOIN main_admin_identity m ON m.account_id=p.reviewed_by JOIN auth_accounts a ON a.id=m.account_id WHERE p.id=? AND p.status='approved' AND a.disabled=0 AND a.role='admin'",(aid,)).fetchone()
+            if not row or not permitted(con,row[0]) or con.execute("SELECT 1 FROM ai_admin_execution WHERE approval_id=?",(aid,)).fetchone():
+                return jsonify(error="Approval unavailable"),409
+            if row[0]!="diagnostics": return jsonify(error="Capability executor unavailable"),409
+            if con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0]: return jsonify(error="AI paused"),503
+            result={"database_ok":con.execute("PRAGMA quick_check").fetchone()[0]=="ok","enabled_departments":con.execute("SELECT COUNT(*) FROM departments WHERE enabled=1").fetchone()[0]}
+            con.execute("INSERT INTO ai_admin_execution(approval_id,result) VALUES (?,?)",(aid,json.dumps(result)))
+            con.execute("INSERT INTO ai_admin_audit(actor,event,detail) VALUES ('ai_admin','executed',?)",(json.dumps({"id":aid,"capability":row[0]}),))
+            return jsonify(executed=True,result=result)

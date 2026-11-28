@@ -21,3 +21,13 @@ class HierarchyTests(unittest.TestCase):
             with patch.dict(os.environ,{"VISION_AI_SERVICE_TOKEN":"x"*40}):
                 self.assertEqual(c.post("/api/internal/ai/proposals",json={"capability":"research","instruction":"test"},headers=H).status_code,401)
                 self.assertEqual(c.post("/api/internal/ai/proposals",json={"capability":"research","instruction":"test"},headers={**H,"Authorization":"Bearer "+"x"*40}).status_code,201)
+                self.assertEqual(c.post("/api/internal/ai/execute/"+str(aid),headers={**H,"Authorization":"Bearer "+"x"*40},json={}).status_code,409)
+                c.patch("/api/administration/ai",json={"enabled":True,"permissions":{"diagnostics":True}},headers=H)
+                did=c.post("/api/administration/approvals",json={"capability":"diagnostics","instruction":"Check database"},headers=H).get_json()["id"]
+                c.patch("/api/administration/approvals/"+str(did),json={"status":"approved"},headers=H)
+                url="/api/internal/ai/execute/"+str(did)
+                sh={**H,"Authorization":"Bearer "+"x"*40}
+                self.assertEqual(c.post(url,json={},headers=sh).status_code,200)
+                self.assertEqual(c.post(url,json={},headers=sh).status_code,409)
+                with patch.dict(os.environ,{"VISION_AI_SERVICE_EXPIRY":"1"}):
+                    self.assertEqual(c.post(url,json={},headers=sh).status_code,401)
