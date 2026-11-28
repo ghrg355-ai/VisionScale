@@ -48,7 +48,9 @@ def install(app,db,admin):
         cid,rid,fmt,title=(d[k] for k in ("conversation_id","request_id","format","title"))
         with closing(db()) as con:
             row=source(con,uid,cid,rid)
-        if not row: return jsonify(error="Source unavailable"),404
+        if not row:
+            with closing(db()) as con,con: audit(con,uid,None,"source_denied")
+            return jsonify(error="Source unavailable"),404
         body=row[0];sd=digest(body.encode())
         try:
             if d.get("structured") is True:
@@ -79,7 +81,8 @@ def install(app,db,admin):
         uid=g.identity[0]
         with closing(db()) as con,con:
             row=con.execute("SELECT d.filename,d.format,d.size,d.digest,d.content FROM generated_documents d JOIN conversation_metadata m ON m.conversation_id=d.conversation_id WHERE d.id=? AND d.owner=? AND m.owner_account_id=? AND m.deleted_at IS NULL AND d.expires_at>CURRENT_TIMESTAMP",(did,uid,uid)).fetchone()
-            if not row: return jsonify(error="Unavailable"),404
+            if not row:
+                audit(con,uid,did,"download_denied");return jsonify(error="Unavailable"),404
             name,fmt,size,sha,data=row
             if len(data)!=size or digest(data)!=sha:
                 audit(con,uid,did,"integrity_failed");return jsonify(error="Integrity failure"),409
@@ -92,7 +95,8 @@ def install(app,db,admin):
     def delete_generated_document(did):
         uid=g.identity[0]
         with closing(db()) as con,con:
-            if con.execute("DELETE FROM generated_documents WHERE id=? AND owner=?",(did,uid)).rowcount!=1: return jsonify(error="Unavailable"),404
+            if con.execute("DELETE FROM generated_documents WHERE id=? AND owner=? AND EXISTS (SELECT 1 FROM conversation_metadata m WHERE m.conversation_id=generated_documents.conversation_id AND m.owner_account_id=generated_documents.owner AND m.deleted_at IS NULL)",(did,uid)).rowcount!=1:
+                audit(con,uid,did,"delete_denied");return jsonify(error="Unavailable"),404
             audit(con,uid,did,"deleted")
         return jsonify(deleted=True)
     @app.post("/api/generated-documents/purge-expired")

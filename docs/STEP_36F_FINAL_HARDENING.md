@@ -1,0 +1,1 @@
+Baseline run 46151923675: all five jobs passed including actual browser download and live structured inference. Added Noto font provisioning and shaping, embedded-font regression, conversation ownership mismatch denial for list/download/create/delete and audit events. New CI and visual glyph verification pending; no formal acceptance yet.

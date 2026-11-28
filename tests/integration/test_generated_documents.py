@@ -29,6 +29,18 @@ def test_generated_document_lifecycle():
         assert response.status_code==200 and b"ORCHID" in response.data
         assert hashlib.sha256(response.data).hexdigest()==d["sha256"]
         assert "attachment" in response.headers["Content-Disposition"]
+        with closing(db()) as con,con:
+            uid=con.execute("SELECT id FROM auth_accounts WHERE username='admin'").fetchone()[0]
+            other=con.execute("INSERT INTO auth_accounts(username,password_hash,role) VALUES ('other',?,'user')",(generate_password_hash("other-password-123"),)).lastrowid
+            con.execute("UPDATE conversation_metadata SET owner_account_id=? WHERE conversation_id=?",(other,cid))
+        assert c.get(url+"/download").status_code==404
+        assert c.get("/api/generated-documents").get_json()["documents"]==[]
+        assert c.delete(url,headers=h).status_code==404
+        assert c.post("/api/generated-documents",headers=h,json=payload).status_code==404
+        with closing(db()) as con,con:
+            events={row[0] for row in con.execute("SELECT event FROM generated_document_audit")}
+            assert {"download_denied","delete_denied","source_denied"}<=events
+            con.execute("UPDATE conversation_metadata SET owner_account_id=? WHERE conversation_id=?",(uid,cid))
         with closing(db()) as con,con: con.execute("UPDATE generated_documents SET content=? WHERE id=?",(b"tampered",d["id"]))
         assert c.get(url+"/download").status_code==409
         with closing(db()) as con,con: con.execute("UPDATE generated_documents SET expires_at='2000-01-01' WHERE id=?",(d["id"],))
