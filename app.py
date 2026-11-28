@@ -8,6 +8,7 @@ from central_intelligence import dispatch, classify
 from knowledge_management import LEVELS as KNOWLEDGE_LEVELS, valid_source, retrieve_knowledge, knowledge_context
 from reasoning_intelligence import infer
 from planning_intelligence import build_plan
+from decision_intelligence import evaluate
 import json
 from mathematical_intelligence import calculate
 from research_intelligence import build_report
@@ -48,6 +49,7 @@ def db():
     con.execute("CREATE TABLE IF NOT EXISTS calculations (id INTEGER PRIMARY KEY, expression TEXT NOT NULL, operation TEXT NOT NULL, result TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
     con.execute("CREATE TABLE IF NOT EXISTS reasoning_history (id INTEGER PRIMARY KEY, input TEXT NOT NULL, result TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
     con.execute("CREATE TABLE IF NOT EXISTS plans (id INTEGER PRIMARY KEY, goal TEXT NOT NULL, input TEXT NOT NULL, result TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
+    con.execute("CREATE TABLE IF NOT EXISTS decisions (id INTEGER PRIMARY KEY, goal TEXT NOT NULL, input TEXT NOT NULL, result TEXT NOT NULL, approved INTEGER NOT NULL DEFAULT 0 CHECK(approved IN (0,1)), created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
     con.commit()
     return con
 
@@ -470,6 +472,45 @@ def plans_api():
             return jsonify(error=str(exc)),400
         cur=con.execute("INSERT INTO plans(goal,input,result) VALUES (?,?,?)",(result["goal"],json.dumps(d),json.dumps(result)))
         return jsonify(id=cur.lastrowid,**result),201
+
+@app.route("/api/decisions",methods=["GET","POST"])
+@admin
+def decisions_api():
+    with closing(db()) as con, con:
+        if request.method=="GET":
+            con.row_factory=sqlite3.Row
+            return jsonify(decisions=[dict(row) for row in con.execute("SELECT * FROM decisions ORDER BY id DESC LIMIT 50")])
+        if request.headers.get("X-Vision-Request")!="1":
+            return jsonify(error="Required request header missing"),403
+        enabled={row[0] for row in con.execute("SELECT name FROM departments WHERE enabled=1")}
+        d=request.get_json(silent=True)
+        if not isinstance(d,dict):
+            return jsonify(error="Invalid decision"),400
+        required={"Decision Making","Mathematics"}
+        if d.get("plan") is not None: required.add("Planning")
+        if d.get("reasoning") is not None or (isinstance(d.get("plan"),dict) and d["plan"].get("reasoning") is not None): required.add("Reasoning")
+        if not required<=enabled:
+            return jsonify(error="Enable departments: "+", ".join(sorted(required-enabled))),403
+        try:
+            result=evaluate(d)
+        except (ValueError,ArithmeticError,RecursionError) as exc:
+            return jsonify(error=str(exc)),400
+        cur=con.execute("INSERT INTO decisions(goal,input,result) VALUES (?,?,?)",(result["goal"],json.dumps(d),json.dumps(result)))
+        return jsonify(id=cur.lastrowid,approved=False,**result),201
+
+@app.patch("/api/decisions/<int:did>")
+@admin
+def review_decision(did):
+    if request.headers.get("X-Vision-Request")!="1":
+        return jsonify(error="Required request header missing"),403
+    d=request.get_json(silent=True)
+    if not isinstance(d,dict) or type(d.get("approved")) is not bool:
+        return jsonify(error="Boolean approved required"),400
+    with closing(db()) as con, con:
+        cur=con.execute("UPDATE decisions SET approved=? WHERE id=?",(int(d["approved"]),did))
+        if not cur.rowcount:
+            return jsonify(error="Decision not found"),404
+    return jsonify(id=did,approved=d["approved"],execution_enabled=False)
 
 @app.post("/api/ai")
 @admin
