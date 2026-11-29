@@ -4,3 +4,26 @@ document.getElementById('specialized-refresh').onclick=loadSpecialized;
 
 async function refreshHierarchy(){const status=document.getElementById('hierarchy-status');const call=async(path,method='GET',body)=>{const r=await fetch(path,{method,headers:{'Content-Type':'application/json','X-Vision-Request':'1'},body:body===undefined?undefined:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw Error(d.error||'Request failed');return d};try{const data=await call('/api/administration/hierarchy');const root=document.getElementById('hierarchy-permissions');root.replaceChildren();const controls={};for(const [key,value] of Object.entries({enabled:data.ai_admin.enabled,...data.ai_admin.permissions})){const label=document.createElement('label');const input=document.createElement('input');input.type='checkbox';input.checked=Boolean(value);controls[key]=input;label.append(input,document.createTextNode(key+' '));root.append(label)}const save=document.createElement('button');save.textContent='Save delegated permissions';save.onclick=async()=>{try{await call('/api/administration/ai','PATCH',{enabled:controls.enabled.checked,permissions:Object.fromEntries(Object.entries(controls).filter(([k])=>k!=='enabled').map(([k,v])=>[k,v.checked]))});status.textContent='Saved'}catch(e){status.textContent=e.message}};root.append(save);const approvals=await call('/api/administration/approvals');const list=document.getElementById('hierarchy-approvals');list.replaceChildren();for(const item of approvals.approvals){const row=document.createElement('p');row.textContent=item.capability+' — '+item.instruction+' — '+item.status+' ';if(item.status==='pending')for(const decision of ['approved','rejected']){const b=document.createElement('button');b.textContent=decision;b.onclick=async()=>{try{await call('/api/administration/approvals/'+item.id,'PATCH',{status:decision});await refreshHierarchy()}catch(e){status.textContent=e.message}};row.append(b)}list.append(row)}}catch(e){status.textContent=e.message}}
 document.getElementById('hierarchy-refresh').onclick=refreshHierarchy;
+
+;(() => {
+  const toggle = document.getElementById('mobile-nav-toggle');
+  const panel = document.getElementById('mobile-nav-panel');
+  if (!toggle || !panel) return;
+  const mobile = window.matchMedia('(max-width: 900px)');
+  function setExpanded(expanded) {
+    if (!expanded && panel.contains(document.activeElement)) toggle.focus();
+    panel.classList.toggle('nav-collapsed', !expanded);
+    toggle.setAttribute('aria-expanded', String(expanded));
+  }
+  toggle.addEventListener('click', () => setExpanded(toggle.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && mobile.matches && toggle.getAttribute('aria-expanded') === 'true' &&
+        (panel.contains(document.activeElement) || document.activeElement === toggle)) {
+      setExpanded(false);
+      toggle.focus();
+    }
+  });
+  function resetDesktop(event) { if (!event.matches) setExpanded(true); }
+  if (mobile.addEventListener) mobile.addEventListener('change', resetDesktop);
+  else if (mobile.addListener) mobile.addListener(resetDesktop);
+})();
