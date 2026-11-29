@@ -77,3 +77,30 @@ def test_retention_preserves_source(setup):
         con.execute("UPDATE research_drafts SET created_at='2000-01-01 00:00:00'")
     assert purge_old_drafts(con,"1",30)==0
     assert get_draft(con,"1",did) is not None
+
+
+def test_historical_design_requires_rollback(setup):
+    con,_,_,spec=setup
+    first=create(setup)
+    second=create(setup,{**spec,"summary":"Updated design"},first)
+    with pytest.raises(ValueError):
+        create(setup,spec,second)
+    assert get_proposal(con,"1",second)["version"]==2
+
+def test_metadata_binding(setup):
+    con,*_=setup
+    pid=create(setup)
+    with con:
+        con.execute("UPDATE research_skill_proposals SET objective='Different objective' WHERE id=?",(pid,))
+    with pytest.raises(ValueError):
+        get_proposal(con,"1",pid)
+
+def test_revocation_during_generation(setup):
+    con,did,digest,spec=setup
+    def generate(_):
+        with con:
+            con.execute("UPDATE auth_accounts SET disabled=1 WHERE id=1")
+        return json.dumps(spec)
+    with pytest.raises(PermissionError):
+        generate_proposal(con,"1",did,digest,"filter","Improve filter",generate)
+    assert not con.execute("SELECT 1 FROM research_skill_proposals").fetchone()
