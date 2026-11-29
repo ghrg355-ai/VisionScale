@@ -120,6 +120,17 @@ from backend.controllers.research_command_controller import install as install_r
 install_research_commands(app,db,admin)
 from backend.controllers.research_scheduler_controller import install as install_research_scheduler
 install_research_scheduler(app,db,admin)
+from backend.controllers.skill_proposal_controller import install as install_skill_proposals
+
+def generate_skill_design(prompt):
+    with closing(db()) as con:
+        model=selected_model(con)
+    result=respond(prompt,model)
+    if result.get("status")!="ok":
+        raise RuntimeError("Local model unavailable")
+    return result["message"]
+
+install_skill_proposals(app,db,admin,generate_skill_design)
 
 @app.cli.command("research-schedule-tick")
 def research_schedule_tick():
