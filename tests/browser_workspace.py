@@ -60,7 +60,17 @@ def main():
                 card.get_by_role("button",name="Inspect and preview").click()
                 expect(card.locator("pre")).to_contain_text("<script>unsafe</script>")
                 assert card.locator("script").count()==0
-                page.on("dialog",lambda d:d.accept())
+                def respond_to_dialog(dialog):
+                    if dialog.type == "prompt" and dialog.message.startswith("Format:"):
+                        dialog.accept("txt")
+                    elif dialog.message == "Document title":
+                        dialog.accept("Attachment Analysis")
+                    elif dialog.message.startswith("Use local AI"):
+                        dialog.dismiss()
+                    else:
+                        dialog.accept()
+
+                page.on("dialog", respond_to_dialog)
                 card.get_by_role("button",name="Authorize analysis").click()
                 expect(page.locator("#attachment-status")).to_contain_text("authorized")
                 card.get_by_role("button",name="Revoke authorization").click()
@@ -77,6 +87,16 @@ def main():
                     expect(card).to_contain_text("Source: browser.txt")
                     expect(card.get_by_role("button",name="Ask question")).to_be_enabled()
                     expect(card.get_by_role("button",name="Delete attachment")).to_be_enabled()
+                page.get_by_role("button", name="Browser workspace", exact=True).click()
+                messages = page.locator("#messages")
+                expect(messages.get_by_text("ORCHID", exact=True)).to_have_count(2)
+                expect(messages.get_by_text("Attachment analysis (SHA-256:", exact=False)).to_have_count(2)
+                messages.get_by_role("button", name="Generate document", exact=True).last.click()
+                with page.expect_download() as analysis_event:
+                    messages.get_by_role("link", name="Download Attachment Analysis.txt").click()
+                assert b"ORCHID" in analysis_event.value.path().read_bytes()
+                page.locator("#attach").click()
+                expect(card).to_contain_text("Scan: clean")
                 page.set_viewport_size({"width":390,"height":844})
                 card.get_by_role("button",name="Delete attachment").click()
                 expect(card).to_have_count(0)
@@ -84,11 +104,11 @@ def main():
                 assert response.status==201,response.text()
                 page.locator("#generated-library").click()
                 with page.expect_download() as event:
-                    page.get_by_role("link",name="Download",exact=True).click()
+                    page.locator("#messages .bubble").filter(has_text="Browser Report.txt").get_by_role("link",name="Download",exact=True).click()
                 download=event.value
                 assert download.suggested_filename=="Browser Report.txt"
                 assert b"browser-approve" in download.path().read_bytes()
-                page.get_by_role("button",name="Version history",exact=True).click()
+                page.locator("#messages .bubble").filter(has_text="Browser Report.txt").get_by_role("button",name="Version history",exact=True).click()
                 panel=page.locator(".version-panel")
                 expect(panel).to_contain_text("Version 1")
                 panel.get_by_role("textbox",name="Revision text").fill("Browser revised ORCHID")
