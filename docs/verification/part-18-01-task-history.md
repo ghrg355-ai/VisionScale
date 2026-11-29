@@ -1,0 +1,5 @@
+# Part 17 follow-up and Part 18.1
+
+Main branch. Read snapshot helper a555d6e, dashboard b499ed2, job reader 4309539, schedule reader 2f754f4. Authorization checks and retrieval share a SQLite snapshot. Existing caller transactions are not committed or rolled back by the helper. Part 18.1 task history d32c364, API da2e9e8, local tests e1f7c19, integration tests 1b7f4a9. Status filtering, stable ordering, limits 1–100, owner scoping, revoked admin rejection. No cancellation, pagination beyond bounded latest results, or new UI yet.
+
+Actual local execution in /tmp/vs-part17: baseline 46 passed in 0.85s; after changes 49 passed in 0.76s. Verified git blob hashes read_snapshot d751af1147091ca4741cf4bda09272de4f0ef5da, overview 548b624483c7aa9b6f574394b2177049e7460a55, task_history 0dd5976732fea74f125d1271b10878b7d4b8b4a5, tests 44d245782202b4e340f5fdc8220a70e8252b43d1. Isolated suite retains prior stubbed upstream helpers. Flask missing locally, real HTTP integration tests not executed. Prior billing blocker not resolved; full Part 17 acceptance remains open. No deployment or network worker enabled. Next: Part 18.1 UI and task controls, then scheduling supervision.
