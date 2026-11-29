@@ -35,6 +35,8 @@ def call(client, path, expect, *, method="GET", payload=None, multipart=None):
     with closing(response):
         data = response.read()
         assert response.status == expect, (method, path, response.status, data[:300])
+        if path.endswith("/download") and expect == 200:
+            return data
         return json.loads(data) if response.headers.get_content_type() == "application/json" else data
 
 
