@@ -57,3 +57,23 @@ def inspect(name, data):
         raise ValueError("Inspection rejected") from exc
     finally:
         slots.release()
+
+
+def visual_image(name, data):
+    suffix = Path(name).suffix.lower()
+    if suffix not in IMAGE_SUFFIXES or len(data) > 5 * 1024**2 or not slots.acquire(blocking=False):
+        raise ValueError("Visual analysis unavailable")
+    try:
+        with tempfile.TemporaryDirectory() as directory:
+            result = subprocess.run(
+                [sys.executable, "-I", str(Path(__file__).with_name("document_parser.py").resolve()), suffix, "--visual"],
+                input=data, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=10, cwd=directory,
+                env={"PATH": os.defpath, "LANG": "C.UTF-8"}, check=True,
+            )
+        if len(result.stdout) > 2 * 1024**2 or not result.stdout.startswith(b"\x89PNG\r\n\x1a\n"):
+            raise ValueError("Invalid visual preview")
+        return result.stdout
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise ValueError("Visual analysis unavailable") from exc
+    finally:
+        slots.release()

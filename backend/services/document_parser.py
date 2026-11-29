@@ -58,6 +58,22 @@ def parse(ext,data):
             im.verify()
         return {"text":"","metadata":meta}
     raise ValueError()
+def normalize_image(ext, data):
+    from PIL import Image, ImageOps
+
+    formats = {".png": "PNG", ".jpg": "JPEG", ".jpeg": "JPEG"}
+    Image.MAX_IMAGE_PIXELS = 20_000_000
+    with Image.open(io.BytesIO(data), formats=[formats[ext]]) as source:
+        if source.width * source.height > 20_000_000 or getattr(source, "n_frames", 1) != 1:
+            raise ValueError("Unsupported image")
+        oriented = ImageOps.exif_transpose(source)
+        oriented.thumbnail((768, 768))
+        pixels = oriented.convert("RGBA")
+        sanitized = Image.new("RGB", pixels.size, "white")
+        sanitized.paste(pixels, mask=pixels.getchannel("A"))
+        sanitized.save(sys.stdout.buffer, format="PNG")
+
+
 if __name__=="__main__":
     # Defense in depth: prevent privilege elevation and deny Python-level networking
     # and process creation. This is not a native-code sandbox.
@@ -75,5 +91,8 @@ if __name__=="__main__":
     try:
         data=sys.stdin.buffer.read(5*1024**2+1)
         if len(data)>5*1024**2: raise ValueError()
-        print(json.dumps(parse(sys.argv[1],data)))
+        if len(sys.argv) == 3 and sys.argv[2] == "--visual":
+            normalize_image(sys.argv[1], data)
+        else:
+            print(json.dumps(parse(sys.argv[1],data)))
     except Exception: sys.exit(2)

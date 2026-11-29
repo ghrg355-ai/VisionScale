@@ -163,7 +163,11 @@ def install(app,db,admin):
                 (aid,row[2],excerpt_digest),
             )
             con.execute("INSERT INTO attachment_audit(owner_account_id,attachment_id,event) VALUES (?,?,'inspected')",(uid,aid))
-        return jsonify(status="quarantined",inspection=result)
+        return jsonify(
+            status="quarantined", inspection=result,
+            visual_available=bool(os.environ.get("VISION_VISUAL_MODEL"))
+            and result["metadata"].get("format") in ("PNG", "JPEG"),
+        )
 
     @app.post("/api/attachments/<aid>/scan")
     @admin

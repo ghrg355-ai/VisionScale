@@ -194,3 +194,80 @@ def test_ocr_reinspection_requires_fresh_authorization(tmp_path, monkeypatch):
         assert result.get_json()["source"]["excerpt_sha256"] == hashlib.sha256(changed["text"].encode()).hexdigest()
         model.assert_called_once()
         assert model.call_args.args[0] == changed["text"]
+
+
+def test_visual_analysis_requires_image_scope_and_sends_normalized_pixels(tmp_path, monkeypatch):
+    from PIL import Image, PngImagePlugin
+
+    monkeypatch.setenv("VISION_DB", str(tmp_path / "visual.db"))
+    monkeypatch.setenv("VISION_LOCAL_HTTP", "1")
+    monkeypatch.setenv("VISION_VISUAL_MODEL", "local-test-vision")
+    monkeypatch.delenv("VISION_IMAGE_OCR", raising=False)
+    credentials = {"username": "admin", "password": "test-password-123"}
+    with closing(db()) as con, con:
+        con.execute(
+            "INSERT INTO auth_accounts(username,password_hash,role) VALUES ('admin',?,'admin')",
+            (generate_password_hash(credentials["password"]),),
+        )
+        con.execute("UPDATE departments SET enabled=1 WHERE name='Communication'")
+    client = app.test_client()
+    assert client.post("/api/auth/login", headers=H, json=credentials).status_code == 200
+    cid = client.post("/api/conversations", headers=H, json={"title": "Visual approval"}).get_json()["id"]
+    image = io.BytesIO()
+    metadata = PngImagePlugin.PngInfo()
+    metadata.add_text("comment", "Metadata must stay private")
+    Image.new("RGB", (900, 450), "red").save(image, format="PNG", pnginfo=metadata)
+    original_digest = hashlib.sha256(image.getvalue()).hexdigest()
+    image.seek(0)
+    upload = client.post(
+        "/api/attachments", headers=H,
+        data={"conversation_id": cid, "file": (image, "scene.png")},
+    )
+    assert upload.status_code == 201
+    route = "/api/attachments/" + upload.get_json()["id"]
+
+    def authorize(confirmation):
+        return client.post(route + "/authorize-analysis", headers=H, json={confirmation: True})
+
+    def analyze(token, mode):
+        return client.post(route + "/analyze", headers=H, json={"token": token, "mode": mode, "question": ""})
+
+    assert authorize("confirm_visual_analysis").status_code == 409
+    with patch("backend.services.malware_scan.scan", return_value="clean"):
+        assert client.post(route + "/scan", headers=H, json={"confirmed": True}).status_code == 200
+    assert authorize("confirm_visual_analysis").status_code == 409
+    preview = client.post(route + "/inspect", headers=H, json={})
+    assert preview.status_code == 200
+    assert preview.get_json()["visual_available"] is True
+
+    with patch("backend.controllers.document_analysis.generate_visual", return_value="A red scene") as model:
+        text_token = authorize("confirm_reviewed_text").get_json()["token"]
+        assert analyze(text_token, "visual").status_code == 403
+        grant = authorize("confirm_visual_analysis")
+        assert grant.status_code == 200
+        assert grant.get_json()["scope"] == "normalized_image_only"
+        token = grant.get_json()["token"]
+        assert analyze(token, "summary").status_code == 403
+        model.assert_not_called()
+        analysis = analyze(token, "visual")
+        assert analysis.status_code == 200, analysis.get_json()
+        assert analyze(token, "visual").status_code == 403
+        model.assert_called_once()
+        model_name, pixels, _ = model.call_args.args
+
+    assert model_name == "local-test-vision"
+    with Image.open(io.BytesIO(pixels)) as normalized:
+        assert normalized.size == (768, 384)
+        assert normalized.format == "PNG"
+        assert normalized.getpixel((0, 0)) == (255, 0, 0)
+        assert normalized.info == {}
+    result = analysis.get_json()
+    assert result["source"]["sha256"] == original_digest
+    digest = hashlib.sha256(pixels).hexdigest()
+    assert result["source"]["normalized_sha256"] == digest
+    with closing(db()) as con:
+        prompt, answer = con.execute(
+            "SELECT prompt,response FROM communications WHERE request_id=?", (result["request_id"],)
+        ).fetchone()
+    assert digest in prompt
+    assert answer == "A red scene"
