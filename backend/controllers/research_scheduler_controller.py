@@ -1,6 +1,8 @@
 from contextlib import closing
 from flask import g,request,jsonify
 from private_ai.research.scheduler import create_schedule,list_schedules,change_status
+from private_ai.research.job_queue import active_admin
+from private_ai.research.read_snapshot import read_snapshot
 
 def install(app,db,admin):
     @app.route("/api/research/schedules",methods=["GET","POST"])
@@ -10,7 +12,10 @@ def install(app,db,admin):
         try:
             with closing(db()) as con:
                 if request.method=="GET":
-                    return jsonify(schedules=list_schedules(con,owner))
+                    with read_snapshot(con):
+                        if not active_admin(con,owner):
+                            raise PermissionError("Administrator required")
+                        return jsonify(schedules=list_schedules(con,owner))
                 d=request.get_json(silent=True)
                 if not isinstance(d,dict) or d.get("confirm") is not True:
                     return jsonify(error="Explicit confirmation required"),400
