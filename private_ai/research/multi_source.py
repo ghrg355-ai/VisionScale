@@ -1,6 +1,7 @@
 """Bounded multi-source evidence collection; no automatic skill execution."""
 from datetime import datetime, timezone
 from hashlib import sha256
+import unicodedata
 from http.client import HTTPException
 from .web_fetch import _target
 from .search_provider import collect_candidates, SearchProvider
@@ -45,7 +46,7 @@ def collect_research(question: str, provider: SearchProvider, *, fetcher,
                 seen.add(candidate.url)
                 candidates.append(candidate)
     sources, failures, duplicates = [], [], []
-    urls, hashes = set(), set()
+    urls, hashes, normalized_hashes = set(), set(), set()
     for candidate in candidates:
         try:
             page = fetcher(candidate.url)
@@ -59,11 +60,13 @@ def collect_research(question: str, provider: SearchProvider, *, fetcher,
                 raise ValueError("Invalid evidence URL")
             _target(page.source_url)
             digest = sha256(" ".join(page.text.split()).encode("utf-8")).hexdigest()
-            if page.source_url in urls or digest in hashes:
+            normalized=sha256(" ".join(unicodedata.normalize("NFKC",page.text).casefold().split()).encode("utf-8")).hexdigest()
+            if page.source_url in urls or digest in hashes or normalized in normalized_hashes:
                 duplicates.append({"candidate_url": candidate.url, "reason": "duplicate_url_or_text"})
                 continue
             urls.add(page.source_url)
             hashes.add(digest)
+            normalized_hashes.add(normalized)
             sources.append({"reference": len(sources)+1, "candidate_url": candidate.url,
                             "url": page.source_url, "title": page.title,
                             "discovered_by": provenance[candidate.url],
