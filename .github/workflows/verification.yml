@@ -53,7 +53,7 @@ jobs:
                 VISION_IMAGE_OCR: "1"
                 VISION_IMAGE_OCR_LANGUAGES: eng+ben
                 VISION_MODEL: qwen2.5:0.5b
-                VISION_VISUAL_MODEL: moondream:1.8b
+                VISION_VISUAL_MODEL: qwen2.5vl:3b
                 VISION_OLLAMA_URL: http://ollama:11434
             ollama:
               image: ollama/ollama:0.11.10
@@ -85,7 +85,7 @@ jobs:
       - name: Verify the deployed file pipeline with live services
         run: |
           docker compose exec -T ollama ollama pull qwen2.5:0.5b
-          docker compose exec -T ollama ollama pull moondream:1.8b
+          docker compose exec -T ollama ollama pull qwen2.5vl:3b
           docker compose exec -T app python - < tests/staging_file_pipeline.py
       - if: failure()
         run: docker compose ps && docker compose logs --tail=100
