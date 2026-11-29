@@ -29,7 +29,7 @@ ROUTES=[
     ("GET","/api/research/drafts/missing"),("PATCH","/api/research/drafts/missing"),
     ("POST","/api/research/drafts/missing/approve-claim"),
     ("GET","/api/research/reviewed"),("POST","/api/research/drafts/purge"),
-    ("POST","/api/research/command"),("GET","/api/research/jobs"),("GET","/api/research/jobs/missing"),
+    ("POST","/api/research/command"),("GET","/api/research/jobs"),("GET","/api/research/jobs/missing"),("POST","/api/research/jobs/missing/stop"),
     ("GET","/api/research/schedules"),("POST","/api/research/schedules"),
     ("PATCH","/api/research/schedules/missing"),
     ("GET","/api/research/skill-proposals"),("POST","/api/research/skill-proposals"),
@@ -151,3 +151,12 @@ def test_research_task_history_api(clients):
     assert call(admin,"GET",path+"?status=failed",200)["jobs"]==[]
     for query in ("limit=0","limit=101","limit=invalid","status=invalid"):
         call(admin,"GET",path+"?"+query,400)
+
+
+def test_stop_research_task_api(clients):
+    _,admin,_=clients
+    jid=call(admin,"POST","/api/research/command",202,{"message":"/research stop test","confirm":True})["id"]
+    path="/api/research/jobs/"+jid+"/stop"
+    call(admin,"POST",path,400,{})
+    assert call(admin,"POST",path,200,{"confirm":True})["status"]=="failed"
+    call(admin,"POST",path,409,{"confirm":True})
