@@ -49,3 +49,17 @@ def test_invalid_database(tmp_path):
     src=tmp_path/'bad.db'; src.write_bytes(b'not sqlite'); dest=tmp_path/'backup.db'
     with pytest.raises(sqlite3.DatabaseError): copy_database(src,dest)
     assert not dest.exists()
+
+def test_restore_discards_temporary_previews(source,tmp_path,monkeypatch):
+    with closing(sqlite3.connect(source)) as c,c:
+        c.execute("CREATE TABLE media_previews(id TEXT PRIMARY KEY,owner TEXT,mime TEXT,data BLOB,expires REAL)")
+        c.execute("INSERT INTO media_previews VALUES('preview','public:old','image/jpeg',?,9999999999)",(b'temporary',))
+    backup=tmp_path/'backup.db'; restored=tmp_path/'restored.db'
+    copy_database(source,backup)
+    monkeypatch.setenv('VISION_OFFLINE_RESTORE','1')
+    copy_database(backup,restored,restore=True)
+    with closing(sqlite3.connect(restored)) as c:
+        assert c.execute('SELECT count(*) FROM media_previews').fetchone()==(0,)
+        assert c.execute('SELECT content FROM generated_documents').fetchone()==(b'abc',)
+    with closing(sqlite3.connect(backup)) as c:
+        assert c.execute('SELECT count(*) FROM media_previews').fetchone()==(1,)
