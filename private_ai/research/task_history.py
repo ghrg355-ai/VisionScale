@@ -21,3 +21,19 @@ def list_jobs(con,owner,*,status=None,limit=25):
         sql+=" ORDER BY created_at DESC,id DESC LIMIT ?"
         args.append(limit)
         return [dict(zip(FIELDS,row)) for row in con.execute(sql,args)]
+
+def stop_job(con,owner,jid):
+    """Invalidate queued or running work; cannot interrupt an in-flight network call."""
+    if con.in_transaction:
+        raise RuntimeError("Clean connection required")
+    with con:
+        con.execute("BEGIN IMMEDIATE")
+        if not active_admin(con,owner):
+            raise PermissionError("Administrator required")
+        row=con.execute("SELECT status FROM private_research_jobs WHERE owner_id=? AND id=?",(owner,jid)).fetchone()
+        if row is None:
+            return None
+        if row[0] not in ("queued","running"):
+            raise ValueError("Job is already terminal")
+        con.execute("UPDATE private_research_jobs SET status='failed',updated_at=CURRENT_TIMESTAMP WHERE owner_id=? AND id=?",(owner,jid))
+        return "failed"
