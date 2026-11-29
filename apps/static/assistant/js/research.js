@@ -5,6 +5,7 @@
   const confirm=document.getElementById("research-confirm");
   const refresh=document.getElementById("research-refresh");
   const output=document.getElementById("research-result");
+  if (![message, preview, confirm, refresh, output].every(Boolean)) return;
   let approvedText=null, job=null, busy=false;
   async function call(url,body) {
     const options={credentials:"same-origin",cache:"no-store",redirect:"error"};
