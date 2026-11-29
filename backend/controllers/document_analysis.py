@@ -80,9 +80,16 @@ def install_analysis(app,db,admin,owned,intact):
                 audit(con,uid,aid,"analysis_result_revoked");return jsonify(error="Authorization expired or revoked"),403
             rid=uuid.uuid4().hex
             cid=con.execute("SELECT conversation_id FROM attachments WHERE id=?",(aid,)).fetchone()[0]
-            # Store only the approved answer and source digest, never the raw excerpt or token.
-            prompt="Attachment analysis (SHA-256: "+row[2]+"). "+("Summary" if d["mode"]=="summary" else d["question"])
+            # Keep provenance readable in conversation history without storing the excerpt or grant token.
+            excerpt_digest = hashlib.sha256(excerpt.encode()).hexdigest()
+            task = "Summary" if d["mode"] == "summary" else d["question"]
+            prompt = (
+                f"Attachment analysis (SHA-256: {row[2]}). "
+                f"Source: {row[0]} | Attachment ID: {aid} | "
+                f"Excerpt characters: 0–{len(excerpt)} | Excerpt SHA-256: {excerpt_digest}\n"
+                f"{task}"
+            )
             con.execute("INSERT INTO communications(request_id,prompt,response,department,model,status,duration_ms) VALUES (?,?,?,?,?,?,?)",(rid,prompt,answer,"Communication",os.environ.get("VISION_MODEL") or "document-analysis","ok",0))
             con.execute("INSERT INTO conversation_messages VALUES (?,?)",(cid,rid))
             audit(con,uid,aid,"analysis_completed")
-        return jsonify(request_id=rid,conversation_id=cid,answer=answer,source={"attachment_id":aid,"filename":row[0],"sha256":row[2],"scope":"bounded extracted text","characters":len(excerpt),"offset_start":0,"offset_end":len(excerpt),"excerpt_sha256":hashlib.sha256(excerpt.encode()).hexdigest()},status="quarantined",advisory=True)
+        return jsonify(request_id=rid,conversation_id=cid,answer=answer,source={"attachment_id":aid,"filename":row[0],"sha256":row[2],"scope":"bounded extracted text","characters":len(excerpt),"offset_start":0,"offset_end":len(excerpt),"excerpt_sha256":excerpt_digest},status="quarantined",advisory=True)
