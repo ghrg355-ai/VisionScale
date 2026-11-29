@@ -54,3 +54,34 @@ def test_snapshot_preserves_outer_transaction(con):
     assert con.in_transaction
     con.rollback()
     assert list_jobs(con,"1",status="running")==[]
+
+
+def test_stop_is_owner_scoped_and_terminal(con):
+    from private_ai.research.task_history import stop_job
+    assert stop_job(con,"1","c") is None
+    with pytest.raises(PermissionError):
+        stop_job(con,"2","c")
+    assert stop_job(con,"1","a")=="failed"
+    with pytest.raises(ValueError):
+        stop_job(con,"1","a")
+    assert con.execute("SELECT status FROM private_research_jobs WHERE id='c'").fetchone()==("queued",)
+
+def test_supervisor_requires_explicit_network(con):
+    from private_ai.research.supervisor import cycle
+    with pytest.raises(PermissionError):
+        cycle(con,provider=None,fetcher=None)
+    with pytest.raises(ValueError):
+        cycle(con,provider=None,fetcher=None,allow_network=True,limit=6)
+
+def test_supervisor_bounded_cycle(con,monkeypatch):
+    from private_ai.research import supervisor
+    calls=[]
+    monkeypatch.setattr(supervisor,"expire_interrupted_jobs",lambda db:1)
+    monkeypatch.setattr(supervisor,"tick",lambda db,limit:["scheduled"])
+    def run(db,**kwargs):
+        assert kwargs["allow_network"] is True
+        calls.append(1)
+        return str(len(calls))
+    monkeypatch.setattr(supervisor,"run_one",run)
+    assert supervisor.cycle(con,provider=None,fetcher=None,allow_network=True,limit=2)=={"expired":1,"scheduled":["scheduled"],"processed":["1","2"]}
+    assert len(calls)==2
