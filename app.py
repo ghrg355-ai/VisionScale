@@ -123,10 +123,19 @@ if os.environ.get("VISION_MEDIA_PREVIEWS") == "1":
     from backend.controllers.media_preview import create_preview_blueprint
     from backend.services.media_preview_storage import PreviewStorage
     from security.authentication import identity as preview_identity
+    public_owner = lambda: None
+    if os.environ.get("VISION_MEDIA_PUBLIC") == "1":
+        from backend.controllers.media_public_session import public_sessions
+        public_blueprint, public_owner = public_sessions(os.environ.get("VISION_MEDIA_SESSION_SECRET"), secure=os.environ.get("VISION_LOCAL_HTTP")!="1")
+        app.register_blueprint(public_blueprint)
     def resolve_preview_owner():
         with closing(db()) as con:
             account = preview_identity(con)
-        return f"user:{account[0]}" if account else None
+        if account:
+            return f"user:{account[0]}"
+        if request.cookies.get("vision_session"):
+            return None
+        return public_owner()
     preview_storage = PreviewStorage(os.environ.get("VISION_PREVIEW_DB", os.environ.get("VISION_DB", "vision.db")))
     app.register_blueprint(create_preview_blueprint(preview_storage, resolve_preview_owner))
 @app.cli.command("bootstrap-admin")
