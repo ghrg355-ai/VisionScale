@@ -4,7 +4,7 @@ from pathlib import Path
 from contextlib import closing
 
 def verify(con):
-    if con.execute("PRAGMA integrity_check").fetchall()!=[("ok",)] or con.execute("PRAGMA foreign_key_check").fetchone():
+    if [tuple(r) for r in con.execute("PRAGMA integrity_check")]!=[("ok",)] or con.execute("PRAGMA foreign_key_check").fetchone():
         raise ValueError("Database integrity failure")
     if con.execute("SELECT 1 FROM sqlite_master WHERE type=\u0027table\u0027 AND name=\u0027attachments\u0027").fetchone():
         if not con.execute("SELECT 1 FROM sqlite_master WHERE type=\u0027table\u0027 AND name=\u0027attachment_blobs\u0027").fetchone():
@@ -23,6 +23,10 @@ def verify(con):
         for draft_id,owner in con.execute("SELECT id,owner_id FROM research_drafts"):
             evidence_snapshot(con,owner,draft_id)
 
+    if con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='research_skill_installations'").fetchone():
+        from private_ai.learning.skill_recovery import verify_skill_history
+        verify_skill_history(con)
+
 def copy_database(source,destination,restore=False):
     src,dst=Path(source).resolve(),Path(destination).absolute()
     if not src.is_file(): raise ValueError("Missing source")
@@ -40,6 +44,18 @@ def copy_database(source,destination,restore=False):
                     with target:
                         target.execute("DELETE FROM auth_sessions")
                         target.execute("UPDATE messaging_jobs SET status='uncertain' WHERE status='processing'")
+                        tables={r[0] for r in target.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+                        if "private_research_jobs" in tables:
+                            target.execute("UPDATE private_research_jobs SET status='failed',updated_at=CURRENT_TIMESTAMP WHERE status IN ('queued','running')")
+                        if "private_research_schedules" in tables:
+                            target.execute("UPDATE private_research_schedules SET status='paused' WHERE status='active'")
+                        if "research_skill_installations" in tables:
+                            target.execute("UPDATE research_skill_installations SET enabled=0")
+                            target.execute("""INSERT INTO research_skill_reviews(owner_id,proposal_id,proposal_sha256,decision,review_note)
+                                SELECT r.owner_id,r.proposal_id,r.proposal_sha256,'revoked','Offline restore: fresh review required'
+                                FROM research_skill_reviews r WHERE r.decision='approved'
+                                AND r.id=(SELECT max(x.id) FROM research_skill_reviews x WHERE x.owner_id=r.owner_id AND x.proposal_id=r.proposal_id)""")
+                    verify(target)
         except BaseException:
             dst.unlink(missing_ok=True)
             raise
