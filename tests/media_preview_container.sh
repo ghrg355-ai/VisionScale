@@ -31,3 +31,33 @@ for format in mp4 webm; do
   done
 done
 docker compose -f compose.media-preview.yml run --rm -T --entrypoint python media-preview -c 'import sqlite3; c=sqlite3.connect("/output/previews.db"); assert dict(c.execute("select mime,count(*) from media_previews where owner=? group by mime",("user:1",)))=={"image/jpeg":3,"video/mp4":2}'
+
+# Exercise the host dispatcher against the actual Docker daemon.
+cat > "$root/Dockerfile.timeout" <<'EOF'
+FROM vision-preview-ci
+ENTRYPOINT ["python","-c","import time; time.sleep(120)"]
+EOF
+docker build -f "$root/Dockerfile.timeout" -t vision-preview-timeout "$root"
+python3 - <<'PYTEST'
+import os
+import subprocess
+from backend.services.media_preview_dispatch import dispatch_preview
+key="0123456789abcdef0123456789abcdef"
+job={"owner":"user:1","source_id":key,"kind":"thumbnail"}
+record={"owner":"user:1","id":key,"mime":"image/png"}
+def invoke(image,deadline):
+    return dispatch_preview(job,lambda owner,key:record,os.environ["VISION_MEDIA_STAGING"],os.environ["VISION_MEDIA_OUTPUT"],image=image,timeout=deadline)
+def containers():
+    return set(subprocess.check_output(["docker","ps","-a","--filter","name=vision-preview-","--format","{{.Names}}"],text=True).splitlines())
+before=containers()
+result=invoke("vision-preview-ci",90)
+assert isinstance(result,dict) and result.get("id")
+assert containers()==before
+try:
+    invoke("vision-preview-timeout",5)
+except subprocess.TimeoutExpired:
+    pass
+else:
+    raise AssertionError("Expected real worker timeout")
+assert containers()==before, "Worker container leaked after timeout"
+PYTEST
