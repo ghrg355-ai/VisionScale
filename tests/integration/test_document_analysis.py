@@ -130,3 +130,67 @@ class AnalysisTests(unittest.TestCase):
         with patch("backend.controllers.document_analysis.generate",return_value="ORCHID") as gen:
             lifecycle()
             self.assertEqual(gen.call_count,2)
+
+
+def test_ocr_reinspection_requires_fresh_authorization(tmp_path, monkeypatch):
+    from PIL import Image
+
+    monkeypatch.setenv("VISION_DB", str(tmp_path / "ocr-review.db"))
+    monkeypatch.setenv("VISION_LOCAL_HTTP", "1")
+    credentials = {"username": "admin", "password": "test-password-123"}
+    with closing(db()) as con, con:
+        con.execute(
+            "INSERT INTO auth_accounts(username,password_hash,role) VALUES ('admin',?,'admin')",
+            (generate_password_hash(credentials["password"]),),
+        )
+        con.execute("UPDATE departments SET enabled=1 WHERE name='Communication'")
+    client = app.test_client()
+    assert client.post("/api/auth/login", headers=H, json=credentials).status_code == 200
+    cid = client.post("/api/conversations", headers=H, json={"title": "OCR review"}).get_json()["id"]
+    image = io.BytesIO()
+    Image.new("RGB", (64, 64), "white").save(image, format="PNG")
+    image.seek(0)
+    upload = client.post(
+        "/api/attachments", headers=H,
+        data={"conversation_id": cid, "file": (image, "review.png")},
+    )
+    assert upload.status_code == 201
+    route = "/api/attachments/" + upload.get_json()["id"]
+    with patch("backend.services.malware_scan.scan", return_value="clean"):
+        assert client.post(route + "/scan", headers=H, json={"confirmed": True}).status_code == 200
+
+    metadata = {"text_extraction": "tesseract", "ocr_languages": ["eng"]}
+    original = {"text": "Original OCR text", "metadata": metadata}
+    changed = {"text": "Updated OCR text", "metadata": metadata}
+
+    def preview(inspection):
+        with patch("backend.services.document_inspection._ocr", return_value=inspection["text"]):
+            result = client.post(route + "/inspect", headers=H, json={})
+        assert result.status_code == 200
+        assert result.get_json()["inspection"]["text"] == inspection["text"]
+
+    def authorize():
+        result = client.post(route + "/authorize-analysis", headers=H, json={"confirm_reviewed_text": True})
+        assert result.status_code == 200
+        return result.get_json()["token"]
+
+    def analyze(token):
+        return client.post(route + "/analyze", headers=H, json={"token": token, "mode": "summary", "question": ""})
+
+    monkeypatch.setenv("VISION_IMAGE_OCR", "1")
+    preview(original)
+    stale = authorize()
+    preview(changed)
+    with patch("backend.controllers.document_analysis.generate", return_value="Reviewed answer") as model:
+        assert analyze(stale).status_code == 403
+        with patch("backend.services.document_inspection._ocr", return_value=original["text"]):
+            assert analyze(authorize()).status_code == 422
+        model.assert_not_called()
+        token = authorize()
+        preview(changed)
+        with patch("backend.services.document_inspection._ocr", return_value=changed["text"]):
+            result = analyze(token)
+        assert result.status_code == 200, result.get_json()
+        assert result.get_json()["source"]["excerpt_sha256"] == hashlib.sha256(changed["text"].encode()).hexdigest()
+        model.assert_called_once()
+        assert model.call_args.args[0] == changed["text"]
