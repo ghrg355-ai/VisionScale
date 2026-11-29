@@ -1,6 +1,7 @@
 """Trusted host-side dispatcher; never expose Docker access to the web process."""
 import json
 import subprocess
+from backend.services.media_bounded_process import bounded_run
 from backend.services.media_container_cleanup import ensure_removed
 import uuid
 from pathlib import Path
@@ -32,10 +33,8 @@ def dispatch_preview(job, resolve_record, staging, output, *, image, timeout=90,
     if raw:
         command[-1:]=["--entrypoint","python",image,"-m","workers.media_preview_raw"]
     try:
-        result=subprocess.run(command,input=envelope,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,timeout=timeout,check=True)
-        if len(result.stdout)>8192:
-            raise ValueError("Invalid worker response")
-        response=json.loads(result.stdout)
+        output_bytes=bounded_run(command,envelope,timeout)
+        response=json.loads(output_bytes)
         if not isinstance(response,dict) or set(response)!={"preview_id","content_type","metadata"}:
             raise ValueError("Invalid worker response")
         key=response["preview_id"]
