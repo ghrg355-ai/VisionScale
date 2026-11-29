@@ -38,6 +38,17 @@ def generate(text,question):
     answer=json.loads(raw)["response"]
     if not isinstance(answer,str) or not answer.strip(): raise ValueError("Empty response")
     return answer[:8000]
+def visual_token_limit():
+    """Bound administrator-configured visual response budget."""
+    try:
+        limit = int(os.environ.get("VISION_VISUAL_MAX_TOKENS", "256"))
+    except ValueError:
+        raise ValueError("Invalid visual token limit") from None
+    if not 64 <= limit <= 1024:
+        raise ValueError("Visual token limit outside supported range")
+    return limit
+
+
 def generate_visual(model, pixels, question):
     endpoint = urlsplit(model_url("/api/chat"))
     payload = {
@@ -55,7 +66,7 @@ def generate_visual(model, pixels, question):
             },
         ],
         "stream": False,
-        "options": {"temperature": 0, "num_predict": 64},
+        "options": {"temperature": 0, "num_predict": visual_token_limit()},
     }
     connection = http.client.HTTPConnection(endpoint.hostname, endpoint.port, timeout=150)
     try:
