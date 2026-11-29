@@ -46,7 +46,8 @@ def run_one(con,*,provider,fetcher,allow_network=False):
         if not row:
             return None
         jid,owner,command,topic=row
-        if not active_admin(con,owner):
+        schedule=con.execute("SELECT j.schedule_id,s.status FROM private_research_jobs j LEFT JOIN private_research_schedules s ON s.id=j.schedule_id AND s.owner_id=j.owner_id WHERE j.id=?",(jid,)).fetchone()
+        if not active_admin(con,owner) or (schedule[0] is not None and schedule[1]!="active"):
             con.execute("UPDATE private_research_jobs SET status='failed',updated_at=CURRENT_TIMESTAMP WHERE id=?",(jid,))
             return jid
         con.execute("UPDATE private_research_jobs SET status='running',updated_at=CURRENT_TIMESTAMP WHERE id=?",(jid,))
