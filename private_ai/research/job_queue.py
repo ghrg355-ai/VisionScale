@@ -13,6 +13,7 @@ def enqueue(con,owner,intent):
         con.execute("BEGIN IMMEDIATE")
         if not active_admin(con,owner):
             raise PermissionError("Administrator required")
+        _expire_locked(con)
         if con.execute("SELECT count(*) FROM private_research_jobs WHERE owner_id=? AND status IN ('queued','running')",(owner,)).fetchone()[0]>=5:
             raise ValueError("Research queue full")
         jid=uuid4().hex
