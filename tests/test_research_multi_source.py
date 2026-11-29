@@ -72,3 +72,37 @@ def test_reject_trusted_or_invalid_evidence():
     report = collect_research("main", provider, fetcher=pages.__getitem__)
     assert report["sources"] == []
     assert len(report["failures"]) == 2
+
+
+def test_malformed_provider_candidates_filtered():
+    class MalformedProvider:
+        def search(self, query, limit):
+            return [SearchResult(None,A,""), SearchResult("title",None,""),
+                    SearchResult("title","https://@example.com/",""),
+                    SearchResult("title","https://example.com:8443/",""),
+                    SearchResult("title","https://example.com/a#fragment",""),
+                    SearchResult("title",B,"")]
+    report = collect_research("main", MalformedProvider(), fetcher=page, limit=6)
+    assert [s["url"] for s in report["sources"]] == [B]
+
+
+def test_invalid_final_url_isolated():
+    provider = Provider({"main":[A,B]})
+    def fetch(url):
+        return PageEvidence("https://example.com/a\n", "Title", "Invalid source") if url == A else page(url)
+    report = collect_research("main", provider, fetcher=fetch)
+    assert [s["url"] for s in report["sources"]] == [B]
+    assert len(report["failures"]) == 1
+
+
+def test_http_protocol_failure_isolated():
+    from http.client import BadStatusLine, IncompleteRead
+    provider = Provider({"main":BadStatusLine("private details"), "alternate":[A,B]})
+    def fetch(url):
+        if url == A:
+            raise IncompleteRead(b"private details")
+        return page(url)
+    report = collect_research("main", provider, fetcher=fetch, queries=("alternate",))
+    assert [s["url"] for s in report["sources"]] == [B]
+    assert len(report["failures"]) == len(report["search_failures"]) == 1
+    assert "private details" not in repr(report)
