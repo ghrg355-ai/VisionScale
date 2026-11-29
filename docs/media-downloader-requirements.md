@@ -5,7 +5,7 @@ Integrate into existing VisionScale public and registered-user UI, shared backen
 ## Requirements
 - Accept single or multiple authorized image/video URLs and local uploads.
 - Use permitted source adapters; YouTube downloads only where authorized by the platform. Do not bypass access controls or DRM.
-- Independent jobs, preview, progress, cancellation and individual file download. No ZIP or archive generation. Every download response delivers exactly one media file.
+- Independent jobs, preview, progress, cancellation and individual file download. One selected file is delivered directly; multiple selected files may be delivered together as a ZIP. Individual downloads remain available. Enforce ownership, expiry, safe archive names and aggregate size limits.
 - Image/video upscale and enhancement with supported format and resolution selection. Report actual processing capability; do not claim unsupported AI models.
 - Reuse existing membership, authorization, storage, retention and processing policies. Public limits and registered-user entitlements controlled by admin.
 - Validate URLs and redirects, prevent SSRF and private-network access, bound resource use, validate media types, isolate processing, enforce ownership and expiration on download.
