@@ -9,8 +9,10 @@ from backend.services.media_preview_dispatch import dispatch_preview
 from backend.services.media_preview_storage import MAX_ITEM
 from backend.services.media_signature import screen_signature
 from io import BytesIO
+from backend.services.media_preview_capacity import preview_slot
+from backend.services.media_image_validation import validate_image
 
-def private_dispatch(job,resolve_record,staging,workspace_parent,storage,*,image,timeout=90):
+def private_dispatch(job,resolve_record,staging,workspace_parent,storage,*,image,timeout=90,capacity=2):
     if os.getuid()!=10001:
         raise RuntimeError("Dedicated worker host UID required")
     if not isinstance(job,dict) or set(job)!={"owner","source_id","kind"}:
@@ -20,7 +22,7 @@ def private_dispatch(job,resolve_record,staging,workspace_parent,storage,*,image
     record=resolve_record(owner,key)
     if not record or record["owner"]!=owner or record["id"]!=key:
         raise LookupError("Source unavailable")
-    with job_workspace(workspace_parent,staging,key) as (inputs,outputs):
+    with preview_slot(workspace_parent,capacity), job_workspace(workspace_parent,staging,key) as (inputs,outputs):
         result=dispatch_preview(job,lambda a,b:record,inputs,outputs,image=image,timeout=timeout)
         path=outputs/"previews.db"
         info=path.lstat()
@@ -33,4 +35,6 @@ def private_dispatch(job,resolve_record,staging,workspace_parent,storage,*,image
                 raise ValueError("Invalid output record")
             data=db.execute("SELECT data FROM media_previews WHERE id=?",(result["preview_id"],)).fetchone()[0]
         screen_signature(BytesIO(data),result["content_type"])
+        if result["content_type"]=="image/jpeg":
+            validate_image(BytesIO(data),"image/jpeg")
         return {"preview_id":storage.put(owner,result["content_type"],data),"content_type":result["content_type"],"metadata":result["metadata"]}
