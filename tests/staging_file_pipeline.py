@@ -92,7 +92,7 @@ def main():
 
     with tempfile.TemporaryDirectory() as tmp:
         copy_database(os.environ["VISION_DB"], Path(tmp) / "staging-backup.db")
-    call(admin, route, 200, method="DELETE")
+    call(admin, route, 200, method="DELETE", payload={})
     assert "orchid" in call(admin, text_download, 200).decode().casefold()
     print("Staging scan, live analysis, persistence, seven exports, access controls, backup and retention passed")
 
