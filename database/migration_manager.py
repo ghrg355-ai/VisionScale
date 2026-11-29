@@ -17,6 +17,8 @@ def migrate(con, root=ROOT):
         applied={v:(n,c) for v,n,c in con.execute("SELECT version,name,checksum FROM schema_migrations")}
         if set(applied)-set(versions):
             raise RuntimeError("Database schema is newer than application")
+        if sorted(applied)!=list(range(1,len(applied)+1)):
+            raise RuntimeError("Applied migration history has gaps")
         for version,path in zip(versions,files):
             raw=path.read_bytes()
             checksum=hashlib.sha256(raw).hexdigest()
