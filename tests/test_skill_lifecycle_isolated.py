@@ -164,3 +164,28 @@ def test_partial_skill_schema(seeded,monkeypatch):
         con.execute("UPDATE research_skill_test_runs SET artifact_json='{}' WHERE id=?",(rid,))
     with pytest.raises(ValueError,match='integrity failure'):
         recovery.verify_skill_history(con)
+
+
+def test_inventory_fails_closed_for_tampered_installation(seeded):
+    con,pd=seeded
+    iid,_=activate(con,pd)
+    with con:
+        con.execute("UPDATE research_skill_installations SET skill_name='wrong' WHERE id=?",(iid,))
+    assert inventory(con,"1")[0]["enabled"]==0
+    with pytest.raises(ValueError,match="skill name mismatch"):
+        execute_skill(con,"1",iid," a ")
+    with pytest.raises(ValueError,match="skill name mismatch"):
+        set_enabled(con,"1",iid,True)
+
+
+def test_inventory_fails_closed_for_superseded_proposal(seeded):
+    from private_ai.learning.skill_proposals import get_proposal
+    con,pd=seeded
+    iid,_=activate(con,pd)
+    spec=get_proposal(con,"1","p")["spec"]
+    raw=_canonical(dict(spec,objective="Updated objective"))
+    with con:
+        con.execute("INSERT INTO research_skill_proposals(id,owner_id,skill_name,objective,draft_id,report_sha256,spec_json,spec_sha256,version,parent_id) VALUES('p2','1','strip','Updated objective','d',?,?,?,2,'p')",('a'*64,raw,_digest(raw)))
+    assert inventory(con,"1")[0]["enabled"]==0
+    with pytest.raises(ValueError):
+        execute_skill(con,"1",iid," a ")
