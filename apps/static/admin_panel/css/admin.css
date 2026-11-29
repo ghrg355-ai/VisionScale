@@ -26,3 +26,10 @@ td,th{vertical-align:top}
 @media(max-width:900px) and (orientation:landscape) and (max-height:500px){aside{padding:8px 12px}aside nav{max-height:42vh;overflow-y:auto}header,main{padding:10px 16px}}
 @media(min-width:1920px){header,main{max-width:1600px}section{padding:24px}.metrics{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}}
 @supports(padding:max(0px)){body{padding-bottom:env(safe-area-inset-bottom,0px)}}
+
+
+/* CP06: input-mode independent controls. Native scrolling and zoom remain available. */
+button,input,select,textarea,a{touch-action:manipulation}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #83b7ff;outline-offset:3px}
+@media(any-pointer:coarse){button{min-height:44px;min-width:44px}aside a{min-height:44px}input[type=checkbox],input[type=radio]{width:24px;height:24px;vertical-align:middle}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
