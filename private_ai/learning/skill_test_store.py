@@ -6,6 +6,7 @@ from private_ai.knowledge.reviewed_research import evidence_snapshot,_begin
 from private_ai.research.job_queue import active_admin
 from .skill_proposals import get_proposal
 from .skill_test_runner import validate_artifact,run_tests
+from .skill_report_verification import verify_report
 
 def _current(con,owner,pid,digest):
     if not active_admin(con,owner):
@@ -51,5 +52,5 @@ def get_test_run(con,owner,rid):
             or report.get("proposal_sha256")!=pdigest or report.get("artifact_sha256")!=adigest
             or report.get("status")!=status or report.get("installation_allowed") is not False):
         raise ValueError("Test run binding mismatch")
-    validate_artifact(json.loads(artifact))
+    verify_report(validate_artifact(json.loads(artifact)),report)
     return {"id":rid,"report":report,"report_sha256":digest,"created_at":created}
