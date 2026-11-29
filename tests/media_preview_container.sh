@@ -61,3 +61,28 @@ else:
     raise AssertionError("Expected real worker timeout")
 assert containers()==before, "Worker container leaked after timeout"
 PYTEST
+
+# Verify independent decoder against actual stored previews.
+python3 - <<'PYTEST'
+import os
+import sqlite3
+import subprocess
+from pathlib import Path
+from backend.services.media_preview_verify_dispatch import verify_preview
+output=Path(os.environ["VISION_MEDIA_OUTPUT"])
+root=output.parent
+def containers():
+    return set(subprocess.check_output(["docker","ps","-a","--filter","name=vision-verify-","--format","{{.Names}}"],text=True).splitlines())
+before=containers()
+with sqlite3.connect(output/"previews.db") as db:
+    for mime in ("image/jpeg","video/mp4"):
+        data,=db.execute("SELECT data FROM media_previews WHERE mime=? LIMIT 1",(mime,)).fetchone()
+        verify_preview(data,mime,image="vision-preview-ci",workspace_parent=root)
+        try:
+            verify_preview(data[:32],mime,image="vision-preview-ci",workspace_parent=root)
+        except subprocess.CalledProcessError:
+            pass
+        else:
+            raise AssertionError("Corrupted preview accepted")
+        assert containers()==before
+PYTEST
