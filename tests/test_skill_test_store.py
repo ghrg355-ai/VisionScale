@@ -12,7 +12,7 @@ def setup():
     con=sqlite3.connect(":memory:")
     con.execute("PRAGMA foreign_keys=ON")
     root=Path(__file__).resolve().parents[1]/"database/migrations"
-    for name in ("006_research_drafts.sql","007_research_knowledge.sql","010_skill_proposals.sql","011_skill_test_runs.sql","012_skill_reviews.sql"):
+    for name in ("006_research_drafts.sql","007_research_knowledge.sql","010_skill_proposals.sql","011_skill_test_runs.sql","012_skill_reviews.sql","013_skill_installations.sql"):
         con.executescript((root/name).read_text())
     con.executescript("CREATE TABLE auth_accounts(id INTEGER PRIMARY KEY,role TEXT,disabled INTEGER);"
                      "CREATE TABLE main_admin_identity(account_id INTEGER);"
@@ -111,3 +111,38 @@ def test_approval_invalidated_by_tampering(setup):
     with con:
         con.execute("UPDATE research_skill_test_runs SET artifact_json='{}'")
     assert current_approval(con,"1",pid) is None
+
+
+def test_installation_lifecycle(setup):
+    from private_ai.learning.skill_review import review
+    from private_ai.learning.skill_installation import install_skill,set_enabled,execute_skill,inventory
+    con,pid,digest=setup
+    with pytest.raises(ValueError):
+        install_skill(con,"1",pid,1)
+    rid=review(con,"1",pid,digest,"approved","Reviewed",**approval_inputs(con,pid,digest))
+    iid=install_skill(con,"1",pid,rid)
+    assert install_skill(con,"1",pid,rid)==iid
+    assert inventory(con,"1")[0]["enabled"]==0
+    with pytest.raises(ValueError):
+        execute_skill(con,"1",iid," a ")
+    set_enabled(con,"1",iid,True)
+    assert execute_skill(con,"1",iid," a ")=="a"
+    with pytest.raises(PermissionError):
+        execute_skill(con,"2",iid," a ")
+    set_enabled(con,"1",iid,False)
+    with pytest.raises(ValueError):
+        execute_skill(con,"1",iid," a ")
+
+def test_revoked_installation_cannot_execute(setup):
+    from private_ai.learning.skill_review import review
+    from private_ai.learning.skill_installation import install_skill,set_enabled,execute_skill
+    con,pid,digest=setup
+    rid=review(con,"1",pid,digest,"approved","Reviewed",**approval_inputs(con,pid,digest))
+    iid=install_skill(con,"1",pid,rid)
+    set_enabled(con,"1",iid,True)
+    review(con,"1",pid,digest,"revoked","Withdrawn")
+    with pytest.raises(ValueError):
+        execute_skill(con,"1",iid," a ")
+    with pytest.raises(ValueError):
+        set_enabled(con,"1",iid,True)
+    set_enabled(con,"1",iid,False)
