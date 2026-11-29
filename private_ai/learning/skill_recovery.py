@@ -36,6 +36,13 @@ def prepare_rollback(con,owner,pid,expected_sha256,expected_latest,note):
 def verify_skill_history(con):
     """Check persisted digests and relationships, including obsolete decisions."""
     from .skill_test_store import get_test_run
+    tables={r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+    stages=("research_skill_proposals","research_skill_test_runs","research_skill_reviews","research_skill_installations")
+    present=[name for name in stages if name in tables]
+    if present!=list(stages[:len(present)]):
+        raise ValueError("Incomplete skill history schema")
+    if not present:
+        return
     for pid,owner,name,did,digest,parent,version in con.execute("SELECT id,owner_id,skill_name,draft_id,report_sha256,parent_id,version FROM research_skill_proposals"):
         p=get_proposal(con,owner,pid)
         spec=p["spec"]
@@ -51,11 +58,25 @@ def verify_skill_history(con):
             prev=con.execute("SELECT owner_id,skill_name,version FROM research_skill_proposals WHERE id=?",(parent,)).fetchone()
             if not prev or tuple(prev)!=(owner,name,version-1):
                 raise ValueError("Parent binding mismatch")
+        if "rollback" in spec:
+            rollback=spec["rollback"]
+            if (not isinstance(rollback,dict) or set(rollback)!={"source_proposal_id","source_sha256","reason","new_proposal_id"}
+                    or rollback["new_proposal_id"]!=pid or not isinstance(rollback["reason"],str)
+                    or not 1<=len(rollback["reason"].strip())<=1000):
+                raise ValueError("Rollback metadata mismatch")
+            old=get_proposal(con,owner,rollback["source_proposal_id"])
+            if (not old or old["version"]>=version or old["sha256"]!=rollback["source_sha256"]
+                    or {k:v for k,v in old["spec"].items() if k!="rollback"}!={k:v for k,v in spec.items() if k!="rollback"}):
+                raise ValueError("Rollback provenance mismatch")
+    if "research_skill_test_runs" not in tables:
+        return
     for rid,owner,pid,digest in con.execute("SELECT id,owner_id,proposal_id,proposal_sha256 FROM research_skill_test_runs"):
         get_test_run(con,owner,rid)
         p=get_proposal(con,owner,pid)
         if not p or p["sha256"]!=digest:
             raise ValueError("Test proposal mismatch")
+    if "research_skill_reviews" not in tables:
+        return
     for owner,pid,digest,rid,rd,ad,decision in con.execute("SELECT owner_id,proposal_id,proposal_sha256,test_run_id,test_report_sha256,artifact_sha256,decision FROM research_skill_reviews"):
         p=get_proposal(con,owner,pid)
         if not p or p["sha256"]!=digest:
@@ -64,6 +85,8 @@ def verify_skill_history(con):
             t=get_test_run(con,owner,rid)
             if not t or t["report_sha256"]!=rd or t["report"]["artifact_sha256"]!=ad or t["report"]["proposal_id"]!=pid or t["report"]["status"]!="passed":
                 raise ValueError("Review test mismatch")
+    if "research_skill_installations" not in tables:
+        return
     for owner,pid,rid,name,digest in con.execute("SELECT owner_id,proposal_id,review_id,skill_name,artifact_sha256 FROM research_skill_installations"):
         p=get_proposal(con,owner,pid)
         r=con.execute("SELECT owner_id,proposal_id,artifact_sha256,decision FROM research_skill_reviews WHERE id=?",(rid,)).fetchone()
