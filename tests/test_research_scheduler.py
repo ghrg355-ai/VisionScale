@@ -69,3 +69,58 @@ def test_global_queue_capacity(con):
 def test_invalid_custom_interval(con,interval):
     with pytest.raises(ValueError):
         create(con,"custom",interval)
+
+
+def test_concurrent_ticks(con,tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+    sid=create(con)
+    file=tmp_path/"scheduler.sqlite"
+    with sqlite3.connect(file) as target:
+        con.backup(target)
+    target.close()
+    barrier=Barrier(2)
+    def worker():
+        db=sqlite3.connect(file,timeout=10)
+        try:
+            db.execute("PRAGMA foreign_keys=ON")
+            barrier.wait(timeout=5)
+            return tick(db,now=1900)
+        finally:
+            db.close()
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        a,b=pool.submit(worker),pool.submit(worker)
+        assert sorted([len(a.result()),len(b.result())])==[0,1]
+    db=sqlite3.connect(file)
+    try:
+        assert db.execute("SELECT count(*) FROM private_research_jobs WHERE schedule_id=?",(sid,)).fetchone()[0]==1
+    finally:
+        db.close()
+
+@pytest.mark.parametrize("action",["pause","cancel","pause_resume"])
+def test_invalidate_inflight_job(con,action):
+    from private_ai.research.job_queue import run_one,get_job
+    from private_ai.research.search_provider import SearchResult
+    from private_ai.research.html_extract import PageEvidence
+    sid=create(con)
+    jid=tick(con,now=1900)[0]
+    class Provider:
+        def search(self,query,limit):
+            return [SearchResult("Research","https://example.org/article","Evidence")]
+    def fetch(url):
+        change_status(con,"1",sid,"pause" if action=="pause_resume" else action,now=1901)
+        if action=="pause_resume":
+            change_status(con,"1",sid,"resume",now=1902)
+        return PageEvidence(url,"Research","A text filter can be evaluated against a known expected output.")
+    assert run_one(con,provider=Provider(),fetcher=fetch,allow_network=True)==jid
+    assert get_job(con,"1",jid)["status"]=="failed"
+    assert not con.execute("SELECT 1 FROM research_drafts").fetchone()
+
+def test_revocation_invalidates_queued_job(con):
+    sid=create(con)
+    jid=tick(con,now=1900)[0]
+    with con:
+        con.execute("UPDATE auth_accounts SET disabled=1 WHERE id=1")
+    assert tick(con,now=2800)==[]
+    assert con.execute("SELECT status FROM private_research_jobs WHERE id=?",(jid,)).fetchone()[0]=="failed"
+    assert list_schedules(con,"1")[0]["status"]=="paused"
