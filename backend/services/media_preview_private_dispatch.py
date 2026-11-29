@@ -2,8 +2,6 @@
 import os
 import sqlite3
 import stat
-import tempfile
-from backend.services.media_video_validation import validate_video
 from contextlib import closing
 from pathlib import Path
 from backend.services.media_preview_job_workspace import job_workspace
@@ -12,7 +10,7 @@ from backend.services.media_preview_storage import MAX_ITEM
 from backend.services.media_signature import screen_signature
 from io import BytesIO
 from backend.services.media_preview_capacity import preview_slot
-from backend.services.media_image_validation import validate_image
+from backend.services.media_preview_verify_dispatch import verify_preview
 
 def private_dispatch(job,resolve_record,staging,workspace_parent,storage,*,image,timeout=90,capacity=2):
     if os.getuid()!=10001:
@@ -37,17 +35,5 @@ def private_dispatch(job,resolve_record,staging,workspace_parent,storage,*,image
                 raise ValueError("Invalid output record")
             data=db.execute("SELECT data FROM media_previews WHERE id=?",(result["preview_id"],)).fetchone()[0]
         screen_signature(BytesIO(data),result["content_type"])
-        if result["content_type"]=="image/jpeg":
-            meta=validate_image(BytesIO(data),"image/jpeg")
-            if max(meta["width"],meta["height"])>480:
-                raise ValueError("Oversized thumbnail")
-        elif result["content_type"]=="video/mp4":
-            with tempfile.TemporaryDirectory(dir=workspace_parent) as temp:
-                video=Path(temp)/"preview.mp4"
-                video.write_bytes(data)
-                meta=validate_video(video,"video/mp4")
-                if meta["width"]>640 or meta["height"]>360 or meta["duration"]>15.1 or meta["fps"]>24.1:
-                    raise ValueError("Invalid preview limits")
-        else:
-            raise ValueError("Unsupported preview output")
+        verify_preview(data,result["content_type"],image=image,workspace_parent=workspace_parent)
         return {"preview_id":storage.put(owner,result["content_type"],data),"content_type":result["content_type"],"metadata":result["metadata"]}
