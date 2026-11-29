@@ -130,3 +130,14 @@ def test_authenticated_queue_recovers_expired_job(clients):
     call(user,"GET","/api/research/jobs/"+new,403)
     with closing(application.db()) as con:
         assert con.execute("SELECT count(*) FROM private_research_jobs WHERE status IN ('queued','running')").fetchone()[0]==5
+
+
+def test_research_dashboard_access(clients):
+    anonymous,admin,user=clients
+    assert anonymous.get("/").status_code==302
+    assert user.get("/").status_code==403
+    response=admin.get("/")
+    assert response.status_code==200
+    assert b"Private research status" in response.data
+    assert b"Queued jobs" in response.data
+    assert b"Active schedules" in response.data
