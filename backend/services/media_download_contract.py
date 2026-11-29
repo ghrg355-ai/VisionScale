@@ -36,3 +36,14 @@ def validate_batch(payload):
 
 # This is not an SSRF defense by itself. Network adapters must enforce
 # public DNS/IP checks, pinned connections and redirect validation.
+
+
+def delivery_mode(selected_ids):
+    """Choose delivery for distinct selected results; authorization is separate."""
+    if not isinstance(selected_ids, list) or not 1 <= len(selected_ids) <= MAX_BATCH:
+        raise ValueError("Invalid selection size")
+    if any(not isinstance(item, str) or not item or len(item) > 128 for item in selected_ids):
+        raise ValueError("Invalid result ID")
+    if len(set(selected_ids)) != len(selected_ids):
+        raise ValueError("Duplicate result ID")
+    return "individual_file" if len(selected_ids) == 1 else "zip"
