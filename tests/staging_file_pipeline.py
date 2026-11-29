@@ -1,5 +1,6 @@
 """Exercise the deployed staging file pipeline over HTTP from the app container."""
 import hashlib
+import io
 import json
 import os
 import secrets
@@ -10,6 +11,7 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import HTTPCookieProcessor, Request, build_opener
 
+from PIL import Image, ImageDraw, ImageFont
 from werkzeug.security import generate_password_hash
 
 from app import db
@@ -94,6 +96,30 @@ def main():
         copy_database(os.environ["VISION_DB"], Path(tmp) / "staging-backup.db")
     call(admin, route, 200, method="DELETE", payload={})
     assert "orchid" in call(admin, text_download, 200).decode().casefold()
+    for extension, image_format in (("png", "PNG"), ("jpg", "JPEG")):
+        image = Image.new("RGB", (850, 240), "white")
+        font = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf", 48)
+        ImageDraw.Draw(image).text((35, 85), "Project code: ORCHID", fill="black", font=font)
+        buffer = io.BytesIO()
+        image.save(buffer, format=image_format)
+        image_upload = multipart.replace(b"staging.txt", f"staging.{extension}".encode()).replace(
+            b"Content-Type: text/plain", f"Content-Type: image/{'jpeg' if extension == 'jpg' else 'png'}".encode()
+        ).replace(original, buffer.getvalue())
+        image_id = call(admin, "/api/attachments", 201, method="POST", multipart=image_upload)["id"]
+        image_route = f"/api/attachments/{image_id}"
+        assert call(admin, image_route + "/scan", 200, method="POST", payload={"confirmed": True})["verdict"] == "clean"
+        preview = call(admin, image_route + "/inspect", 200, method="POST", payload={})["inspection"]
+        assert preview["metadata"]["text_extraction"] == "tesseract"
+        assert "orchid" in preview["text"].casefold(), preview["text"]
+        token = call(admin, image_route + "/authorize-analysis", 200, method="POST",
+                     payload={"confirm_reviewed_text": True})["token"]
+        answer = call(admin, image_route + "/analyze", 200, method="POST", payload={
+            "token": token, "mode": "question", "question": "What is the project code?"
+        })
+        assert "orchid" in answer["answer"].casefold(), answer["answer"]
+        assert answer["source"]["text_extraction"] == "tesseract"
+        assert answer["source"]["excerpt_sha256"] == hashlib.sha256(preview["text"].encode()).hexdigest()
+    print("Live staging OCR verified for PNG and JPG")
     print("Staging scan, live analysis, persistence, seven exports, access controls, backup and retention passed")
 
 

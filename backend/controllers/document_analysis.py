@@ -5,10 +5,23 @@ from contextlib import closing
 from flask import request,g,jsonify
 from backend.services.document_inspection import inspect
 from private_ai.models.private_ai import model_url
+from pathlib import Path
+from backend.services.document_inspection import IMAGE_SUFFIXES
 import urllib.request,os
 
 def active(con,uid,aid):
     return con.execute("SELECT 1 FROM attachments a JOIN conversation_metadata m ON m.conversation_id=a.conversation_id JOIN conversations c ON c.id=a.conversation_id JOIN attachment_retention r ON r.id=a.id JOIN main_admin_identity ma ON ma.account_id=a.owner_account_id JOIN auth_accounts u ON u.id=ma.account_id WHERE a.id=? AND a.owner_account_id=? AND m.owner_account_id=? AND m.deleted_at IS NULL AND c.archived=0 AND r.expires_at>CURRENT_TIMESTAMP AND u.disabled=0 AND u.role='admin' AND EXISTS(SELECT 1 FROM ai_control WHERE id=1 AND paused=0) AND EXISTS(SELECT 1 FROM departments WHERE name='Communication' AND enabled=1)",(aid,uid,uid)).fetchone()
+def reviewed_excerpt(con, aid, digest, excerpt_digest, filename):
+    review = con.execute(
+        "SELECT excerpt_digest FROM attachment_reviews WHERE attachment_id=? AND digest=?",
+        (aid, digest),
+    ).fetchone()
+    if not review:
+        return False
+    if review[0] is None:
+        return Path(filename).suffix.lower() not in IMAGE_SUFFIXES
+    return review[0] == excerpt_digest
+
 def audit(con,uid,aid,event):
     con.execute("INSERT INTO attachment_audit(owner_account_id,attachment_id,event) VALUES (?,?,?)",(uid,aid,event))
 def generate(text,question):
@@ -62,9 +75,14 @@ def install_analysis(app,db,admin,owned,intact):
                 audit(con,uid,aid,"analysis_denied");return jsonify(error="Authorization required"),403
             audit(con,uid,aid,"analysis_started")
         try:
-            excerpt=inspect(row[0],row[3])["text"][:20000]
+            inspection = inspect(row[0], row[3])
+            excerpt = inspection["text"][:20000]
+            excerpt_digest = hashlib.sha256(excerpt.encode()).hexdigest()
+            extraction = inspection["metadata"].get("text_extraction", "document parser")
             if not excerpt.strip(): raise ValueError("No text")
             with closing(db()) as con:
+                if not reviewed_excerpt(con, aid, row[2], excerpt_digest, row[0]):
+                    raise ValueError("Review changed")
                 current=owned(con,uid,aid)
                 if not current or current[2]!=row[2] or not intact(current) or not eligible(con,uid,aid,current[3]) or not active(con,uid,aid) or not con.execute("SELECT 1 FROM attachment_analysis_grants WHERE id=? AND consumed=1 AND expires_at>CURRENT_TIMESTAMP",(key,)).fetchone(): raise ValueError("Unavailable")
             answer=generate(excerpt,"Summarize the excerpt." if d["mode"]=="summary" else d["question"])
@@ -78,18 +96,20 @@ def install_analysis(app,db,admin,owned,intact):
                 audit(con,uid,aid,"analysis_result_denied");return jsonify(error="Unavailable"),404
             if not con.execute("SELECT 1 FROM attachment_analysis_grants WHERE id=? AND attachment_id=? AND owner_account_id=? AND consumed=1 AND expires_at>CURRENT_TIMESTAMP",(key,aid,uid)).fetchone():
                 audit(con,uid,aid,"analysis_result_revoked");return jsonify(error="Authorization expired or revoked"),403
+            if not reviewed_excerpt(con, aid, row[2], excerpt_digest, row[0]):
+                audit(con,uid,aid,"analysis_result_denied")
+                return jsonify(error="Review changed"),409
             rid=uuid.uuid4().hex
             cid=con.execute("SELECT conversation_id FROM attachments WHERE id=?",(aid,)).fetchone()[0]
             # Keep provenance readable in conversation history without storing the excerpt or grant token.
-            excerpt_digest = hashlib.sha256(excerpt.encode()).hexdigest()
             task = "Summary" if d["mode"] == "summary" else d["question"]
             prompt = (
                 f"Attachment analysis (SHA-256: {row[2]}). "
                 f"Source: {row[0]} | Attachment ID: {aid} | "
-                f"Excerpt characters: 0–{len(excerpt)} | Excerpt SHA-256: {excerpt_digest}\n"
+                f"Extraction: {extraction} | Excerpt characters: 0–{len(excerpt)} | Excerpt SHA-256: {excerpt_digest}\n"
                 f"{task}"
             )
             con.execute("INSERT INTO communications(request_id,prompt,response,department,model,status,duration_ms) VALUES (?,?,?,?,?,?,?)",(rid,prompt,answer,"Communication",os.environ.get("VISION_MODEL") or "document-analysis","ok",0))
             con.execute("INSERT INTO conversation_messages VALUES (?,?)",(cid,rid))
             audit(con,uid,aid,"analysis_completed")
-        return jsonify(request_id=rid,conversation_id=cid,answer=answer,source={"attachment_id":aid,"filename":row[0],"sha256":row[2],"scope":"bounded extracted text","characters":len(excerpt),"offset_start":0,"offset_end":len(excerpt),"excerpt_sha256":excerpt_digest},status="quarantined",advisory=True)
+        return jsonify(request_id=rid,conversation_id=cid,answer=answer,source={"attachment_id":aid,"filename":row[0],"sha256":row[2],"scope":"bounded extracted text","characters":len(excerpt),"offset_start":0,"offset_end":len(excerpt),"excerpt_sha256":excerpt_digest,"text_extraction":extraction},status="quarantined",advisory=True)
