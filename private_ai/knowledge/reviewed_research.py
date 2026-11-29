@@ -112,5 +112,6 @@ def purge_old_drafts(con,owner,days):
     with con:
         _begin(con)
         return con.execute("DELETE FROM research_drafts WHERE owner_id=? AND created_at<? "
-                           "AND NOT EXISTS(SELECT 1 FROM research_knowledge_versions k WHERE k.draft_id=research_drafts.id)",
+                           "AND NOT EXISTS(SELECT 1 FROM research_knowledge_versions k WHERE k.draft_id=research_drafts.id) "
+                           "AND NOT EXISTS(SELECT 1 FROM research_skill_proposals p WHERE p.draft_id=research_drafts.id)",
                            (owner,cutoff)).rowcount
