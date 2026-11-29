@@ -32,6 +32,15 @@ def dispatch_preview(job, resolve_record, staging, output, *, image, timeout=90)
         result=subprocess.run(command,input=envelope,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,timeout=timeout,check=True)
         if len(result.stdout)>8192:
             raise ValueError("Invalid worker response")
-        return json.loads(result.stdout)
+        response=json.loads(result.stdout)
+        if not isinstance(response,dict) or set(response)!={"preview_id","content_type","metadata"}:
+            raise ValueError("Invalid worker response")
+        key=response["preview_id"]
+        if not isinstance(key,str) or uuid.UUID(key).hex!=key:
+            raise ValueError("Invalid preview ID")
+        expected="image/jpeg" if kind=="thumbnail" else "video/mp4"
+        if response["content_type"]!=expected or not isinstance(response["metadata"],dict):
+            raise ValueError("Invalid preview output")
+        return response
     finally:
         subprocess.run(["docker","rm","-f",name],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=15,check=False)
