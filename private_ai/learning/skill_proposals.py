@@ -90,6 +90,8 @@ def generate_proposal(con,owner,draft_id,report_sha256,skill_name,objective,gene
         digest=_digest(encoded)
         existing=con.execute("SELECT id FROM research_skill_proposals WHERE owner_id=? AND spec_sha256=?",(owner,digest)).fetchone()
         if existing:
+            if previous and existing[0]!=previous[0]:
+                raise ValueError("Historical design requires explicit rollback")
             return existing[0]
         pid=uuid4().hex
         con.execute("INSERT INTO research_skill_proposals(id,owner_id,skill_name,objective,draft_id,report_sha256,spec_json,spec_sha256,version,parent_id) VALUES(?,?,?,?,?,?,?,?,?,?)",
@@ -97,14 +99,15 @@ def generate_proposal(con,owner,draft_id,report_sha256,skill_name,objective,gene
         return pid
 
 def get_proposal(con,owner,pid):
-    row=con.execute("SELECT spec_json,spec_sha256,version,parent_id,status FROM research_skill_proposals WHERE owner_id=? AND id=?",(owner,pid)).fetchone()
+    row=con.execute("SELECT spec_json,spec_sha256,version,parent_id,status,skill_name,objective,draft_id,report_sha256 FROM research_skill_proposals WHERE owner_id=? AND id=?",(owner,pid)).fetchone()
     if not row:
         return None
-    raw,digest,version,parent,status=row
+    raw,digest,version,parent,status,name,objective,draft_id,report_digest=row
     if _digest(raw)!=digest:
         raise ValueError("Proposal integrity failure")
     spec=json.loads(raw)
-    if (spec.get("execution_allowed") is not False or spec.get("installation_allowed") is not False
+    if (not isinstance(spec,dict) or (spec.get("skill_name"),spec.get("objective"),spec.get("draft_id"),spec.get("report_sha256"))!=(name,objective,draft_id,report_digest)
+            or spec.get("execution_allowed") is not False or spec.get("installation_allowed") is not False
             or spec.get("approval_required") is not True):
         raise ValueError("Invalid proposal authority")
     return dict(id=pid,spec=spec,sha256=digest,version=version,parent_id=parent,status=status)
