@@ -1,0 +1,117 @@
+"""Research knowledge lifecycle. Approval must be called by authenticated admin routes."""
+from uuid import uuid4
+from datetime import datetime, timezone, timedelta
+import unicodedata
+import json
+from .research_store import get_draft, _identifier, _digest, _canonical
+
+def evidence_snapshot(con, owner, draft_id):
+    draft = get_draft(con, owner, draft_id)
+    if draft is None:
+        return None
+    refs = {r["reference"]: r for r in draft["report"]["references"]}
+    sources = []
+    for ref,url,title,body,digest in con.execute(
+        "SELECT reference,url,title,source_text,exact_source_sha256 FROM research_draft_sources "
+        "WHERE owner_id=? AND draft_id=? ORDER BY reference",(owner,draft_id)):
+        expected = refs.pop(ref,None)
+        if not expected or _digest(body)!=digest or (url,title,digest)!=(
+            expected["url"],expected["title"],expected["exact_source_sha256"]):
+            raise ValueError("Source integrity mismatch")
+        sources.append(dict(reference=ref,url=url,title=title,text=body,exact_source_sha256=digest))
+    if refs:
+        raise ValueError("Missing source evidence")
+    return dict(draft=draft,sources=sources)
+
+def _category(value):
+    if not isinstance(value,str) or not 1<=len(value.strip())<=100:
+        raise ValueError("Invalid category")
+    return value.strip()
+
+def _begin(con):
+    if con.in_transaction or con.execute("PRAGMA foreign_keys").fetchone()[0]!=1:
+        raise RuntimeError("Clean foreign-key-enabled connection required")
+    con.execute("BEGIN IMMEDIATE")
+
+def categorize(con,owner,draft_id,category):
+    with con:
+        _begin(con)
+        if evidence_snapshot(con,owner,draft_id) is None:
+            return False
+        con.execute("UPDATE research_drafts SET category=? WHERE owner_id=? AND id=?",
+                    (_category(category),owner,draft_id))
+        return True
+
+def search_drafts(con,owner,query="",category=None):
+    _identifier(owner)
+    if not isinstance(query,str) or len(query)>500:
+        raise ValueError("Invalid query")
+    if category is not None:
+        category=_category(category)
+    return [dict(id=i,question=q,category=c,status=s,created_at=t) for i,q,c,s,t in con.execute(
+        "SELECT id,question,category,status,created_at FROM research_drafts WHERE owner_id=? "
+        "AND instr(lower(question),lower(?))>0 AND (? IS NULL OR category=?) "
+        "ORDER BY created_at DESC,id DESC LIMIT 100",(owner,query,category,category))]
+
+def approve_claim(con,owner,draft_id,candidate_id,report_sha256,review_note,category,parent_id=None):
+    """Explicit human review, not automatic factual verification."""
+    if not isinstance(review_note,str) or not 1<=len(review_note.strip())<=2000:
+        raise ValueError("Review note required")
+    category=_category(category)
+    with con:
+        _begin(con)
+        if not con.execute("SELECT 1 FROM auth_accounts a JOIN main_admin_identity m ON m.account_id=a.id "
+                           "WHERE CAST(a.id AS TEXT)=? AND a.role='admin' AND a.disabled=0",(owner,)).fetchone():
+            raise PermissionError("Administrator required")
+        snapshot=evidence_snapshot(con,owner,draft_id)
+        if snapshot is None:
+            return None
+        draft=snapshot["draft"]
+        if draft["status"]!="awaiting_review" or draft["report"]["report_sha256"]!=report_sha256:
+            raise ValueError("Stale or rejected draft")
+        claim=next((c for c in draft["report"]["claims"] if c["candidate"]["candidate_id"]==candidate_id),None)
+        if claim is None:
+            raise ValueError("Unknown claim")
+        candidate=claim["candidate"]
+        source=next(s for s in snapshot["sources"] if s["reference"]==candidate["reference"])
+        content=candidate["quote"]
+        if source["text"][candidate["start"]:candidate["end"]]!=content:
+            raise ValueError("Claim span mismatch")
+        digest=_digest(" ".join(unicodedata.normalize("NFKC",content).casefold().split()))
+        version=1
+        if parent_id is not None:
+            parent=con.execute("SELECT version FROM research_knowledge_versions WHERE owner_id=? AND id=? AND revoked_at IS NULL",
+                               (owner,parent_id)).fetchone()
+            if parent is None:
+                raise ValueError("Unavailable parent version")
+            version=parent[0]+1
+            con.execute("UPDATE research_knowledge_versions SET revoked_at=CURRENT_TIMESTAMP WHERE owner_id=? AND id=?",(owner,parent_id))
+        if con.execute("SELECT 1 FROM research_knowledge_versions WHERE owner_id=? AND content_sha256=? AND revoked_at IS NULL",(owner,digest)).fetchone():
+            raise ValueError("Duplicate active knowledge")
+        kid=uuid4().hex
+        citations=[dict(reference=source["reference"],url=source["url"],exact_source_sha256=source["exact_source_sha256"])]
+        con.execute("INSERT INTO research_knowledge_versions(id,owner_id,draft_id,candidate_id,report_sha256,content,content_sha256,category,citations_json,review_note,version,parent_id) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+                    (kid,owner,draft_id,candidate_id,report_sha256,content,digest,category,_canonical(citations),review_note.strip(),version,parent_id))
+        return kid
+
+def search_reviewed(con,owner,query="",include_history=False):
+    _identifier(owner)
+    if not isinstance(query,str) or len(query)>500:
+        raise ValueError("Invalid query")
+    return [dict(id=i,content=c,category=cat,citations=json.loads(cites),version=v,parent_id=p,revoked_at=r)
+            for i,c,cat,cites,v,p,r in con.execute(
+        "SELECT id,content,category,citations_json,version,parent_id,revoked_at FROM research_knowledge_versions "
+        "WHERE owner_id=? AND (? OR revoked_at IS NULL) AND instr(lower(content||' '||category),lower(?))>0 "
+        "ORDER BY created_at DESC,id DESC LIMIT 100",(owner,int(include_history),query))]
+
+def purge_old_drafts(con,owner,days):
+    _identifier(owner)
+    if type(days) is not int or not 30<=days<=3650:
+        raise ValueError("Retention must be 30–3650 days")
+    cutoff=(datetime.now(timezone.utc)-timedelta(days=days)).strftime("%Y-%m-%d %H:%M:%S")
+    with con:
+        _begin(con)
+        return con.execute("DELETE FROM research_drafts WHERE owner_id=? AND created_at<? "
+                           "AND NOT EXISTS(SELECT 1 FROM research_knowledge_versions k WHERE k.draft_id=research_drafts.id) "
+                           "AND NOT EXISTS(SELECT 1 FROM research_skill_proposals p WHERE p.draft_id=research_drafts.id)",
+                           (owner,cutoff)).rowcount

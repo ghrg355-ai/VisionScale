@@ -114,6 +114,56 @@ install_assistant(app,db,admin)
 install_conversations(app,db,admin)
 install_library(app,db,admin)
 install_database(app,db,admin)
+from backend.controllers.research_knowledge_controller import install as install_research_knowledge
+install_research_knowledge(app,db,admin)
+from backend.controllers.research_command_controller import install as install_research_commands
+install_research_commands(app,db,admin)
+from backend.controllers.research_scheduler_controller import install as install_research_scheduler
+install_research_scheduler(app,db,admin)
+from backend.controllers.skill_proposal_controller import install as install_skill_proposals
+
+def generate_skill_design(prompt):
+    with closing(db()) as con:
+        model=selected_model(con)
+    result=respond(prompt,model)
+    if result.get("status")!="ok":
+        raise RuntimeError("Local model unavailable")
+    return result["message"]
+
+install_skill_proposals(app,db,admin,generate_skill_design)
+from backend.controllers.skill_test_controller import install as install_skill_tests
+install_skill_tests(app,db,admin)
+from backend.controllers.skill_review_controller import install as install_skill_reviews
+install_skill_reviews(app,db,admin)
+from backend.controllers.skill_installation_controller import install as install_skill_registry
+install_skill_registry(app,db,admin)
+from backend.controllers.skill_version_controller import install as install_skill_versions
+install_skill_versions(app,db,admin)
+from backend.controllers.skill_recovery_controller import install as install_skill_recovery
+install_skill_recovery(app,db,admin)
+
+@app.cli.command("research-schedule-tick")
+def research_schedule_tick():
+    if os.environ.get("VISION_RESEARCH_NETWORK")!="1":
+        raise RuntimeError("Research scheduling disabled")
+    from private_ai.research.scheduler import tick
+    from contextlib import closing
+    with closing(db()) as con:
+        tick(con)
+
+
+@app.cli.command("research-worker-once")
+def research_worker_once():
+    if os.environ.get("VISION_RESEARCH_NETWORK")!="1":
+        raise RuntimeError("Research network worker disabled")
+    from private_ai.research.brave_search import BraveSearchProvider
+    from private_ai.research.web_fetch import fetch_page
+    from private_ai.research.job_queue import run_one
+    from contextlib import closing
+    provider=BraveSearchProvider(os.environ.get("BRAVE_SEARCH_API_KEY",""))
+    with closing(db()) as con:
+        run_one(con,provider=provider,fetcher=fetch_page,allow_network=True)
+
 install_hierarchy(app,db,admin)
 install_attachments(app,db,admin)
 install_generated(app,db,admin)

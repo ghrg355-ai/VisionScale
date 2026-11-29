@@ -1,0 +1,88 @@
+"""Registry for bounded text skills only; never installs packages or executes generated code."""
+import json
+from uuid import uuid4
+from private_ai.knowledge.reviewed_research import _begin
+from private_ai.knowledge.research_store import _digest
+from private_ai.research.job_queue import active_admin
+from .skill_review import current_approval
+from .skill_proposals import get_proposal
+from .skill_test_runner import validate_artifact,run_tests,transform
+
+class SkillPaused(PermissionError):
+    pass
+
+def _artifact(con,owner,pid,review_id,digest,skill_name=None):
+    approval=current_approval(con,owner,pid)
+    if not approval or approval["review_id"]!=review_id or approval["artifact_sha256"]!=digest:
+        raise ValueError("Current exact approval required")
+    proposal=get_proposal(con,owner,pid)
+    if not proposal or (skill_name is not None and proposal["spec"]["skill_name"]!=skill_name):
+        raise ValueError("Installation skill name mismatch")
+    row=con.execute("SELECT artifact_json FROM research_skill_test_runs WHERE owner_id=? AND id=?",
+                    (owner,approval["test_run_id"])).fetchone()
+    if not row or _digest(row[0])!=digest:
+        raise ValueError("Artifact integrity failure")
+    return validate_artifact(json.loads(row[0]))
+
+def install_skill(con,owner,pid,review_id):
+    with con:
+        _begin(con)
+        approval=current_approval(con,owner,pid)
+        if not approval or approval["review_id"]!=review_id:
+            raise ValueError("Current approval required")
+        digest=approval["artifact_sha256"]
+        artifact=_artifact(con,owner,pid,review_id,digest)
+        if run_tests(artifact)["status"]!="passed":
+            raise ValueError("Installation retest failed")
+        proposal=get_proposal(con,owner,pid)
+        existing=con.execute("SELECT id FROM research_skill_installations WHERE owner_id=? AND review_id=?",(owner,review_id)).fetchone()
+        if existing:
+            return existing[0]
+        iid=uuid4().hex
+        con.execute("INSERT INTO research_skill_installations(id,owner_id,proposal_id,review_id,skill_name,artifact_sha256) VALUES(?,?,?,?,?,?)",
+                    (iid,owner,pid,review_id,proposal["spec"]["skill_name"],digest))
+        return iid
+
+def set_enabled(con,owner,iid,enabled):
+    if type(enabled) is not bool:
+        raise ValueError("Boolean required")
+    with con:
+        _begin(con)
+        if not active_admin(con,owner):
+            raise PermissionError("Administrator required")
+        row=con.execute("SELECT proposal_id,review_id,artifact_sha256,skill_name FROM research_skill_installations WHERE owner_id=? AND id=?",(owner,iid)).fetchone()
+        if not row:
+            raise ValueError("Installation unavailable")
+        if enabled:
+            _artifact(con,owner,*row)
+            con.execute("UPDATE research_skill_installations SET enabled=0 WHERE owner_id=? AND skill_name=?",(owner,row[3]))
+        con.execute("UPDATE research_skill_installations SET enabled=? WHERE owner_id=? AND id=?",(int(enabled),owner,iid))
+
+def inventory(con,owner):
+    if not active_admin(con,owner):
+        raise PermissionError("Administrator required")
+    rows=con.execute("SELECT id,proposal_id,review_id,skill_name,enabled,artifact_sha256 FROM research_skill_installations WHERE owner_id=? ORDER BY created_at DESC,id DESC LIMIT 100",(owner,)).fetchall()
+    result=[]
+    for iid,pid,rid,name,enabled,digest in rows:
+        effective=bool(enabled)
+        if effective:
+            try:
+                _artifact(con,owner,pid,rid,digest,name)
+            except (ValueError,TypeError,KeyError):
+                effective=False
+        result.append(dict(id=iid,proposal_id=pid,review_id=rid,skill_name=name,enabled=int(effective)))
+    return result
+
+def execute_skill(con,owner,iid,value):
+    with con:
+        _begin(con)
+        if not active_admin(con,owner):
+            raise PermissionError("Administrator required")
+        control=con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()
+        if not control or control[0]!=0:
+            raise SkillPaused("Private AI paused or unavailable")
+        row=con.execute("SELECT proposal_id,review_id,artifact_sha256,skill_name FROM research_skill_installations WHERE owner_id=? AND id=? AND enabled=1",(owner,iid)).fetchone()
+        if not row:
+            raise ValueError("Enabled skill unavailable")
+        artifact=_artifact(con,owner,*row)
+        return transform(artifact["operations"],value)
