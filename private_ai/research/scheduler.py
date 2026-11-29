@@ -59,7 +59,7 @@ def change_status(con,owner,sid,action,*,now=None):
             con.execute("UPDATE private_research_schedules SET status='active',next_run=? WHERE id=?",(_now(now)+interval,sid))
         else:
             con.execute("UPDATE private_research_schedules SET status=? WHERE id=?",("paused" if action=="pause" else "cancelled",sid))
-            con.execute("UPDATE private_research_jobs SET status='failed',updated_at=CURRENT_TIMESTAMP WHERE schedule_id=? AND owner_id=? AND status='queued'",(sid,owner))
+            con.execute("UPDATE private_research_jobs SET status='failed',updated_at=CURRENT_TIMESTAMP WHERE schedule_id=? AND owner_id=? AND status IN ('queued','running')",(sid,owner))
         return True
 
 def tick(con,*,now=None,limit=5):
@@ -73,6 +73,7 @@ def tick(con,*,now=None,limit=5):
         for sid,owner,command,topic,interval in rows:
             if not active_admin(con,owner):
                 con.execute("UPDATE private_research_schedules SET status='paused' WHERE id=?",(sid,))
+                con.execute("UPDATE private_research_jobs SET status='failed',updated_at=CURRENT_TIMESTAMP WHERE schedule_id=? AND owner_id=? AND status IN ('queued','running')",(sid,owner))
                 continue
             if len(jobs)>=limit:
                 break
