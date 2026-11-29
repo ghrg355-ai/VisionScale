@@ -15,3 +15,19 @@ docker compose -f compose.media-preview.yml build
 docker compose -f compose.media-preview.yml run --rm -T --entrypoint python media-preview -c 'import os,socket; assert os.getuid()==10001; assert set(os.listdir("/sys/class/net"))=={"lo"}; assert not os.access("/app",os.W_OK); assert not os.access("/staging",os.W_OK); assert os.access("/output",os.W_OK)'
 printf '%s' '{"job":{"owner":"user:1","source_id":"0123456789abcdef0123456789abcdef","kind":"thumbnail"},"record":{"id":"0123456789abcdef0123456789abcdef","owner":"user:1","mime":"image/png"}}' | timeout 90 docker compose -f compose.media-preview.yml run --rm -T media-preview
 docker compose -f compose.media-preview.yml run --rm -T --entrypoint python media-preview -c 'import sqlite3; from backend.services.media_preview_storage import PreviewStorage; s=PreviewStorage("/output/previews.db"); c=sqlite3.connect("/output/previews.db"); key,=c.execute("select id from media_previews").fetchone(); mime,data=s.get("user:1",key); assert mime=="image/jpeg" and data.startswith(bytes.fromhex("ffd8")); exec("try:\n s.get(\"user:2\",key)\nexcept LookupError:\n pass\nelse:\n raise AssertionError(\"cross-owner access\")")'
+
+for format in mp4 webm; do
+  if [ "$format" = mp4 ]; then
+    id=1123456789abcdef0123456789abcdef
+    codec=libx264
+  else
+    id=2123456789abcdef0123456789abcdef
+    codec=libvpx-vp9
+  fi
+  docker run --rm --network none --entrypoint ffmpeg vision-preview-ci -hide_banner -loglevel error -f lavfi -i color=c=blue:s=160x120:r=12 -t 2 -an -c:v "$codec" -f "$format" $([ "$format" = mp4 ] && echo "-movflags frag_keyframe+empty_moov") pipe:1 > "$root/staging/$id"
+  chmod 444 "$root/staging/$id"
+  for kind in thumbnail clip; do
+    printf '{"job":{"owner":"user:1","source_id":"%s","kind":"%s"},"record":{"id":"%s","owner":"user:1","mime":"video/%s"}}' "$id" "$kind" "$id" "$format" | timeout 90 docker compose -f compose.media-preview.yml run --rm -T media-preview
+  done
+done
+docker compose -f compose.media-preview.yml run --rm -T --entrypoint python media-preview -c 'import sqlite3; c=sqlite3.connect("/output/previews.db"); assert dict(c.execute("select mime,count(*) from media_previews where owner=? group by mime",("user:1",)))=={"image/jpeg":3,"video/mp4":2}'
