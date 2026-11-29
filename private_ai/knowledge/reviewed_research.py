@@ -98,11 +98,16 @@ def search_reviewed(con,owner,query="",include_history=False):
     _identifier(owner)
     if not isinstance(query,str) or len(query)>500:
         raise ValueError("Invalid query")
-    return [dict(id=i,content=c,category=cat,citations=json.loads(cites),version=v,parent_id=p,revoked_at=r)
-            for i,c,cat,cites,v,p,r in con.execute(
-        "SELECT id,content,category,citations_json,version,parent_id,revoked_at FROM research_knowledge_versions "
+    entries=[]
+    for i,c,cat,cites,v,p,r,digest in con.execute(
+        "SELECT id,content,category,citations_json,version,parent_id,revoked_at,content_sha256 FROM research_knowledge_versions "
         "WHERE owner_id=? AND (? OR revoked_at IS NULL) AND instr(lower(content||' '||category),lower(?))>0 "
-        "ORDER BY created_at DESC,id DESC LIMIT 100",(owner,int(include_history),query))]
+        "ORDER BY created_at DESC,id DESC LIMIT 100",(owner,int(include_history),query)):
+        if _digest(" ".join(unicodedata.normalize("NFKC",c).casefold().split()))!=digest:
+            raise ValueError("Reviewed knowledge integrity mismatch")
+        entries.append(dict(id=i,content=c,category=cat,citations=json.loads(cites),version=v,parent_id=p,revoked_at=r))
+    return entries
+
 
 def purge_old_drafts(con,owner,days):
     _identifier(owner)
