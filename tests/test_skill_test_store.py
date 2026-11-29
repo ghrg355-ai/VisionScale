@@ -12,7 +12,7 @@ def setup():
     con=sqlite3.connect(":memory:")
     con.execute("PRAGMA foreign_keys=ON")
     root=Path(__file__).resolve().parents[1]/"database/migrations"
-    for name in ("006_research_drafts.sql","007_research_knowledge.sql","010_skill_proposals.sql","011_skill_test_runs.sql"):
+    for name in ("006_research_drafts.sql","007_research_knowledge.sql","010_skill_proposals.sql","011_skill_test_runs.sql","012_skill_reviews.sql"):
         con.executescript((root/name).read_text())
     con.executescript("CREATE TABLE auth_accounts(id INTEGER PRIMARY KEY,role TEXT,disabled INTEGER);"
                      "CREATE TABLE main_admin_identity(account_id INTEGER);"
@@ -59,3 +59,55 @@ def test_failed_run_persisted(setup):
     con,pid,digest=setup
     rid=create_test_run(con,"1",pid,digest,{"operations":["strip"],"cases":[{"input":" a ","expected":"b"}]})
     assert get_test_run(con,"1",rid)["report"]["status"]=="failed"
+
+
+def approval_inputs(con,pid,digest):
+    rid=create_test_run(con,"1",pid,digest,ARTIFACT)
+    test=get_test_run(con,"1",rid)
+    return dict(test_run_id=rid,test_report_sha256=test["report_sha256"],
+                artifact_sha256=test["report"]["artifact_sha256"],acknowledge_scope=True)
+
+def test_review_lifecycle(setup):
+    from private_ai.learning.skill_review import review,history,current_approval
+    con,pid,digest=setup
+    data=approval_inputs(con,pid,digest)
+    assert current_approval(con,"1",pid) is None
+    rid=review(con,"1",pid,digest,"approved","Reviewed restricted text scope",**data)
+    assert current_approval(con,"1",pid)["review_id"]==rid
+    assert current_approval(con,"1",pid)["installed"] is False
+    review(con,"1",pid,digest,"changes_requested","Need more cases")
+    assert current_approval(con,"1",pid) is None
+    review(con,"1",pid,digest,"approved","Reviewed again",**data)
+    review(con,"1",pid,digest,"revoked","Withdrawn")
+    assert current_approval(con,"1",pid) is None
+    assert len(history(con,"1",pid))==4
+
+def test_review_scope_and_stale_digest(setup):
+    from private_ai.learning.skill_review import review
+    con,pid,digest=setup
+    data=approval_inputs(con,pid,digest)
+    with pytest.raises(ValueError):
+        review(con,"1",pid,digest,"approved","Review",**{**data,"acknowledge_scope":False})
+    with pytest.raises(ValueError):
+        review(con,"1",pid,digest,"approved","Review",**{**data,"artifact_sha256":"0"*64})
+    with pytest.raises(PermissionError):
+        review(con,"2",pid,digest,"approved","Review",**data)
+    assert not con.execute("SELECT 1 FROM research_skill_reviews").fetchone()
+
+def test_failed_tests_cannot_be_approved(setup):
+    from private_ai.learning.skill_review import review
+    con,pid,digest=setup
+    rid=create_test_run(con,"1",pid,digest,{"operations":["strip"],"cases":[{"input":"a","expected":"b"}]})
+    test=get_test_run(con,"1",rid)
+    with pytest.raises(ValueError):
+        review(con,"1",pid,digest,"approved","Review",test_run_id=rid,
+               test_report_sha256=test["report_sha256"],artifact_sha256=test["report"]["artifact_sha256"],acknowledge_scope=True)
+
+def test_approval_invalidated_by_tampering(setup):
+    from private_ai.learning.skill_review import review,current_approval
+    con,pid,digest=setup
+    data=approval_inputs(con,pid,digest)
+    review(con,"1",pid,digest,"approved","Review",**data)
+    with con:
+        con.execute("UPDATE research_skill_test_runs SET artifact_json='{}'")
+    assert current_approval(con,"1",pid) is None
