@@ -48,6 +48,9 @@ def copy_database(source,destination,restore=False):
                         target.execute("DELETE FROM auth_sessions")
                         target.execute("UPDATE messaging_jobs SET status='uncertain' WHERE status='processing'")
                         tables={r[0] for r in target.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+                        # Previews are temporary, session-scoped outputs, not restored records.
+                        if "media_previews" in tables:
+                            target.execute("DELETE FROM media_previews")
                         if "private_research_jobs" in tables:
                             target.execute("UPDATE private_research_jobs SET status='failed',updated_at=CURRENT_TIMESTAMP WHERE status IN ('queued','running')")
                         if "private_research_schedules" in tables:
