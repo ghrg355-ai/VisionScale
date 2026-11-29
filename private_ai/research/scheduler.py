@@ -1,7 +1,7 @@
 """Durable scheduler. UTC fixed intervals; supervised external ticks required."""
 import time
 from uuid import uuid4
-from .job_queue import active_admin
+from .job_queue import active_admin,_expire_locked
 
 INTERVALS={"daily":86400,"weekly":604800,"monthly":2592000,"continuous":900}
 
@@ -69,6 +69,7 @@ def tick(con,*,now=None,limit=5):
     jobs=[]
     with con:
         con.execute("BEGIN IMMEDIATE")
+        _expire_locked(con)
         rows=con.execute("SELECT id,owner_id,command,topic,interval_seconds FROM private_research_schedules WHERE status='active' AND next_run<=? ORDER BY next_run,id LIMIT 100",(now,)).fetchall()
         for sid,owner,command,topic,interval in rows:
             if not active_admin(con,owner):
