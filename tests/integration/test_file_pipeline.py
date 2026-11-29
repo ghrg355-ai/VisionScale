@@ -93,10 +93,16 @@ def test_file_pipeline():
         assert not Path(tmp,"rejected.db").exists()
         with closing(db()) as con,con:
             con.execute("UPDATE attachment_retention SET expires_at='2000-01-01' WHERE id=?",(aid,))
-            con.execute("UPDATE generated_documents SET expires_at='2000-01-01'")
         assert c.post(url+"/inspect",headers=h,json={}).status_code==404
-        assert c.get(durl+"/download").status_code==404
+        assert c.get(durl+"/download").status_code==200
         assert c.post("/api/attachments/purge-expired",headers=h,json={}).status_code==200
+        # Source cleanup leaves the saved conversation answer under conversation retention.
+        with closing(db()) as con:
+            assert con.execute("SELECT response FROM communications WHERE request_id=?", (rid,)).fetchone() == ("ORCHID",)
+        assert c.get(durl+"/download").status_code==200
+        with closing(db()) as con,con:
+            con.execute("UPDATE generated_documents SET expires_at='2000-01-01'")
+        assert c.get(durl+"/download").status_code==404
         from backend.controllers.generated_documents import cleanup_generated
         assert cleanup_generated(db)==9
         with closing(db()) as con:
@@ -192,4 +198,84 @@ def test_concurrent_attachment_analyses_and_exports(tmp_path, monkeypatch):
     with closing(db()) as con:
         assert con.execute("SELECT COUNT(*) FROM conversation_messages").fetchone() == (2,)
         assert con.execute("SELECT COUNT(*) FROM generated_documents").fetchone() == (2,)
+        assert con.execute("PRAGMA foreign_key_check").fetchall() == []
+
+
+def test_upgrade_database_written_by_pre_antivirus_release(tmp_path, monkeypatch):
+    import json
+    import subprocess
+    import sys
+
+    checkout = os.environ.get("VISION_PRE_ANTIVIRUS_CHECKOUT")
+    if not checkout:
+        pytest.skip("Historical checkout is supplied by the verification workflow")
+    path = tmp_path / "historical.db"
+    monkeypatch.setenv("VISION_DB", str(path))
+    monkeypatch.setenv("VISION_LOCAL_HTTP", "1")
+    seed = """
+import io, json
+from contextlib import closing
+from werkzeug.security import generate_password_hash
+from app import app, db
+
+headers = {"X-Vision-Request": "1"}
+credentials = {"username": "admin", "password": "test-password-123"}
+with closing(db()) as con, con:
+    con.execute(
+        "INSERT INTO auth_accounts(username,password_hash,role) VALUES ('admin',?,'admin')",
+        (generate_password_hash(credentials["password"]),),
+    )
+    con.execute("UPDATE departments SET enabled=1 WHERE name='Communication'")
+client = app.test_client()
+assert client.post("/api/auth/login", headers=headers, json=credentials).status_code == 200
+conversation = client.post("/api/conversations", headers=headers, json={"title": "Historical files"})
+assert conversation.status_code == 201
+cid = conversation.get_json()["id"]
+upload = client.post(
+    "/api/attachments", headers=headers,
+    data={"conversation_id": cid, "file": (io.BytesIO(b"Historical source"), "historical.txt")},
+)
+assert upload.status_code == 201
+with closing(db()) as con, con:
+    con.execute(
+        "INSERT INTO communications(request_id,prompt,response,department,model,status,duration_ms) "
+        "VALUES ('historical-response','Historical prompt','Historical output','Communication','test','ok',1)"
+    )
+    con.execute("INSERT INTO conversation_messages VALUES (?, 'historical-response')", (cid,))
+export = client.post(
+    "/api/generated-documents", headers=headers,
+    json={"conversation_id": cid, "request_id": "historical-response", "format": "txt",
+          "title": "Historical export", "confirmed": True},
+)
+assert export.status_code == 201, export.get_json()
+print(json.dumps({"attachment": upload.get_json()["id"], "export": export.get_json()["id"]}))
+"""
+    historical = subprocess.run(
+        [sys.executable, "-c", seed], cwd=checkout, capture_output=True, text=True, timeout=30
+    )
+    assert historical.returncode == 0, historical.stderr
+    ids = json.loads(historical.stdout)
+    with closing(sqlite3.connect(path)) as con:
+        assert not con.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='attachment_scans'"
+        ).fetchone()
+
+    headers = {"X-Vision-Request": "1"}
+    client = app.test_client()
+    assert client.post(
+        "/api/auth/login", headers=headers, json={"username": "admin", "password": "test-password-123"}
+    ).status_code == 200
+    url = "/api/attachments/" + ids["attachment"]
+    assert client.post(url + "/inspect", headers=headers, json={}).status_code == 409
+    assert client.post(
+        url + "/authorize-analysis", headers=headers, json={"confirm_reviewed_text": True}
+    ).status_code == 409
+    download = client.get("/api/generated-documents/" + ids["export"] + "/download")
+    assert download.status_code == 200
+    assert b"Historical output" in download.data
+    with closing(db()) as con:
+        assert con.execute(
+            "SELECT content FROM attachment_blobs WHERE id=?", (ids["attachment"],)
+        ).fetchone() == (b"Historical source",)
+        assert con.execute("SELECT COUNT(*) FROM attachment_scans").fetchone() == (0,)
         assert con.execute("PRAGMA foreign_key_check").fetchall() == []
