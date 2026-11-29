@@ -24,3 +24,12 @@ jobs:
         run: python -m compileall -q backend/services backend/controllers
       - name: Run media tests
         run: python -m unittest discover -s tests -p 'test_media_*.py' -v
+  isolated-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build isolated worker
+        run: docker build -f Dockerfile.media-preview -t vision-preview-ci .
+      - name: Test isolated worker
+        run: bash tests/media_preview_container.sh
