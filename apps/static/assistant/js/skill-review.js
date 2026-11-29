@@ -2,6 +2,7 @@
   "use strict";
   const el = id => document.getElementById("skill-review-"+id);
   const pid=el("pid"), tid=el("tid"), info=el("info"), submit=el("submit"), load=el("load");
+  if (![pid, tid, info, submit, load, el("decision"), el("note"), el("scope")].every(Boolean)) return;
   let inspected=null, busy=false;
   function reset() { inspected=null; submit.disabled=true; }
   pid.addEventListener("input",reset); tid.addEventListener("input",reset);
