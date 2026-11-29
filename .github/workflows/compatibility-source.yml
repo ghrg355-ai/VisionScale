@@ -28,7 +28,11 @@ jobs:
           assert manifest["scope"] == "/" and manifest["start_url"] == "/"
           for icon in manifest["icons"]:
               assert icon["src"].startswith("/static/")
-              assert (root / icon["src"].removeprefix("/static/")).is_file()
+              if icon["type"] == "image/png":
+                  assert icon["sizes"] in ("192x192", "512x512")
+                  assert icon["src"] == "/static/shared/pwa/icon-" + icon["sizes"].split("x")[0] + ".png"
+              else:
+                  assert (root / icon["src"].removeprefix("/static/")).is_file()
           assert (root / "shared/pwa/sw.js").is_file()
           for name in ("admin_panel/templates/admin.html", "assistant/templates/assistant.html"):
               source = (Path("apps") / name).read_text()
