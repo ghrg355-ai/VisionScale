@@ -1,6 +1,7 @@
 """Trusted host-side dispatcher; never expose Docker access to the web process."""
 import json
 import subprocess
+from backend.services.media_container_cleanup import ensure_removed
 import uuid
 from pathlib import Path
 
@@ -43,4 +44,4 @@ def dispatch_preview(job, resolve_record, staging, output, *, image, timeout=90)
             raise ValueError("Invalid preview output")
         return response
     finally:
-        subprocess.run(["docker","rm","-f",name],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=15,check=False)
+        ensure_removed(name)
