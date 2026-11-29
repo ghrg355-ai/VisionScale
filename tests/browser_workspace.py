@@ -56,6 +56,17 @@ def verify_workspace(device_name, engine='chromium'):
                         toggle.click()
                         expect(toggle).to_have_attribute("aria-expanded", "true")
                         expect(page.locator("#mobile-nav-panel")).to_be_visible()
+                def verify_responsive_layout():
+                    original = page.viewport_size
+                    try:
+                        for width, height in ((320, 640), (390, 844), (844, 390), (768, 1024), (1440, 900), (1920, 1080)):
+                            page.set_viewport_size({"width": width, "height": height})
+                            page.wait_for_function("""() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1""")
+                            expect(page.locator("#main-content")).to_be_visible()
+                            assert page.evaluate("document.documentElement.clientWidth") > 0
+                    finally:
+                        page.set_viewport_size(original)
+                verify_responsive_layout()
                 verify_accessibility()
                 manifest = page.request.get(base + "/static/shared/pwa/manifest.webmanifest")
                 assert manifest.ok and manifest.json()["scope"] == "/"
@@ -113,6 +124,7 @@ def verify_workspace(device_name, engine='chromium'):
                     assert page.locator("html").get_attribute("data-online-hint") == str(state["onlineHint"]).lower()
                 verify_capabilities()
                 page.goto(base+"/assistant")
+                verify_responsive_layout()
                 verify_accessibility()
                 expect(page.get_by_role("log", name="Conversation messages")).to_have_count(1)
                 verify_capabilities()
