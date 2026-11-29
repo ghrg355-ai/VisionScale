@@ -206,8 +206,10 @@ def dashboard():
         paused=bool(con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0])
         departments=con.execute("SELECT id,name,enabled FROM departments ORDER BY id").fetchall()
         recent=con.execute("SELECT id,status FROM history ORDER BY id DESC LIMIT 10").fetchall()
+        from private_ai.research.overview import research_overview
+        research=research_overview(con,str(g.identity[0]))
     disk=shutil.disk_usage(os.path.dirname(os.path.abspath(os.environ.get("VISION_DB","vision.db"))))
-    return render_template("admin_panel/templates/admin.html",levels=LEVELS,count=sum(stats.values()),configured=bool(model),model=model,stats=stats,recent=recent,departments=departments,paused=paused,disk_free=round(disk.free/1024**3,1),uptime=int(time.monotonic()-STARTED))
+    return render_template("admin_panel/templates/admin.html",levels=LEVELS,count=sum(stats.values()),configured=bool(model),model=model,stats=stats,recent=recent,departments=departments,paused=paused,research=research,disk_free=round(disk.free/1024**3,1),uptime=int(time.monotonic()-STARTED))
 @app.get("/api/departments")
 @admin
 def list_departments():
