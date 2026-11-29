@@ -31,7 +31,7 @@ def call(client, path, expect, *, method="GET", payload=None, multipart=None):
         headers["Content-Type"] = f"multipart/form-data; boundary={boundary}"
         body = multipart.replace(b"BOUNDARY", boundary.encode())
     try:
-        response = client.open(Request(BASE + path, body, headers, method=method), timeout=120)
+        response = client.open(Request(BASE + path, body, headers, method=method), timeout=165)
     except HTTPError as error:
         response = error
     with closing(response):

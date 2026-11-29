@@ -5,7 +5,7 @@ from urllib.parse import urlsplit
 import uuid,json,hashlib
 from backend.services.malware_scan import eligible
 from contextlib import closing
-from flask import request,g,jsonify
+from flask import current_app, request,g,jsonify
 from backend.services.document_inspection import inspect, visual_image
 from private_ai.models.private_ai import model_url
 from pathlib import Path
@@ -47,9 +47,9 @@ def generate_visual(model, pixels, question):
         "prompt": question or "Describe the main visible objects and scene.",
         "images": [base64.b64encode(pixels).decode("ascii")],
         "stream": False,
-        "options": {"temperature": 0, "num_predict": 256},
+        "options": {"temperature": 0, "num_predict": 64},
     }
-    connection = http.client.HTTPConnection(endpoint.hostname, endpoint.port, timeout=90)
+    connection = http.client.HTTPConnection(endpoint.hostname, endpoint.port, timeout=150)
     try:
         connection.request("POST", endpoint.path, json.dumps(payload), {"Content-Type": "application/json"})
         with connection.getresponse() as response:
@@ -135,7 +135,9 @@ def install_analysis(app,db,admin,owned,intact):
                 answer = generate_visual(visual_model, pixels, d["question"])
             else:
                 answer = generate(excerpt, "Summarize the excerpt." if d["mode"] == "summary" else d["question"])
-        except Exception:
+        except Exception as exc:
+            if visual:
+                current_app.logger.warning("Visual analysis failed: %s", type(exc).__name__)
             with closing(db()) as con,con: audit(con,uid,aid,"analysis_failed")
             return jsonify(error="Analysis unavailable"),422
         with closing(db()) as con,con:
