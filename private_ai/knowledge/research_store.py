@@ -29,6 +29,16 @@ def save_draft(con, owner_id, question, sources, proposals):
         raise RuntimeError("Draft storage requires a clean connection")
     if con.execute("PRAGMA foreign_keys").fetchone()[0] != 1:
         raise RuntimeError("Foreign keys must be enabled")
+    with con:
+        con.execute("BEGIN IMMEDIATE")
+        return save_draft_locked(con, owner_id, question, sources, proposals)
+
+
+def save_draft_locked(con, owner_id, question, sources, proposals):
+    """Internal transaction participant. Caller owns authorization and commit."""
+    owner_id = _identifier(owner_id)
+    if not con.in_transaction or con.execute("PRAGMA foreign_keys").fetchone()[0] != 1:
+        raise RuntimeError("Active foreign-key-enabled transaction required")
     report = build_verification_report(question, sources, proposals)
     if any(not 1 <= s["reference"] <= 10 for s in sources):
         raise ValueError("Source reference outside storage range")
@@ -36,25 +46,23 @@ def save_draft(con, owner_id, question, sources, proposals):
     if len(payload) > 4000000:
         raise ValueError("Report exceeds storage limit")
     fingerprint = report["report_sha256"]
-    with con:
-        con.execute("BEGIN IMMEDIATE")
-        existing = con.execute(
-            "SELECT id FROM research_drafts WHERE owner_id=? AND report_sha256=?",
-            (owner_id, fingerprint)).fetchone()
-        if existing:
-            if get_draft(con, owner_id, existing[0])["report"] != report:
-                raise ValueError("Stored draft integrity mismatch")
-            return existing[0]
-        draft_id = uuid4().hex
-        con.execute(
-            "INSERT INTO research_drafts(id,owner_id,question,report_json,report_sha256) "
-            "VALUES(?,?,?,?,?)", (draft_id, owner_id, report["question"], payload, fingerprint))
-        con.executemany(
-            "INSERT INTO research_draft_sources(draft_id,owner_id,reference,url,title,"
-            "source_text,exact_source_sha256) VALUES(?,?,?,?,?,?,?)",
-            [(draft_id, owner_id, s["reference"], s["url"], s.get("title", ""),
-              s["text"], _digest(s["text"])) for s in sources])
-        return draft_id
+    existing = con.execute(
+        "SELECT id FROM research_drafts WHERE owner_id=? AND report_sha256=?",
+        (owner_id, fingerprint)).fetchone()
+    if existing:
+        if get_draft(con, owner_id, existing[0])["report"] != report:
+            raise ValueError("Stored draft integrity mismatch")
+        return existing[0]
+    draft_id = uuid4().hex
+    con.execute(
+        "INSERT INTO research_drafts(id,owner_id,question,report_json,report_sha256) "
+        "VALUES(?,?,?,?,?)", (draft_id, owner_id, report["question"], payload, fingerprint))
+    con.executemany(
+        "INSERT INTO research_draft_sources(draft_id,owner_id,reference,url,title,"
+        "source_text,exact_source_sha256) VALUES(?,?,?,?,?,?,?)",
+        [(draft_id, owner_id, s["reference"], s["url"], s.get("title", ""),
+          s["text"], _digest(s["text"])) for s in sources])
+    return draft_id
 
 
 def get_draft(con, owner_id, draft_id):
