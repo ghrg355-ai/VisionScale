@@ -9,6 +9,18 @@ from backend.services.media_preview_storage import PreviewStorage
 
 MODULE="backend.services.media_preview_private_dispatch"
 
+def decode_fixture(data,mime,**kwargs):
+    from backend.services.media_image_validation import validate_image
+    from backend.services.media_video_validation import validate_video
+    if mime=="image/jpeg":
+        validate_image(BytesIO(data),mime)
+    else:
+        with tempfile.TemporaryDirectory() as temp:
+            path=Path(temp)/"preview.mp4"
+            path.write_bytes(data)
+            validate_video(path,mime)
+
+
 class PrivateDispatchTests(unittest.TestCase):
     def setUp(self):
         tmp=tempfile.TemporaryDirectory()
@@ -33,7 +45,7 @@ class PrivateDispatchTests(unittest.TestCase):
             s=PreviewStorage(outputs/"previews.db")
             key=s.put(owner,"image/jpeg",self.data if data is None else data)
             return {"preview_id":key,"content_type":"image/jpeg","metadata":{}}
-        with patch(MODULE+".os.getuid",return_value=10001),patch(MODULE+".dispatch_preview",side_effect=worker):
+        with patch(MODULE+".os.getuid",return_value=10001),patch(MODULE+".dispatch_preview",side_effect=worker),patch(MODULE+".verify_preview",side_effect=decode_fixture):
             return private_dispatch(self.job,lambda a,b:self.record,self.staging,self.jobs,self.storage,image="test")
 
     def test_import(self):
@@ -84,7 +96,7 @@ class PrivateDispatchTests(unittest.TestCase):
                 s=PreviewStorage(outputs/"previews.db")
                 key=s.put("user:1","video/mp4",data)
                 return {"preview_id":key,"content_type":"video/mp4","metadata":{}}
-            with patch(MODULE+".os.getuid",return_value=10001),patch(MODULE+".dispatch_preview",side_effect=worker):
+            with patch(MODULE+".os.getuid",return_value=10001),patch(MODULE+".dispatch_preview",side_effect=worker),patch(MODULE+".verify_preview",side_effect=decode_fixture):
                 return private_dispatch(self.job,lambda a,b:self.record,self.staging,self.jobs,self.storage,image="test")
         result=run(data)
         self.assertEqual(self.storage.get("user:1",result["preview_id"]),("video/mp4",data))
