@@ -1,0 +1,126 @@
+"""Seeded research fixture; exercise real persistence, review and installation services."""
+import sqlite3
+from pathlib import Path
+import pytest
+from private_ai.knowledge.research_store import _canonical,_digest
+from private_ai.learning import skill_test_store as store
+from private_ai.learning.skill_review import review,current_approval
+from private_ai.learning.skill_installation import install_skill,set_enabled,execute_skill,inventory,SkillPaused
+
+ARTIFACT={"operations":["strip"],"cases":[{"input":" a ","expected":"a"}]}
+
+@pytest.fixture
+def seeded(monkeypatch):
+    con=sqlite3.connect(":memory:")
+    con.execute("PRAGMA foreign_keys=ON")
+    root=Path(__file__).resolve().parents[1]/"database/migrations"
+    for n in (6,10,11,12,13):
+        con.executescript(next(root.glob(f"{n:03d}_*.sql")).read_text())
+    con.executescript("CREATE TABLE auth_accounts(id INTEGER PRIMARY KEY,role TEXT,disabled INTEGER);"
+                     "CREATE TABLE main_admin_identity(account_id INTEGER);"
+                     "INSERT INTO auth_accounts VALUES(1,'admin',0),(2,'user',0);"
+                     "INSERT INTO main_admin_identity VALUES(1);"
+                     "CREATE TABLE ai_control(id INTEGER PRIMARY KEY,paused INTEGER NOT NULL);"
+                     "INSERT INTO ai_control VALUES(1,0);")
+    digest="a"*64
+    spec={"skill_name":"strip","objective":"Normalize text","draft_id":"d","report_sha256":digest,"execution_allowed":False,"installation_allowed":False,"approval_required":True}
+    raw=_canonical(spec)
+    pd=_digest(raw)
+    with con:
+        con.execute("INSERT INTO research_drafts(id,owner_id,question,report_json,report_sha256) VALUES('d','1','Seeded research','{}',?)",(digest,))
+        con.execute("INSERT INTO research_skill_proposals(id,owner_id,skill_name,objective,draft_id,report_sha256,spec_json,spec_sha256,version) VALUES('p','1','strip','Normalize text','d',?,?,?,1)",(digest,raw,pd))
+    def evidence(db,owner,did):
+        row=db.execute("SELECT status,report_sha256 FROM research_drafts WHERE owner_id=? AND id=?",(owner,did)).fetchone()
+        return {"draft":{"status":row[0],"report":{"report_sha256":row[1]}}} if row else None
+    monkeypatch.setattr(store,"evidence_snapshot",evidence)
+    try:
+        yield con,pd
+    finally:
+        con.close()
+
+def inputs(con,pd,artifact=ARTIFACT):
+    rid=store.create_test_run(con,"1","p",pd,artifact)
+    t=store.get_test_run(con,"1",rid)
+    return dict(test_run_id=rid,test_report_sha256=t["report_sha256"],artifact_sha256=t["report"]["artifact_sha256"],acknowledge_scope=True)
+
+def activate(con,pd):
+    data=inputs(con,pd)
+    rid=review(con,"1","p",pd,"approved","Reviewed",**data)
+    iid=install_skill(con,"1","p",rid)
+    assert install_skill(con,"1","p",rid)==iid
+    assert inventory(con,"1")[0]["enabled"]==0
+    with pytest.raises(ValueError):
+        execute_skill(con,"1",iid," a ")
+    set_enabled(con,"1",iid,True)
+    return iid,data
+
+def test_lifecycle(seeded):
+    con,pd=seeded
+    iid,_=activate(con,pd)
+    assert execute_skill(con,"1",iid," a ")=="a"
+    set_enabled(con,"1",iid,False)
+    with pytest.raises(ValueError):
+        execute_skill(con,"1",iid," a ")
+
+def test_revocation(seeded):
+    con,pd=seeded
+    iid,_=activate(con,pd)
+    review(con,"1","p",pd,"revoked","Withdrawn")
+    assert current_approval(con,"1","p") is None
+    assert inventory(con,"1")[0]["enabled"]==0
+    with pytest.raises(ValueError):
+        set_enabled(con,"1",iid,True)
+
+def test_new_review_disables_old_installation(seeded):
+    con,pd=seeded
+    iid,data=activate(con,pd)
+    review(con,"1","p",pd,"approved","Re-reviewed",**data)
+    assert inventory(con,"1")[0]["enabled"]==0
+    with pytest.raises(ValueError):
+        set_enabled(con,"1",iid,True)
+
+def test_pause(seeded):
+    con,pd=seeded
+    iid,_=activate(con,pd)
+    with con:
+        con.execute("UPDATE ai_control SET paused=1")
+    with pytest.raises(SkillPaused):
+        execute_skill(con,"1",iid," a ")
+    with con:
+        con.execute("UPDATE ai_control SET paused=0")
+    assert execute_skill(con,"1",iid," a ")=="a"
+
+def test_unauthorized(seeded):
+    con,pd=seeded
+    iid,data=activate(con,pd)
+    assert store.get_test_run(con,"2",data["test_run_id"]) is None
+    with pytest.raises(PermissionError):
+        execute_skill(con,"2",iid," a ")
+    with pytest.raises(PermissionError):
+        review(con,"2","p",pd,"approved","Reviewed",**data)
+
+def test_rehashed_report(seeded):
+    con,pd=seeded
+    data=inputs(con,pd,{"operations":["strip"],"cases":[{"input":" a ","expected":"wrong"}]})
+    rid=data["test_run_id"]
+    r=store.get_test_run(con,"1",rid)["report"]
+    r["status"]="passed"
+    r["functional_cases"][0]["passed"]=True
+    raw=_canonical(r)
+    with con:
+        con.execute("UPDATE research_skill_test_runs SET report_json=?,report_sha256=?,status='passed' WHERE id=?",(raw,_digest(raw),rid))
+    with pytest.raises(ValueError):
+        store.get_test_run(con,"1",rid)
+    with pytest.raises(ValueError):
+        review(con,"1","p",pd,"approved","Reviewed",**{**data,"test_report_sha256":_digest(raw)})
+
+def test_no_approval_no_install(seeded):
+    con,pd=seeded
+    with pytest.raises(ValueError):
+        install_skill(con,"1","p",1)
+
+def test_failed_report_rejects_approval(seeded):
+    con,pd=seeded
+    data=inputs(con,pd,{"operations":["strip"],"cases":[{"input":" a ","expected":"wrong"}]})
+    with pytest.raises(ValueError):
+        review(con,"1","p",pd,"approved","Reviewed",**data)
