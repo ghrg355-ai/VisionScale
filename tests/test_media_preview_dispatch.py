@@ -25,7 +25,7 @@ class DispatchTests(unittest.TestCase):
 
     @patch("backend.services.media_preview_dispatch.subprocess.run")
     def test_success_and_cleanup(self,run):
-        run.side_effect=[subprocess.CompletedProcess([],0,b'{"preview_id":"0123456789abcdef0123456789abcdef","content_type":"image/jpeg","metadata":{}}'),subprocess.CompletedProcess([],0)]
+        run.side_effect=[subprocess.CompletedProcess([],0,b'{"preview_id":"0123456789abcdef0123456789abcdef","content_type":"image/jpeg","metadata":{}}'),subprocess.CompletedProcess([],0),subprocess.CompletedProcess([],0,b'')]
         self.assertEqual(self.dispatch(),{"preview_id":self.key,"content_type":"image/jpeg","metadata":{}})
         command=run.call_args_list[0].args[0]
         self.assertIn("--network",command)
@@ -37,11 +37,11 @@ class DispatchTests(unittest.TestCase):
 
     @patch("backend.services.media_preview_dispatch.subprocess.run")
     def test_timeout_cleanup(self,run):
-        run.side_effect=[subprocess.TimeoutExpired("docker",1),subprocess.CompletedProcess([],0)]
+        run.side_effect=[subprocess.TimeoutExpired("docker",1),subprocess.CompletedProcess([],0),subprocess.CompletedProcess([],0,b'')]
         with self.assertRaises(subprocess.TimeoutExpired):
             self.dispatch(timeout=1)
-        self.assertEqual(run.call_count,2)
-        self.assertEqual(run.call_args.args[0][:3],["docker","rm","-f"])
+        self.assertEqual(run.call_count,3)
+        self.assertEqual(run.call_args_list[1].args[0][:3],["docker","rm","-f"])
 
     @patch("backend.services.media_preview_dispatch.subprocess.run")
     def test_cross_owner_rejected(self,run):
@@ -66,7 +66,13 @@ class DispatchTests(unittest.TestCase):
 
     @patch("backend.services.media_preview_dispatch.subprocess.run")
     def test_invalid_response(self,run):
-        run.side_effect=[subprocess.CompletedProcess([],0,b'{"id":"unexpected"}'),subprocess.CompletedProcess([],0)]
+        run.side_effect=[subprocess.CompletedProcess([],0,b'{"id":"unexpected"}'),subprocess.CompletedProcess([],0),subprocess.CompletedProcess([],0,b'')]
         with self.assertRaises(ValueError):
             self.dispatch()
-        self.assertEqual(run.call_count,2)
+        self.assertEqual(run.call_count,3)
+
+    @patch("backend.services.media_preview_dispatch.subprocess.run")
+    def test_cleanup_failure_rejects_success(self,run):
+        run.side_effect=[subprocess.CompletedProcess([],0,b'{"preview_id":"0123456789abcdef0123456789abcdef","content_type":"image/jpeg","metadata":{}}'),subprocess.CompletedProcess([],1),subprocess.CompletedProcess([],0,b"remaining")]
+        with self.assertRaises(RuntimeError):
+            self.dispatch()
