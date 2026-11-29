@@ -1,7 +1,8 @@
 from contextlib import closing
 from flask import g,request,jsonify
 from private_ai.research.research_intent import suggest_intent
-from private_ai.research.job_queue import enqueue,get_job
+from private_ai.research.job_queue import enqueue,get_job,active_admin
+from private_ai.research.read_snapshot import read_snapshot
 from private_ai.knowledge.reviewed_research import search_reviewed
 
 def install(app,db,admin):
@@ -30,6 +31,9 @@ def install(app,db,admin):
     @app.get("/api/research/jobs/<jid>")
     @admin
     def research_job(jid):
-        with closing(db()) as con:
-            result=get_job(con,str(g.identity[0]),jid)
+        owner=str(g.identity[0])
+        with closing(db()) as con, read_snapshot(con):
+            if not active_admin(con,owner):
+                return jsonify(error="Forbidden"),403
+            result=get_job(con,owner,jid)
         return jsonify(result) if result else (jsonify(error="Job unavailable"),404)
