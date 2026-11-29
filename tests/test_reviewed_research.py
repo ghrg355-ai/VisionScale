@@ -11,7 +11,7 @@ def con():
     db=sqlite3.connect(":memory:")
     db.execute("PRAGMA foreign_keys=ON")
     root=Path(__file__).resolve().parents[1]/"database/migrations"
-    for name in ("006_research_drafts.sql","007_research_knowledge.sql"):
+    for name in ("006_research_drafts.sql","007_research_knowledge.sql","010_skill_proposals.sql"):
         db.executescript((root/name).read_text())
     db.executescript("CREATE TABLE auth_accounts(id INTEGER PRIMARY KEY,role TEXT,disabled INTEGER);"
                      "CREATE TABLE main_admin_identity(account_id INTEGER);"
