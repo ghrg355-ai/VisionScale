@@ -3,6 +3,7 @@ from flask import g,request,jsonify
 from private_ai.research.research_intent import suggest_intent
 from private_ai.research.job_queue import enqueue,get_job,active_admin
 from private_ai.research.read_snapshot import read_snapshot
+from private_ai.research.task_history import list_jobs
 from private_ai.knowledge.reviewed_research import search_reviewed
 
 def install(app,db,admin):
@@ -25,6 +26,21 @@ def install(app,db,admin):
                 return jsonify(id=enqueue(con,owner,intent),status="queued"),202
         except ValueError:
             return jsonify(error="Invalid command or queue unavailable"),400
+        except PermissionError:
+            return jsonify(error="Forbidden"),403
+
+    @app.get("/api/research/jobs")
+    @admin
+    def research_jobs():
+        raw=request.args.get("limit","25")
+        try:
+            if not raw.isascii() or not raw.isdecimal() or len(raw)>3:
+                raise ValueError("Invalid limit")
+            with closing(db()) as con:
+                jobs=list_jobs(con,str(g.identity[0]),status=request.args.get("status"),limit=int(raw))
+            return jsonify(jobs=jobs)
+        except ValueError:
+            return jsonify(error="Invalid job filter"),400
         except PermissionError:
             return jsonify(error="Forbidden"),403
 
