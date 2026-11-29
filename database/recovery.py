@@ -21,7 +21,8 @@ def verify(con):
     if con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='research_drafts'").fetchone():
         from private_ai.knowledge.reviewed_research import evidence_snapshot
         for draft_id,owner in con.execute("SELECT id,owner_id FROM research_drafts"):
-            evidence_snapshot(con,owner,draft_id)
+            if not evidence_snapshot(con,owner,draft_id):
+                raise ValueError("Research evidence unavailable")
 
     if con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='research_skill_installations'").fetchone():
         from private_ai.learning.skill_recovery import verify_skill_history
@@ -33,11 +34,13 @@ def copy_database(source,destination,restore=False):
     if restore and os.environ.get("VISION_OFFLINE_RESTORE")!="1":
         raise ValueError("Offline restore confirmation required")
     with closing(sqlite3.connect(src.as_uri()+"?mode=ro",uri=True)) as con:
+        con.execute("BEGIN")
         verify(con)
         fd=os.open(dst,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600)
         os.close(fd)
         try:
             with closing(sqlite3.connect(dst)) as target:
+                target.execute("PRAGMA foreign_keys=ON")
                 con.backup(target)
                 verify(target)
                 if restore:
