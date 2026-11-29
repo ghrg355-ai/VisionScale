@@ -57,6 +57,24 @@ def verify_workspace(device_name, engine='chromium'):
                         expect(toggle).to_have_attribute("aria-expanded", "true")
                         expect(page.locator("#mobile-nav-panel")).to_be_visible()
                 verify_accessibility()
+                manifest = page.request.get(base + "/static/shared/pwa/manifest.webmanifest")
+                assert manifest.ok and manifest.json()["scope"] == "/"
+                worker = page.request.get(base + "/vision-sw.js")
+                assert worker.ok and worker.headers.get("service-worker-allowed") == "/"
+                assert "no-store" in worker.headers.get("cache-control", "")
+                # Verify cancellation and rejection of external URLs without network traffic.
+                network = page.evaluate("""async () => {
+                    const controller = new AbortController();
+                    controller.abort();
+                    let cancelled = false, blocked = false;
+                    try { await window.VisionScaleNetwork.read('/healthz', {signal: controller.signal}); }
+                    catch (e) { cancelled = e.name === 'AbortError'; }
+                    try { await window.VisionScaleNetwork.read('https://example.invalid/'); }
+                    catch (e) { blocked = e instanceof TypeError; }
+                    const response = await window.VisionScaleNetwork.read('/healthz');
+                    return {cancelled, blocked, status: response.status};
+                }""")
+                assert network == {"cancelled": True, "blocked": True, "status": 200}
                 def verify_capabilities():
                     page.wait_for_function("!!window.VisionScaleCapabilities")
                     state = page.evaluate("window.VisionScaleCapabilities.current()")
