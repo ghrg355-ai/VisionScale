@@ -18,6 +18,11 @@ def verify(con):
             if not isinstance(data,bytes) or len(data)!=size or hashlib.sha256(data).hexdigest()!=digest:
                 raise ValueError("Generated document integrity failure")
 
+    if con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='research_drafts'").fetchone():
+        from private_ai.knowledge.reviewed_research import evidence_snapshot
+        for draft_id,owner in con.execute("SELECT id,owner_id FROM research_drafts"):
+            evidence_snapshot(con,owner,draft_id)
+
 def copy_database(source,destination,restore=False):
     src,dst=Path(source).resolve(),Path(destination).absolute()
     if not src.is_file(): raise ValueError("Missing source")
