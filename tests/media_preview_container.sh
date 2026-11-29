@@ -92,7 +92,10 @@ mkdir "$root/jobs" "$root/shared"
 sudo chown 10001:10001 "$root/jobs" "$root/shared"
 sudo chmod 700 "$root/jobs" "$root/shared"
 # CI-only dedicated UID gets Docker socket access for trusted dispatch.
-sudo setpriv --reuid=10001 --regid=10001 --groups="$(stat -c %g /var/run/docker.sock)" env PYTHONPATH="$PWD" TEST_ROOT="$root" python3 - <<'PYTEST'
+mkdir "$root/host-code"
+cp -R backend "$root/host-code/"
+chmod -R a+rX "$root/host-code"
+sudo setpriv --reuid=10001 --regid=10001 --groups="$(stat -c %g /var/run/docker.sock)" env PYTHONPATH="$root/host-code" TEST_ROOT="$root" python3 - <<'PYTEST'
 import os
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
