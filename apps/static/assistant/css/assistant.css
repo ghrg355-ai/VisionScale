@@ -36,3 +36,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 body.light :focus-visible{outline-color:#006b57}
 @media(any-pointer:coarse){button{min-height:44px;min-width:44px}.bubble button{font-size:14px}input[type=checkbox],input[type=radio]{width:24px;height:24px;vertical-align:middle}#messages,#attachment-panel{overscroll-behavior-y:contain}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* CP11: keyboard-visible skip link and forced-color support. */
+.skip-link{position:fixed;top:8px;left:8px;z-index:1000;transform:translateY(-200%);background:#fff;color:#102030;padding:12px 16px;border:2px solid currentColor;border-radius:6px}
+.skip-link:focus{transform:none}
+#main-content:focus{outline:2px solid #83b7ff;outline-offset:-2px}
+@media(forced-colors:active){button,input,select,textarea{border:1px solid ButtonText}:focus-visible{outline:3px solid Highlight}}
+header h1{font-size:1rem;margin:0;overflow-wrap:anywhere}
