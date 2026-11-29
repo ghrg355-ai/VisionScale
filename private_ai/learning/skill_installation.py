@@ -8,6 +8,9 @@ from .skill_review import current_approval
 from .skill_proposals import get_proposal
 from .skill_test_runner import validate_artifact,run_tests,transform
 
+class SkillPaused(PermissionError):
+    pass
+
 def _artifact(con,owner,pid,review_id,digest):
     approval=current_approval(con,owner,pid)
     if not approval or approval["review_id"]!=review_id or approval["artifact_sha256"]!=digest:
@@ -62,6 +65,9 @@ def execute_skill(con,owner,iid,value):
         _begin(con)
         if not active_admin(con,owner):
             raise PermissionError("Administrator required")
+        control=con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()
+        if not control or control[0]!=0:
+            raise SkillPaused("Private AI paused or unavailable")
         row=con.execute("SELECT proposal_id,review_id,artifact_sha256 FROM research_skill_installations WHERE owner_id=? AND id=? AND enabled=1",(owner,iid)).fetchone()
         if not row:
             raise ValueError("Enabled skill unavailable")
