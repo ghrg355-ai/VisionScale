@@ -1,6 +1,7 @@
 """Real Chromium regression against an ephemeral local Flask server."""
-import os, tempfile, threading, json
+import io, os, tempfile, threading, json
 from contextlib import closing
+from PIL import Image, ImageDraw, ImageFont
 from unittest.mock import patch
 from werkzeug.serving import make_server
 from werkzeug.security import generate_password_hash
@@ -122,6 +123,31 @@ def verify_workspace(device_name):
                 with page.expect_download() as revised_event:
                     panel.get_by_role("link",name="Download version 2",exact=True).click()
                 assert b"Browser revised ORCHID" in revised_event.value.path().read_bytes()
+                page.get_by_role("button", name="Browser workspace", exact=True).click()
+                page.locator("#attach").click()
+                image = Image.new("RGB", (850, 240), "white")
+                drawing = ImageDraw.Draw(image)
+                font = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf", 48)
+                drawing.text((35, 30), "Project code: ORCHID", fill="black", font=font)
+                bengali = ImageFont.truetype(
+                    "/usr/share/fonts/truetype/noto/NotoSansBengali-Regular.ttf", 52,
+                    layout_engine=ImageFont.Layout.RAQM,
+                )
+                drawing.text((35, 120), "বাংলা ভাষা", fill="black", font=bengali, language="bn")
+                buffer = io.BytesIO()
+                image.save(buffer, format="PNG")
+                page.locator("#attachment-file").set_input_files({
+                    "name": "bilingual.png", "mimeType": "image/png", "buffer": buffer.getvalue(),
+                })
+                ocr_card = page.locator(".attachment-card").filter(has_text="bilingual.png")
+                ocr_card.get_by_role("button", name="Scan attachment").click()
+                expect(page.locator("#attachment-status")).to_have_text("Scan: clean", timeout=100000)
+                ocr_card.get_by_role("button", name="Inspect and preview").click()
+                expect(ocr_card).to_contain_text("Tesseract OCR · Configured languages: English, Bengali")
+                expect(ocr_card.locator("pre")).to_contain_text("বাংলা")
+                expect(ocr_card.locator("pre")).to_contain_text("ORCHID")
+                ocr_card.get_by_role("button", name="Authorize analysis").click()
+                expect(page.locator("#attachment-status")).to_contain_text("authorized")
                 browser.close()
         finally:
             server.shutdown();thread.join()
