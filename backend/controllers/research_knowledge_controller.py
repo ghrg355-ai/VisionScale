@@ -1,0 +1,78 @@
+from contextlib import closing
+from flask import g, jsonify, request
+from private_ai.knowledge.research_store import save_draft
+from private_ai.knowledge.reviewed_research import (
+    evidence_snapshot, categorize, search_drafts, approve_claim, search_reviewed, purge_old_drafts)
+
+def install(app,db,admin):
+    def owner():
+        return str(g.identity[0])
+
+    @app.route("/api/research/drafts",methods=["GET","POST"])
+    @admin
+    def research_drafts():
+        try:
+            with closing(db()) as con:
+                if request.method=="GET":
+                    return jsonify(drafts=search_drafts(con,owner(),request.args.get("q",""),request.args.get("category")))
+                d=request.get_json(silent=True)
+                if not isinstance(d,dict):
+                    return jsonify(error="Invalid request"),400
+                return jsonify(id=save_draft(con,owner(),d.get("question"),d.get("sources"),d.get("proposals",[]))),201
+        except ValueError:
+            return jsonify(error="Invalid research draft"),400
+
+    @app.route("/api/research/drafts/<draft_id>",methods=["GET","PATCH"])
+    @admin
+    def research_draft(draft_id):
+        try:
+            with closing(db()) as con:
+                if request.method=="PATCH":
+                    d=request.get_json(silent=True)
+                    if not isinstance(d,dict):
+                        return jsonify(error="Invalid request"),400
+                    result=categorize(con,owner(),draft_id,d.get("category"))
+                else:
+                    result=evidence_snapshot(con,owner(),draft_id)
+                if not result:
+                    return jsonify(error="Draft unavailable"),404
+                return jsonify(result=result)
+        except ValueError:
+            return jsonify(error="Invalid draft or evidence integrity failure"),400
+
+    @app.post("/api/research/drafts/<draft_id>/approve-claim")
+    @admin
+    def research_approve_claim(draft_id):
+        d=request.get_json(silent=True)
+        if not isinstance(d,dict) or d.get("confirm") is not True:
+            return jsonify(error="Explicit approval required"),400
+        try:
+            with closing(db()) as con:
+                kid=approve_claim(con,owner(),draft_id,d.get("candidate_id"),d.get("report_sha256"),
+                                  d.get("review_note"),d.get("category"),d.get("parent_id"))
+            return (jsonify(id=kid),201) if kid else (jsonify(error="Draft unavailable"),404)
+        except PermissionError:
+            return jsonify(error="Forbidden"),403
+        except ValueError:
+            return jsonify(error="Invalid, duplicate or stale review"),400
+
+    @app.get("/api/research/reviewed")
+    @admin
+    def research_reviewed():
+        try:
+            with closing(db()) as con:
+                return jsonify(entries=search_reviewed(con,owner(),request.args.get("q",""),request.args.get("history")=="1"))
+        except ValueError:
+            return jsonify(error="Invalid query"),400
+
+    @app.post("/api/research/drafts/purge")
+    @admin
+    def research_purge():
+        d=request.get_json(silent=True)
+        if not isinstance(d,dict) or d.get("confirm") is not True:
+            return jsonify(error="Explicit confirmation required"),400
+        try:
+            with closing(db()) as con:
+                return jsonify(deleted=purge_old_drafts(con,owner(),d.get("days")))
+        except ValueError:
+            return jsonify(error="Invalid retention period"),400
