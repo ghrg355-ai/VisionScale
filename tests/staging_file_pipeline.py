@@ -128,6 +128,56 @@ def main():
         assert answer["source"]["text_extraction"] == "tesseract"
         assert answer["source"]["excerpt_sha256"] == hashlib.sha256(preview["text"].encode()).hexdigest()
     print("Live staging mixed Bengali and English OCR verified for PNG and JPG")
+
+    for extension, image_format, color, shape in (
+        ("png", "PNG", "red", "circle"),
+        ("jpg", "JPEG", "blue", "square"),
+    ):
+        image = Image.new("RGB", (400, 400), "white")
+        drawing = ImageDraw.Draw(image)
+        if shape == "circle":
+            drawing.ellipse((80, 80, 320, 320), fill=color)
+        else:
+            drawing.rectangle((80, 80, 320, 320), fill=color)
+        buffer = io.BytesIO()
+        image.save(buffer, format=image_format)
+        original_image = buffer.getvalue()
+        image_upload = multipart.replace(b"staging.txt", f"vision.{extension}".encode()).replace(
+            b"Content-Type: text/plain", f"Content-Type: image/{'jpeg' if extension == 'jpg' else 'png'}".encode()
+        ).replace(original, original_image)
+        image_id = call(admin, "/api/attachments", 201, method="POST", multipart=image_upload)["id"]
+        image_route = f"/api/attachments/{image_id}"
+        approval = {"confirm_visual_analysis": True}
+        call(admin, image_route + "/authorize-analysis", 409, method="POST", payload=approval)
+        assert call(admin, image_route + "/scan", 200, method="POST", payload={"confirmed": True})["verdict"] == "clean"
+        review = call(admin, image_route + "/inspect", 200, method="POST", payload={})
+        assert review["visual_available"] is True
+        assert not review["inspection"]["text"]
+        grant = call(admin, image_route + "/authorize-analysis", 200, method="POST", payload=approval)
+        assert grant["scope"] == "normalized_image_only"
+        request = {
+            "token": grant["token"], "mode": "visual",
+            "question": "What is the color and shape of the main object in this image?",
+        }
+        answer = call(admin, image_route + "/analyze", 200, method="POST", payload=request)
+        description = answer["answer"].casefold()
+        assert color in description and shape in description, (extension, description)
+        assert answer["source"]["sha256"] == hashlib.sha256(original_image).hexdigest()
+        normalized_digest = answer["source"]["normalized_sha256"]
+        assert len(normalized_digest) == 64
+        call(admin, image_route + "/analyze", 403, method="POST", payload=request)
+        history = call(admin, f"/api/conversations/{cid}/messages", 200)["messages"]
+        saved = next(record for record in history if record["request_id"] == answer["request_id"])
+        assert saved["response"] == answer["answer"]
+        assert normalized_digest in saved["prompt"]
+        document = call(admin, "/api/generated-documents", 201, method="POST", payload={
+            "conversation_id": cid, "request_id": saved["request_id"],
+            "format": "txt", "title": f"Visual description {extension}", "confirmed": True,
+        })
+        exported = call(admin, f"/api/generated-documents/{document['id']}/download", 200)
+        assert saved["response"].encode() in exported
+        assert hashlib.sha256(exported).hexdigest() == document["sha256"]
+    print("Live staging object recognition and export verified for PNG and JPG")
     print("Staging scan, live analysis, persistence, seven exports, access controls, backup and retention passed")
 
 
