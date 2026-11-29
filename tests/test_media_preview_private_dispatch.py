@@ -1,0 +1,59 @@
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+from io import BytesIO
+from PIL import Image
+from backend.services.media_preview_private_dispatch import private_dispatch
+from backend.services.media_preview_storage import PreviewStorage
+
+MODULE="backend.services.media_preview_private_dispatch"
+
+class PrivateDispatchTests(unittest.TestCase):
+    def setUp(self):
+        tmp=tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root=Path(tmp.name)
+        self.staging=root/"staging"
+        self.jobs=root/"jobs"
+        self.staging.mkdir()
+        self.jobs.mkdir()
+        self.key="0123456789abcdef0123456789abcdef"
+        (self.staging/self.key).write_bytes(b"source")
+        self.storage=PreviewStorage(root/"shared.db")
+        self.job={"owner":"user:1","source_id":self.key,"kind":"thumbnail"}
+        self.record={"owner":"user:1","id":self.key,"mime":"image/png"}
+        buf=BytesIO()
+        Image.new("RGB",(10,10)).save(buf,"JPEG")
+        self.data=buf.getvalue()
+
+    def invoke(self,owner="user:1",data=None):
+        def worker(job,resolver,inputs,outputs,**kwargs):
+            self.assertEqual(list(inputs.iterdir()),[inputs/self.key])
+            s=PreviewStorage(outputs/"previews.db")
+            key=s.put(owner,"image/jpeg",self.data if data is None else data)
+            return {"preview_id":key,"content_type":"image/jpeg","metadata":{}}
+        with patch(MODULE+".os.getuid",return_value=10001),patch(MODULE+".dispatch_preview",side_effect=worker):
+            return private_dispatch(self.job,lambda a,b:self.record,self.staging,self.jobs,self.storage,image="test")
+
+    def test_import(self):
+        result=self.invoke()
+        self.assertEqual(self.storage.get("user:1",result["preview_id"]),("image/jpeg",self.data))
+        with self.assertRaises(LookupError):
+            self.storage.get("user:2",result["preview_id"])
+        self.assertEqual(list(self.jobs.iterdir()),[])
+
+    def test_wrong_owner(self):
+        with self.assertRaises(ValueError):
+            self.invoke(owner="user:2")
+        self.assertEqual(list(self.jobs.iterdir()),[])
+
+    def test_wrong_signature(self):
+        with self.assertRaises(ValueError):
+            self.invoke(data=b"not media")
+        self.assertEqual(list(self.jobs.iterdir()),[])
+
+    def test_wrong_host_uid(self):
+        with patch(MODULE+".os.getuid",return_value=12345):
+            with self.assertRaises(RuntimeError):
+                private_dispatch(self.job,lambda a,b:self.record,self.staging,self.jobs,self.storage,image="test")
