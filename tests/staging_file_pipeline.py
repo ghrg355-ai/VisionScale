@@ -43,7 +43,7 @@ def call(client, path, expect, *, method="GET", payload=None, multipart=None):
 def main():
     password = secrets.token_urlsafe(32)
     with closing(db()) as con, con:
-        for username, role in (("staging-admin", "admin"), ("staging-viewer", "user")):
+        for username, role in (("admin", "admin"), ("staging_viewer", "user")):
             con.execute(
                 "INSERT INTO auth_accounts(username,password_hash,role) VALUES (?,?,?)",
                 (username, generate_password_hash(password), role),
@@ -51,7 +51,7 @@ def main():
         con.execute("UPDATE departments SET enabled=1 WHERE name='Communication'")
 
     admin, viewer, anonymous = (build_opener(HTTPCookieProcessor(CookieJar())) for _ in range(3))
-    for client, name in ((admin, "staging-admin"), (viewer, "staging-viewer")):
+    for client, name in ((admin, "admin"), (viewer, "staging_viewer")):
         call(client, "/api/auth/login", 200, method="POST", payload={"username": name, "password": password})
     cid = call(admin, "/api/conversations", 201, method="POST", payload={"title": "Staging files"})["id"]
     original = b"The project code is ORCHID."
