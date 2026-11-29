@@ -1166,6 +1166,13 @@ def process_chat(prompt,cid,model_response=None,job_scope=None):
     return jsonify(**result,request_id=request_id,model=model,duration_ms=duration_ms,conversation_id=cid,context_exchanges=len(context),long_memory_count=len(durable),knowledge_candidates=[{"id":k["id"],"url":k["url"]} for k in knowledge])
 install_messaging(app,db,admin,process_chat)
 
+@app.get("/vision-sw.js")
+def vision_service_worker():
+    response = app.send_static_file("shared/pwa/sw.js")
+    response.headers["Cache-Control"] = "no-store"
+    response.headers["Service-Worker-Allowed"] = "/"
+    return response
+
 @app.get("/healthz")
 def healthz():
     try:
