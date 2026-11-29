@@ -39,7 +39,16 @@ def verify_workspace(device_name, engine='chromium'):
                 page.locator("#p").fill("browser-test-password")
                 page.get_by_role("button",name="Login").click()
                 page.wait_for_url(base+"/")
+                def verify_capabilities():
+                    page.wait_for_function("!!window.VisionScaleCapabilities")
+                    state = page.evaluate("window.VisionScaleCapabilities.current()")
+                    assert all(type(value) is bool for value in state.values())
+                    assert state["fileAPI"] and state["webAssembly"]
+                    assert page.locator("html").get_attribute("data-touch") == str(state["touch"]).lower()
+                    assert page.locator("html").get_attribute("data-online-hint") == str(state["onlineHint"]).lower()
+                verify_capabilities()
                 page.goto(base+"/assistant")
+                verify_capabilities()
                 page.get_by_role("button",name="Browser workspace",exact=True).click()
                 approve=page.locator("#chat-proposals .bubble").filter(has_text="browser-approve")
                 reject=page.locator("#chat-proposals .bubble").filter(has_text="browser-reject")
