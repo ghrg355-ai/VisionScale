@@ -17,7 +17,9 @@ def setup():
     con.executescript("CREATE TABLE auth_accounts(id INTEGER PRIMARY KEY,role TEXT,disabled INTEGER);"
                      "CREATE TABLE main_admin_identity(account_id INTEGER);"
                      "INSERT INTO auth_accounts VALUES(1,'admin',0),(2,'user',0);"
-                     "INSERT INTO main_admin_identity VALUES(1);")
+                     "INSERT INTO main_admin_identity VALUES(1);"
+                     "CREATE TABLE ai_control(id INTEGER PRIMARY KEY,paused INTEGER NOT NULL);"
+                     "INSERT INTO ai_control VALUES(1,0);")
     body="Whitespace normalization can remove leading and trailing spaces."
     did=save_draft(con,"1","Text normalization",[dict(reference=1,url="https://example.com/report",text=body,trusted=False,normalized_text_sha256=sha256(body.encode()).hexdigest())],[])
     report=get_draft(con,"1",did)["report"]
@@ -174,3 +176,43 @@ def test_history_rejects_corrupt_artifact(setup):
         con.execute("UPDATE research_skill_test_runs SET artifact_json='{}'")
     with pytest.raises(ValueError):
         verify_skill_history(con)
+
+
+def test_paused_ai_cannot_execute(setup):
+    from private_ai.learning.skill_review import review
+    from private_ai.learning.skill_installation import install_skill,set_enabled,execute_skill,SkillPaused
+    con,pid,digest=setup
+    rid=review(con,"1",pid,digest,"approved","Reviewed",**approval_inputs(con,pid,digest))
+    iid=install_skill(con,"1",pid,rid)
+    set_enabled(con,"1",iid,True)
+    with con:
+        con.execute("UPDATE ai_control SET paused=1 WHERE id=1")
+    with pytest.raises(SkillPaused):
+        execute_skill(con,"1",iid," a ")
+    with con:
+        con.execute("UPDATE ai_control SET paused=0 WHERE id=1")
+    assert execute_skill(con,"1",iid," a ")=="a"
+
+def test_review_disables_prior_installation(setup):
+    from private_ai.learning.skill_review import review
+    from private_ai.learning.skill_installation import install_skill,set_enabled,inventory
+    con,pid,digest=setup
+    data=approval_inputs(con,pid,digest)
+    first=review(con,"1",pid,digest,"approved","Reviewed",**data)
+    iid=install_skill(con,"1",pid,first)
+    set_enabled(con,"1",iid,True)
+    review(con,"1",pid,digest,"approved","Re-reviewed",**data)
+    assert inventory(con,"1")[0]["enabled"]==0
+
+def test_rehashed_false_report_rejected(setup):
+    from private_ai.knowledge.research_store import _canonical,_digest
+    con,pid,digest=setup
+    rid=create_test_run(con,"1",pid,digest,{"operations":["strip"],"cases":[{"input":" a ","expected":"wrong"}]})
+    report=get_test_run(con,"1",rid)["report"]
+    report["status"]="passed"
+    report["functional_cases"][0]["passed"]=True
+    raw=_canonical(report)
+    with con:
+        con.execute("UPDATE research_skill_test_runs SET report_json=?,report_sha256=?,status='passed' WHERE id=?",(raw,_digest(raw),rid))
+    with pytest.raises(ValueError):
+        get_test_run(con,"1",rid)
