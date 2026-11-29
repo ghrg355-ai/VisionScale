@@ -59,6 +59,20 @@ def verify_workspace(device_name, engine='chromium'):
                     assert result["result"] == {"backend": "cpu", "fallback": "gpu-not-requested", "value": 42}
                     assert result["cpuOnly"]["value"] == "fallback"
                     assert result["gpuCalls"] == 0 and result["rejected"] is True
+                    workload = page.evaluate("""async () => {
+                        const scheduler = window.VisionScaleWorkload;
+                        const values = await scheduler.processItems([1, 2, 3], n => n * 2);
+                        const controller = new AbortController();
+                        controller.abort();
+                        let cancelled = false;
+                        try {
+                            await scheduler.processItems([1], () => { throw Error('unexpected'); }, {signal: controller.signal});
+                        } catch (e) { cancelled = e.name === 'AbortError'; }
+                        return {values, cancelled, profile: scheduler.profile()};
+                    }""")
+                    assert workload["values"] == [2, 4, 6]
+                    assert workload["cancelled"] is True
+                    assert workload["profile"]["concurrency"] in (1, 2)
                     assert page.locator("html").get_attribute("data-touch") == str(state["touch"]).lower()
                     assert page.locator("html").get_attribute("data-online-hint") == str(state["onlineHint"]).lower()
                 verify_capabilities()
