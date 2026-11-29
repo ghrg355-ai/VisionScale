@@ -116,6 +116,21 @@ install_library(app,db,admin)
 install_database(app,db,admin)
 from backend.controllers.research_knowledge_controller import install as install_research_knowledge
 install_research_knowledge(app,db,admin)
+from backend.controllers.research_command_controller import install as install_research_commands
+install_research_commands(app,db,admin)
+
+@app.cli.command("research-worker-once")
+def research_worker_once():
+    if os.environ.get("VISION_RESEARCH_NETWORK")!="1":
+        raise RuntimeError("Research network worker disabled")
+    from private_ai.research.brave_search import BraveSearchProvider
+    from private_ai.research.web_fetch import fetch_page
+    from private_ai.research.job_queue import run_one
+    from contextlib import closing
+    provider=BraveSearchProvider(os.environ.get("BRAVE_SEARCH_API_KEY",""))
+    with closing(db()) as con:
+        run_one(con,provider=provider,fetcher=fetch_page,allow_network=True)
+
 install_hierarchy(app,db,admin)
 install_attachments(app,db,admin)
 install_generated(app,db,admin)
