@@ -42,8 +42,11 @@ class PrivateDispatchTests(unittest.TestCase):
     def invoke(self,owner="user:1",data=None):
         def worker(job,resolver,inputs,outputs,**kwargs):
             self.assertEqual(list(inputs.iterdir()),[inputs/self.key])
-            s=PreviewStorage(outputs/"previews.db")
-            key=s.put(owner,"image/jpeg",self.data if data is None else data)
+            self.assertTrue(kwargs["raw"])
+            if owner!=job["owner"]:
+                raise ValueError("Worker owner mismatch")
+            (outputs/"preview.bin").write_bytes(self.data if data is None else data)
+            key=self.key
             return {"preview_id":key,"content_type":"image/jpeg","metadata":{}}
         with patch(MODULE+".os.getuid",return_value=10001),patch(MODULE+".dispatch_preview",side_effect=worker),patch(MODULE+".verify_preview",side_effect=decode_fixture):
             return private_dispatch(self.job,lambda a,b:self.record,self.staging,self.jobs,self.storage,image="test")
@@ -93,8 +96,9 @@ class PrivateDispatchTests(unittest.TestCase):
         self.record["mime"]="video/mp4"
         def run(data):
             def worker(job,resolver,inputs,outputs,**kwargs):
-                s=PreviewStorage(outputs/"previews.db")
-                key=s.put("user:1","video/mp4",data)
+                self.assertTrue(kwargs["raw"])
+                (outputs/"preview.bin").write_bytes(data)
+                key=self.key
                 return {"preview_id":key,"content_type":"video/mp4","metadata":{}}
             with patch(MODULE+".os.getuid",return_value=10001),patch(MODULE+".dispatch_preview",side_effect=worker),patch(MODULE+".verify_preview",side_effect=decode_fixture):
                 return private_dispatch(self.job,lambda a,b:self.record,self.staging,self.jobs,self.storage,image="test")
