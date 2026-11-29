@@ -53,9 +53,23 @@ def verify_workspace(device_name, engine='chromium'):
                         toggle.click()
                         expect(toggle).to_have_attribute("aria-expanded", "false")
                         expect(page.locator("#mobile-nav-panel")).to_be_hidden()
-                        toggle.click()
+                        toggle.focus()
+                        page.keyboard.press("Enter")
                         expect(toggle).to_have_attribute("aria-expanded", "true")
-                        expect(page.locator("#mobile-nav-panel")).to_be_visible()
+                        panel = page.locator("#mobile-nav-panel")
+                        expect(panel).to_be_visible()
+                        target = panel.locator("a, button").first
+                        target.focus()
+                        expect(target).to_be_focused()
+                        page.keyboard.press("Escape")
+                        expect(toggle).to_have_attribute("aria-expanded", "false")
+                        expect(panel).to_be_hidden()
+                        expect(toggle).to_be_focused()
+                        toggle.tap()
+                        expect(toggle).to_have_attribute("aria-expanded", "true")
+                        expect(panel).to_be_visible()
+                        bounds = toggle.bounding_box()
+                        assert bounds and bounds["height"] >= 44
                 def verify_responsive_layout():
                     original = page.viewport_size
                     try:
