@@ -1,6 +1,6 @@
 """Worker entry point; no network activity in request handlers."""
 from uuid import uuid4
-from private_ai.knowledge.research_store import save_draft
+from private_ai.knowledge.research_store import save_draft_locked
 from .admin_commands import dispatch_command
 
 def active_admin(con,owner):
@@ -38,13 +38,17 @@ def run_one(con,*,provider,fetcher,allow_network=False):
         con.execute("UPDATE private_research_jobs SET status='running',updated_at=CURRENT_TIMESTAMP WHERE id=?",(jid,))
     try:
         result=dispatch_command("/"+command+" "+topic,provider=provider,fetcher=fetcher,allow_network=True)
-        if not active_admin(con,owner):
-            raise PermissionError("Administrator unavailable")
         sources=result["report"]["sources"]
         if not sources:
             raise ValueError("No retrieved evidence")
-        did=save_draft(con,owner,topic,sources,[])
         with con:
+            con.execute("BEGIN IMMEDIATE")
+            if not active_admin(con,owner):
+                raise PermissionError("Administrator unavailable")
+            current=con.execute("SELECT j.status,j.schedule_id,s.status FROM private_research_jobs j LEFT JOIN private_research_schedules s ON s.id=j.schedule_id AND s.owner_id=j.owner_id WHERE j.id=? AND j.owner_id=?",(jid,owner)).fetchone()
+            if not current or current[0]!="running" or (current[1] is not None and current[2]!="active"):
+                raise ValueError("Research job no longer authorized")
+            did=save_draft_locked(con,owner,topic,sources,[])
             con.execute("UPDATE private_research_jobs SET status='completed',draft_id=?,updated_at=CURRENT_TIMESTAMP WHERE id=? AND status='running'",(did,jid))
     except Exception:
         with con:
