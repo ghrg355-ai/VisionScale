@@ -11,6 +11,8 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           find apps/static -name '*.js' -print0 | xargs -0 -r -n 1 node --check
+      - name: Execute compatibility module smoke tests
+        run: node tests/compatibility_modules.cjs
       - name: Check Python syntax without installing dependencies
         run: |
           python3 -m compileall -q app.py database backend private_ai automation multimedia security workers tests
