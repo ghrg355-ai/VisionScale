@@ -44,6 +44,21 @@ def verify_workspace(device_name, engine='chromium'):
                     state = page.evaluate("window.VisionScaleCapabilities.current()")
                     assert all(type(value) is bool for value in state.values())
                     assert state["fileAPI"] and state["webAssembly"]
+                    result = page.evaluate("""async () => {
+                        const adapter = window.VisionScaleProcessing;
+                        let gpuCalls = 0;
+                        const result = await adapter.run({
+                            preferGPU: false, cpu: () => 42,
+                            gpu: () => { gpuCalls++; throw new Error('GPU disabled'); }
+                        });
+                        const cpuOnly = await adapter.run({cpu: () => 'fallback'});
+                        let rejected = false;
+                        try { await adapter.run({}); } catch (e) { rejected = e instanceof TypeError; }
+                        return {result, cpuOnly, gpuCalls, rejected};
+                    }""")
+                    assert result["result"] == {"backend": "cpu", "fallback": "gpu-not-requested", "value": 42}
+                    assert result["cpuOnly"]["value"] == "fallback"
+                    assert result["gpuCalls"] == 0 and result["rejected"] is True
                     assert page.locator("html").get_attribute("data-touch") == str(state["touch"]).lower()
                     assert page.locator("html").get_attribute("data-online-hint") == str(state["onlineHint"]).lower()
                 verify_capabilities()
