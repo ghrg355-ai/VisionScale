@@ -136,10 +136,13 @@ def verify_workspace(device_name):
                 drawing.text((35, 120), "বাংলা ভাষা", fill="black", font=bengali, language="bn")
                 buffer = io.BytesIO()
                 image.save(buffer, format="PNG")
+                expect(page.locator("#attachment-status")).to_have_text("Ready to upload")
+                expect(page.locator("#attachment-file")).to_be_enabled()
                 page.locator("#attachment-file").set_input_files({
                     "name": "bilingual.png", "mimeType": "image/png", "buffer": buffer.getvalue(),
                 })
                 ocr_card = page.locator(".attachment-card").filter(has_text="bilingual.png")
+                expect(ocr_card).to_contain_text("Quarantined")
                 ocr_card.get_by_role("button", name="Scan attachment").click()
                 expect(page.locator("#attachment-status")).to_have_text("Scan: clean", timeout=100000)
                 ocr_card.get_by_role("button", name="Inspect and preview").click()
