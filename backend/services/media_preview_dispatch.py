@@ -5,7 +5,7 @@ from backend.services.media_container_cleanup import ensure_removed
 import uuid
 from pathlib import Path
 
-def dispatch_preview(job, resolve_record, staging, output, *, image, timeout=90):
+def dispatch_preview(job, resolve_record, staging, output, *, image, timeout=90, raw=False):
     if not isinstance(job,dict) or set(job)!={"owner","source_id","kind"}:
         raise ValueError("Invalid job")
     owner,key,kind=job["owner"],job["source_id"],job["kind"]
@@ -29,6 +29,8 @@ def dispatch_preview(job, resolve_record, staging, output, *, image, timeout=90)
     envelope=json.dumps({"job":job,"record":{k:record[k] for k in ("id","owner","mime")}}).encode()
     name="vision-preview-"+uuid.uuid4().hex
     command=["docker","run","--rm","--name",name,"--pull","never","-i","--network","none","--user","10001:10001","--read-only","--cap-drop","ALL","--security-opt","no-new-privileges:true","--memory","768m","--cpus","1","--pids-limit","64","--tmpfs","/tmp:rw,noexec,nosuid,nodev,size=96m","--mount",f"type=bind,src={staging},dst=/staging,readonly","--mount",f"type=bind,src={output},dst=/output",image]
+    if raw:
+        command[-1:]=["--entrypoint","python",image,"-m","workers.media_preview_raw"]
     try:
         result=subprocess.run(command,input=envelope,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,timeout=timeout,check=True)
         if len(result.stdout)>8192:
