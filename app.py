@@ -131,6 +131,8 @@ def generate_skill_design(prompt):
     return result["message"]
 
 install_skill_proposals(app,db,admin,generate_skill_design)
+from backend.controllers.skill_test_controller import install as install_skill_tests
+install_skill_tests(app,db,admin)
 
 @app.cli.command("research-schedule-tick")
 def research_schedule_tick():
