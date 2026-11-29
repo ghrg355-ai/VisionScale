@@ -86,3 +86,36 @@ with sqlite3.connect(output/"previews.db") as db:
             raise AssertionError("Corrupted preview accepted")
         assert containers()==before
 PYTEST
+
+# Dedicated host identity and private workspaces, with actual Docker execution.
+mkdir "$root/jobs" "$root/shared"
+sudo chown 10001:10001 "$root/jobs" "$root/shared"
+sudo chmod 700 "$root/jobs" "$root/shared"
+# CI-only dedicated UID gets Docker socket access for trusted dispatch.
+sudo -u '#10001' -g "#$(stat -c %g /var/run/docker.sock)" env PYTHONPATH="$PWD" TEST_ROOT="$root" python3 - <<'PYTEST'
+import os
+from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+from backend.services.media_preview_private_dispatch import private_dispatch
+from backend.services.media_preview_storage import PreviewStorage
+root=Path(os.environ["TEST_ROOT"])
+storage=PreviewStorage(root/"shared"/"previews.db")
+def run(owner,key,mime,kind):
+    job={"owner":owner,"source_id":key,"kind":kind}
+    record={"owner":owner,"id":key,"mime":mime}
+    return private_dispatch(job,lambda a,b:record,root/"staging",root/"jobs",storage,image="vision-preview-ci")
+with ThreadPoolExecutor(max_workers=2) as pool:
+    a=pool.submit(run,"user:1","0123456789abcdef0123456789abcdef","image/png","thumbnail")
+    b=pool.submit(run,"user:2","1123456789abcdef0123456789abcdef","video/mp4","clip")
+    first,second=a.result(),b.result()
+assert storage.get("user:1",first["preview_id"])[0]=="image/jpeg"
+assert storage.get("user:2",second["preview_id"])[0]=="video/mp4"
+for owner,result in (("user:2",first),("user:1",second)):
+    try:
+        storage.get(owner,result["preview_id"])
+    except LookupError:
+        pass
+    else:
+        raise AssertionError("Cross-owner preview leak")
+assert not list((root/"jobs").glob("preview-*"))
+PYTEST
