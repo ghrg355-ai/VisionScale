@@ -1,0 +1,28 @@
+services:
+  media-preview:
+    build:
+      context: .
+      dockerfile: Dockerfile.media-preview
+    network_mode: none
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 768m
+    cpus: 1.0
+    pids_limit: 64
+    stdin_open: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=96m
+    volumes:
+      - type: bind
+        source: ${VISION_MEDIA_STAGING:?dedicated staging directory required}
+        target: /staging
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${VISION_MEDIA_OUTPUT:?dedicated output directory required}
+        target: /output
+        bind:
+          create_host_path: false
