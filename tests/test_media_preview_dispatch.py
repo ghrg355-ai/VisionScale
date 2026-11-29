@@ -24,24 +24,28 @@ class DispatchTests(unittest.TestCase):
         return dispatch_preview(self.job,lambda owner,key: self.record if record is None else record,self.staging,self.output,image="vision-preview-ci",timeout=timeout)
 
     @patch("backend.services.media_preview_dispatch.subprocess.run")
-    def test_success_and_cleanup(self,run):
-        run.side_effect=[subprocess.CompletedProcess([],0,b'{"preview_id":"0123456789abcdef0123456789abcdef","content_type":"image/jpeg","metadata":{}}'),subprocess.CompletedProcess([],0),subprocess.CompletedProcess([],0,b'')]
+    @patch("backend.services.media_preview_dispatch.bounded_run")
+    def test_success_and_cleanup(self,bounded,run):
+        bounded.return_value=b'{"preview_id":"0123456789abcdef0123456789abcdef","content_type":"image/jpeg","metadata":{}}'
+        run.side_effect=[subprocess.CompletedProcess([],0),subprocess.CompletedProcess([],0,b'')]
         self.assertEqual(self.dispatch(),{"preview_id":self.key,"content_type":"image/jpeg","metadata":{}})
-        command=run.call_args_list[0].args[0]
+        command=bounded.call_args.args[0]
         self.assertIn("--network",command)
         self.assertEqual(command[command.index("--network")+1],"none")
         self.assertIn("--read-only",command)
-        self.assertEqual(run.call_args_list[0].kwargs["timeout"],90)
-        self.assertEqual(json.loads(run.call_args_list[0].kwargs["input"])["record"],self.record)
-        self.assertEqual(run.call_args_list[1].args[0],["docker","rm","-f",command[command.index("--name")+1]])
+        self.assertEqual(bounded.call_args.args[2],90)
+        self.assertEqual(json.loads(bounded.call_args.args[1])["record"],self.record)
+        self.assertEqual(run.call_args_list[0].args[0],["docker","rm","-f",command[command.index("--name")+1]])
 
     @patch("backend.services.media_preview_dispatch.subprocess.run")
-    def test_timeout_cleanup(self,run):
-        run.side_effect=[subprocess.TimeoutExpired("docker",1),subprocess.CompletedProcess([],0),subprocess.CompletedProcess([],0,b'')]
+    @patch("backend.services.media_preview_dispatch.bounded_run")
+    def test_timeout_cleanup(self,bounded,run):
+        bounded.side_effect=subprocess.TimeoutExpired("docker",1)
+        run.side_effect=[subprocess.CompletedProcess([],0),subprocess.CompletedProcess([],0,b'')]
         with self.assertRaises(subprocess.TimeoutExpired):
             self.dispatch(timeout=1)
-        self.assertEqual(run.call_count,3)
-        self.assertEqual(run.call_args_list[1].args[0][:3],["docker","rm","-f"])
+        self.assertEqual(run.call_count,2)
+        self.assertEqual(run.call_args_list[0].args[0][:3],["docker","rm","-f"])
 
     @patch("backend.services.media_preview_dispatch.subprocess.run")
     def test_cross_owner_rejected(self,run):
@@ -65,14 +69,18 @@ class DispatchTests(unittest.TestCase):
         run.assert_not_called()
 
     @patch("backend.services.media_preview_dispatch.subprocess.run")
-    def test_invalid_response(self,run):
-        run.side_effect=[subprocess.CompletedProcess([],0,b'{"id":"unexpected"}'),subprocess.CompletedProcess([],0),subprocess.CompletedProcess([],0,b'')]
+    @patch("backend.services.media_preview_dispatch.bounded_run")
+    def test_invalid_response(self,bounded,run):
+        bounded.return_value=b'{"id":"unexpected"}'
+        run.side_effect=[subprocess.CompletedProcess([],0),subprocess.CompletedProcess([],0,b'')]
         with self.assertRaises(ValueError):
             self.dispatch()
-        self.assertEqual(run.call_count,3)
+        self.assertEqual(run.call_count,2)
 
     @patch("backend.services.media_preview_dispatch.subprocess.run")
-    def test_cleanup_failure_rejects_success(self,run):
-        run.side_effect=[subprocess.CompletedProcess([],0,b'{"preview_id":"0123456789abcdef0123456789abcdef","content_type":"image/jpeg","metadata":{}}'),subprocess.CompletedProcess([],1),subprocess.CompletedProcess([],0,b"remaining")]
+    @patch("backend.services.media_preview_dispatch.bounded_run")
+    def test_cleanup_failure_rejects_success(self,bounded,run):
+        bounded.return_value=b'{"preview_id":"0123456789abcdef0123456789abcdef","content_type":"image/jpeg","metadata":{}}'
+        run.side_effect=[subprocess.CompletedProcess([],1),subprocess.CompletedProcess([],0,b"remaining")]
         with self.assertRaises(RuntimeError):
             self.dispatch()
