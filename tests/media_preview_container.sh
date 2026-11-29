@@ -51,7 +51,7 @@ def containers():
     return set(subprocess.check_output(["docker","ps","-a","--filter","name=vision-preview-","--format","{{.Names}}"],text=True).splitlines())
 before=containers()
 result=invoke("vision-preview-ci",90)
-assert isinstance(result,dict) and result.get("id")
+assert isinstance(result,dict) and result.get("preview_id")
 assert containers()==before
 try:
     invoke("vision-preview-timeout",5)
