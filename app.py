@@ -1166,6 +1166,26 @@ def process_chat(prompt,cid,model_response=None,job_scope=None):
     return jsonify(**result,request_id=request_id,model=model,duration_ms=duration_ms,conversation_id=cid,context_exchanges=len(context),long_memory_count=len(durable),knowledge_candidates=[{"id":k["id"],"url":k["url"]} for k in knowledge])
 install_messaging(app,db,admin,process_chat)
 
+@app.get("/static/shared/pwa/icon-<int:size>.png")
+def pwa_icon(size):
+    from flask import abort, Response
+    from functools import lru_cache
+    if size not in (180, 192, 512):
+        abort(404)
+    return Response(_pwa_icon_bytes(size), mimetype="image/png")
+
+from functools import lru_cache
+@lru_cache(maxsize=3)
+def _pwa_icon_bytes(size):
+    from PIL import Image, ImageDraw
+    from io import BytesIO
+    image = Image.new("RGB", (512, 512), "#101827")
+    ImageDraw.Draw(image).polygon([(100,120),(180,120),(256,340),(332,120),(412,120),(290,400),(222,400)], fill="#e8b84c")
+    image = image.resize((size,size), Image.Resampling.LANCZOS)
+    output = BytesIO()
+    image.save(output, format="PNG")
+    return output.getvalue()
+
 @app.get("/vision-sw.js")
 def vision_service_worker():
     response = app.send_static_file("shared/pwa/sw.js")
