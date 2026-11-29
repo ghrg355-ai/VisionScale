@@ -4,7 +4,9 @@ import tempfile
 import uuid
 from pathlib import Path
 
-def verify_preview(data,mime,*,image,workspace_parent):
+def verify_preview(data,mime,*,image,workspace_parent,timeout=150):
+    if type(timeout) is not int or not 1<=timeout<=150:
+        raise ValueError("Invalid deadline")
     if mime not in ("image/jpeg","video/mp4") or not isinstance(data,bytes) or not 0<len(data)<=8*1024*1024:
         raise ValueError("Invalid preview")
     if not isinstance(image,str) or not image or image.startswith("-"):
@@ -26,6 +28,6 @@ def verify_preview(data,mime,*,image,workspace_parent):
                  "--mount",f"type=bind,src={root},dst=/verify,readonly",
                  "--entrypoint","python",image,"-m","workers.media_preview_verify",mime]
         try:
-            subprocess.run(command,check=True,timeout=150,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+            subprocess.run(command,check=True,timeout=timeout,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
         finally:
             subprocess.run(["docker","rm","-f",name],timeout=15,check=False,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
