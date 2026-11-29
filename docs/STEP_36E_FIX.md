@@ -1,0 +1,1 @@
+Run 46147851862: four jobs passed, browser failed at deletion assertion. Previous QA assertion could match existing preview/summary before asynchronous QA finished, causing deletion click to be ignored by busy guard. Clear stale result before inference and wait for source result and enabled question button. Serialize attachment list opening. New CI required.

@@ -1,0 +1,1 @@
+All five jobs in run 46145672493 failed on duplicate Flask endpoint revoke during application startup. Namespace all three document analysis handler names and add route registration regression. Existing URLs and authorization unchanged. Further verification required before Step 36E.

@@ -1,0 +1,1 @@
+Step 36E formally accepted: run 46149269631 all five jobs successful. Step 36F initial backend exports existing successful AI responses after explicit confirmation, seven formats, private SQLite blobs, owner-scoped download, SHA-256, 5 MiB output/50 MiB quota, 30-day expiry, manual purge and audit. Plain text layouts only; no new inference or chat UI yet. CI pending.

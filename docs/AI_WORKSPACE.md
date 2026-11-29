@@ -1,0 +1,2 @@
+# Shared AI administration workspace
+Approved read-only diagnostics are dispatched by the existing trusted local worker using the same transactional executor as the service API. No arbitrary command execution. Concurrent worker consumption regression added. Malformed service proposals are audited; middleware denials and full browser/live model/concurrent rotation checks remain pending. Local worker is a trusted process, not an HTTP token holder. No public deployment.

@@ -1,0 +1,134 @@
+name: VisionScale verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: sudo apt-get update && sudo apt-get install -y fonts-noto-core poppler-utils
+      - run: python -m venv .venv
+      - run: echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
+      - run: python -m pip install --upgrade pip setuptools
+      - run: python -m pip install -r requirements.txt -r requirements-deploy.txt pytest pip-audit 'filelock>=4.2.1'
+      - run: python -m pip check
+      - run: python -m compileall -q app.py database backend private_ai automation multimedia security workers tests
+      - name: Prepare historical VisionScale checkout
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/vision-pre-antivirus" cc427b09e150c3a54b5e900bae7f5fef24303094
+          echo "VISION_PRE_ANTIVIRUS_CHECKOUT=$RUNNER_TEMP/vision-pre-antivirus" >> "$GITHUB_ENV"
+      - run: python -m pytest -v --junitxml=test-results.xml
+      - run: node --check apps/static/admin_panel/js/admin.js
+      - run: node --check apps/static/assistant/js/assistant.js
+      - run: pip-audit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results-${{ matrix.python }}
+          path: test-results.xml
+
+  private-staging:
+    if: ${{ github.event.repository.private && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - name: Configure the CI-only staging model
+        run: |
+          cat > "$RUNNER_TEMP/vision-staging-model.yml" <<'YAML'
+          services:
+            app:
+              environment:
+                VISION_IMAGE_OCR: "1"
+                VISION_IMAGE_OCR_LANGUAGES: eng+ben
+                VISION_MODEL: qwen2.5:0.5b
+                VISION_VISUAL_MODEL: qwen2.5vl:3b
+                VISION_OLLAMA_URL: http://ollama:11434
+            ollama:
+              image: ollama/ollama:0.11.10
+              networks: [private, ingress]
+          YAML
+          echo "COMPOSE_FILE=compose.staging.yml:$RUNNER_TEMP/vision-staging-model.yml" >> "$GITHUB_ENV"
+      - run: docker compose config --quiet
+      - run: docker compose up -d --build
+      - run: |
+          for i in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:18000/healthz >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          exit 1
+      - run: |
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:18000/api/database/integrity)" = 401
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:18000/api/conversations)" = 401
+      - name: Verify actual shared signatures and permissions
+        run: |
+          docker compose exec -T signature-updater test -w /var/lib/clamav
+          for i in $(seq 1 30); do
+            if docker compose exec -T app sh -c 'test -s /var/lib/clamav/daily.cvd || test -s /var/lib/clamav/daily.cld'; then break; fi
+            sleep 5
+          done
+          for service in app worker; do
+            docker compose exec -T "$service" python -c 'from backend.services.malware_scan import scan; assert scan(b"staging harmless probe")=="clean"'
+            docker compose exec -T "$service" sh -c '! touch /var/lib/clamav/vision-write-probe'
+          done
+      - name: Verify the deployed file pipeline with live services
+        run: |
+          docker compose exec -T ollama ollama pull qwen2.5:0.5b
+          docker compose exec -T ollama ollama pull qwen2.5vl:3b
+          docker compose exec -T app python - < tests/staging_file_pipeline.py
+      - if: failure()
+        run: docker compose ps && docker compose logs --tail=100
+      - if: always()
+        run: docker compose down -v --remove-orphans
+
+  private-browser:
+    if: ${{ github.event.repository.private && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y clamav clamav-freshclam tesseract-ocr tesseract-ocr-ben tesseract-ocr-eng fonts-noto-core && sudo systemctl stop clamav-freshclam && sudo freshclam
+      - run: python -m tests.live_antivirus
+      - run: python -m tests.browser_workspace
+        env:
+          VISION_IMAGE_OCR: "1"
+          VISION_IMAGE_OCR_LANGUAGES: eng+ben
+  private-live-model:
+    if: ${{ github.event.repository.private && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: docker run -d --name vision-ollama -p 127.0.0.1:11434:11434 ollama/ollama:0.11.10
+      - run: |
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:11434/api/tags; then break; fi
+            sleep 2
+          done
+          docker exec vision-ollama ollama pull qwen2.5:0.5b
+      - run: python -m pip install -r requirements.txt
+      - run: sudo apt-get update && sudo apt-get install -y clamav clamav-freshclam && sudo systemctl stop clamav-freshclam && sudo freshclam
+      - run: python -m tests.live_model
+        env:
+          VISION_MODEL: qwen2.5:0.5b
+      - if: always()
+        run: docker rm -f vision-ollama

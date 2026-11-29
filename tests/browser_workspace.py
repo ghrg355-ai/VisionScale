@@ -1,0 +1,160 @@
+"""Real Chromium regression against an ephemeral local Flask server."""
+import io, os, tempfile, threading, json
+from contextlib import closing
+from PIL import Image, ImageDraw, ImageFont
+from unittest.mock import patch
+from werkzeug.serving import make_server
+from werkzeug.security import generate_password_hash
+from app import app,db
+from security.admin_hierarchy import auto_proposal,dispatch_approved
+from playwright.sync_api import sync_playwright,expect
+
+def verify_workspace(device_name):
+    with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ,{"VISION_DB":tmp+"/db","VISION_LOCAL_HTTP":"1"}):
+        with closing(db()) as con, con:
+            con.execute("INSERT INTO auth_accounts(username,password_hash,role) VALUES ('admin',?,'admin')",(generate_password_hash("browser-test-password"),))
+        c=app.test_client()
+        h={"X-Vision-Request":"1"}
+        assert c.post("/api/auth/login",json={"username":"admin","password":"browser-test-password"},headers=h).status_code==200
+        cid=c.post("/api/conversations",json={"title":"Browser workspace"},headers=h).get_json()["id"]
+        assert c.patch("/api/administration/ai",json={"enabled":True,"permissions":{"diagnostics":True}},headers=h).status_code==200
+        with closing(db()) as con, con:
+            con.execute("UPDATE departments SET enabled=1 WHERE name='Communication'")
+            for rid in ("browser-approve","browser-reject"):
+                output=json.dumps({"capability":"diagnostics","instruction":rid})
+                con.execute("INSERT INTO communications(request_id,prompt,response,department,model,status,duration_ms) VALUES (?,'Check',?,'Communication','test','ok',1)",(rid,output))
+                con.execute("INSERT INTO conversation_messages VALUES (?,?)",(cid,rid))
+                auto_proposal(con,cid,1,rid,output)
+        server=make_server("127.0.0.1",0,app,threaded=True)
+        thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
+        base="http://127.0.0.1:"+str(server.server_port)
+        try:
+            with sync_playwright() as p:
+                browser=p.chromium.launch()
+                settings = p.devices[device_name] if device_name else {"viewport": {"width": 1440, "height": 900}}
+                page = browser.new_page(**settings)
+                assert page.evaluate("matchMedia('(pointer: coarse)').matches") == bool(device_name)
+                page.goto(base+"/login")
+                page.locator("#u").fill("admin")
+                page.locator("#p").fill("browser-test-password")
+                page.get_by_role("button",name="Login").click()
+                page.wait_for_url(base+"/")
+                page.goto(base+"/assistant")
+                page.get_by_role("button",name="Browser workspace",exact=True).click()
+                approve=page.locator("#chat-proposals .bubble").filter(has_text="browser-approve")
+                reject=page.locator("#chat-proposals .bubble").filter(has_text="browser-reject")
+                approve.get_by_role("button",name="Approve diagnostics").click()
+                expect(approve).to_contain_text("approved")
+                reject.get_by_role("button",name="Reject",exact=True).click()
+                expect(reject).to_contain_text("rejected")
+                assert dispatch_approved(db)
+                expect(approve).to_contain_text("database_ok",timeout=15000)
+                page.locator("#attach").click()
+                expect(page.locator("#attachment-status")).to_have_text("Ready to upload")
+                expect(page.locator("#attachment-file")).to_be_enabled()
+                page.locator("#attachment-file").set_input_files({"name":"browser.txt","mimeType":"text/plain","buffer":b"Project ORCHID <script>unsafe</script>"})
+                card=page.locator(".attachment-card").filter(has_text="browser.txt")
+                expect(card).to_contain_text("Quarantined")
+                expect(page.locator("#attachment-progress")).to_have_js_property("value",100)
+                card.get_by_role("button",name="Scan attachment").click()
+                expect(page.locator("#attachment-status")).to_have_text("Scan: clean",timeout=100000)
+                page.locator("#attach").click()
+                expect(card).to_contain_text("Scan: clean")
+                card.get_by_role("button",name="Inspect and preview").click()
+                expect(card.locator("pre")).to_contain_text("<script>unsafe</script>")
+                assert card.locator("script").count()==0
+                def respond_to_dialog(dialog):
+                    if dialog.type == "prompt" and dialog.message.startswith("Format:"):
+                        dialog.accept("txt")
+                    elif dialog.message == "Document title":
+                        dialog.accept("Attachment Analysis")
+                    elif dialog.message.startswith("Use local AI"):
+                        dialog.dismiss()
+                    else:
+                        dialog.accept()
+
+                page.on("dialog", respond_to_dialog)
+                card.get_by_role("button",name="Authorize analysis").click()
+                expect(page.locator("#attachment-status")).to_contain_text("authorized")
+                card.get_by_role("button",name="Revoke authorization").click()
+                expect(page.locator("#attachment-status")).to_contain_text("revoked")
+                with patch("backend.controllers.document_analysis.generate",return_value="ORCHID"):
+                    card.get_by_role("button",name="Authorize analysis").click()
+                    expect(page.locator("#attachment-status")).to_contain_text("authorized")
+                    card.get_by_role("button",name="Summarize").click()
+                    expect(card).to_contain_text("Source: browser.txt")
+                    card.get_by_role("button",name="Authorize analysis").click()
+                    expect(page.locator("#attachment-status")).to_contain_text("authorized")
+                    card.get_by_role("textbox",name="Document question").fill("Project code?")
+                    card.get_by_role("button",name="Ask question").click()
+                    expect(card).to_contain_text("Source: browser.txt")
+                    expect(card.get_by_role("button",name="Ask question")).to_be_enabled()
+                    expect(card.get_by_role("button",name="Delete attachment")).to_be_enabled()
+                page.get_by_role("button", name="Browser workspace", exact=True).click()
+                messages = page.locator("#messages")
+                expect(messages.get_by_text("ORCHID", exact=True)).to_have_count(2)
+                expect(messages.get_by_text("Attachment analysis (SHA-256:", exact=False)).to_have_count(2)
+                messages.get_by_role("button", name="Generate document", exact=True).last.click()
+                with page.expect_download() as analysis_event:
+                    messages.get_by_role("link", name="Download Attachment Analysis.txt").click()
+                assert b"ORCHID" in analysis_event.value.path().read_bytes()
+                page.locator("#attach").click()
+                expect(card).to_contain_text("Scan: clean")
+                card.get_by_role("button",name="Delete attachment").click()
+                expect(card).to_have_count(0)
+                response=page.request.post(base+"/api/generated-documents",headers=h,data={"conversation_id":cid,"request_id":"browser-approve","format":"txt","title":"Browser Report","confirmed":True})
+                assert response.status==201,response.text()
+                page.locator("#generated-library").click()
+                with page.expect_download() as event:
+                    page.locator("#messages .bubble").filter(has_text="Browser Report.txt").get_by_role("link",name="Download",exact=True).click()
+                download=event.value
+                assert download.suggested_filename=="Browser Report.txt"
+                assert b"browser-approve" in download.path().read_bytes()
+                page.locator("#messages .bubble").filter(has_text="Browser Report.txt").get_by_role("button",name="Version history",exact=True).click()
+                panel=page.locator(".version-panel")
+                expect(panel).to_contain_text("Version 1")
+                panel.get_by_role("textbox",name="Revision text").fill("Browser revised ORCHID")
+                panel.get_by_role("button",name="Save manual revision").click()
+                expect(panel).to_contain_text("Version 2")
+                panel.get_by_role("button",name="Compare version 2").click()
+                expect(panel.locator("pre")).to_contain_text("Browser revised ORCHID")
+                panel.get_by_role("button",name="Restore version 1").click()
+                expect(panel).to_contain_text("Version 3")
+                with page.expect_download() as revised_event:
+                    panel.get_by_role("link",name="Download version 2",exact=True).click()
+                assert b"Browser revised ORCHID" in revised_event.value.path().read_bytes()
+                page.get_by_role("button", name="Browser workspace", exact=True).click()
+                page.locator("#attach").click()
+                image = Image.new("RGB", (850, 240), "white")
+                drawing = ImageDraw.Draw(image)
+                font = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf", 48)
+                drawing.text((35, 30), "Project code: ORCHID", fill="black", font=font)
+                bengali = ImageFont.truetype(
+                    "/usr/share/fonts/truetype/noto/NotoSansBengali-Regular.ttf", 52,
+                    layout_engine=ImageFont.Layout.RAQM,
+                )
+                drawing.text((35, 120), "বাংলা ভাষা", fill="black", font=bengali, language="bn")
+                buffer = io.BytesIO()
+                image.save(buffer, format="PNG")
+                expect(page.locator("#attachment-status")).to_have_text("Ready to upload")
+                expect(page.locator("#attachment-file")).to_be_enabled()
+                page.locator("#attachment-file").set_input_files({
+                    "name": "bilingual.png", "mimeType": "image/png", "buffer": buffer.getvalue(),
+                })
+                ocr_card = page.locator(".attachment-card").filter(has_text="bilingual.png")
+                expect(ocr_card).to_contain_text("Quarantined")
+                ocr_card.get_by_role("button", name="Scan attachment").click()
+                expect(page.locator("#attachment-status")).to_have_text("Scan: clean", timeout=100000)
+                ocr_card.get_by_role("button", name="Inspect and preview").click()
+                expect(ocr_card).to_contain_text("Tesseract OCR · Configured languages: English, Bengali")
+                expect(ocr_card.locator("pre")).to_contain_text("বাংলা")
+                expect(ocr_card.locator("pre")).to_contain_text("ORCHID")
+                ocr_card.get_by_role("button", name="Authorize analysis").click()
+                expect(page.locator("#attachment-status")).to_contain_text("authorized")
+                browser.close()
+        finally:
+            server.shutdown();thread.join()
+if __name__ == "__main__":
+    for device in (None, "Pixel 7"):
+        print(f"Verifying the private workspace on {device or 'desktop Chromium'}", flush=True)
+        verify_workspace(device)

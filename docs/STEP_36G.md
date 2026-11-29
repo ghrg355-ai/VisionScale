@@ -1,0 +1,1 @@
+Initial private document version API: lazy backfill, scoped history, explicitly confirmed byte-identical restore as new version, integrity/quota checks and audit. Pending regression tests, durable version counters after deletion, revision generation, comparison and UI. Not accepted.

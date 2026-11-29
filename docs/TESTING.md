@@ -1,0 +1,3 @@
+# Verification status
+
+Step 27 static inspection: admin JavaScript parsed successfully; literal ID selectors resolve and IDs are unique. Removed one inline style incompatible with CSP. Runtime suite and dependency audit are not yet verified. CI runs compileall, pytest, Node syntax check and pip-audit on Python 3.10 and 3.12. Tests use temporary databases, no production credentials or actual AI engines. Run `python -m pytest -v` after installing requirements and pytest. Full endpoint mutation coverage, browser execution, load tests, model inference, media rendering and security penetration testing remain outstanding. Do not deploy publicly until verified.

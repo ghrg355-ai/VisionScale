@@ -1,0 +1,2 @@
+# Two administrator identities
+Singleton main authority uses existing admin role compatibility label. AI is a separate non-login principal disabled by default. Capability and approval metadata do not execute actions. Multiple legacy administrators require offline enrollment; no owner guessed. Unowned conversations assigned to enrolled owner. Extra legacy admin rows are retained but cannot authenticate as admin. Worker authorization and other fixtures require follow-up review. No public deployment.

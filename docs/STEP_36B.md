@@ -1,0 +1,2 @@
+# Step 36B
+Step 36A accepted: CI 46141465288 all five jobs passed. Keep private SQLite blob storage for atomic snapshot compatibility; logical isolation only, not a separate encrypted volume. Admin-owned quota, integrity verification, deletion, retention 1–365 days (default 30), explicit purge batches of 100, backup hash checks. Deletion is logical and does not erase old backups or guarantee forensic erasure. No automatic retention scheduler, no file access or malware release. CI pending.

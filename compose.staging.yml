@@ -1,0 +1,44 @@
+services:
+  signature-updater:
+    build: .
+    user: '10001:10001'
+    command: ['freshclam','--foreground','--daemon','--datadir=/var/lib/clamav','--pid=/tmp/freshclam.pid']
+    volumes:
+      - antivirus_db:/var/lib/clamav
+    networks: [ingress]
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+  app:
+    build: .
+    environment:
+      VISION_DB: /data/staging.db
+      VISION_LOCAL_HTTP: "1"
+      VISION_ALLOW_REGISTRATION: "0"
+    ports:
+      - "127.0.0.1:18000:8000"
+    volumes:
+      - staging_data:/data
+      - antivirus_db:/var/lib/clamav:ro
+    networks: [private, ingress]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+  worker:
+    build: .
+    command: ["python","-m","workers.messaging_worker"]
+    environment:
+      VISION_DB: /data/staging.db
+      VISION_ALLOW_REGISTRATION: "0"
+    volumes:
+      - staging_data:/data
+      - antivirus_db:/var/lib/clamav:ro
+    networks: [private]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+volumes:
+  staging_data:
+  antivirus_db:
+networks:
+  ingress:
+    driver: bridge
+  private:
+    internal: true
