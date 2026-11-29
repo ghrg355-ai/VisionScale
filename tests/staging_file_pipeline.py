@@ -157,7 +157,7 @@ def main():
         assert grant["scope"] == "normalized_image_only"
         request = {
             "token": grant["token"], "mode": "visual",
-            "question": "What is the color and shape of the main object in this image?",
+            "question": "Describe the main object in one short phrase. Include both its fill color and its geometric shape.",
         }
         answer = call(admin, image_route + "/analyze", 200, method="POST", payload=request)
         description = answer["answer"].casefold()
