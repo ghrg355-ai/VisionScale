@@ -20,3 +20,11 @@ form textarea{min-width:0;min-height:72px;resize:vertical}
 
 #mobile-nav-toggle{display:none}
 @media(max-width:650px){#mobile-nav-toggle{display:block}#mobile-nav-panel.nav-collapsed{display:none}aside button{min-height:44px}}
+
+
+/* CP05: tablet, split-screen, wide displays and short landscape viewports. */
+@media(min-width:651px) and (max-width:900px){main{grid-template-columns:minmax(0,200px) minmax(0,1fr)}.toolbar button{flex:1 1 110px}.bubble{max-width:95%}}
+@media(max-height:500px) and (orientation:landscape){header,form{padding:8px}#messages{min-height:140px;max-height:50vh}#attachment-panel{max-height:32vh}form textarea{min-height:52px}}
+@media(min-width:1920px){main{grid-template-columns:minmax(0,360px) minmax(0,1fr)}#messages{padding-inline:clamp(18px,5vw,100px)}.bubble{max-width:min(85%,1000px)}}
+@supports(height:1dvh){main{min-height:85dvh}#messages{max-height:60dvh}@media(max-width:650px){#messages{max-height:45dvh}aside{max-height:32dvh}}@media(max-height:500px) and (orientation:landscape){#messages{max-height:50dvh}}}
+@supports(padding:max(0px)){header{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}form{padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}}
