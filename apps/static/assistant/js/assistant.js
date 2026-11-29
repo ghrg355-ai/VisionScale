@@ -64,3 +64,26 @@ async function versionWorkspace(id,card){
  for(const mode of ['manual','ai'])action(mode==='manual'?'Save manual revision':'Generate AI revision',async()=>{if(!input.value.trim()||!window.confirm('Create a new '+mode+' revision?'))return;await api(url+'/revise','POST',{confirmed:true,mode,text:input.value});await refresh()});
  }catch(e){fail(e)}finally{busy=false}
 }
+
+;(() => {
+  const toggle = document.getElementById('mobile-nav-toggle');
+  const panel = document.getElementById('mobile-nav-panel');
+  if (!toggle || !panel) return;
+  const mobile = window.matchMedia('(max-width: 650px)');
+  function setExpanded(expanded) {
+    if (!expanded && panel.contains(document.activeElement)) toggle.focus();
+    panel.classList.toggle('nav-collapsed', !expanded);
+    toggle.setAttribute('aria-expanded', String(expanded));
+  }
+  toggle.addEventListener('click', () => setExpanded(toggle.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && mobile.matches && toggle.getAttribute('aria-expanded') === 'true' &&
+        (panel.contains(document.activeElement) || document.activeElement === toggle)) {
+      setExpanded(false);
+      toggle.focus();
+    }
+  });
+  function resetDesktop(event) { if (!event.matches) setExpanded(true); }
+  if (mobile.addEventListener) mobile.addEventListener('change', resetDesktop);
+  else if (mobile.addListener) mobile.addListener(resetDesktop);
+})();

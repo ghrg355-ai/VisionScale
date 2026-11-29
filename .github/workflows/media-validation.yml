@@ -1,0 +1,35 @@
+name: Media validation
+on:
+  pull_request:
+    branches: [development/admin-private-ai, main]
+  push:
+    branches: [development/media-downloader]
+permissions:
+  contents: read
+jobs:
+  media-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install media dependencies
+        run: |
+          python -m pip install Flask Pillow
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Compile media modules
+        run: python -m compileall -q backend/services backend/controllers
+      - name: Run media tests
+        run: python -m unittest discover -s tests -p 'test_media_*.py' -v
+  isolated-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build isolated worker
+        run: docker build -f Dockerfile.media-preview -t vision-preview-ci .
+      - name: Test isolated worker
+        run: bash tests/media_preview_container.sh

@@ -168,6 +168,26 @@ install_hierarchy(app,db,admin)
 install_attachments(app,db,admin)
 install_generated(app,db,admin)
 install_specialized(app,db,admin)
+# Preview retrieval is opt-in until worker and public-session integration are ready.
+if os.environ.get("VISION_MEDIA_PREVIEWS") == "1":
+    from backend.controllers.media_preview import create_preview_blueprint
+    from backend.services.media_preview_storage import PreviewStorage
+    from security.authentication import identity as preview_identity
+    public_owner = lambda: None
+    if os.environ.get("VISION_MEDIA_PUBLIC") == "1":
+        from backend.controllers.media_public_session import public_sessions
+        public_blueprint, public_owner = public_sessions(os.environ.get("VISION_MEDIA_SESSION_SECRET"), secure=os.environ.get("VISION_LOCAL_HTTP")!="1")
+        app.register_blueprint(public_blueprint)
+    def resolve_preview_owner():
+        with closing(db()) as con:
+            account = preview_identity(con)
+        if account:
+            return f"user:{account[0]}"
+        if request.cookies.get("vision_session"):
+            return None
+        return public_owner()
+    preview_storage = PreviewStorage(os.environ.get("VISION_PREVIEW_DB", os.environ.get("VISION_DB", "vision.db")))
+    app.register_blueprint(create_preview_blueprint(preview_storage, resolve_preview_owner))
 @app.cli.command("bootstrap-admin")
 def bootstrap_admin():
     import getpass
@@ -1195,6 +1215,33 @@ def process_chat(prompt,cid,model_response=None,job_scope=None):
             con.execute("UPDATE messaging_jobs SET status=?,response=?,request_id=?,updated_at=CURRENT_TIMESTAMP WHERE id=? AND account_id=?",("completed" if result["status"]=="ok" else "failed",result["message"],request_id,job,account))
     return jsonify(**result,request_id=request_id,model=model,duration_ms=duration_ms,conversation_id=cid,context_exchanges=len(context),long_memory_count=len(durable),knowledge_candidates=[{"id":k["id"],"url":k["url"]} for k in knowledge])
 install_messaging(app,db,admin,process_chat)
+
+@app.get("/static/shared/pwa/icon-<int:size>.png")
+def pwa_icon(size):
+    from flask import abort, Response
+    from functools import lru_cache
+    if size not in (180, 192, 512):
+        abort(404)
+    return Response(_pwa_icon_bytes(size), mimetype="image/png")
+
+from functools import lru_cache
+@lru_cache(maxsize=3)
+def _pwa_icon_bytes(size):
+    from PIL import Image, ImageDraw
+    from io import BytesIO
+    image = Image.new("RGB", (512, 512), "#101827")
+    ImageDraw.Draw(image).polygon([(100,120),(180,120),(256,340),(332,120),(412,120),(290,400),(222,400)], fill="#e8b84c")
+    image = image.resize((size,size), Image.Resampling.LANCZOS)
+    output = BytesIO()
+    image.save(output, format="PNG")
+    return output.getvalue()
+
+@app.get("/vision-sw.js")
+def vision_service_worker():
+    response = app.send_static_file("shared/pwa/sw.js")
+    response.headers["Cache-Control"] = "no-store"
+    response.headers["Service-Worker-Allowed"] = "/"
+    return response
 
 @app.get("/healthz")
 def healthz():

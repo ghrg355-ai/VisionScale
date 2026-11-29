@@ -1,4 +1,4 @@
-"""Real Chromium regression against an ephemeral local Flask server."""
+"""Cross-engine browser regression against an ephemeral local Flask server."""
 import io, os, tempfile, threading, json
 from contextlib import closing
 from PIL import Image, ImageDraw, ImageFont
@@ -9,7 +9,7 @@ from app import app,db
 from security.admin_hierarchy import auto_proposal,dispatch_approved
 from playwright.sync_api import sync_playwright,expect
 
-def verify_workspace(device_name):
+def verify_workspace(device_name, engine='chromium'):
     with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ,{"VISION_DB":tmp+"/db","VISION_LOCAL_HTTP":"1"}):
         with closing(db()) as con, con:
             con.execute("INSERT INTO auth_accounts(username,password_hash,role) VALUES ('admin',?,'admin')",(generate_password_hash("browser-test-password"),))
@@ -30,7 +30,7 @@ def verify_workspace(device_name):
         base="http://127.0.0.1:"+str(server.server_port)
         try:
             with sync_playwright() as p:
-                browser=p.chromium.launch()
+                browser=getattr(p, engine).launch()
                 settings = p.devices[device_name] if device_name else {"viewport": {"width": 1440, "height": 900}}
                 page = browser.new_page(**settings)
                 assert page.evaluate("matchMedia('(pointer: coarse)').matches") == bool(device_name)
@@ -39,7 +39,109 @@ def verify_workspace(device_name):
                 page.locator("#p").fill("browser-test-password")
                 page.get_by_role("button",name="Login").click()
                 page.wait_for_url(base+"/")
+                def verify_accessibility():
+                    expect(page.get_by_role("heading", level=1)).to_have_count(1)
+                    expect(page.get_by_role("main")).to_have_count(1)
+                    skip = page.get_by_role("link", name="Skip to main content")
+                    skip.focus()
+                    expect(skip).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page.locator("#main-content")).to_be_focused()
+                    if device_name:
+                        toggle = page.locator("#mobile-nav-toggle")
+                        expect(toggle).to_be_visible()
+                        toggle.click()
+                        expect(toggle).to_have_attribute("aria-expanded", "false")
+                        expect(page.locator("#mobile-nav-panel")).to_be_hidden()
+                        toggle.focus()
+                        page.keyboard.press("Enter")
+                        expect(toggle).to_have_attribute("aria-expanded", "true")
+                        panel = page.locator("#mobile-nav-panel")
+                        expect(panel).to_be_visible()
+                        target = panel.locator("a, button").first
+                        target.focus()
+                        expect(target).to_be_focused()
+                        page.keyboard.press("Escape")
+                        expect(toggle).to_have_attribute("aria-expanded", "false")
+                        expect(panel).to_be_hidden()
+                        expect(toggle).to_be_focused()
+                        toggle.tap()
+                        expect(toggle).to_have_attribute("aria-expanded", "true")
+                        expect(panel).to_be_visible()
+                        bounds = toggle.bounding_box()
+                        assert bounds and bounds["height"] >= 44
+                def verify_responsive_layout():
+                    original = page.viewport_size
+                    try:
+                        for width, height in ((320, 640), (390, 844), (844, 390), (768, 1024), (1440, 900), (1920, 1080)):
+                            page.set_viewport_size({"width": width, "height": height})
+                            page.wait_for_function("""() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1""")
+                            expect(page.locator("#main-content")).to_be_visible()
+                            assert page.evaluate("document.documentElement.clientWidth") > 0
+                    finally:
+                        page.set_viewport_size(original)
+                verify_responsive_layout()
+                verify_accessibility()
+                manifest = page.request.get(base + "/static/shared/pwa/manifest.webmanifest")
+                assert manifest.ok and manifest.json()["scope"] == "/"
+                worker = page.request.get(base + "/vision-sw.js")
+                assert worker.ok and worker.headers.get("service-worker-allowed") == "/"
+                assert "no-store" in worker.headers.get("cache-control", "")
+                # Verify cancellation and rejection of external URLs without network traffic.
+                network = page.evaluate("""async () => {
+                    const controller = new AbortController();
+                    controller.abort();
+                    let cancelled = false, blocked = false;
+                    try { await window.VisionScaleNetwork.read('/healthz', {signal: controller.signal}); }
+                    catch (e) { cancelled = e.name === 'AbortError'; }
+                    try { await window.VisionScaleNetwork.read('https://example.invalid/'); }
+                    catch (e) { blocked = e instanceof TypeError; }
+                    const response = await window.VisionScaleNetwork.read('/healthz');
+                    return {cancelled, blocked, status: response.status};
+                }""")
+                assert network == {"cancelled": True, "blocked": True, "status": 200}
+                def verify_capabilities():
+                    page.wait_for_function("!!window.VisionScaleCapabilities")
+                    state = page.evaluate("window.VisionScaleCapabilities.current()")
+                    assert all(type(value) is bool for value in state.values())
+                    assert state["fileAPI"] and state["webAssembly"]
+                    result = page.evaluate("""async () => {
+                        const adapter = window.VisionScaleProcessing;
+                        let gpuCalls = 0;
+                        const result = await adapter.run({
+                            preferGPU: false, cpu: () => 42,
+                            gpu: () => { gpuCalls++; throw new Error('GPU disabled'); }
+                        });
+                        const cpuOnly = await adapter.run({cpu: () => 'fallback'});
+                        let rejected = false;
+                        try { await adapter.run({}); } catch (e) { rejected = e instanceof TypeError; }
+                        return {result, cpuOnly, gpuCalls, rejected};
+                    }""")
+                    assert result["result"] == {"backend": "cpu", "fallback": "gpu-not-requested", "value": 42}
+                    assert result["cpuOnly"]["value"] == "fallback"
+                    assert result["gpuCalls"] == 0 and result["rejected"] is True
+                    workload = page.evaluate("""async () => {
+                        const scheduler = window.VisionScaleWorkload;
+                        const values = await scheduler.processItems([1, 2, 3], n => n * 2);
+                        const controller = new AbortController();
+                        controller.abort();
+                        let cancelled = false;
+                        try {
+                            await scheduler.processItems([1], () => { throw Error('unexpected'); }, {signal: controller.signal});
+                        } catch (e) { cancelled = e.name === 'AbortError'; }
+                        return {values, cancelled, profile: scheduler.profile()};
+                    }""")
+                    assert workload["values"] == [2, 4, 6]
+                    assert workload["cancelled"] is True
+                    assert workload["profile"]["concurrency"] in (1, 2)
+                    assert page.locator("html").get_attribute("data-touch") == str(state["touch"]).lower()
+                    assert page.locator("html").get_attribute("data-online-hint") == str(state["onlineHint"]).lower()
+                verify_capabilities()
                 page.goto(base+"/assistant")
+                verify_responsive_layout()
+                verify_accessibility()
+                expect(page.get_by_role("log", name="Conversation messages")).to_have_count(1)
+                verify_capabilities()
                 page.get_by_role("button",name="Browser workspace",exact=True).click()
                 approve=page.locator("#chat-proposals .bubble").filter(has_text="browser-approve")
                 reject=page.locator("#chat-proposals .bubble").filter(has_text="browser-reject")
@@ -155,6 +257,10 @@ def verify_workspace(device_name):
         finally:
             server.shutdown();thread.join()
 if __name__ == "__main__":
-    for device in (None, "Pixel 7"):
-        print(f"Verifying the private workspace on {device or 'desktop Chromium'}", flush=True)
-        verify_workspace(device)
+    engine = os.environ.get("VISION_BROWSER_ENGINE", "chromium")
+    if engine not in {"chromium", "firefox", "webkit"}:
+        raise ValueError("Unsupported browser engine")
+    devices = {"chromium": (None, "Pixel 7"), "firefox": (None,), "webkit": (None, "iPhone 13")}
+    for device in devices[engine]:
+        print(f"Verifying the private workspace on {device or 'desktop'} ({engine})", flush=True)
+        verify_workspace(device, engine)

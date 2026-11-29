@@ -1,2 +1,45 @@
 *{box-sizing:border-box}body{margin:0;background:#101b22;color:#e7eeee;font:16px system-ui}header,aside,form{padding:16px;background:#202c33}header{display:flex;justify-content:space-between}a{color:#83e2c0}main{display:grid;grid-template-columns:260px 1fr;min-height:85vh}aside{border-right:1px solid #40505a}button,input,select,textarea{font:inherit;padding:10px;border-radius:8px;border:1px solid #40505a;background:#18262e;color:inherit}button{cursor:pointer}aside button{display:block;width:100%;margin:8px 0;text-align:left}article{display:flex;flex-direction:column;min-width:0}#messages{flex:1;padding:18px;min-height:45vh;max-height:65vh;overflow:auto}.bubble{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;margin:10px 0;border-radius:12px;background:#202c33;max-width:85%}.admin{margin-left:auto;background:#005c4b}form{display:flex;gap:8px;flex-wrap:wrap}textarea{flex:1;min-width:180px}#status{padding:8px} @media(max-width:650px){main{grid-template-columns:1fr}aside{max-height:200px;overflow:auto}}body.light{background:#f2f5f4;color:#18262e}body.light header,body.light aside,body.light form,body.light .bubble{background:#fff}body.light .admin{background:#d4f1e4}body.light button,body.light input,body.light select,body.light textarea{background:#fff;color:#18262e}body.light a{color:#006b57}header{align-items:center;gap:12px;flex-wrap:wrap}aside input{width:100%}.toolbar{display:flex;gap:8px;flex-wrap:wrap;padding:12px;border-bottom:1px solid #40505a}.chatrow{display:flex;gap:4px;align-items:center}.chatrow button:first-child{flex:1;overflow:hidden;text-overflow:ellipsis}.chatrow button:last-child{width:auto}.bubble small{display:block;opacity:.75;margin-top:8px}.bubble button{font-size:12px;margin-top:8px}.bubble pre{white-space:pre-wrap;background:#101b22;color:#e7eeee;padding:12px;border-radius:6px}.bubble strong{display:block}#messages{max-height:60vh}button:disabled{opacity:.5;cursor:not-allowed}@media(min-width:651px) and (max-width:1000px){main{grid-template-columns:220px 1fr}}@media(max-width:650px){aside{max-height:32vh}.toolbar{padding:8px}#messages{max-height:45vh}form{padding:8px}}
 #attachment-panel{padding:8px;min-width:0;max-height:40vh;overflow:auto}#attachment-panel[hidden]{display:none}#attachment-progress{width:100%}.attachment-card{border:1px solid #8888;border-radius:8px;padding:10px;margin:6px 0;overflow-wrap:anywhere}.attachment-actions{display:flex;flex-wrap:wrap;gap:6px}.attachment-card pre{white-space:pre-wrap;max-height:150px;overflow:auto}.attachment-card input,#attachment-file{max-width:100%;box-sizing:border-box}.attachment-card small{display:block;overflow-wrap:anywhere}
+
+
+/* Responsive private AI workspace */
+main{grid-template-columns:minmax(0,260px) minmax(0,1fr)}
+aside,article,form,.toolbar,.bubble{min-width:0;overflow-wrap:anywhere}
+button,input,select,textarea{max-width:100%}
+button{min-height:44px;white-space:normal}
+img,video,canvas,svg{max-width:100%;height:auto}
+.bubble pre{overflow-wrap:anywhere;overflow:auto}
+.chatrow button:first-child{min-width:0}
+form textarea{min-width:0;min-height:72px;resize:vertical}
+:focus-visible{outline:2px solid #83b7ff;outline-offset:2px}
+@media(min-width:651px) and (max-width:1000px){main{grid-template-columns:minmax(0,220px) minmax(0,1fr)}}
+@media(max-width:650px){main{grid-template-columns:minmax(0,1fr)}aside{border-right:0;border-bottom:1px solid #40505a}header{padding:12px}.bubble{max-width:100%}#messages{padding:10px}form textarea{flex-basis:100%}form select,form button{flex:1 1 auto}.toolbar button{flex:1 1 130px}}
+@media(max-width:400px){header,aside{padding:8px}.toolbar button{flex-basis:100px}.bubble{padding:10px}}
+@media(orientation:landscape) and (max-height:500px){#messages{min-height:160px;max-height:55vh}aside{max-height:35vh}}
+@media(min-width:1600px){main{grid-template-columns:minmax(0,320px) minmax(0,1fr)}}
+
+#mobile-nav-toggle{display:none}
+@media(max-width:650px){#mobile-nav-toggle{display:block}#mobile-nav-panel.nav-collapsed{display:none}aside button{min-height:44px}}
+
+
+/* CP05: tablet, split-screen, wide displays and short landscape viewports. */
+@media(min-width:651px) and (max-width:900px){main{grid-template-columns:minmax(0,200px) minmax(0,1fr)}.toolbar button{flex:1 1 110px}.bubble{max-width:95%}}
+@media(max-height:500px) and (orientation:landscape){header,form{padding:8px}#messages{min-height:140px;max-height:50vh}#attachment-panel{max-height:32vh}form textarea{min-height:52px}}
+@media(min-width:1920px){main{grid-template-columns:minmax(0,360px) minmax(0,1fr)}#messages{padding-inline:clamp(18px,5vw,100px)}.bubble{max-width:min(85%,1000px)}}
+@supports(height:1dvh){main{min-height:85dvh}#messages{max-height:60dvh}@media(max-width:650px){#messages{max-height:45dvh}aside{max-height:32dvh}}@media(max-height:500px) and (orientation:landscape){#messages{max-height:50dvh}}}
+@supports(padding:max(0px)){header{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}form{padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}}
+
+
+/* CP06: preserve native pointer, keyboard, scrolling and zoom behavior. */
+button,input,select,textarea,a{touch-action:manipulation}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #83b7ff;outline-offset:3px}
+body.light :focus-visible{outline-color:#006b57}
+@media(any-pointer:coarse){button{min-height:44px;min-width:44px}.bubble button{font-size:14px}input[type=checkbox],input[type=radio]{width:24px;height:24px;vertical-align:middle}#messages,#attachment-panel{overscroll-behavior-y:contain}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* CP11: keyboard-visible skip link and forced-color support. */
+.skip-link{position:fixed;top:8px;left:8px;z-index:1000;transform:translateY(-200%);background:#fff;color:#102030;padding:12px 16px;border:2px solid currentColor;border-radius:6px}
+.skip-link:focus{transform:none}
+#main-content:focus{outline:2px solid #83b7ff;outline-offset:-2px}
+@media(forced-colors:active){button,input,select,textarea{border:1px solid ButtonText}:focus-visible{outline:3px solid Highlight}}
+header h1{font-size:1rem;margin:0;overflow-wrap:anywhere}
