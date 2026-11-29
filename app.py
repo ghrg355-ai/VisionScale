@@ -139,6 +139,8 @@ from backend.controllers.skill_installation_controller import install as install
 install_skill_registry(app,db,admin)
 from backend.controllers.skill_version_controller import install as install_skill_versions
 install_skill_versions(app,db,admin)
+from backend.controllers.skill_recovery_controller import install as install_skill_recovery
+install_skill_recovery(app,db,admin)
 
 @app.cli.command("research-schedule-tick")
 def research_schedule_tick():
