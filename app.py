@@ -114,6 +114,8 @@ install_assistant(app,db,admin)
 install_conversations(app,db,admin)
 install_library(app,db,admin)
 install_database(app,db,admin)
+from backend.controllers.research_knowledge_controller import install as install_research_knowledge
+install_research_knowledge(app,db,admin)
 install_hierarchy(app,db,admin)
 install_attachments(app,db,admin)
 install_generated(app,db,admin)
