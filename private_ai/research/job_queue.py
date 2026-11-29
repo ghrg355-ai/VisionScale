@@ -23,11 +23,24 @@ def get_job(con,owner,jid):
     row=con.execute("SELECT id,command,topic,status,draft_id,created_at,updated_at FROM private_research_jobs WHERE owner_id=? AND id=?",(owner,jid)).fetchone()
     return dict(zip(("id","command","topic","status","draft_id","created_at","updated_at"),row)) if row else None
 
+# Conservative maximum runtime; expired work is failed, never automatically retried.
+MAX_JOB_AGE_SECONDS=3600
+
+def expire_interrupted_jobs(con):
+    """Release abandoned queue slots without resurrecting expired work."""
+    with con:
+        con.execute("BEGIN IMMEDIATE")
+        return _expire_locked(con)
+
+def _expire_locked(con):
+    return con.execute("UPDATE private_research_jobs SET status='failed',updated_at=CURRENT_TIMESTAMP WHERE status='running' AND updated_at<=datetime('now',?)",("-"+str(MAX_JOB_AGE_SECONDS)+" seconds",)).rowcount
+
 def run_one(con,*,provider,fetcher,allow_network=False):
     if allow_network is not True:
         raise PermissionError("Network worker disabled")
     with con:
         con.execute("BEGIN IMMEDIATE")
+        _expire_locked(con)
         row=con.execute("SELECT id,owner_id,command,topic FROM private_research_jobs WHERE status='queued' ORDER BY created_at,id LIMIT 1").fetchone()
         if not row:
             return None
@@ -45,6 +58,7 @@ def run_one(con,*,provider,fetcher,allow_network=False):
             con.execute("BEGIN IMMEDIATE")
             if not active_admin(con,owner):
                 raise PermissionError("Administrator unavailable")
+            _expire_locked(con)
             current=con.execute("SELECT j.status,j.schedule_id,s.status FROM private_research_jobs j LEFT JOIN private_research_schedules s ON s.id=j.schedule_id AND s.owner_id=j.owner_id WHERE j.id=? AND j.owner_id=?",(jid,owner)).fetchone()
             if not current or current[0]!="running" or (current[1] is not None and current[2]!="active"):
                 raise ValueError("Research job no longer authorized")
