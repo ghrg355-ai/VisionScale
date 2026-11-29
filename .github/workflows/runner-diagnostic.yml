@@ -1,0 +1,13 @@
+name: Runner diagnostic
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  runner-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Basic runner execution
+        run: echo 'Runner shell available'
+      - name: Python availability
+        run: python3 --version
