@@ -118,6 +118,17 @@ install_hierarchy(app,db,admin)
 install_attachments(app,db,admin)
 install_generated(app,db,admin)
 install_specialized(app,db,admin)
+# Preview retrieval is opt-in until worker and public-session integration are ready.
+if os.environ.get("VISION_MEDIA_PREVIEWS") == "1":
+    from backend.controllers.media_preview import create_preview_blueprint
+    from backend.services.media_preview_storage import PreviewStorage
+    from security.authentication import identity as preview_identity
+    def resolve_preview_owner():
+        with closing(db()) as con:
+            account = preview_identity(con)
+        return f"user:{account[0]}" if account else None
+    preview_storage = PreviewStorage(os.environ.get("VISION_PREVIEW_DB", os.environ.get("VISION_DB", "vision.db")))
+    app.register_blueprint(create_preview_blueprint(preview_storage, resolve_preview_owner))
 @app.cli.command("bootstrap-admin")
 def bootstrap_admin():
     import getpass
