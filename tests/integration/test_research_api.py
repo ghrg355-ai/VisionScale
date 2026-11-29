@@ -29,7 +29,7 @@ ROUTES=[
     ("GET","/api/research/drafts/missing"),("PATCH","/api/research/drafts/missing"),
     ("POST","/api/research/drafts/missing/approve-claim"),
     ("GET","/api/research/reviewed"),("POST","/api/research/drafts/purge"),
-    ("POST","/api/research/command"),("GET","/api/research/jobs/missing"),
+    ("POST","/api/research/command"),("GET","/api/research/jobs"),("GET","/api/research/jobs/missing"),
     ("GET","/api/research/schedules"),("POST","/api/research/schedules"),
     ("PATCH","/api/research/schedules/missing"),
     ("GET","/api/research/skill-proposals"),("POST","/api/research/skill-proposals"),
@@ -141,3 +141,13 @@ def test_research_dashboard_access(clients):
     assert b"Private research status" in response.data
     assert b"Queued jobs" in response.data
     assert b"Active schedules" in response.data
+
+
+def test_research_task_history_api(clients):
+    _,admin,_=clients
+    path="/api/research/jobs"
+    jid=call(admin,"POST","/api/research/command",202,{"message":"/research testing","confirm":True})["id"]
+    assert [job["id"] for job in call(admin,"GET",path+"?status=queued&limit=1",200)["jobs"]]==[jid]
+    assert call(admin,"GET",path+"?status=failed",200)["jobs"]==[]
+    for query in ("limit=0","limit=101","limit=invalid","status=invalid"):
+        call(admin,"GET",path+"?"+query,400)
