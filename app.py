@@ -164,6 +164,18 @@ def research_worker_once():
     with closing(db()) as con:
         run_one(con,provider=provider,fetcher=fetch_page,allow_network=True)
 
+@app.cli.command("research-cycle")
+def research_cycle():
+    if os.environ.get("VISION_RESEARCH_NETWORK")!="1":
+        raise RuntimeError("Research network supervision disabled")
+    from private_ai.research.brave_search import BraveSearchProvider
+    from private_ai.research.web_fetch import fetch_page
+    from private_ai.research.supervisor import cycle
+    provider=BraveSearchProvider(os.environ.get("BRAVE_SEARCH_API_KEY",""))
+    with closing(db()) as con:
+        result=cycle(con,provider=provider,fetcher=fetch_page,allow_network=True)
+    print("Research cycle: expired=%d scheduled=%d processed=%d" % (result["expired"],len(result["scheduled"]),len(result["processed"])))
+
 install_hierarchy(app,db,admin)
 install_attachments(app,db,admin)
 install_generated(app,db,admin)
