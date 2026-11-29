@@ -1,5 +1,6 @@
 """Trusted host launcher for independent preview decoding."""
 import subprocess
+from backend.services.media_container_cleanup import ensure_removed
 import tempfile
 import uuid
 from pathlib import Path
@@ -30,4 +31,4 @@ def verify_preview(data,mime,*,image,workspace_parent,timeout=150):
         try:
             subprocess.run(command,check=True,timeout=timeout,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
         finally:
-            subprocess.run(["docker","rm","-f",name],timeout=15,check=False,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+            ensure_removed(name)
