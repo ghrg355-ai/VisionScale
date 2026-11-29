@@ -62,7 +62,7 @@ def call(client,method,path,status,body=None):
 def test_research_command_and_schedule(clients):
     _,admin,_=clients
     with closing(application.db()) as con:
-        assert con.execute("SELECT version FROM schema_migrations ORDER BY version").fetchall()==[(i,) for i in range(1,14)]
+        assert [tuple(row) for row in con.execute("SELECT version FROM schema_migrations ORDER BY version")]==[(i,) for i in range(1,14)]
     path="/api/research/command"
     data={"message":"/research text normalization"}
     assert call(admin,"POST",path,200,data)["status"]=="confirmation_required"
@@ -114,3 +114,19 @@ def test_authenticated_skill_lifecycle(clients,monkeypatch):
     call(admin,"POST",p+"/reviews",201,{"confirm":True,"proposal_sha256":digest,"decision":"revoked","note":"Withdrawn"})
     call(admin,"POST",run,409,inp)
     assert call(admin,"GET",installs,200)["installations"][0]["enabled"]==0
+
+
+def test_authenticated_queue_recovers_expired_job(clients):
+    _,admin,user=clients
+    path="/api/research/command"
+    data={"message":"/research text normalization","confirm":True}
+    ids=[call(admin,"POST",path,202,data)["id"] for _ in range(5)]
+    call(admin,"POST",path,400,data)
+    with closing(application.db()) as con,con:
+        con.execute("UPDATE private_research_jobs SET status='running',updated_at=datetime('now','-2 hours') WHERE id=?",(ids[0],))
+    new=call(admin,"POST",path,202,data)["id"]
+    assert call(admin,"GET","/api/research/jobs/"+ids[0],200)["status"]=="failed"
+    assert call(admin,"GET","/api/research/jobs/"+new,200)["status"]=="queued"
+    call(user,"GET","/api/research/jobs/"+new,403)
+    with closing(application.db()) as con:
+        assert con.execute("SELECT count(*) FROM private_research_jobs WHERE status IN ('queued','running')").fetchone()[0]==5
