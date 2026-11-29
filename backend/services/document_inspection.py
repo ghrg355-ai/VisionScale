@@ -12,13 +12,13 @@ TEXT_LIMIT = 20_000
 slots = threading.BoundedSemaphore(2)
 
 
-def _ocr(data, directory, environment):
+def _ocr(data, directory, environment, languages):
     # Bound the native OCR process and capture stdout in a size-limited file.
     command = [
         "/usr/bin/setpriv", "--no-new-privs",
         "/usr/bin/prlimit", "--as=805306368", "--cpu=8", "--fsize=131072",
         "--nofile=64", "--core=0", "--",
-        "/usr/bin/tesseract", "stdin", "stdout", "-l", "eng", "--psm", "3",
+        "/usr/bin/tesseract", "stdin", "stdout", "-l", languages, "--psm", "3",
     ]
     with tempfile.TemporaryFile(dir=directory) as output:
         subprocess.run(
@@ -46,7 +46,11 @@ def inspect(name, data):
                 raise ValueError("Inspection output too large")
             inspection = json.loads(result.stdout)
             if suffix in IMAGE_SUFFIXES and os.environ.get("VISION_IMAGE_OCR") == "1":
-                inspection["text"] = _ocr(data, directory, environment)
+                languages = os.environ.get("VISION_IMAGE_OCR_LANGUAGES", "eng")
+                if languages not in {"eng", "ben", "eng+ben"}:
+                    raise ValueError("Unsupported OCR languages")
+                inspection["text"] = _ocr(data, directory, environment, languages)
+                inspection["metadata"]["ocr_languages"] = languages.split("+")
                 inspection["metadata"]["text_extraction"] = "tesseract"
             return inspection
     except (subprocess.SubprocessError, OSError, ValueError) as exc:

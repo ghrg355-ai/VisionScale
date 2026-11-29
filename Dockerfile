@@ -1,7 +1,7 @@
 FROM python:3.12-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /app
-RUN apt-get update && apt-get install -y --no-install-recommends fonts-noto-core clamav clamav-freshclam tesseract-ocr-eng tesseract-ocr util-linux && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends fonts-noto-core clamav clamav-freshclam tesseract-ocr-eng tesseract-ocr-ben tesseract-ocr util-linux && rm -rf /var/lib/apt/lists/*
 COPY requirements.txt requirements-deploy.txt ./
 RUN pip install --no-cache-dir -r requirements.txt -r requirements-deploy.txt && groupadd -g 10001 vision && useradd -u 10001 -g vision -M vision && mkdir /data && chown vision:vision /data
 RUN chown -R vision:vision /var/lib/clamav && sed -i '/^DatabaseOwner /d; /^UpdateLogFile /d' /etc/clamav/freshclam.conf

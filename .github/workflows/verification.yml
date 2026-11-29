@@ -51,6 +51,7 @@ jobs:
             app:
               environment:
                 VISION_IMAGE_OCR: "1"
+                VISION_IMAGE_OCR_LANGUAGES: eng+ben
                 VISION_MODEL: qwen2.5:0.5b
                 VISION_OLLAMA_URL: http://ollama:11434
             ollama:

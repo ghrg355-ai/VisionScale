@@ -99,7 +99,13 @@ def main():
     for extension, image_format in (("png", "PNG"), ("jpg", "JPEG")):
         image = Image.new("RGB", (850, 240), "white")
         font = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf", 48)
-        ImageDraw.Draw(image).text((35, 85), "Project code: ORCHID", fill="black", font=font)
+        drawing = ImageDraw.Draw(image)
+        drawing.text((35, 30), "Project code: ORCHID", fill="black", font=font)
+        bengali_font = ImageFont.truetype(
+            "/usr/share/fonts/truetype/noto/NotoSansBengali-Regular.ttf", 52,
+            layout_engine=ImageFont.Layout.RAQM,
+        )
+        drawing.text((35, 120), "বাংলা ভাষা", fill="black", font=bengali_font, language="bn")
         buffer = io.BytesIO()
         image.save(buffer, format=image_format)
         image_upload = multipart.replace(b"staging.txt", f"staging.{extension}".encode()).replace(
@@ -110,7 +116,9 @@ def main():
         assert call(admin, image_route + "/scan", 200, method="POST", payload={"confirmed": True})["verdict"] == "clean"
         preview = call(admin, image_route + "/inspect", 200, method="POST", payload={})["inspection"]
         assert preview["metadata"]["text_extraction"] == "tesseract"
+        assert preview["metadata"]["ocr_languages"] == ["eng", "ben"]
         assert "orchid" in preview["text"].casefold(), preview["text"]
+        assert "বাংলা" in preview["text"], preview["text"]
         token = call(admin, image_route + "/authorize-analysis", 200, method="POST",
                      payload={"confirm_reviewed_text": True})["token"]
         answer = call(admin, image_route + "/analyze", 200, method="POST", payload={
@@ -119,7 +127,7 @@ def main():
         assert "orchid" in answer["answer"].casefold(), answer["answer"]
         assert answer["source"]["text_extraction"] == "tesseract"
         assert answer["source"]["excerpt_sha256"] == hashlib.sha256(preview["text"].encode()).hexdigest()
-    print("Live staging OCR verified for PNG and JPG")
+    print("Live staging mixed Bengali and English OCR verified for PNG and JPG")
     print("Staging scan, live analysis, persistence, seven exports, access controls, backup and retention passed")
 
 
