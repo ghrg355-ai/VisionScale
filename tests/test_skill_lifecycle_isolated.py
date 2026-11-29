@@ -124,3 +124,43 @@ def test_failed_report_rejects_approval(seeded):
     data=inputs(con,pd,{"operations":["strip"],"cases":[{"input":" a ","expected":"wrong"}]})
     with pytest.raises(ValueError):
         review(con,"1","p",pd,"approved","Reviewed",**data)
+
+
+def test_history_and_rollback(seeded,monkeypatch):
+    from private_ai.learning import skill_recovery as recovery
+    from private_ai.learning.skill_proposals import get_proposal
+    import json
+    con,pd=seeded
+    monkeypatch.setattr(recovery,'evidence_snapshot',store.evidence_snapshot)
+    iid,_=activate(con,pd)
+    old=get_proposal(con,'1','p')['spec']
+    raw=_canonical(dict(old,objective='Updated objective'))
+    with con:
+        con.execute("INSERT INTO research_skill_proposals(id,owner_id,skill_name,objective,draft_id,report_sha256,spec_json,spec_sha256,version,parent_id) VALUES('p2','1','strip','Updated objective','d',?,?,?,2,'p')",('a'*64,raw,_digest(raw)))
+    pid=recovery.prepare_rollback(con,'1','p',pd,'p2','Restore earlier design')
+    assert get_proposal(con,'1',pid)['version']==3
+    assert current_approval(con,'1',pid) is None
+    assert inventory(con,'1')[0]['enabled']==0
+    recovery.verify_skill_history(con)
+    spec=get_proposal(con,'1',pid)['spec']
+    spec['rollback']['source_sha256']='0'*64
+    raw=_canonical(spec)
+    with con:
+        con.execute('UPDATE research_skill_proposals SET spec_json=?,spec_sha256=? WHERE id=?',(raw,_digest(raw),pid))
+    with pytest.raises(ValueError,match='Rollback provenance mismatch'):
+        recovery.verify_skill_history(con)
+
+
+def test_partial_skill_schema(seeded,monkeypatch):
+    from private_ai.learning import skill_recovery as recovery
+    con,pd=seeded
+    monkeypatch.setattr(recovery,'evidence_snapshot',store.evidence_snapshot)
+    rid=store.create_test_run(con,'1','p',pd,ARTIFACT)
+    with con:
+        con.execute('DROP TABLE research_skill_installations')
+        con.execute('DROP TABLE research_skill_reviews')
+    recovery.verify_skill_history(con)
+    with con:
+        con.execute("UPDATE research_skill_test_runs SET artifact_json='{}' WHERE id=?",(rid,))
+    with pytest.raises(ValueError,match='integrity failure'):
+        recovery.verify_skill_history(con)
