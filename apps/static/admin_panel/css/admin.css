@@ -1,1 +1,18 @@
 body{font:16px system-ui;background:#101827;color:#e6edf8;margin:0}header,main{padding:24px;max-width:1000px;margin:auto}section{background:#1c293d;padding:20px;border-radius:12px;margin:16px 0}textarea{box-sizing:border-box;width:100%;min-height:120px;background:#101827;color:white;padding:12px}button{background:#83b7ff;color:#101827;border:0;padding:12px 24px;border-radius:8px}pre{white-space:pre-wrap;overflow-wrap:anywhere}li{padding:4px}aside{position:fixed;inset:0 auto 0 0;width:220px;background:#111e30;padding:24px;box-sizing:border-box}aside a{display:block;color:#c9d9ee;padding:12px 0;text-decoration:none}aside a:hover,aside a:focus{color:white;text-decoration:underline}header,main{margin-left:240px}section{scroll-margin-top:20px}button:focus-visible,a:focus-visible{outline:2px solid #83b7ff} @media(max-width:700px){aside{position:static;width:auto;padding:16px}aside nav{display:flex;gap:16px;flex-wrap:wrap}aside a{padding:4px}header,main{margin-left:0;padding:16px}}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.metric{background:#101827;padding:16px;border-radius:8px}.metric strong{display:block;font-size:1.6rem}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px;border-bottom:1px solid #40516a}.accent{color:#83b7ff}
+
+/* Responsive administration layout */
+*,*::before,*::after{box-sizing:border-box}
+body{overflow-wrap:anywhere}
+aside{overflow-y:auto}
+header,main{min-width:0}
+section{min-width:0;overflow-wrap:anywhere}
+input,select,textarea,button{font:inherit;max-width:100%}
+button{min-height:44px;white-space:normal;cursor:pointer}
+input,select{min-height:44px;padding:8px}
+img,video,canvas,svg{max-width:100%}
+table{table-layout:fixed;overflow-wrap:anywhere}
+td,th{vertical-align:top}
+.metrics{grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr))}
+@media(max-width:900px){aside{position:static;width:100%;padding:16px}aside nav{display:flex;flex-wrap:wrap;gap:8px}aside a{padding:12px 8px}header,main{margin:0 auto;padding:16px}}
+@media(max-width:480px){header,main{padding:10px}section{padding:12px}input:not([type=checkbox]):not([type=radio]),select{width:100%;margin-block:4px}button{padding:10px 12px;margin-block:4px}td,th{padding:5px}h1{font-size:1.5rem}h2{font-size:1.25rem}}
+@media(min-width:1600px){header,main{max-width:1400px}}
