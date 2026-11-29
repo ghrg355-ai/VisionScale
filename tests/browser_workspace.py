@@ -1,4 +1,4 @@
-"""Real Chromium regression against an ephemeral local Flask server."""
+"""Cross-engine browser regression against an ephemeral local Flask server."""
 import io, os, tempfile, threading, json
 from contextlib import closing
 from PIL import Image, ImageDraw, ImageFont
@@ -9,7 +9,7 @@ from app import app,db
 from security.admin_hierarchy import auto_proposal,dispatch_approved
 from playwright.sync_api import sync_playwright,expect
 
-def verify_workspace(device_name):
+def verify_workspace(device_name, engine='chromium'):
     with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ,{"VISION_DB":tmp+"/db","VISION_LOCAL_HTTP":"1"}):
         with closing(db()) as con, con:
             con.execute("INSERT INTO auth_accounts(username,password_hash,role) VALUES ('admin',?,'admin')",(generate_password_hash("browser-test-password"),))
@@ -30,7 +30,7 @@ def verify_workspace(device_name):
         base="http://127.0.0.1:"+str(server.server_port)
         try:
             with sync_playwright() as p:
-                browser=p.chromium.launch()
+                browser=getattr(p, engine).launch()
                 settings = p.devices[device_name] if device_name else {"viewport": {"width": 1440, "height": 900}}
                 page = browser.new_page(**settings)
                 assert page.evaluate("matchMedia('(pointer: coarse)').matches") == bool(device_name)
@@ -155,6 +155,10 @@ def verify_workspace(device_name):
         finally:
             server.shutdown();thread.join()
 if __name__ == "__main__":
-    for device in (None, "Pixel 7"):
-        print(f"Verifying the private workspace on {device or 'desktop Chromium'}", flush=True)
-        verify_workspace(device)
+    engine = os.environ.get("VISION_BROWSER_ENGINE", "chromium")
+    if engine not in {"chromium", "firefox", "webkit"}:
+        raise ValueError("Unsupported browser engine")
+    devices = {"chromium": (None, "Pixel 7"), "firefox": (None,), "webkit": (None, "iPhone 13")}
+    for device in devices[engine]:
+        print(f"Verifying the private workspace on {device or 'desktop'} ({engine})", flush=True)
+        verify_workspace(device, engine)
