@@ -70,3 +70,24 @@ class PrivateDispatchTests(unittest.TestCase):
             with self.assertRaises(PreviewBusy):
                 self.invoke()
         self.assertEqual(list(self.jobs.glob("preview-*")),[])
+
+    def test_video_import(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as temp:
+            path=Path(temp)/"fixture.mp4"
+            subprocess.run(["ffmpeg","-nostdin","-v","error","-f","lavfi","-i","color=size=160x120:rate=24","-t","1","-c:v","libx264","-pix_fmt","yuv420p",str(path)],check=True,timeout=30)
+            data=path.read_bytes()
+        self.job["kind"]="clip"
+        self.record["mime"]="video/mp4"
+        def run(data):
+            def worker(job,resolver,inputs,outputs,**kwargs):
+                s=PreviewStorage(outputs/"previews.db")
+                key=s.put("user:1","video/mp4",data)
+                return {"preview_id":key,"content_type":"video/mp4","metadata":{}}
+            with patch(MODULE+".os.getuid",return_value=10001),patch(MODULE+".dispatch_preview",side_effect=worker):
+                return private_dispatch(self.job,lambda a,b:self.record,self.staging,self.jobs,self.storage,image="test")
+        result=run(data)
+        self.assertEqual(self.storage.get("user:1",result["preview_id"]),("video/mp4",data))
+        with self.assertRaises(ValueError):
+            run(data[:32])
+        self.assertEqual(list(self.jobs.glob("preview-*")),[])
