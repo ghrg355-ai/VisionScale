@@ -118,6 +118,18 @@ from backend.controllers.research_knowledge_controller import install as install
 install_research_knowledge(app,db,admin)
 from backend.controllers.research_command_controller import install as install_research_commands
 install_research_commands(app,db,admin)
+from backend.controllers.research_scheduler_controller import install as install_research_scheduler
+install_research_scheduler(app,db,admin)
+
+@app.cli.command("research-schedule-tick")
+def research_schedule_tick():
+    if os.environ.get("VISION_RESEARCH_NETWORK")!="1":
+        raise RuntimeError("Research scheduling disabled")
+    from private_ai.research.scheduler import tick
+    from contextlib import closing
+    with closing(db()) as con:
+        tick(con)
+
 
 @app.cli.command("research-worker-once")
 def research_worker_once():
