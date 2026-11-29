@@ -119,3 +119,28 @@ for owner,result in (("user:2",first),("user:1",second)):
         raise AssertionError("Cross-owner preview leak")
 assert not list((root/"jobs").glob("preview-*"))
 PYTEST
+
+# Override the verifier module in a dedicated CI image to force a deadline.
+cat > "$root/Dockerfile.verify-timeout" <<'EOF'
+FROM vision-preview-ci
+USER root
+RUN printf 'import time\ntime.sleep(120)\n' > /app/workers/media_preview_verify.py
+USER 10001:10001
+EOF
+docker build -f "$root/Dockerfile.verify-timeout" -t vision-verify-timeout "$root"
+python3 - <<'PYTEST'
+import os,subprocess
+from pathlib import Path
+from backend.services.media_preview_verify_dispatch import verify_preview
+root=Path(os.environ["VISION_MEDIA_OUTPUT"]).parent
+def containers():
+    return set(subprocess.check_output(["docker","ps","-a","--filter","name=vision-verify-","--format","{{.Names}}"],text=True).splitlines())
+before=containers()
+try:
+    verify_preview(b"fixture","image/jpeg",image="vision-verify-timeout",workspace_parent=root,timeout=5)
+except subprocess.TimeoutExpired:
+    pass
+else:
+    raise AssertionError("Expected verifier deadline")
+assert containers()==before
+PYTEST
