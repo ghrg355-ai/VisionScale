@@ -53,6 +53,7 @@ def review(con,owner,pid,proposal_sha256,decision,note,*,test_run_id=None,
             raise ValueError("Test binding only for approvals")
         cur=con.execute("INSERT INTO research_skill_reviews(owner_id,proposal_id,proposal_sha256,test_run_id,test_report_sha256,artifact_sha256,decision,review_note) VALUES(?,?,?,?,?,?,?,?)",
                         (owner,pid,proposal_sha256,test_run_id,test_report_sha256,artifact_sha256,decision,note.strip()))
+        con.execute("UPDATE research_skill_installations SET enabled=0 WHERE owner_id=? AND proposal_id=?",(owner,pid))
         return cur.lastrowid
 
 def history(con,owner,pid):
