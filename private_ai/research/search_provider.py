@@ -1,7 +1,7 @@
 """Provider-neutral search boundary. No network access or execution at import."""
 from dataclasses import dataclass
 from typing import Protocol
-from urllib.parse import urlsplit
+from .web_fetch import _target
 
 @dataclass(frozen=True)
 class SearchResult:
@@ -24,12 +24,11 @@ def collect_candidates(provider: SearchProvider, query: str, limit: int = 10) ->
     candidates = []
     seen = set()
     for result in results:
-        if not isinstance(result, SearchResult):
+        if (not isinstance(result, SearchResult)
+                or not all(isinstance(value, str) for value in (result.title, result.url, result.excerpt))):
             continue
         try:
-            url = urlsplit(result.url)
-            if url.scheme != "https" or not url.hostname or url.username or url.password:
-                continue
+            _target(result.url)
         except ValueError:
             continue
         if result.url in seen or len(result.url) > 2048:
