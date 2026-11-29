@@ -8,7 +8,7 @@ from app import app,db
 from security.admin_hierarchy import auto_proposal,dispatch_approved
 from playwright.sync_api import sync_playwright,expect
 
-def main():
+def verify_workspace(device_name):
     with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ,{"VISION_DB":tmp+"/db","VISION_LOCAL_HTTP":"1"}):
         with closing(db()) as con, con:
             con.execute("INSERT INTO auth_accounts(username,password_hash,role) VALUES ('admin',?,'admin')",(generate_password_hash("browser-test-password"),))
@@ -30,7 +30,9 @@ def main():
         try:
             with sync_playwright() as p:
                 browser=p.chromium.launch()
-                page=browser.new_page()
+                settings = p.devices[device_name] if device_name else {"viewport": {"width": 1440, "height": 900}}
+                page = browser.new_page(**settings)
+                assert page.evaluate("matchMedia('(pointer: coarse)').matches") == bool(device_name)
                 page.goto(base+"/login")
                 page.locator("#u").fill("admin")
                 page.locator("#p").fill("browser-test-password")
@@ -97,7 +99,6 @@ def main():
                 assert b"ORCHID" in analysis_event.value.path().read_bytes()
                 page.locator("#attach").click()
                 expect(card).to_contain_text("Scan: clean")
-                page.set_viewport_size({"width":390,"height":844})
                 card.get_by_role("button",name="Delete attachment").click()
                 expect(card).to_have_count(0)
                 response=page.request.post(base+"/api/generated-documents",headers=h,data={"conversation_id":cid,"request_id":"browser-approve","format":"txt","title":"Browser Report","confirmed":True})
@@ -124,4 +125,7 @@ def main():
                 browser.close()
         finally:
             server.shutdown();thread.join()
-if __name__=="__main__": main()
+if __name__ == "__main__":
+    for device in (None, "Pixel 7"):
+        print(f"Verifying the private workspace on {device or 'desktop Chromium'}", flush=True)
+        verify_workspace(device)
