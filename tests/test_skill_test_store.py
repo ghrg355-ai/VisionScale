@@ -146,3 +146,31 @@ def test_revoked_installation_cannot_execute(setup):
     with pytest.raises(ValueError):
         set_enabled(con,"1",iid,True)
     set_enabled(con,"1",iid,False)
+
+
+def test_rollback_fresh_version(setup):
+    from private_ai.learning.skill_recovery import prepare_rollback,verify_skill_history
+    from private_ai.learning.skill_review import current_approval
+    con,pid,digest=setup
+    p=get_proposal(con,"1",pid)["spec"]
+    second=generate_proposal(con,"1",p["draft_id"],p["report_sha256"],p["skill_name"],
+                             "Updated objective",lambda _:json.dumps(p["design"]),pid)
+    third=prepare_rollback(con,"1",pid,digest,second,"Restore prior design")
+    restored=get_proposal(con,"1",third)
+    assert restored["version"]==3 and restored["parent_id"]==second
+    assert restored["spec"]["design"]==p["design"]
+    assert restored["spec"]["rollback"]["source_proposal_id"]==pid
+    assert current_approval(con,"1",third) is None
+    verify_skill_history(con)
+    with pytest.raises(ValueError):
+        prepare_rollback(con,"1",pid,digest,second,"Stale latest")
+
+def test_history_rejects_corrupt_artifact(setup):
+    from private_ai.learning.skill_recovery import verify_skill_history
+    con,pid,digest=setup
+    create_test_run(con,"1",pid,digest,ARTIFACT)
+    verify_skill_history(con)
+    with con:
+        con.execute("UPDATE research_skill_test_runs SET artifact_json='{}'")
+    with pytest.raises(ValueError):
+        verify_skill_history(con)
