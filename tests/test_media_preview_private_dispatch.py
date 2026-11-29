@@ -41,19 +41,32 @@ class PrivateDispatchTests(unittest.TestCase):
         self.assertEqual(self.storage.get("user:1",result["preview_id"]),("image/jpeg",self.data))
         with self.assertRaises(LookupError):
             self.storage.get("user:2",result["preview_id"])
-        self.assertEqual(list(self.jobs.iterdir()),[])
+        self.assertEqual(list(self.jobs.glob("preview-*")),[])
 
     def test_wrong_owner(self):
         with self.assertRaises(ValueError):
             self.invoke(owner="user:2")
-        self.assertEqual(list(self.jobs.iterdir()),[])
+        self.assertEqual(list(self.jobs.glob("preview-*")),[])
 
     def test_wrong_signature(self):
         with self.assertRaises(ValueError):
             self.invoke(data=b"not media")
-        self.assertEqual(list(self.jobs.iterdir()),[])
+        self.assertEqual(list(self.jobs.glob("preview-*")),[])
 
     def test_wrong_host_uid(self):
         with patch(MODULE+".os.getuid",return_value=12345):
             with self.assertRaises(RuntimeError):
                 private_dispatch(self.job,lambda a,b:self.record,self.staging,self.jobs,self.storage,image="test")
+
+    def test_corrupt_jpeg(self):
+        with self.assertRaises(Exception) as caught:
+            self.invoke(data=bytes.fromhex("ffd8ff")+b"invalid")
+        self.assertIsInstance(caught.exception,(ValueError,OSError))
+        self.assertEqual(list(self.jobs.glob("preview-*")),[])
+
+    def test_capacity_gate(self):
+        from backend.services.media_preview_capacity import preview_slot,PreviewBusy
+        with preview_slot(self.jobs,2),preview_slot(self.jobs,2):
+            with self.assertRaises(PreviewBusy):
+                self.invoke()
+        self.assertEqual(list(self.jobs.glob("preview-*")),[])
