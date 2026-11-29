@@ -31,6 +31,11 @@ jobs:
       - run: python -m pytest -v --junitxml=test-results.xml
       - run: node --check apps/static/admin_panel/js/admin.js
       - run: node --check apps/static/assistant/js/assistant.js
+      - run: node --check apps/static/assistant/js/research.js
+      - run: node --check apps/static/assistant/js/skill-review.js
+      - run: node tests/assistant_research_controls.cjs
+      - run: node tests/compatibility_modules.cjs
+      - run: node tests/pwa_worker.cjs
       - run: pip-audit
       - uses: actions/upload-artifact@v4
         if: always()
