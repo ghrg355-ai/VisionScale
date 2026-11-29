@@ -1,6 +1,8 @@
 """Cross-module private file lifecycle, retention, and recovery integration."""
 import io, os, tempfile, hashlib, sqlite3
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from threading import Barrier
 from contextlib import closing
 from unittest.mock import patch
 import pytest
@@ -101,3 +103,93 @@ def test_file_pipeline():
             for table in ("attachments","attachment_blobs","attachment_scans","attachment_reviews","attachment_analysis_grants","generated_documents"):
                 assert con.execute("SELECT COUNT(*) FROM "+table).fetchone()[0]==0,table
             assert con.execute("PRAGMA foreign_key_check").fetchall()==[]
+
+
+def test_concurrent_attachment_analyses_and_exports(tmp_path, monkeypatch):
+    monkeypatch.setenv("VISION_DB", str(tmp_path / "concurrent.db"))
+    monkeypatch.setenv("VISION_LOCAL_HTTP", "1")
+    headers = {"X-Vision-Request": "1"}
+    credentials = {"username": "admin", "password": "test-password-123"}
+    with closing(db()) as con, con:
+        con.execute(
+            "INSERT INTO auth_accounts(username,password_hash,role) VALUES ('admin',?,'admin')",
+            (generate_password_hash(credentials["password"]),),
+        )
+        con.execute("UPDATE departments SET enabled=1 WHERE name='Communication'")
+
+    model_barrier = Barrier(2)
+    export_barrier = Barrier(2)
+
+    def summarize(text, question):
+        model_barrier.wait(timeout=15)
+        return text
+
+    def analyze_and_export(client, label):
+        conversation = client.post("/api/conversations", headers=headers, json={"title": label})
+        assert conversation.status_code == 201, conversation.get_json()
+        cid = conversation.get_json()["id"]
+        upload = client.post(
+            "/api/attachments",
+            headers=headers,
+            data={"conversation_id": cid, "file": (io.BytesIO(label.encode()), "source.txt")},
+        )
+        assert upload.status_code == 201, upload.get_json()
+        url = "/api/attachments/" + upload.get_json()["id"]
+        scan = client.post(url + "/scan", headers=headers, json={"confirmed": True})
+        assert scan.status_code == 200, scan.get_json()
+        review = client.post(url + "/inspect", headers=headers, json={})
+        assert review.status_code == 200, review.get_json()
+        grant = client.post(
+            url + "/authorize-analysis", headers=headers, json={"confirm_reviewed_text": True}
+        )
+        assert grant.status_code == 200, grant.get_json()
+        analysis = client.post(
+            url + "/analyze",
+            headers=headers,
+            json={"token": grant.get_json()["token"], "mode": "summary", "question": ""},
+        )
+        assert analysis.status_code == 200, analysis.get_json()
+        result = analysis.get_json()
+        assert (result["conversation_id"], result["answer"]) == (cid, label)
+
+        export_barrier.wait(timeout=15)
+        export = client.post(
+            "/api/generated-documents",
+            headers=headers,
+            json={
+                "conversation_id": cid,
+                "request_id": result["request_id"],
+                "format": "txt",
+                "title": label,
+                "confirmed": True,
+            },
+        )
+        assert export.status_code == 201, export.get_json()
+        document = export.get_json()
+        download = client.get("/api/generated-documents/" + document["id"] + "/download")
+        assert download.status_code == 200
+        assert hashlib.sha256(download.data).hexdigest() == document["sha256"]
+        return cid, result["request_id"], document["id"], download.data
+
+    clients = [app.test_client(), app.test_client()]
+    for client in clients:
+        login = client.post("/api/auth/login", headers=headers, json=credentials)
+        assert login.status_code == 200, login.get_json()
+
+    labels = ("Orchid source", "Juniper source")
+    with (
+        patch("backend.services.malware_scan.scan", return_value="clean"),
+        patch("backend.controllers.document_analysis.generate", side_effect=summarize),
+        ThreadPoolExecutor(max_workers=2) as pool,
+    ):
+        first, second = pool.map(analyze_and_export, clients, labels)
+
+    for index in range(3):
+        assert first[index] != second[index]
+    for expected, unrelated, result in ((labels[0], labels[1], first), (labels[1], labels[0], second)):
+        assert expected.encode() in result[3]
+        assert unrelated.encode() not in result[3]
+    with closing(db()) as con:
+        assert con.execute("SELECT COUNT(*) FROM conversation_messages").fetchone() == (2,)
+        assert con.execute("SELECT COUNT(*) FROM generated_documents").fetchone() == (2,)
+        assert con.execute("PRAGMA foreign_key_check").fetchall() == []
