@@ -24,7 +24,7 @@ def verify(con):
             if not evidence_snapshot(con,owner,draft_id):
                 raise ValueError("Research evidence unavailable")
 
-    if con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='research_skill_installations'").fetchone():
+    if con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name IN ('research_skill_proposals','research_skill_test_runs','research_skill_reviews','research_skill_installations')").fetchone():
         from private_ai.learning.skill_recovery import verify_skill_history
         verify_skill_history(con)
 
