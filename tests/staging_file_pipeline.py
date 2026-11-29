@@ -1,0 +1,99 @@
+"""Exercise the deployed staging file pipeline over HTTP from the app container."""
+import hashlib
+import json
+import os
+import secrets
+import tempfile
+from contextlib import closing
+from http.cookiejar import CookieJar
+from pathlib import Path
+from urllib.error import HTTPError
+from urllib.request import HTTPCookieProcessor, Request, build_opener
+
+from werkzeug.security import generate_password_hash
+
+from app import db
+from database.recovery import copy_database
+
+BASE = "http://127.0.0.1:8000"
+
+
+def call(client, path, expect, *, method="GET", payload=None, multipart=None):
+    headers = {"X-Vision-Request": "1"}
+    body = None
+    if payload is not None:
+        headers["Content-Type"] = "application/json"
+        body = json.dumps(payload).encode()
+    if multipart is not None:
+        boundary = "visionscale-" + secrets.token_hex(12)
+        headers["Content-Type"] = f"multipart/form-data; boundary={boundary}"
+        body = multipart.replace(b"BOUNDARY", boundary.encode())
+    try:
+        response = client.open(Request(BASE + path, body, headers, method=method), timeout=120)
+    except HTTPError as error:
+        response = error
+    with closing(response):
+        data = response.read()
+        assert response.status == expect, (method, path, response.status, data[:300])
+        return json.loads(data) if response.headers.get_content_type() == "application/json" else data
+
+
+def main():
+    password = secrets.token_urlsafe(32)
+    with closing(db()) as con, con:
+        for username, role in (("staging-admin", "admin"), ("staging-viewer", "user")):
+            con.execute(
+                "INSERT INTO auth_accounts(username,password_hash,role) VALUES (?,?,?)",
+                (username, generate_password_hash(password), role),
+            )
+        con.execute("UPDATE departments SET enabled=1 WHERE name='Communication'")
+
+    admin, viewer, anonymous = (build_opener(HTTPCookieProcessor(CookieJar())) for _ in range(3))
+    for client, name in ((admin, "staging-admin"), (viewer, "staging-viewer")):
+        call(client, "/api/auth/login", 200, method="POST", payload={"username": name, "password": password})
+    cid = call(admin, "/api/conversations", 201, method="POST", payload={"title": "Staging files"})["id"]
+    original = b"The project code is ORCHID."
+    multipart = (
+        b'--BOUNDARY\r\nContent-Disposition: form-data; name="conversation_id"\r\n\r\n'
+        + cid.encode()
+        + b'\r\n--BOUNDARY\r\nContent-Disposition: form-data; name="file"; filename="staging.txt"\r\n'
+        + b"Content-Type: text/plain\r\n\r\n" + original + b"\r\n--BOUNDARY--\r\n"
+    )
+    attachment = call(admin, "/api/attachments", 201, method="POST", multipart=multipart)["id"]
+    route = f"/api/attachments/{attachment}"
+    call(admin, route + "/inspect", 409, method="POST", payload={})
+    call(viewer, route + "/inspect", 403, method="POST", payload={})
+    scan = call(admin, route + "/scan", 200, method="POST", payload={"confirmed": True})
+    assert scan["verdict"] == "clean"
+    call(admin, route + "/inspect", 200, method="POST", payload={})
+    grant = call(admin, route + "/authorize-analysis", 200, method="POST", payload={"confirm_reviewed_text": True})
+    analysis = call(admin, route + "/analyze", 200, method="POST", payload={
+        "token": grant["token"], "mode": "question", "question": "What is the project code?"
+    })
+    assert "orchid" in analysis["answer"].casefold(), analysis["answer"]
+    assert analysis["source"]["sha256"] == hashlib.sha256(original).hexdigest()
+    history = call(admin, f"/api/conversations/{cid}/messages", 200)["messages"]
+    assert any(x["request_id"] == analysis["request_id"] and x["response"] == analysis["answer"] for x in history)
+
+    for extension in ("txt", "csv", "json", "pdf", "docx", "xlsx", "pptx"):
+        exported = call(admin, "/api/generated-documents", 201, method="POST", payload={
+            "conversation_id": cid, "request_id": analysis["request_id"],
+            "format": extension, "title": "Staging export", "confirmed": True,
+        })
+        download = f"/api/generated-documents/{exported['id']}/download"
+        if extension == "txt":
+            text_download = download
+        data = call(admin, download, 200)
+        assert hashlib.sha256(data).hexdigest() == exported["sha256"]
+        call(viewer, download, 403)
+        call(anonymous, download, 401)
+
+    with tempfile.TemporaryDirectory() as tmp:
+        copy_database(os.environ["VISION_DB"], Path(tmp) / "staging-backup.db")
+    call(admin, route, 200, method="DELETE")
+    assert "orchid" in call(admin, text_download, 200).decode().casefold()
+    print("Staging scan, live analysis, persistence, seven exports, access controls, backup and retention passed")
+
+
+if __name__ == "__main__":
+    main()
