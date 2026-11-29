@@ -1,0 +1,35 @@
+from contextlib import closing
+from flask import g,request,jsonify
+from private_ai.research.research_intent import suggest_intent
+from private_ai.research.job_queue import enqueue,get_job
+from private_ai.knowledge.reviewed_research import search_reviewed
+
+def install(app,db,admin):
+    @app.post("/api/research/command")
+    @admin
+    def research_command():
+        d=request.get_json(silent=True)
+        if not isinstance(d,dict):
+            return jsonify(error="Invalid request"),400
+        try:
+            intent=suggest_intent(d.get("message"))
+            if intent is None:
+                return jsonify(error="No recognized research intent"),400
+            if d.get("confirm") is not True:
+                return jsonify(intent=intent,status="confirmation_required")
+            owner=str(g.identity[0])
+            with closing(db()) as con:
+                if intent["command"]=="knowledge":
+                    return jsonify(entries=search_reviewed(con,owner,intent["topic"]))
+                return jsonify(id=enqueue(con,owner,intent),status="queued"),202
+        except ValueError:
+            return jsonify(error="Invalid command or queue unavailable"),400
+        except PermissionError:
+            return jsonify(error="Forbidden"),403
+
+    @app.get("/api/research/jobs/<jid>")
+    @admin
+    def research_job(jid):
+        with closing(db()) as con:
+            result=get_job(con,str(g.identity[0]),jid)
+        return jsonify(result) if result else (jsonify(error="Job unavailable"),404)
