@@ -1,7 +1,8 @@
 """Bounded multi-source evidence collection; no automatic skill execution."""
 from datetime import datetime, timezone
 from hashlib import sha256
-from urllib.parse import urlsplit
+from http.client import HTTPException
+from .web_fetch import _target
 from .search_provider import collect_candidates, SearchProvider
 from .html_extract import PageEvidence
 from .evidence_compare import compare_evidence
@@ -27,7 +28,7 @@ def collect_research(question: str, provider: SearchProvider, *, fetcher,
     for query in query_list:
         try:
             group = collect_candidates(provider, query, limit)
-        except (ValueError, OSError):
+        except (ValueError, OSError, HTTPException):
             search_failures.append({"query": query, "reason": "search_failed"})
             group = []
         groups.append(group)
@@ -56,11 +57,7 @@ def collect_research(question: str, provider: SearchProvider, *, fetcher,
                 raise ValueError("Invalid evidence length")
             if not isinstance(page.source_url, str):
                 raise ValueError("Invalid evidence URL")
-            parsed = urlsplit(page.source_url)
-            if (parsed.scheme != "https" or not parsed.hostname
-                    or parsed.username is not None or parsed.password is not None
-                    or parsed.port not in (None, 443) or len(page.source_url) > 2048):
-                raise ValueError("Invalid evidence URL")
+            _target(page.source_url)
             digest = sha256(" ".join(page.text.split()).encode("utf-8")).hexdigest()
             if page.source_url in urls or digest in hashes:
                 duplicates.append({"candidate_url": candidate.url, "reason": "duplicate_url_or_text"})
@@ -73,7 +70,7 @@ def collect_research(question: str, provider: SearchProvider, *, fetcher,
                             "text": page.text, "normalized_text_sha256": digest,
                             "retrieved_at": datetime.now(timezone.utc).isoformat(),
                             "verification": "unverified", "trusted": False})
-        except (ValueError, OSError):
+        except (ValueError, OSError, HTTPException):
             # Do not expose internal exception details or credentials in reports.
             failures.append({"candidate_url": candidate.url,
                              "reason": "retrieval_or_validation_failed"})
