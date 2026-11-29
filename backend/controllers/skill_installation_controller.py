@@ -1,6 +1,6 @@
 from contextlib import closing
 from flask import g,request,jsonify
-from private_ai.learning.skill_installation import install_skill,set_enabled,inventory,execute_skill
+from private_ai.learning.skill_installation import install_skill,set_enabled,inventory,execute_skill,SkillPaused
 
 def install(app,db,admin):
     @app.route("/api/research/skill-installations",methods=["GET","POST"])
@@ -44,10 +44,10 @@ def install(app,db,admin):
             return jsonify(error="Explicit execution confirmation required"),400
         try:
             with closing(db()) as con:
-                if con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0]:
-                    return jsonify(error="Private AI paused"),503
                 result=execute_skill(con,str(g.identity[0]),iid,d.get("input"))
             return jsonify(output=result)
+        except SkillPaused:
+            return jsonify(error="Private AI paused or unavailable"),503
         except PermissionError:
             return jsonify(error="Forbidden"),403
         except (ValueError,TypeError,KeyError):
