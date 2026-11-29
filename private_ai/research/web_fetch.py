@@ -15,8 +15,8 @@ REDIRECTS = {301, 302, 303, 307, 308}
 def _public_address(value):
     ip = ipaddress.ip_address(value)
     return (ip.is_global and not ip.is_multicast and not ip.is_reserved
-            and not ip.is_loopback and not ip.is_link_local
-            and not (ip.version == 6 and (ip.ipv4_mapped or ip.sixtofour or ip.teredo
+            and not ip.is_loopback and not ip.is_link_local and not ip.is_unspecified
+            and not (ip.version == 6 and (ip.is_site_local or ip.ipv4_mapped or ip.sixtofour or ip.teredo
                                           or ip in ipaddress.ip_network("64:ff9b::/96")
                                           or ip in ipaddress.ip_network("64:ff9b:1::/48"))))
 
@@ -90,7 +90,8 @@ def fetch_page(url: str) -> PageEvidence:
             with conn.getresponse() as response:
                 if response.status in REDIRECTS:
                     location = response.getheader("Location")
-                    if not location or hop == MAX_REDIRECTS:
+                    if (not location or hop == MAX_REDIRECTS or len(location) > 2048
+                            or any(ord(c) <= 32 or ord(c) >= 127 or c == chr(92) for c in location)):
                         raise ValueError("Redirect rejected")
                     url = urljoin(url, location)
                     continue
