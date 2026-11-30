@@ -44,7 +44,7 @@ Checked boxes in this section mean developed source scope as recorded in the bas
 - [ ] **Part 18 — Private AI research automation** — Partial
 - [ ] **Part 19 — Knowledge and learning improvements** — Source milestones 19.1–19.6 implemented in restricted scope; final acceptance pending
 - [ ] **Part 20 — AI skill development and controlled execution** — In progress; partial verification
-- [ ] **Part 21 — Advanced image and video processing** — Started; initial contract source added, tests pending
+- [ ] **Part 21 — Advanced image and video processing** — In development; classical image/video and job primitives locally tested; integration pending
 - [ ] **Part 22 — Complete multimedia generation ecosystem** — Pending
 - [ ] **Part 23 — Admin, user and public panel integration** — Pending
 - [ ] **Part 24 — Performance and resource optimization** — Pending
@@ -178,3 +178,5 @@ Next acceptance work: **Execute the existing HTTP, browser, live-model and stagi
 ## 8. Part 21 — Advanced image and video processing
 
 [Development roadmap and initial source scope](verification/part-21-development.md). Part 20.5 and 20.10 remain pending.
+
+[Part 21 local acceptance status](verification/part-21-development.md): 55/55 selected local tests passed. 21.1 initial contract checked; broader feature and deployment acceptance pending.
