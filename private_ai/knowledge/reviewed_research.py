@@ -125,28 +125,47 @@ def _search_reviewed(con,owner,query="",include_history=False,*,category=None,li
         "WHERE owner_id=? AND (? OR revoked_at IS NULL) AND instr(lower(content||' '||category),lower(?))>0 "
         "AND (? IS NULL OR category=?) ORDER BY created_at DESC,id DESC LIMIT ?",
         (owner,int(include_history),query,category,category,limit)):
-        if _digest(" ".join(unicodedata.normalize("NFKC",c).casefold().split()))!=digest:
-            raise ValueError("Reviewed knowledge integrity mismatch")
-        snapshot=evidence_snapshot(con,owner,did)
-        if snapshot is None or snapshot["draft"]["report"]["report_sha256"]!=report_hash:
-            raise ValueError("Reviewed knowledge provenance mismatch")
-        claim=next((item["candidate"] for item in snapshot["draft"]["report"]["claims"]
-                    if item["candidate"]["candidate_id"]==cid),None)
-        if claim is None:
-            raise ValueError("Reviewed knowledge claim unavailable")
-        source=next((item for item in snapshot["sources"] if item["reference"]==claim["reference"]),None)
-        if source is None or claim["quote"]!=c or source["text"][claim["start"]:claim["end"]]!=c:
-            raise ValueError("Reviewed knowledge evidence mismatch")
-        citations=json.loads(cites)
-        if citations!=[dict(reference=source["reference"],url=source["url"],exact_source_sha256=source["exact_source_sha256"])]:
-            raise ValueError("Reviewed knowledge citation mismatch")
-        if (p is None and v != 1) or (p is not None and (v <= 1 or not con.execute(
-                "SELECT 1 FROM research_knowledge_versions WHERE owner_id=? AND id=? AND version=? AND revoked_at IS NOT NULL",
-                (owner,p,v-1)).fetchone())):
-            raise ValueError("Knowledge version lineage mismatch")
-        entries.append(dict(id=i,content=c,category=cat,citations=citations,version=v,parent_id=p,revoked_at=r,
-                            review_note=note,created_at=created,revocation_reason=reason))
+        entries.append(_verified_entry(con,owner,(i,c,cat,cites,v,p,r,digest,did,cid,report_hash,note,created,reason)))
     return entries
+
+
+def _verified_entry(con,owner,row):
+    i,c,cat,cites,v,p,r,digest,did,cid,report_hash,note,created,reason=row
+    if _digest(" ".join(unicodedata.normalize("NFKC",c).casefold().split()))!=digest:
+        raise ValueError("Reviewed knowledge integrity mismatch")
+    snapshot=evidence_snapshot(con,owner,did)
+    if snapshot is None or snapshot["draft"]["report"]["report_sha256"]!=report_hash:
+        raise ValueError("Reviewed knowledge provenance mismatch")
+    claim=next((item["candidate"] for item in snapshot["draft"]["report"]["claims"]
+                if item["candidate"]["candidate_id"]==cid),None)
+    if claim is None:
+        raise ValueError("Reviewed knowledge claim unavailable")
+    source=next((item for item in snapshot["sources"] if item["reference"]==claim["reference"]),None)
+    if source is None or claim["quote"]!=c or source["text"][claim["start"]:claim["end"]]!=c:
+        raise ValueError("Reviewed knowledge evidence mismatch")
+    citations=json.loads(cites)
+    if citations!=[dict(reference=source["reference"],url=source["url"],exact_source_sha256=source["exact_source_sha256"])]:
+        raise ValueError("Reviewed knowledge citation mismatch")
+    if (p is None and v != 1) or (p is not None and (v <= 1 or not con.execute(
+            "SELECT 1 FROM research_knowledge_versions WHERE owner_id=? AND id=? AND version=? AND revoked_at IS NOT NULL",
+            (owner,p,v-1)).fetchone())):
+        raise ValueError("Knowledge version lineage mismatch")
+    return dict(id=i,content=c,category=cat,citations=citations,version=v,parent_id=p,revoked_at=r,
+                        review_note=note,created_at=created,revocation_reason=reason)
+
+
+def verify_knowledge_history(con):
+    """Verify every historical entry, including revoked records; support pre-014 backups."""
+    with read_snapshot(con):
+        columns={row[1] for row in con.execute("PRAGMA table_info(research_knowledge_versions)")}
+        reason="revocation_reason" if "revocation_reason" in columns else "NULL"
+        if con.execute("SELECT 1 FROM research_knowledge_versions WHERE parent_id IS NOT NULL "
+                       "GROUP BY parent_id HAVING count(*)>1 LIMIT 1").fetchone():
+            raise ValueError("Branched knowledge version history")
+        for row in con.execute("SELECT owner_id,id,content,category,citations_json,version,parent_id,revoked_at,"
+                               "content_sha256,draft_id,candidate_id,report_sha256,review_note,created_at,"+reason+
+                               " FROM research_knowledge_versions ORDER BY owner_id,version,id"):
+            _verified_entry(con,row[0],tuple(row[1:]))
 
 
 def revoke_knowledge(con,owner,kid,reason):

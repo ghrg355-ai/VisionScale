@@ -22,7 +22,10 @@ def install(app,db,admin):
             owner=str(g.identity[0])
             with closing(db()) as con:
                 if intent["command"]=="knowledge":
-                    return jsonify(entries=search_reviewed(con,owner,intent["topic"]))
+                    with read_snapshot(con):
+                        if not active_admin(con,owner):
+                            return jsonify(error="Forbidden"),403
+                        return jsonify(entries=search_reviewed(con,owner,intent["topic"],limit=25))
                 return jsonify(id=enqueue(con,owner,intent),status="queued"),202
         except ValueError:
             return jsonify(error="Invalid command or queue unavailable"),400

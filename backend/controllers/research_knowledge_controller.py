@@ -1,6 +1,8 @@
 from contextlib import closing
 from flask import g, jsonify, request
 from private_ai.knowledge.research_store import save_draft
+from private_ai.research.read_snapshot import read_snapshot
+from private_ai.research.job_queue import active_admin
 from private_ai.knowledge.reviewed_research import (
     evidence_snapshot, categorize, search_drafts, approve_claim, search_reviewed, purge_old_drafts, revoke_knowledge)
 
@@ -60,7 +62,9 @@ def install(app,db,admin):
     @admin
     def research_reviewed():
         try:
-            with closing(db()) as con:
+            with closing(db()) as con, read_snapshot(con):
+                if not active_admin(con,owner()):
+                    return jsonify(error="Forbidden"),403
                 raw_limit=request.args.get("limit","100")
                 history=request.args.get("history","0")
                 if not raw_limit.isascii() or not raw_limit.isdecimal() or len(raw_limit)>3 or history not in ("0","1"):

@@ -201,3 +201,15 @@ def test_revocation_preserves_sources_and_reason(con):
         revoke_knowledge(con,"1",kid,"Again")
     with pytest.raises(ValueError,match="version already exists"):
         approve(con,"1",args)
+
+
+def test_full_history_verification_includes_revoked(con):
+    from private_ai.knowledge.reviewed_research import verify_knowledge_history
+    kid=approve(con,"1",draft(con))
+    revoke_knowledge(con,"1",kid,"Outdated")
+    verify_knowledge_history(con)
+    with con:
+        con.execute("UPDATE research_knowledge_versions SET citations_json='[]' WHERE id=?",(kid,))
+    assert search_reviewed(con,"1")==[]
+    with pytest.raises(ValueError,match="citation mismatch"):
+        verify_knowledge_history(con)
