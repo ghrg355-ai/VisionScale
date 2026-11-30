@@ -4,6 +4,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 from flask import request, jsonify, redirect, g
 from functools import wraps
 from contextlib import closing
+from security.private_scope import main_admin_session, is_main_admin
 def digest(token): return hashlib.sha256(token.encode()).hexdigest()
 def password_ok(p): return isinstance(p,str) and 12<=len(p)<=128
 def username_ok(u): return isinstance(u,str) and re.fullmatch(r"[a-z0-9_]{3,40}",u) is not None
@@ -15,7 +16,7 @@ def event(con,uid,name): con.execute("INSERT INTO auth_events(account_id,event) 
 def identity(con):
     token=request.cookies.get("vision_session","")
     if not token or len(token)>128: return None
-    return con.execute("SELECT a.id,a.username,a.role FROM auth_sessions s JOIN auth_accounts a ON a.id=s.account_id WHERE s.token_hash=? AND s.expires>? AND a.disabled=0 AND a.role='admin' AND EXISTS (SELECT 1 FROM main_admin_identity m WHERE m.account_id=a.id)",(digest(token),int(time.time()))).fetchone()
+    return main_admin_session(con,digest(token),int(time.time()))
 def install(app,db):
     def protected(role=None):
         def deco(f):
@@ -48,7 +49,7 @@ def install(app,db):
         with closing(db()) as con, con:
             con.execute("BEGIN IMMEDIATE")
             row=con.execute("SELECT id,password_hash,role,disabled,failures,locked_until FROM auth_accounts WHERE username=?",(d["username"],)).fetchone()
-            if row and (row[2]!="admin" or not con.execute("SELECT 1 FROM main_admin_identity WHERE account_id=?",(row[0],)).fetchone()): return jsonify(error="Invalid credentials"),401
+            if row and not is_main_admin(con,row[0]): return jsonify(error="Invalid credentials"),401
             if not row or row[3] or row[5]>now: return jsonify(error="Invalid credentials"),401
             if not check_password_hash(row[1],d["password"]):
                 failures=row[4]+1 if row[5]==0 else 1
