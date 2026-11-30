@@ -13,7 +13,11 @@ def evaluate_correction(original, candidate_json):
                 raise ValueError("Duplicate correction field")
             result[key]=value
         return result
-    candidate=validate_artifact(json.loads(candidate_json,object_pairs_hook=unique))
+    try:
+        decoded=json.loads(candidate_json,object_pairs_hook=unique)
+    except RecursionError as exc:
+        raise ValueError("Correction JSON nesting too deep") from exc
+    candidate=validate_artifact(decoded)
     if candidate["cases"] != original["cases"]:
         raise ValueError("Correction cannot replace acceptance cases")
     return {"artifact":candidate,"report":run_tests(candidate),
