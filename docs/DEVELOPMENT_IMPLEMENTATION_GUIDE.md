@@ -16,13 +16,13 @@ Status: planning document; not a new implementation or acceptance claim. Preserv
 
 ### S01 — Requirements and architecture
 
-Baseline: Recorded; preserve existing acceptance.
+Baseline: documentation/inventory scope complete; [S01 baseline audit](verification/s01-architecture-baseline.md). Runtime acceptance remains in later stages.
 
-- [ ] S01-W01 — Inventory current source and requirements; reconcile active and deferred scope.
-- [ ] S01-W02 — Document singleton Admin and dual personality architecture.
-- [ ] S01-W03 — Document common communication, research and implementation approvals.
-- [ ] S01-W04 — Document technology selection, capability expansion and acceptance targets.
-- [ ] S01-W05 — Map existing files and migrations to requirements; record gaps without deleting reusable source.
+- [x] S01-W01 — Inventory current source and requirements; reconcile active and deferred scope.
+- [x] S01-W02 — Document singleton Admin and dual personality architecture.
+- [x] S01-W03 — Document common communication, research and implementation approvals.
+- [x] S01-W04 — Document technology selection, capability expansion and acceptance targets.
+- [x] S01-W05 — Map existing files and migrations to requirements; record gaps without deleting reusable source.
 
 Gate: implementation, applicable real tests, security review, documented evidence and rollback; preserve existing formal acceptance criteria.
 
