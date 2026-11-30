@@ -10,3 +10,5 @@ Use Python 3.12 or 3.13. Python 3.10 is no longer supported. Docker uses Python 
 ## Master project requirements
 
 See [VisionScale Pro — Master Project Requirements](docs/MASTER_PROJECT_REQUIREMENTS.md) for the complete target platform scope. This specification describes intended capabilities, not production readiness.
+
+See [Project Completion Checklist](docs/PROJECT_COMPLETION_CHECKLIST.md) for numbered development progress and separate acceptance gates.
