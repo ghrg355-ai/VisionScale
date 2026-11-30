@@ -8,6 +8,10 @@
 **Development branch:** `main`  
 **Document status:** Requirements baseline, not a claim of implementation or production readiness.
 
+## Terminology and authority
+
+**Administrator, Admin, Main Administrator and Main Admin refer to the same human owner and authority.** They are not separate roles, accounts or permission levels. The Central Private AI is a delegated service identity, not a second human administrator, and remains subordinate to the Admin.
+
 ## 1. Project vision and architecture
 
 VisionScale Pro is a comprehensive AI-powered multimedia, digital processing, research, learning and commercial services ecosystem. It is not merely an image upscaler or a chatbot. The Main Administrator controls the platform, assisted by a Central Private AI that coordinates specialized departments within delegated permissions.
