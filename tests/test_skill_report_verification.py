@@ -28,3 +28,36 @@ def test_forged_pass():
     artifact={"operations":["strip"],"cases":[{"input":" a ","expected":"wrong"}]}
     with pytest.raises(ValueError):
         verify_report(artifact,report_for())
+
+
+def test_deep_report_value_rejected():
+    report=report_for()
+    value=[]
+    for _ in range(5000):
+        value=[value]
+    report["functional_cases"][0]["passed"]=value
+    with pytest.raises(ValueError,match="cannot be reproduced"):
+        verify_report(ARTIFACT,report)
+
+
+@pytest.mark.parametrize("value",[1,1.0,"true",None,[],{}])
+def test_wrong_pass_type_rejected(value):
+    report=report_for()
+    report["functional_cases"][0]["passed"]=value
+    with pytest.raises(ValueError,match="cannot be reproduced"):
+        verify_report(ARTIFACT,report)
+
+
+def test_cyclic_report_rejected():
+    report=report_for()
+    value=[]
+    value.append(value)
+    report["functional_cases"][0]["passed"]=value
+    with pytest.raises(ValueError,match="cannot be reproduced"):
+        verify_report(ARTIFACT,report)
+
+
+def test_deep_report_with_python_encoder(monkeypatch):
+    import json.encoder
+    monkeypatch.setattr(json.encoder,"c_make_encoder",None)
+    test_deep_report_value_rejected()
