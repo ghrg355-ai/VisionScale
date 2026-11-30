@@ -35,7 +35,7 @@ ROUTES=[
     ("GET","/api/research/skill-proposals"),("POST","/api/research/skill-proposals"),
     ("GET","/api/research/skill-proposals/missing"),
     ("POST","/api/research/skill-proposals/missing/tests"),
-    ("GET","/api/research/skill-tests/missing"),
+    ("GET","/api/research/skill-tests/missing"),("POST","/api/research/skill-proposals/missing/corrections"),("GET","/api/research/skill-capabilities"),
     ("GET","/api/research/skill-proposals/missing/reviews"),
     ("POST","/api/research/skill-proposals/missing/reviews"),
     ("GET","/api/research/skill-installations"),("POST","/api/research/skill-installations"),

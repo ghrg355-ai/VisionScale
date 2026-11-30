@@ -228,3 +228,36 @@ def test_approval_snapshot_preserves_caller_transaction(seeded):
     con.rollback()
     assert current_approval(con,"1","p") is not None
     assert not con.in_transaction
+
+
+def test_model_correction_requires_fresh_review(seeded):
+    import json
+    con,pd=seeded
+    original={"operations":["casefold"],"cases":[{"input":" A ","expected":"a"}]}
+    rid=store.create_test_run(con,"1","p",pd,original)
+    digest=store.get_test_run(con,"1",rid)["report_sha256"]
+    candidate=dict(original,operations=["strip","casefold"])
+    new=store.create_corrected_test(con,"1","p",pd,rid,digest,lambda _:json.dumps(candidate))
+    assert new!=rid
+    assert store.get_test_run(con,"1",new)["report"]["status"]=="passed"
+    assert current_approval(con,"1","p") is None
+    assert inventory(con,"1")==[]
+    with pytest.raises(ValueError):
+        store.create_corrected_test(con,"1","p",pd,rid,digest,lambda _:json.dumps(dict(candidate,cases=[{"input":"a","expected":"a"}])))
+    with pytest.raises(PermissionError):
+        store.create_corrected_test(con,"2","p",pd,rid,digest,lambda _:pytest.fail("Unauthorized model call"))
+
+
+def test_correction_rechecks_pause_after_model(seeded):
+    import json
+    con,pd=seeded
+    original={"operations":["casefold"],"cases":[{"input":" A ","expected":"a"}]}
+    rid=store.create_test_run(con,"1","p",pd,original)
+    digest=store.get_test_run(con,"1",rid)["report_sha256"]
+    def generate(_):
+        with con:
+            con.execute("UPDATE ai_control SET paused=1")
+        return json.dumps(dict(original,operations=["strip","casefold"]))
+    with pytest.raises(store.CorrectionPaused):
+        store.create_corrected_test(con,"1","p",pd,rid,digest,generate)
+    assert con.execute("SELECT count(*) FROM research_skill_test_runs").fetchone()[0]==1
