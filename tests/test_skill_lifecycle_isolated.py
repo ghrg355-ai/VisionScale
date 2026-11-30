@@ -283,3 +283,69 @@ def test_correction_rechecks_authority_and_version_after_model(seeded,change):
     with pytest.raises(PermissionError if change=="disabled" else ValueError):
         store.create_corrected_test(con,"1","p",pd,rid,digest,generate)
     assert con.execute("SELECT count(*) FROM research_skill_test_runs").fetchone()[0]==1
+
+
+@pytest.fixture
+def correction_lineage(seeded):
+    import json
+    con,pd=seeded
+    original={"operations":["casefold"],"cases":[{"input":" A ","expected":"a"}]}
+    rid=store.create_test_run(con,"1","p",pd,original)
+    digest=store.get_test_run(con,"1",rid)["report_sha256"]
+    new=store.create_corrected_test(con,"1","p",pd,rid,digest,
+        lambda _:json.dumps(dict(original,operations=["strip","casefold"])))
+    return con,pd,original,rid,digest,new
+
+
+def test_correction_lineage_and_missing_parent(correction_lineage):
+    con,_,_,rid,digest,new=correction_lineage
+    result=store.get_test_run(con,"1",new)
+    assert result["correction_depth"]==1
+    assert result["report"]["correction_source"]=={"test_run_id":rid,"report_sha256":digest}
+    assert store.get_test_run(con,"1",rid)["correction_depth"]==0
+    with con:
+        con.execute("DELETE FROM research_skill_test_runs WHERE id=?",(rid,))
+    with pytest.raises(ValueError,match="parent unavailable"):
+        store.get_test_run(con,"1",new)
+
+
+@pytest.mark.parametrize("cycle",[False,True])
+def test_correction_rejects_rehashed_lineage(correction_lineage,cycle):
+    con,_,_,_,_,new=correction_lineage
+    report=store.get_test_run(con,"1",new)["report"]
+    if cycle:
+        report["correction_source"]["test_run_id"]=new
+    else:
+        report["correction_source"]["report_sha256"]="0"*64
+    raw=_canonical(report)
+    with con:
+        con.execute("UPDATE research_skill_test_runs SET report_json=?,report_sha256=? WHERE id=?",(raw,_digest(raw),new))
+    with pytest.raises(ValueError,match="Invalid correction lineage" if cycle else "parent binding mismatch"):
+        store.get_test_run(con,"1",new)
+
+
+def test_correction_depth_is_bounded(seeded):
+    import json
+    con,pd=seeded
+    original={"operations":["casefold"],"cases":[{"input":" A ","expected":"a"}]}
+    rid=store.create_test_run(con,"1","p",pd,original)
+    digest=store.get_test_run(con,"1",rid)["report_sha256"]
+    for depth in range(1,store.MAX_CORRECTION_DEPTH+1):
+        rid=store.create_corrected_test(con,"1","p",pd,rid,digest,lambda _:json.dumps(original))
+        result=store.get_test_run(con,"1",rid)
+        assert result["correction_depth"]==depth
+        digest=result["report_sha256"]
+    with pytest.raises(ValueError,match="history limit"):
+        store.create_corrected_test(con,"1","p",pd,rid,digest,lambda _:pytest.fail("Unexpected model call"))
+    assert con.execute("SELECT count(*) FROM research_skill_test_runs").fetchone()[0]==store.MAX_CORRECTION_DEPTH+1
+
+
+def test_recovery_rejects_corrupt_correction_history(correction_lineage,monkeypatch):
+    from private_ai.learning import skill_recovery as recovery
+    con,_,_,rid,_,_=correction_lineage
+    monkeypatch.setattr(recovery,"evidence_snapshot",store.evidence_snapshot)
+    recovery.verify_skill_history(con)
+    with con:
+        con.execute("DELETE FROM research_skill_test_runs WHERE id=?",(rid,))
+    with pytest.raises(ValueError,match="parent unavailable"):
+        recovery.verify_skill_history(con)
