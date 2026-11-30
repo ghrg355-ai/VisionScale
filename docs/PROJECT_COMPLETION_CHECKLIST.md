@@ -24,7 +24,7 @@ Common-chat correction: one assistant composer and shared timeline for Admin, Ma
   - [x] S01-W03 — Common communication and approval specification review.
   - [x] S01-W04 — Technology and performance baseline.
   - [x] S01-W05 — Source mapping and gap register.
-- [ ] S02 — Private authentication and route restrictions committed (d9e133c6, e5cebc85, 3a23883a, 54e8566b); 28/28 isolated policy tests passed; obsolete registration config removed; fresh-process route-map and preview HTTP regression added. Full HTTP, worker, browser and private staging acceptance pending. [Evidence](verification/s02-private-scope.md).
+- [ ] S02 — Private authentication and route restrictions committed (d9e133c6, e5cebc85, 3a23883a, 54e8566b); 28/28 isolated policy tests passed; obsolete registration config removed; fresh-process route-map and preview HTTP regression added. Atomic bootstrap helper and CLI integration added; 35/35 isolated bootstrap/session/route policy tests passed. All five S02 work packages reviewed, runtime gates remain open. Full HTTP, migration, worker, browser and private staging acceptance pending. [Evidence](verification/s02-private-scope.md).
 - [ ] S03 — Dual AI registry, shared policy, existing queue/model transport personality integration committed; real model, HTTP and effective tool parity pending. [Evidence](verification/s04-common-chat.md).
 - [ ] S04 — Common chat composer and shared timeline, scoped private notes and per-message recipient metadata committed; common-history retention, old workspace archive migration, runtime and browser acceptance pending. [Evidence](verification/s04-common-chat.md).
 - [ ] S05 — Internal AI collaboration and advanced local voice experience. [Detailed specification](ADVANCED_ASSISTANT_VOICE.md).

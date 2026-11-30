@@ -204,8 +204,9 @@ def bootstrap_admin():
     import getpass
     password=getpass.getpass("New administrator password: ")
     if not password_ok(password): raise ValueError("Password must be 12–128 characters")
-    with closing(db()) as con, con:
-        con.execute("INSERT INTO auth_accounts(username,password_hash,role) VALUES ('admin',?,'admin')",(generate_password_hash(password),))
+    from security.admin_bootstrap import bootstrap_main_admin
+    with closing(db()) as con:
+        bootstrap_main_admin(con, generate_password_hash(password))
     print("Administrator created")
 
 @app.get("/")
