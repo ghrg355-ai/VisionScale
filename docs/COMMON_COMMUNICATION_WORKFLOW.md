@@ -1,0 +1,40 @@
+# VisionScale Pro — Common three-participant communication and approval workflow
+
+Status: target requirements, not implemented or accepted by this documentation commit. Applies to the existing private Admin/AI system. Preserve S03/S04 verification gates and existing message history.
+
+## 1. Identity and visibility
+Exactly one human Main Admin and one Central Private AI service identity containing two equal personalities. The common conversation is shared by Admin, Male AI and Female AI. Admin sends to either named AI; each AI may send to Admin or the other AI. Peer-to-peer exchanged messages are persisted in the same conversation, not a hidden chat, separate workspace or combined recipient mode. Both AIs can access the shared transcript subject to retention; private notes and internal model computation are not exposed as messages. The shared transcript records actual exchanged messages, findings and concise decision rationales, not hidden chain of thought. The human Admin remains the sole approval authority. No additional human or service administrator identities.
+
+## 2. AI-originated requirements
+1. Either AI identifies a need.
+2. Male and Female AI discuss the need within the common timeline, compare possible approaches and summarize the requirement. This preliminary discussion does not authorize internet research, protected tool calls or changes.
+3. Submit a preliminary requirement card to Admin: problem, requester, participants, reason, proposed research scope, expected sources/tools, budget, risk, expected deliverables.
+4. Admin reviews, approves, revises or rejects the scoped research request. No AI-originated external research starts before approval.
+5. Both AIs conduct authorized research, divide tasks, evaluate sources, review each other's findings and record progress and exchanged messages.
+6. Publish the research report and final implementation proposal with evidence, exact file manifest, proposed changes, dependencies/licenses, risks, permissions, tests, expected result, backup and rollback.
+7. Admin separately reviews and approves or rejects the immutable implementation package.
+8. Execute only the approved scope. Female implements approved Male updates and Male implements approved Female updates; both cooperate on Admin/shared-system tasks.
+9. Isolated testing, independent verification, backup, explicit activation and rollback remain mandatory. Save results in common chat. Research approval is not implementation or production activation approval.
+
+## 3. Admin-originated requirements
+Admin states a task in the common timeline and addresses either AI. That AI may involve its peer. An explicit Admin instruction to research authorizes only the stated research scope, subject to capability policies; if scope is unclear or a new protected tool, external access or permission is needed, ask for scoped approval first. The two AIs discuss, research, compare evidence and prepare a joint report. The Admin reviews the report and separately approves any proposed implementation after research. Pure information requests can be answered without inventing an implementation step. Any action outside the approved scope requires fresh permission. Admin can pause, cancel, revise, reject or revoke at any point.
+
+## 4. Common timeline UI and data contract
+Extend the existing common conversation and queue, never create a parallel chat interface. Persist a unique message ID, conversation ID, sender (admin/male/female), recipient (admin/male/female), event type, UTC timestamp, ordering sequence, reply/task/requirement linkage, content or artifact reference, provenance and retention metadata. Render sender and recipient labels, AI-to-AI discussions, requirement cards, research scope approval cards, progress, evidence/report cards, implementation approval cards, test and result cards in chronological order. Approvals link to immutable versioned scopes and digests, and are recorded as actual decisions, not inferred from AI text. Support existing history/search, responsive text/voice, replay/reconnection, cancellation and attachments. Preserve old exchanges without invented attribution. Store messages locally; apply common retention and existing independent analysis/export retention. Private source data and conversations do not go to GitHub.
+
+## 5. Authorization and lifecycle
+Preliminary discussion -> requirement submitted -> awaiting research approval -> research approved -> researching -> research complete -> awaiting implementation approval -> implementation approved -> staging/execution -> verification -> activation authorization where applicable -> complete or rollback. Rejection, cancellation, expiry, failure and revocation are explicit states. Only authenticated Admin can approve; use durable scopes, digest binding, permission revision checks at claim/checkpoint/publication, expiration and audit. Changes to scope or package require fresh approval. No research token can grant write/installation or production deployment. Model outputs are untrusted proposals, not credentials. Respect existing security gateway.
+
+## 6. Collaboration safeguards
+Bound turns, time, tokens, concurrency and tool/network budget per task. Stop on completion, disagreement requiring Admin, budget exhaustion, cancellation, permission change or failure. Avoid recursive message loops and duplicate messages; use idempotency keys and atomic state transitions. Recover interrupted work without automatically repeating uncertain side effects. Equal permission policy for both personalities; authenticated internal service actions and human oversight mandatory. Do not fabricate research, results or approval.
+
+## 7. Acceptance gates
+- [ ] Admin-to-AI, AI-to-Admin and both directions of AI-to-AI messaging persisted and visible after reload/restart in same conversation.
+- [ ] Correct sender/recipient attribution, chronological ordering, task linkage, history search, retention and legacy preservation.
+- [ ] No private-note leakage through peer collaboration; no extra Admin accounts or hidden workspace.
+- [ ] AI-originated research blocked before approval; approval bound to scope; rejection, expiry and revocation tested.
+- [ ] Admin-originated research stays within explicit scope; additional permissions require review.
+- [ ] Research report and final proposal saved; implementation blocked until separate Admin approval.
+- [ ] Mutual implementation direction, immutable package binding, no privilege expansion, independent testing and activation/rollback tested.
+- [ ] Loop limits, cancellation, restart recovery, idempotency and worker authorization tested.
+- [ ] Real authenticated HTTP, browser/device, live local AI and offline/controlled network tests passed.

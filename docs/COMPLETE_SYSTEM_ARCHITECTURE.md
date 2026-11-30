@@ -16,7 +16,7 @@ Equal effective model/tool access and permissions, distinct configurable voices 
 
 ## Part 4 — Common chat and UI
 
-One timeline and composer with Male/Female recipient selector, immutable sender/recipient attribution, shared conversation context, private notes, streaming, cancellation, files, voice, approvals and actual progress. Sidebar history/search/pin/rename/archive/delete; research, code editor/file tree/diff, learning, correction, improvement, approvals, multimedia, automation, settings and health views. Responsive light/dark, keyboard, accessibility, reduced motion, desktop/tablet/mobile. No separate voice or personality chat, no combined recipient. VRINDA-inspired interaction, JARVIS-inspired console, Claude-inspired workspace and ChatGPT-style interaction; independent implementation and license review.
+One common three-participant communication timeline for Admin, Male AI and Female AI. Admin selects a named AI recipient; either AI may directly address the other or Admin. All exchanged AI-to-AI messages, task discussions, requirement requests, research findings, proposals, approvals, status changes and results are persisted and visible to Admin in that same timeline. The shared timeline is not a separate AI workspace or a combined recipient mode. Private model inference internals and scoped private notes remain distinct from exchanged messages. Preserve immutable sender/recipient attribution, shared conversation context, streaming, cancellation, files, voice, approvals and actual progress. Sidebar history/search/pin/rename/archive/delete; research, code editor/file tree/diff, learning, correction, improvement, approvals, multimedia, automation, settings and health views. Responsive light/dark, keyboard, accessibility, reduced motion, desktop/tablet/mobile. No separate voice or personality chat, no combined recipient. VRINDA-inspired interaction, JARVIS-inspired console, Claude-inspired workspace and ChatGPT-style interaction; independent implementation and license review.
 
 ## Part 5 — Voice intelligence
 
@@ -40,7 +40,7 @@ Self-learning, analysis, testing, correction, research, improvement, skill devel
 
 ## Part 10 — Mutual development
 
-Male identifies need → research → requirements and exact file manifest → immutable package → human approval → Female implements → isolated tests and independent verification → backup → explicit activation → monitor/rollback. Reverse for Female updates; both cooperate on Admin/shared-system changes. Proposal fields: ID, requester, target, implementer, base version, problem, evidence, solution, new/modified/removed files, diff, technologies, dependencies/licenses, resources, risks, permissions, tests, measurable results, backup, rollback, approval and digest. Scope changes require fresh approval. No self-authorization, privilege expansion or approval enforcement modification.
+AI-initiated: identify need → both AIs discuss in common timeline → preliminary requirement submitted to Admin → explicit scoped research approval → authorized research and joint review → final evidence, requirements and exact file manifest → immutable implementation package → separate human implementation approval → Female implements Male update (reverse for Female update) → isolated tests and independent verification → backup → explicit activation → monitor/rollback. Admin-initiated: Admin gives instruction → receiving AI involves peer in same timeline → both research within explicitly authorized scope (clarify and obtain research approval for additional scope) → jointly report findings and proposal → Admin reviews and grants or rejects implementation → authorized work and verification. Both cooperate on Admin/shared-system changes. [Common communication and approval specification](COMMON_COMMUNICATION_WORKFLOW.md). Proposal fields: ID, requester, target, implementer, base version, problem, evidence, solution, new/modified/removed files, diff, technologies, dependencies/licenses, resources, risks, permissions, tests, measurable results, backup, rollback, approval and digest. Scope changes require fresh approval. No self-authorization, privilege expansion or approval enforcement modification.
 
 ## Part 11 — Computer control
 
@@ -104,7 +104,7 @@ No public registration, user panel, memberships, subscriptions, KYC, public AI, 
 
 ## Part 26 — Final acceptance
 
-Verify singleton access, effective parity, common chat, natural multilingual voice on devices, scoped memory, safe cooperation, research evidence, permissioned automation, approval-bound updates, rollback, validated multimedia, multilingual documents, offline operation, browser/device coverage, restore/migration and real security/integration tests. Source presence is not acceptance.
+Verify singleton access, effective parity, one common three-participant timeline including durable AI-to-AI messages, two-stage research/implementation approval, bounded collaboration, natural multilingual voice on devices, scoped memory, safe cooperation, research evidence, permissioned automation, approval-bound updates, rollback, validated multimedia, multilingual documents, offline operation, browser/device coverage, restore/migration and real security/integration tests. Source presence is not acceptance.
 
 ## Part 27 — Ultimate objective
 
