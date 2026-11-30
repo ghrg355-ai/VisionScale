@@ -5,7 +5,6 @@ services:
       VISION_DB: /data/vision.db
       VISION_MODEL: ${VISION_MODEL:-}
       VISION_OLLAMA_URL: http://ollama:11434
-      VISION_ALLOW_REGISTRATION: "0"
     volumes:
       - vision_data:/data
     read_only: true

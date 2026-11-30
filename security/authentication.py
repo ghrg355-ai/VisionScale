@@ -35,6 +35,7 @@ def install(app,db):
                         if not con.execute("SELECT 1 FROM conversation_metadata WHERE conversation_id=? AND (owner_account_id IS NULL OR owner_account_id=?)",(cid,user[0])).fetchone(): return jsonify(error="Conversation unavailable"),404
                 g.identity=user
                 return f(*args,**kwargs)
+            wrapped.__vision_admin_protected__ = True
             return wrapped
         return deco
     @app.get("/login")

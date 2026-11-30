@@ -2,6 +2,7 @@
 import os,time,secrets,hashlib
 from contextlib import closing
 from flask import request,g,jsonify
+from security.route_policy import route_allowed
 def schema(con):
     con.execute("CREATE TABLE IF NOT EXISTS security_limits(bucket TEXT PRIMARY KEY, window INTEGER NOT NULL, hits INTEGER NOT NULL)")
     con.execute("CREATE TABLE IF NOT EXISTS security_events(id INTEGER PRIMARY KEY, event TEXT NOT NULL, path TEXT NOT NULL, created_at TEXT DEFAULT CURRENT_TIMESTAMP)")
@@ -9,6 +10,11 @@ def install(app,db,admin):
     @app.before_request
     def boundary():
         g.csp_nonce=secrets.token_urlsafe(24)
+        if request.url_rule is not None:
+            endpoint=request.url_rule.endpoint
+            view=app.view_functions[endpoint]
+            if not route_allowed(endpoint,request.url_rule.rule,request.method,getattr(view,'__vision_admin_protected__',False)):
+                return jsonify(error='Route unavailable'),404
         if request.method not in ("GET","HEAD","OPTIONS"):
             if request.headers.get("Sec-Fetch-Site")=="cross-site" or request.headers.get("X-Vision-Request")!="1":
                 return jsonify(error="Request rejected"),403

@@ -13,7 +13,6 @@ services:
     environment:
       VISION_DB: /data/staging.db
       VISION_LOCAL_HTTP: "1"
-      VISION_ALLOW_REGISTRATION: "0"
     ports:
       - "127.0.0.1:18000:8000"
     volumes:
@@ -27,7 +26,6 @@ services:
     command: ["python","-m","workers.messaging_worker"]
     environment:
       VISION_DB: /data/staging.db
-      VISION_ALLOW_REGISTRATION: "0"
     volumes:
       - staging_data:/data
       - antivirus_db:/var/lib/clamav:ro
