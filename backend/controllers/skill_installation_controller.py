@@ -3,6 +3,7 @@ from flask import g,request,jsonify
 from private_ai.learning.skill_installation import install_skill,set_enabled,inventory,execute_skill,SkillPaused
 
 from private_ai.learning.skill_capabilities import capability_contract
+from private_ai.learning.skill_policies import get_policy,update_policy
 from private_ai.research.job_queue import active_admin
 
 def install(app,db,admin):
@@ -13,6 +14,23 @@ def install(app,db,admin):
             if not active_admin(con,str(g.identity[0])):
                 return jsonify(error="Forbidden"),403
         return jsonify(capability_contract())
+
+    @app.route("/api/research/skill-policies/<name>",methods=["GET","PATCH"])
+    @admin
+    def skill_policy(name):
+        owner=str(g.identity[0])
+        try:
+            with closing(db()) as con:
+                if request.method=="GET":
+                    return jsonify(get_policy(con,owner,name))
+                d=request.get_json(silent=True)
+                if not isinstance(d,dict) or d.get("confirm") is not True:
+                    return jsonify(error="Explicit policy confirmation required"),400
+                return jsonify(update_policy(con,owner,name,d.get("policy"),d.get("expected_revision")))
+        except PermissionError:
+            return jsonify(error="Forbidden"),403
+        except (ValueError,TypeError,KeyError):
+            return jsonify(error="Invalid or stale skill policy"),409
 
     @app.route("/api/research/skill-installations",methods=["GET","POST"])
     @admin

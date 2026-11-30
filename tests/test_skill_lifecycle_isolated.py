@@ -14,7 +14,7 @@ def seeded(monkeypatch):
     con=sqlite3.connect(":memory:")
     con.execute("PRAGMA foreign_keys=ON")
     root=Path(__file__).resolve().parents[1]/"database/migrations"
-    for n in (6,10,11,12,13):
+    for n in (6,10,11,12,13,15):
         con.executescript(next(root.glob(f"{n:03d}_*.sql")).read_text())
     con.executescript("CREATE TABLE auth_accounts(id INTEGER PRIMARY KEY,role TEXT,disabled INTEGER);"
                      "CREATE TABLE main_admin_identity(account_id INTEGER);"
@@ -467,4 +467,59 @@ def test_recovery_rejects_tampered_installation(seeded,monkeypatch):
     with con:
         con.execute("UPDATE research_skill_installations SET artifact_sha256=? WHERE id=?",("0"*64,iid))
     with pytest.raises(ValueError,match="Installation binding mismatch"):
+        recovery.verify_skill_history(con)
+
+
+def test_policy_enforcement_and_revision(seeded):
+    from private_ai.learning.skill_policies import get_policy,update_policy
+    con,pd=seeded
+    iid,_=activate(con,pd)
+    assert get_policy(con,"1","strip")["revision"]==0
+    policy={"operations":["strip"],"max_input":10,"max_output":2}
+    assert update_policy(con,"1","strip",policy,0)["revision"]==1
+    assert inventory(con,"1")[0]["enabled"]==0
+    with pytest.raises(ValueError,match="Stale policy"):
+        update_policy(con,"1","strip",policy,0)
+    set_enabled(con,"1",iid,True)
+    assert execute_skill(con,"1",iid," a ")=="a"
+    with pytest.raises(ValueError,match="Policy input"):
+        execute_skill(con,"1",iid,"a"*11)
+    with pytest.raises(ValueError,match="Policy output"):
+        execute_skill(con,"1",iid,"abc")
+    update_policy(con,"1","strip",dict(policy,operations=["casefold"]),1)
+    with pytest.raises(ValueError,match="Operation denied"):
+        set_enabled(con,"1",iid,True)
+
+
+def test_missing_policy_fails_closed(seeded):
+    con,pd=seeded
+    iid,_=activate(con,pd)
+    rid=current_approval(con,"1","p")["review_id"]
+    with con:
+        con.execute("DELETE FROM research_skill_policies")
+    assert inventory(con,"1")[0]["enabled"]==0
+    for action in (lambda:execute_skill(con,"1",iid," a "),
+                   lambda:set_enabled(con,"1",iid,True),
+                   lambda:install_skill(con,"1","p",rid)):
+        with pytest.raises(ValueError,match="Skill policy unavailable"):
+            action()
+
+
+def test_policy_admin_and_recovery(seeded,monkeypatch):
+    from private_ai.learning.skill_policies import get_policy,update_policy
+    from private_ai.learning import skill_recovery as recovery
+    con,pd=seeded
+    activate(con,pd)
+    monkeypatch.setattr(recovery,"evidence_snapshot",store.evidence_snapshot)
+    policy={"operations":["strip"],"max_input":10,"max_output":2}
+    with pytest.raises(PermissionError):
+        get_policy(con,"2","strip")
+    with pytest.raises(PermissionError):
+        update_policy(con,"2","strip",policy,0)
+    with pytest.raises(ValueError):
+        update_policy(con,"1","strip",dict(policy,network=True),0)
+    recovery.verify_skill_history(con)
+    with con:
+        con.execute("UPDATE research_skill_policies SET policy_json='{}'")
+    with pytest.raises(ValueError,match="Invalid restriction policy"):
         recovery.verify_skill_history(con)

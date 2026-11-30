@@ -12,7 +12,7 @@ def setup():
     con=sqlite3.connect(":memory:")
     con.execute("PRAGMA foreign_keys=ON")
     root=Path(__file__).resolve().parents[1]/"database/migrations"
-    for name in ("006_research_drafts.sql","007_research_knowledge.sql","010_skill_proposals.sql","011_skill_test_runs.sql","012_skill_reviews.sql","013_skill_installations.sql"):
+    for name in ("006_research_drafts.sql","007_research_knowledge.sql","010_skill_proposals.sql","011_skill_test_runs.sql","012_skill_reviews.sql","013_skill_installations.sql","015_skill_restrictions.sql"):
         con.executescript((root/name).read_text())
     con.executescript("CREATE TABLE auth_accounts(id INTEGER PRIMARY KEY,role TEXT,disabled INTEGER);"
                      "CREATE TABLE main_admin_identity(account_id INTEGER);"

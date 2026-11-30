@@ -42,6 +42,8 @@ def verify_skill_history(con):
 
 def _verify_skill_history(con):
     from .skill_test_store import get_test_run
+    from .skill_policies import verify_policies
+    verify_policies(con)
     tables={r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")}
     stages=("research_skill_proposals","research_skill_test_runs","research_skill_reviews","research_skill_installations")
     present=[name for name in stages if name in tables]

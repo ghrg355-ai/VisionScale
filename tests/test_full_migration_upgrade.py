@@ -40,7 +40,7 @@ def test_real_migrations(tmp_path,upgrade):
         else:
             migrate(con,ROOT)
         migrate(con,ROOT)
-        assert con.execute("SELECT version FROM schema_migrations ORDER BY version").fetchall()==[(i,) for i in range(1,15)]
+        assert con.execute("SELECT version FROM schema_migrations ORDER BY version").fetchall()==[(i,) for i in range(1,16)]
         assert con.execute("SELECT role,content FROM conversation_message_details ORDER BY role").fetchall()==[("assistant","Answer"),("user","Question")]
         if upgrade:
             assert con.execute("SELECT owner_account_id FROM conversation_metadata WHERE conversation_id='old'").fetchone()==(1,)

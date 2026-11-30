@@ -39,16 +39,27 @@ def validate_restrictions(policy):
     return {"operations":sorted(ops),"max_input":policy["max_input"],"max_output":policy["max_output"]}
 
 
-def restricted_transform(approval,artifact,value,policy):
-    """Execute only an approved declarative artifact within narrower limits."""
-    from .skill_test_runner import transform
-    artifact=authorize_artifact_scope(approval,artifact)
+def check_artifact_restrictions(artifact,policy):
+    from .skill_test_runner import validate_artifact
+    artifact=validate_artifact(artifact)
     policy=validate_restrictions(policy)
     if not set(artifact["operations"]).issubset(policy["operations"]):
         raise ValueError("Operation denied by policy")
+    return artifact,policy
+
+
+def transform_with_policy(artifact,value,policy):
+    """Caller must already have checked exact approval and artifact binding."""
+    from .skill_test_runner import transform
+    artifact,policy=check_artifact_restrictions(artifact,policy)
     if not isinstance(value,str) or len(value)>policy["max_input"]:
         raise ValueError("Policy input limit exceeded")
     result=transform(artifact["operations"],value)
     if len(result)>policy["max_output"]:
         raise ValueError("Policy output limit exceeded")
     return result
+
+
+def restricted_transform(approval,artifact,value,policy):
+    """Scope validation does not substitute for current owner approval."""
+    return transform_with_policy(authorize_artifact_scope(approval,artifact),value,policy)

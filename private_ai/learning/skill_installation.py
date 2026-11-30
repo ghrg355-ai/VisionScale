@@ -7,8 +7,9 @@ from private_ai.research.job_queue import active_admin
 from private_ai.research.read_snapshot import read_snapshot
 from .skill_review import current_approval
 from .skill_proposals import get_proposal
-from .skill_test_runner import run_tests,transform,MAX_INPUT
-from .skill_capabilities import authorize_artifact_scope
+from .skill_test_runner import run_tests,MAX_INPUT
+from .skill_capabilities import authorize_artifact_scope,check_artifact_restrictions,transform_with_policy
+from .skill_policies import load_policy,ensure_policy_locked
 
 class SkillPaused(PermissionError):
     pass
@@ -52,7 +53,10 @@ def install_skill(con,owner,pid,review_id):
         if existing:
             if tuple(existing[1:])!=(pid,proposal["spec"]["skill_name"],digest):
                 raise ValueError("Existing installation binding mismatch")
+            check_artifact_restrictions(artifact,load_policy(con,owner,proposal["spec"]["skill_name"])["policy"])
             return existing[0]
+        policy=ensure_policy_locked(con,owner,proposal["spec"]["skill_name"])
+        check_artifact_restrictions(artifact,policy["policy"])
         iid=uuid4().hex
         con.execute("INSERT INTO research_skill_installations(id,owner_id,proposal_id,review_id,skill_name,artifact_sha256) VALUES(?,?,?,?,?,?)",
                     (iid,owner,pid,review_id,proposal["spec"]["skill_name"],digest))
@@ -70,7 +74,8 @@ def set_enabled(con,owner,iid,enabled):
             raise ValueError("Installation unavailable")
         if enabled:
             _require_unpaused(con)
-            _artifact(con,owner,*row)
+            artifact=_artifact(con,owner,*row)
+            check_artifact_restrictions(artifact,load_policy(con,owner,row[3])["policy"])
             con.execute("UPDATE research_skill_installations SET enabled=0 WHERE owner_id=? AND skill_name=?",(owner,row[3]))
         con.execute("UPDATE research_skill_installations SET enabled=? WHERE owner_id=? AND id=?",(int(enabled),owner,iid))
 
@@ -89,7 +94,8 @@ def _inventory(con,owner):
         effective=bool(enabled)
         if effective:
             try:
-                _artifact(con,owner,pid,rid,digest,name)
+                artifact=_artifact(con,owner,pid,rid,digest,name)
+                check_artifact_restrictions(artifact,load_policy(con,owner,name)["policy"])
             except (ValueError,TypeError,KeyError):
                 effective=False
         result.append(dict(id=iid,proposal_id=pid,review_id=rid,skill_name=name,enabled=int(effective)))
@@ -107,4 +113,4 @@ def execute_skill(con,owner,iid,value):
         if not row:
             raise ValueError("Enabled skill unavailable")
         artifact=_artifact(con,owner,*row)
-        return transform(artifact["operations"],value)
+        return transform_with_policy(artifact,value,load_policy(con,owner,row[3])["policy"])
