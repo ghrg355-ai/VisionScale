@@ -146,7 +146,7 @@ For each part, record actual source commit, test commands and results, verificat
 - [x] 20.2 Advanced skill development architecture — initial bounded runner contract and centralized limits committed (cdb2eb9, 652d3e0); broader architecture pending.
 - [x] 20.3 Skill capability and permission management — persistent per-skill restrictive policy, Admin API, revision checks, migration 015 and lifecycle enforcement implemented (edeb6ce); isolated tests passed; broader capabilities and HTTP verification pending.
 - [x] 20.4 Controlled execution environment — restricted Linux worker integrated with CPU, address-space and wall-time ceilings; real subprocess and limit tests passed; general OS sandbox and deployment verification pending.
-- [ ] 20.5 Automatic skill testing and error detection — 28 isolated worker/policy lifecycle tests and simulated Admin controls passed; HTTP policy regression expanded; 10/10 migration/backup and separate populated skill restore test passed; combined 39/39 isolated regression rerun passed; authenticated correction HTTP regression and browser inventory/missing-policy regression added (a4ea1f0); full application verification pending.
+- [ ] 20.5 Automatic skill testing and error detection — 28 isolated worker/policy lifecycle tests and simulated Admin controls passed; HTTP policy regression expanded; 10/10 migration/backup and separate populated skill restore test passed; combined 39/39 isolated regression rerun passed; authenticated correction HTTP regression and browser inventory/missing-policy regression added (a4ea1f0); live-model acceptance test added (ae03a70); 39/39 local rerun and separate 16/16 correction tests passed; full application verification pending.
 - [x] 20.6 AI-assisted skill correction — restricted source integration committed (443624d); simulated model lifecycle tests passed; digest-bound correction ancestry and 16-step limit added (c764318); 13/13 isolated correction fixture tests passed; live model and API verification pending.
 - [x] 20.7 Admin approval and installation — restricted lifecycle locally tested; pause and idempotent binding enforced (3daee12); full application verification pending.
 - [x] 20.8 Skill version management and rollback — fresh rollback test, review, installation and activation verified in isolated lifecycle; full recovery verification pending.
@@ -171,4 +171,6 @@ For each part, record actual source commit, test commands and results, verificat
 
 [Part 20 deployment probe and authenticated correction regression](verification/part-20-deployment-probe.md) — combined 39/39 isolated regression rerun and local nonroot worker probe passed; staging and HTTP tests remain unexecuted.
 
-Next source development: **Part 20.5 and 20.10 full HTTP/browser/model integration, deployment compatibility and final verification**, while Part 19.6–19.7 and earlier acceptance gates remain open.
+[Part 20 live model acceptance readiness](verification/part-20-live-model-acceptance.md) — real-model acceptance script and workflow added; correction decoder regression passed locally; runtime gates blocked.
+
+Next acceptance work: **Execute the existing HTTP, browser, live-model and staging verification gates on a functioning test runner; fix any failures before formal Part 20 acceptance.**, while Part 19.6–19.7 and earlier acceptance gates remain open.
