@@ -4,6 +4,7 @@ from uuid import uuid4
 from private_ai.knowledge.research_store import _canonical,_digest
 from private_ai.knowledge.reviewed_research import evidence_snapshot,_begin
 from private_ai.research.job_queue import active_admin
+from private_ai.research.read_snapshot import read_snapshot
 from .skill_proposals import get_proposal
 from .skill_test_runner import validate_artifact,run_tests
 from .skill_report_verification import verify_report
@@ -26,7 +27,8 @@ def create_test_run(con,owner,pid,proposal_sha256,artifact):
     encoded=_canonical(artifact)
     if len(encoded)>20000:
         raise ValueError("Artifact too large")
-    _current(con,owner,pid,proposal_sha256)
+    with read_snapshot(con):
+        _current(con,owner,pid,proposal_sha256)
     report=run_tests(artifact)
     artifact_sha256=_digest(encoded)
     report.update(proposal_id=pid,proposal_sha256=proposal_sha256,
