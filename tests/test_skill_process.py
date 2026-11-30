@@ -49,3 +49,29 @@ def test_invalid_worker_response(monkeypatch,response):
     monkeypatch.setattr(process.subprocess,"run",lambda *a,**kw:SimpleNamespace(stdout=response))
     with pytest.raises(ValueError,match="Invalid worker response"):
         process.execute_isolated(ARTIFACT,"a",POLICY)
+
+
+def test_real_timeout_terminates_child(tmp_path,monkeypatch):
+    # Substitute a trusted test-only worker, not user/model supplied code.
+    sleeper=tmp_path/"sleeper.py"
+    sleeper.write_text("import time\ntime.sleep(30)\n")
+    actual=subprocess.run
+    def run_test_worker(args,**kwargs):
+        return actual([*args[:-1],str(sleeper)],**kwargs)
+    monkeypatch.setattr(process.subprocess,"run",run_test_worker)
+    with pytest.raises(ValueError,match="exceeded limits") as exc:
+        process.execute_isolated(ARTIFACT,"a",POLICY)
+    assert isinstance(exc.value.__cause__,subprocess.TimeoutExpired)
+
+
+def test_resource_limits_enforced_in_trusted_test_process():
+    worker=Path(process.__file__).with_name("skill_worker.py")
+    # Exercise the exact worker-installed limits using trusted test-only code.
+    prefix="import runpy,sys;runpy.run_path(sys.argv[1])['main']();"
+    payload=json.dumps({"operations":["strip"],"value":" a ","max_output":2}).encode()
+    memory=subprocess.run([sys.executable,"-I","-B","-S","-c",prefix+"bytearray(256*1024*1024)",str(worker)],
+                          input=payload,capture_output=True,timeout=5)
+    assert memory.returncode!=0 and b"MemoryError" in memory.stderr
+    cpu=subprocess.run([sys.executable,"-I","-B","-S","-c",prefix+"exec('while True: pass')",str(worker)],
+                       input=payload,capture_output=True,timeout=5)
+    assert cpu.returncode==-9
