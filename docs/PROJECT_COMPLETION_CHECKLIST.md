@@ -12,7 +12,7 @@ User accounts, registration, membership and KYC removed from active scope. Publi
 
 - [x] S01 — Revise master requirements and checklist.
 - [ ] S02 — Private authentication and route restrictions committed (d9e133c6, e5cebc85, 3a23883a, 54e8566b); 28/28 isolated policy tests passed; obsolete registration config removed; fresh-process route-map and preview HTTP regression added. Full HTTP, worker, browser and private staging acceptance pending. [Evidence](verification/s02-private-scope.md).
-- [ ] S03 — Dual personality registry and equal capabilities.
+- [ ] S03 — Two fixed personalities, common model payload constructor, shared policy snapshot and admin registry endpoint committed; 19/19 isolated tests passed (47/47 combined S02/S03). HTTP/live integration and effective tool parity remain pending. [Evidence](verification/s03-personality-foundation.md).
 - [ ] S04 — Separate contexts, individual/shared memory and admin selection.
 - [ ] S05 — Internal AI collaboration and voice engines.
 - [ ] S06 — Immutable update proposals and file manifests.

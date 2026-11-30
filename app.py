@@ -177,6 +177,8 @@ def research_cycle():
     print("Research cycle: expired=%d scheduled=%d processed=%d" % (result["expired"],len(result["scheduled"]),len(result["processed"])))
 
 install_hierarchy(app,db,admin)
+from backend.controllers.personalities import install as install_personalities
+install_personalities(app,db,admin,selected_model)
 install_attachments(app,db,admin)
 install_generated(app,db,admin)
 install_specialized(app,db,admin)

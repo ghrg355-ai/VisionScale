@@ -25,3 +25,6 @@ Result: 12 passed in 0.06s. Tested blob hashes: security/private_scope.py 1add3b
 - Reran original and new policy suites together in /tmp/vision-s02 using PYTHONPATH=. python -m pytest -q tests/test_private_scope_policy.py tests/test_route_policy.py: 28 passed in 0.06s. New exact tested blob hashes: route_policy.py 75750efd9ce80c463248b38c52ceaa815e174d61; test_route_policy.py 040fd888042e57a3a3aea58d7390f699b76e6f4a. This is an isolated suite, not proof of HTTP integration.
 - Latest completed verification run checked at baseline b237f93f: 46459299614 failed; runner diagnostic 46459299494 also failed. No claim of new CI acceptance.
 - Updated local deployment guidance; public website and user-account operation remain outside active scope. Full runtime tests, background workload review, legacy-data migration review and final security acceptance are outstanding.
+
+## Reverification at 2e089a35
+- Exact original four policy blobs independently reconstructed, Git hashes matched, 28/28 tests passed in 0.11s; 47/47 combined with new S03 tests. CI run 46459970153: seven jobs failed with zero executed steps. Full runtime acceptance remains open.
