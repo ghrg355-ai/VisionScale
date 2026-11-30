@@ -4,7 +4,26 @@ Baseline: 30 November 2026. Branch: `main`. Scope: [Master project requirements]
 
 Administrator, Admin, Main Administrator and Main Admin are the same human authority.
 
-## Status summary
+## Revised active scope (30 November 2026)
+
+User accounts, registration, membership and KYC removed from active scope. Public website, public downloader and payments deferred; preserve reusable source and disable public access. Local-first private Admin/AI only. Prior numbered milestones below are historical source evidence, not the revised roadmap or final acceptance.
+
+## Revised development checklist
+
+- [x] S01 — Revise master requirements and checklist.
+- [ ] S02 — Enforce private-only access; audit registration, existing accounts and public routes.
+- [ ] S03 — Dual personality registry and equal capabilities.
+- [ ] S04 — Separate contexts, individual/shared memory and admin selection.
+- [ ] S05 — Internal AI collaboration and voice engines.
+- [ ] S06 — Immutable update proposals and file manifests.
+- [ ] S07 — Human approval and cross-personality implementation gateway.
+- [ ] S08 — Collaborative Admin/shared-system development, isolated testing and rollback.
+- [ ] S09 — Complete intelligence and admin-only multimedia departments.
+- [ ] S10 — Local installers, hardware/model management and offline dependencies.
+- [ ] S11 — Full backup/recovery and controlled network/GitHub synchronization.
+- [ ] S12 — Live model, browser, security and local deployment acceptance.
+
+## Historical status summary
 
 | Measure | Count |
 |---|---:|
@@ -46,7 +65,7 @@ Checked boxes in this section mean developed source scope as recorded in the bas
 - [ ] **Part 20 — AI skill development and controlled execution** — In progress; partial verification
 - [ ] **Part 21 — Advanced image and video processing** — In development; classical image/video and job primitives locally tested; integration pending
 - [ ] **Part 22 — Complete multimedia generation ecosystem** — Pending
-- [ ] **Part 23 — Admin, user and public panel integration** — Pending
+- [ ] **Part 23 — Private Admin and AI integration** — Pending
 - [ ] **Part 24 — Performance and resource optimization** — Pending
 - [ ] **Part 25 — Final security, deployment and acceptance** — Pending
 
@@ -76,7 +95,7 @@ Check only after evidence supports all applicable acceptance gates. Unchecked me
 - [ ] Part 20 — AI skill development and controlled execution
 - [ ] Part 21 — Advanced image and video processing (started; acceptance pending)
 - [ ] Part 22 — Complete multimedia generation ecosystem
-- [ ] Part 23 — Admin, user and public panel integration
+- [ ] Part 23 — Private Admin and AI integration
 - [ ] Part 24 — Performance and resource optimization
 - [ ] Part 25 — Final security, deployment and acceptance
 
@@ -87,11 +106,8 @@ These are overlapping platform systems, not additional numbered parts. No system
 - [ ] Main Admin panel — Partial
 - [ ] Central Private AI — Under development
 - [ ] Specialized AI departments — Partial
-- [ ] User panel — Partial
-- [ ] Public panel — Partial
 - [ ] Image processing studio — Partial
 - [ ] Video processing studio — Partial
-- [ ] Media downloader — Partial
 - [ ] Digital forensics — Partial
 - [ ] Document processing and OCR — Partial
 - [ ] AI image generation — Major work remaining
@@ -101,18 +117,13 @@ These are overlapping platform systems, not additional numbered parts. No system
 - [ ] AI face editing — Major work remaining
 - [ ] AI education studio — Major work remaining
 - [ ] 3D graphics and rendering — Pending
-- [ ] Membership and subscriptions — Major work remaining
-- [ ] KYC and payment gateway — Major work remaining
-- [ ] Wallet and accounting — Pending
 - [ ] Device-side processing — Partial
 - [ ] Backup and recovery — Partial
 - [ ] Production security — Pending
-- [ ] Hostinger deployment — Pending
-- [ ] AWS migration — Future
 
 ## 4. Outstanding verification gates
 
-- [ ] Resolve GitHub CI payment/spending-limit restriction and verify new runs.
+- [ ] Resolve GitHub CI runner failure before steps (precise cause unverified) and verify new runs.
 - [ ] Full application integration testing.
 - [ ] Actual browser and device testing.
 - [ ] Live AI model and research worker verification.
