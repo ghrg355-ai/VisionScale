@@ -9,16 +9,16 @@ Administrator, Admin, Main Administrator and Main Admin are the same human autho
 | Measure | Count |
 |---|---:|
 | Current numbered roadmap | 25 |
-| Parts reached | 19 |
+| Parts reached | 20 |
 | Developed, acceptance not fully audited | 14 |
-| Partial implementation or verification | 5 |
-| Pending numbered stages | 6 |
+| Partial implementation or verification | 6 |
+| Pending numbered stages | 5 |
 | Fully accepted parts | Not yet established |
 | Part 18 isolated local tests | 52/52 |
 | Part 19.1 isolated snapshot helper tests | 4/4 (separate suite) |
 | Part 19 isolated lifecycle tests | 10/10 (separate suite; synthetic report builder) |
 
-19/25 = 76% roadmap position, not verified completion. Parts 01–16 labels are a functional reconstruction of prior research stages, not an independently verified original numbered register. The full master scope exceeds this roadmap.
+20/25 = 80% roadmap position, not verified completion. Parts 01–16 labels are a functional reconstruction of prior research stages, not an independently verified original numbered register. The full master scope exceeds this roadmap.
 
 ## 1. Part-by-part source development checklist
 
@@ -43,7 +43,7 @@ Checked boxes in this section mean developed source scope as recorded in the bas
 - [ ] **Part 17 — Main branch consolidation and corrections** — Partial
 - [ ] **Part 18 — Private AI research automation** — Partial
 - [ ] **Part 19 — Knowledge and learning improvements** — Source milestones 19.1–19.6 implemented in restricted scope; final acceptance pending
-- [ ] **Part 20 — AI skill development and controlled execution** — Pending
+- [ ] **Part 20 — AI skill development and controlled execution** — In progress; partial verification
 - [ ] **Part 21 — Advanced image and video processing** — Pending
 - [ ] **Part 22 — Complete multimedia generation ecosystem** — Pending
 - [ ] **Part 23 — Admin, user and public panel integration** — Pending
@@ -140,4 +140,19 @@ For each part, record actual source commit, test commands and results, verificat
 
 [Part 19 lifecycle evidence and acceptance status](verification/part-19-acceptance-status.md).
 
-Next source development: **Part 20 — AI skill development and controlled execution**, while Part 19.6–19.7 and earlier acceptance gates remain open.
+## 7. Part 20 — AI skill development and controlled execution
+
+- [x] 20.1 Existing AI skill system audit — selected source audited; snapshot correction committed; 3/3 isolated version fixture tests passed; full approval/inventory regression tests pending.
+- [ ] 20.2 Advanced skill development architecture.
+- [ ] 20.3 Skill capability and permission management.
+- [ ] 20.4 Controlled execution environment.
+- [ ] 20.5 Automatic skill testing and error detection.
+- [ ] 20.6 AI-assisted skill correction.
+- [ ] 20.7 Admin approval and installation.
+- [ ] 20.8 Skill version management and rollback.
+- [ ] 20.9 Skill security and resource restrictions.
+- [ ] 20.10 Integration and final acceptance.
+
+[Part 20.1 audit and verification](verification/part-20-01-skill-audit.md).
+
+Next source development: **Part 20.2 — Advanced skill development architecture**, while Part 19.6–19.7 and earlier acceptance gates remain open.
