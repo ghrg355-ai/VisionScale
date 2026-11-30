@@ -99,13 +99,26 @@ def search_reviewed(con,owner,query="",include_history=False):
     if not isinstance(query,str) or len(query)>500:
         raise ValueError("Invalid query")
     entries=[]
-    for i,c,cat,cites,v,p,r,digest in con.execute(
-        "SELECT id,content,category,citations_json,version,parent_id,revoked_at,content_sha256 FROM research_knowledge_versions "
+    for i,c,cat,cites,v,p,r,digest,did,cid,report_hash in con.execute(
+        "SELECT id,content,category,citations_json,version,parent_id,revoked_at,content_sha256,draft_id,candidate_id,report_sha256 FROM research_knowledge_versions "
         "WHERE owner_id=? AND (? OR revoked_at IS NULL) AND instr(lower(content||' '||category),lower(?))>0 "
         "ORDER BY created_at DESC,id DESC LIMIT 100",(owner,int(include_history),query)):
         if _digest(" ".join(unicodedata.normalize("NFKC",c).casefold().split()))!=digest:
             raise ValueError("Reviewed knowledge integrity mismatch")
-        entries.append(dict(id=i,content=c,category=cat,citations=json.loads(cites),version=v,parent_id=p,revoked_at=r))
+        snapshot=evidence_snapshot(con,owner,did)
+        if snapshot is None or snapshot["draft"]["report"]["report_sha256"]!=report_hash:
+            raise ValueError("Reviewed knowledge provenance mismatch")
+        claim=next((item["candidate"] for item in snapshot["draft"]["report"]["claims"]
+                    if item["candidate"]["candidate_id"]==cid),None)
+        if claim is None:
+            raise ValueError("Reviewed knowledge claim unavailable")
+        source=next((item for item in snapshot["sources"] if item["reference"]==claim["reference"]),None)
+        if source is None or claim["quote"]!=c or source["text"][claim["start"]:claim["end"]]!=c:
+            raise ValueError("Reviewed knowledge evidence mismatch")
+        citations=json.loads(cites)
+        if citations!=[dict(reference=source["reference"],url=source["url"],exact_source_sha256=source["exact_source_sha256"])]:
+            raise ValueError("Reviewed knowledge citation mismatch")
+        entries.append(dict(id=i,content=c,category=cat,citations=citations,version=v,parent_id=p,revoked_at=r))
     return entries
 
 
