@@ -17,5 +17,14 @@ def test_correction_preserves_cases():
 
 def test_deeply_nested_model_json_rejected():
     original={"operations":["strip"],"cases":[{"input":" a ","expected":"a"}]}
-    with pytest.raises(ValueError,match="nesting too deep"):
+    with pytest.raises(ValueError):
         evaluate_correction(original,"["*5000+"0"+"]"*5000)
+
+
+def test_decoder_recursion_error_translated(monkeypatch):
+    original={"operations":["strip"],"cases":[{"input":" a ","expected":"a"}]}
+    def recurse(*args,**kwargs):
+        raise RecursionError("decoder recursion")
+    monkeypatch.setattr(json,"loads",recurse)
+    with pytest.raises(ValueError,match="nesting too deep"):
+        evaluate_correction(original,"[]")
