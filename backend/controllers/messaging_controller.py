@@ -8,6 +8,7 @@ from contextlib import closing
 from flask import request, jsonify, g, Response, stream_with_context
 from backend.repositories.message_repository import enqueue, read
 from private_ai.communication.conversational_intelligence import interpret
+from private_ai.personalities.common_chat import active
 
 def install(app,db,admin,process_chat):
     @app.post("/api/messaging/jobs")
@@ -18,12 +19,15 @@ def install(app,db,admin,process_chat):
         cid,client,prompt=(d.get(k) for k in ("conversation_id","client_id","prompt"))
         if not isinstance(cid,str) or not re.fullmatch("[a-f0-9]{32}",cid) or not isinstance(client,str) or not re.fullmatch("[a-zA-Z0-9_-]{16,80}",client) or not isinstance(prompt,str) or not 1<=len(prompt.strip())<=2000:
             return jsonify(error="Invalid message"),400
+        personality=d.get("personality")
+        if "personality" in d and personality not in ("male","female"): return jsonify(error="Invalid personality"),400
         if interpret(prompt)["confirmation_required"]: return jsonify(error="Use assistant confirmation workflow"),409
         with closing(db()) as con, con:
             if not con.execute("SELECT 1 FROM conversations WHERE id=? AND archived=0",(cid,)).fetchone(): return jsonify(error="Conversation unavailable"),404
             if con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0]: return jsonify(error="AI paused"),503
-            job=enqueue(con,g.identity[0],cid,client,prompt)
-            if job["prompt"]!=prompt or job["conversation_id"]!=cid: return jsonify(error="Client ID conflict"),409
+            if personality is not None and not active(con,g.identity[0]): return jsonify(error="Conversation assistance disabled"),503
+            job=enqueue(con,g.identity[0],cid,client,prompt,personality)
+            if job["prompt"]!=prompt or job["conversation_id"]!=cid or job["personality"]!=personality: return jsonify(error="Client ID conflict"),409
         return jsonify(job=job),202
 
     @app.get("/api/messaging/jobs/<job>")

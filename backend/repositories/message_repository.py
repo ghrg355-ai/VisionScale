@@ -14,8 +14,12 @@ def read(con,account,job):
     con.row_factory=__import__("sqlite3").Row
     row=con.execute("SELECT * FROM messaging_jobs WHERE account_id=? AND id=?",(account,job)).fetchone()
     return dict(row) if row else None
-def enqueue(con,account,cid,client,prompt):
+def enqueue(con,account,cid,client,prompt,personality=None):
+    from private_ai.personalities.registry import resolve
+    if personality is not None: resolve(personality)
     created=con.execute("INSERT OR IGNORE INTO messaging_jobs(id,account_id,conversation_id,client_id,prompt) VALUES (?,?,?,?,?)",(secrets.token_hex(16),account,cid,client,prompt)).rowcount
     job=con.execute("SELECT id FROM messaging_jobs WHERE account_id=? AND client_id=?",(account,client)).fetchone()[0]
+    if created:
+        con.execute('UPDATE messaging_jobs SET personality=? WHERE id=?',(personality,job))
     if created: con.execute("""INSERT OR IGNORE INTO job_assistant_config(job_id,assistant_id,department,model) SELECT j.id,a.id,a.department,COALESCE(NULLIF(a.model,\'\'),(SELECT name FROM model_config WHERE id=1),\'\') FROM messaging_jobs j JOIN assistant_selection s ON s.account_id=j.account_id JOIN specialized_assistants a ON a.id=s.assistant_id WHERE j.id=? AND j.attempts=0""",(job,))
     return read(con,account,job)

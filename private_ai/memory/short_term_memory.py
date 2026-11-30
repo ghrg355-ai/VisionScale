@@ -6,10 +6,12 @@ MAX_CHARS = 12000
 def load_context(con, cid):
     if cid is None:
         return []
-    rows=con.execute("SELECT substr(c.prompt,1,2000),substr(c.response,1,2000) FROM communications c JOIN conversation_messages m ON m.request_id=c.request_id WHERE m.conversation_id=? AND c.status='ok' ORDER BY c.id DESC LIMIT ?",(cid,MAX_EXCHANGES)).fetchall()
+    rows=con.execute("SELECT substr(c.prompt,1,2000),substr(c.response,1,2000),c.personality FROM communications c JOIN conversation_messages m ON m.request_id=c.request_id WHERE m.conversation_id=? AND c.status='ok' ORDER BY c.id DESC LIMIT ?",(cid,MAX_EXCHANGES)).fetchall()
     selected=[]
-    for prompt,response in rows:
-        candidate=[{"user":prompt,"assistant":response}]+selected
+    for prompt,response,personality in rows:
+        exchange={"user":prompt,"assistant":response}
+        if personality is not None: exchange["personality"]=personality
+        candidate=[exchange]+selected
         if len(json.dumps(candidate,ensure_ascii=False))>MAX_CHARS:
             break
         selected=candidate

@@ -17,11 +17,15 @@ def generation_payload(prompt,model,stream):
         payload["options"]={"temperature":0,"num_predict":256}
     return payload
 
-def respond(prompt, model=None):
+def respond(prompt, model=None, personality=None):
     model=model or os.environ.get("VISION_MODEL")
     if not model:
         return {"status":"unconfigured","message":"Configure VISION_MODEL and start local Ollama."}
-    payload=json.dumps(generation_payload(prompt,model,False)).encode()
+    if personality is not None:
+        from private_ai.personalities.registry import model_payload
+        payload=json.dumps(model_payload(personality,prompt,model,False)).encode()
+    else:
+        payload=json.dumps(generation_payload(prompt,model,False)).encode()
     req=urllib.request.Request(model_url("/api/generate"),data=payload,headers={"Content-Type":"application/json"})
     with urllib.request.urlopen(req,timeout=60) as response:
         return {"status":"ok","message":json.load(response)["response"]}

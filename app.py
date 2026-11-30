@@ -101,6 +101,8 @@ def db():
         generated_schema(con)
         from private_ai.personalities.workspace import schema as personality_schema
         personality_schema(con)
+        from private_ai.personalities.common_chat import schema as common_chat_schema
+        common_chat_schema(con)
         con.commit()
     except Exception:
         con.close()
@@ -363,7 +365,7 @@ def conversation_history(cid):
         con.row_factory=sqlite3.Row
         if not con.execute("SELECT 1 FROM conversations WHERE id=?",(cid,)).fetchone():
             return jsonify(error="Conversation not found"),404
-        rows=con.execute("SELECT c.request_id,c.prompt,c.response,c.status,c.department,c.created_at FROM communications c JOIN conversation_messages m ON m.request_id=c.request_id WHERE m.conversation_id=? ORDER BY c.id DESC LIMIT 100",(cid,)).fetchall()
+        rows=con.execute("SELECT c.request_id,c.prompt,c.response,c.status,c.department,c.created_at,c.personality FROM communications c JOIN conversation_messages m ON m.request_id=c.request_id WHERE m.conversation_id=? ORDER BY c.id DESC LIMIT 100",(cid,)).fetchall()
         return jsonify(messages=[dict(r) for r in reversed(rows)])
 
 @app.get("/api/ai/memory")
@@ -1186,13 +1188,19 @@ def chat():
     return process_chat(prompt,cid)
 
 def process_chat(prompt,cid,model_response=None,job_scope=None):
-    model_response=model_response or respond
+    from private_ai.personalities.common_chat import active as personality_active, target as job_target, scoped_notes
+    personality=None
     account=job_scope[0] if job_scope else (g.identity[0] if has_request_context() and getattr(g,"identity",None) else None)
     with closing(db()) as con:
         if cid is not None and not con.execute("SELECT 1 FROM conversations c JOIN conversation_metadata m ON m.conversation_id=c.id WHERE c.id=? AND c.archived=0 AND (m.owner_account_id IS NULL OR m.owner_account_id=?)",(cid,account)).fetchone():
             return jsonify(error="Conversation unavailable"),404
         if con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0]:
             return jsonify(error="Private AI is paused"),503
+        if job_scope:
+            personality=job_target(con,account,job_scope[1])
+        if personality is not None and not personality_active(con,account):
+            return jsonify(error='Conversation assistance disabled'),503
+        model_response=model_response or (lambda prompt,model: respond(prompt,model,personality=personality) if personality is not None else respond(prompt,model))
         model=selected_model(con)
         proposal_mode=cid is not None and permitted(con,'diagnostics')
         route=None
@@ -1204,6 +1212,8 @@ def process_chat(prompt,cid,model_response=None,job_scope=None):
         memory_on=con.execute("SELECT enabled FROM memory_config WHERE id=1").fetchone()[0]
         context=load_context(con,cid) if memory_on else []
         durable=retrieve(con,cid,prompt) if memory_on else []
+        if personality is not None and memory_on:
+            durable=durable+[{'category':'personality_note','content':body,'scope':scope} for scope,body in scoped_notes(con,account,personality)]
         enabled={row[0] for row in con.execute("SELECT name FROM departments WHERE enabled=1")}
         knowledge=retrieve_knowledge(con,prompt) if "Knowledge" in enabled else []
     request_id=secrets.token_hex(16)
@@ -1218,10 +1228,12 @@ def process_chat(prompt,cid,model_response=None,job_scope=None):
             account,job=job_scope
             con.execute("BEGIN IMMEDIATE")
             allowed=con.execute("SELECT 1 FROM messaging_jobs j JOIN auth_accounts a ON a.id=j.account_id WHERE j.id=? AND j.account_id=? AND j.status='processing' AND a.disabled=0 AND a.role='admin' AND EXISTS (SELECT 1 FROM main_admin_identity m WHERE m.account_id=a.id) AND j.conversation_id=? AND j.prompt=? AND EXISTS (SELECT 1 FROM conversations WHERE id=j.conversation_id AND archived=0 AND EXISTS (SELECT 1 FROM conversation_metadata m WHERE m.conversation_id=j.conversation_id AND (m.owner_account_id IS NULL OR m.owner_account_id=j.account_id))) AND EXISTS (SELECT 1 FROM ai_control WHERE id=1 AND paused=0)",(job,account,cid,prompt)).fetchone()
-            if not allowed:
+            if not allowed or (personality is not None and not personality_active(con,account)):
                 return jsonify(error="Job no longer active"),409
         con.execute("INSERT INTO history(prompt,status) VALUES (?,?)",(prompt,result["status"]))
         con.execute("INSERT INTO communications(request_id,prompt,response,department,model,status,duration_ms) VALUES (?,?,?,?,?,?,?)",(request_id,prompt,result["message"],result["department"],model,result["status"],duration_ms))
+        if personality is not None:
+            con.execute("UPDATE communications SET personality=? WHERE request_id=?",(personality,request_id))
         if cid is not None:
             con.execute("INSERT INTO conversation_messages(conversation_id,request_id) VALUES (?,?)",(cid,request_id))
             if result["status"]=="ok": auto_proposal(con,cid,account,request_id,result["message"])

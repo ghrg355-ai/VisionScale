@@ -2,11 +2,16 @@
 import json, os, urllib.request
 from private_ai.models.private_ai import model_url, generation_payload
 
-def stream_response(prompt,model,checkpoint):
+def stream_response(prompt,model,checkpoint,personality=None):
     model=model or os.environ.get("VISION_MODEL")
     if not model: return {"status":"unconfigured","message":"Configure local model."}
     text=""
-    req=urllib.request.Request(model_url("/api/generate"),data=json.dumps(generation_payload(prompt,model,True)).encode(),headers={"Content-Type":"application/json"})
+    if personality is not None:
+        from private_ai.personalities.registry import model_payload
+        payload=model_payload(personality,prompt,model,True)
+    else:
+        payload=generation_payload(prompt,model,True)
+    req=urllib.request.Request(model_url("/api/generate"),data=json.dumps(payload).encode(),headers={"Content-Type":"application/json"})
     try:
         with urllib.request.urlopen(req,timeout=60) as response:
             while True:

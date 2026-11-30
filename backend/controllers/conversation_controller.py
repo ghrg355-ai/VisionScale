@@ -44,7 +44,8 @@ def install(app,db,admin):
                 if action!="branch":
                     if not 1<=len(prompt)<=2000 or interpret(prompt)["confirmation_required"]:
                         raise ValueError("Prompt requires review or exceeds limit")
-                    job=enqueue(con,g.identity[0],new,secrets.token_hex(16),prompt)
+                    personality=con.execute("SELECT personality FROM communications WHERE request_id=?",(rid,)).fetchone()[0]
+                    job=enqueue(con,g.identity[0],new,secrets.token_hex(16),prompt,personality)
                 return jsonify(id=new,job=job),201
         except ValueError as exc:
             return jsonify(error=str(exc)),400

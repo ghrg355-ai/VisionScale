@@ -13,7 +13,7 @@ def process(db,process_chat,account,job,stream=False):
         if stream:
             from private_ai.communication.token_streamer import stream_response
             from backend.services.streaming_service import checkpoint
-            response=make_response(process_chat(row["prompt"],row["conversation_id"],lambda prompt,model: stream_response(prompt,model,lambda text: checkpoint(db,account,job,text)),job_scope=(account,job)))
+            response=make_response(process_chat(row["prompt"],row["conversation_id"],lambda prompt,model: stream_response(prompt,model,lambda text: checkpoint(db,account,job,text),personality=row["personality"]),job_scope=(account,job)))
         else:
             response=make_response(process_chat(row["prompt"],row["conversation_id"],job_scope=(account,job)))
         data=response.get_json()
