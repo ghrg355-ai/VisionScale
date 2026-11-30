@@ -523,3 +523,43 @@ def test_policy_admin_and_recovery(seeded,monkeypatch):
         con.execute("UPDATE research_skill_policies SET policy_json='{}'")
     with pytest.raises(ValueError,match="Invalid restriction policy"):
         recovery.verify_skill_history(con)
+
+
+def test_policy_migration_backfills_existing_installation(seeded):
+    from private_ai.learning.skill_policies import get_policy
+    con,pd=seeded
+    iid,_=activate(con,pd)
+    with con:
+        con.execute("DROP TABLE research_skill_policies")
+    root=Path(__file__).resolve().parents[1]/"database/migrations"
+    con.executescript((root/"015_skill_restrictions.sql").read_text())
+    assert get_policy(con,"1","strip")["revision"]==0
+    assert execute_skill(con,"1",iid," a ")=="a"
+    assert con.execute("PRAGMA foreign_key_check").fetchall()==[]
+
+
+def test_policy_persists_through_fresh_rollback(seeded,monkeypatch):
+    from private_ai.learning.skill_policies import get_policy,update_policy
+    from private_ai.learning import skill_recovery as recovery
+    from private_ai.learning.skill_proposals import get_proposal
+    con,pd=seeded
+    monkeypatch.setattr(recovery,"evidence_snapshot",store.evidence_snapshot)
+    activate(con,pd)
+    policy={"operations":["strip"],"max_input":10,"max_output":2}
+    update_policy(con,"1","strip",policy,0)
+    raw=_canonical(dict(get_proposal(con,"1","p")["spec"],objective="Updated objective"))
+    with con:
+        con.execute("INSERT INTO research_skill_proposals(id,owner_id,skill_name,objective,draft_id,report_sha256,spec_json,spec_sha256,version,parent_id) VALUES('p2','1','strip','Updated objective','d',?,?,?,2,'p')",("a"*64,raw,_digest(raw)))
+    new=recovery.prepare_rollback(con,"1","p",pd,"p2","Restore design")
+    digest=get_proposal(con,"1",new)["sha256"]
+    tid=store.create_test_run(con,"1",new,digest,ARTIFACT)
+    report=store.get_test_run(con,"1",tid)
+    rid=review(con,"1",new,digest,"approved","Fresh review",test_run_id=tid,
+               test_report_sha256=report["report_sha256"],artifact_sha256=report["report"]["artifact_sha256"],
+               acknowledge_scope=True)
+    iid=install_skill(con,"1",new,rid)
+    assert get_policy(con,"1","strip")=={"policy":policy,"revision":1}
+    set_enabled(con,"1",iid,True)
+    with pytest.raises(ValueError,match="Policy output"):
+        execute_skill(con,"1",iid,"abc")
+    assert execute_skill(con,"1",iid," a ")=="a"
