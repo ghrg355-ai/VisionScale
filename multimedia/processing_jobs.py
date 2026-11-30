@@ -30,7 +30,7 @@ def schema(con):
     con.execute("CREATE INDEX IF NOT EXISTS processing_jobs_v1_state ON processing_jobs_v1(state)")
 
 
-def submit(con, owner, source_id, request):
+def submit(con, owner, source_id, request, *, bind_source=None):
     owner, source_id = _owner(owner), _key(source_id)
     spec = validate_request(request)
     spec.pop("execution_authorized")
@@ -43,6 +43,8 @@ def submit(con, owner, source_id, request):
         if con.execute("SELECT count(*) FROM processing_jobs_v1 WHERE " + active).fetchone()[0] >= 32:
             raise ValueError("Global capacity exceeded")
         con.execute("INSERT INTO processing_jobs_v1(id,owner,source_id,spec,state) VALUES(?,?,?,?,'queued')", (job,owner,source_id,json.dumps(spec)))
+        if bind_source is not None:
+            bind_source(con, job, owner, source_id, spec)
     return job
 
 

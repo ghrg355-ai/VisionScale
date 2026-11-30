@@ -24,3 +24,5 @@ Evidence: [image](part-21-image-engine.md), [video](part-21-video-engine.md), [j
 [Atomic result publication](part-21-result-publication.md) — 10/10 separate local tests passed; prior suites not rerun.
 
 [Output verification primitive](part-21-output-verification.md) — 25/25 combined local tests (10 storage + 15 verifier). Actual isolated deployment and publication wiring remain pending.
+
+[Admin attachment source binding](part-21-attachment-binding.md) — 40/40 selected local tests (25 previous plus 15 new); private service only. Remaining public/user source authorization, worker deployment, production schema, routes and runtime acceptance are pending. Part 20.5 and 20.10 remain pending.

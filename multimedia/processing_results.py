@@ -19,7 +19,7 @@ def schema(con):
     con.execute("CREATE INDEX IF NOT EXISTS processing_results_v1_expiry ON processing_results_v1(expires)")
 
 
-def publish(con, job, lease, mime, data):
+def publish(con, job, lease, mime, data, *, check_source=None):
     """Caller must authenticate the worker and independently verify output before publication."""
     job = _key(job)
     if type(lease) is not str or len(lease) != 64 or type(data) is not bytes or not 0 < len(data) <= MAX_ITEM:
@@ -35,6 +35,8 @@ def publish(con, job, lease, mime, data):
         spec = validate_request(json.loads(raw))
         if mime != spec["kind"] + "/" + spec["format"]:
             raise ValueError("Result format mismatch")
+        if check_source is not None:
+            check_source(con, job, owner, spec)
         con.execute("DELETE FROM processing_results_v1 WHERE expires<=?", (now,))
         used = con.execute("SELECT coalesce(sum(length(data)),0) FROM processing_results_v1 WHERE owner=?", (owner,)).fetchone()[0]
         total = con.execute("SELECT coalesce(sum(length(data)),0) FROM processing_results_v1").fetchone()[0]
