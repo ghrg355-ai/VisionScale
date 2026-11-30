@@ -1,0 +1,26 @@
+# Part 20 — Isolated bounded worker and permission audit history
+
+Main branch source commits 98616773c7d379831b0d812ebe37bec8d70e56be and 18f3c63d6b5946d1208e6e03e8bf6727f6c0eb74; additional measured resource regression tests c2562806015971c8923af8ae95d720ee8ef5b897.
+
+## Implementation
+
+- Installed skill execution now invokes the trusted bounded text worker after all current owner, approval, pause, artifact and persistent policy checks. No in-process fallback. The worker receives only operation names, input text and output limit, not DB credentials, model prompts or executable generated code.
+- Linux-only subprocess adapter uses isolated Python mode, disables site initialization and bytecode writes, closes inherited file descriptors, uses an empty environment, and applies a three-second subprocess timeout. Worker sets CPU limit one second, virtual address space 128 MiB, and core dump size zero. JSON request size bounded to 65536 bytes; escaped Unicode handles maximum-length strings and isolated surrogates. The trusted interpreter enforces its original operation and size limits; response shape and size are checked before delivery.
+- Migration 016 records existing policy values as baseline entries at their current revisions, not invented historical values. Creation and updates append entries in the same transaction as current policy changes and deactivation. Admin-only GET /api/research/skill-policies/<name>/history returns the newest 100 entries. Current policy is checked against its history tail on load; recovery also checks canonical policy values, revision continuity, origin, orphan records, and missing schema for recorded migration 016.
+- Updated migration count expectations and relevant regression fixtures from 15 to 16. Prior policy and rollback safeguards retained.
+
+## Actual measured local verification
+
+Local /tmp/vs20runtime, Python 3.13.5, pytest 9.0.2:
+python -m pytest -q tests/test_installation_fixture.py tests/test_skill_process.py — **28 passed in 4.55s** (15 isolated seeded installation/policy/history cases and 13 worker cases).
+The initial integration run was 10 passed and 3 failed due to child startup/exit problems under installed Python site initialization (including a killed process). Disabling site initialization with -S fixed the reproduced failures. After that change all 13 previous installation/policy cases passed in 0.24s, 26 tests passed in 0.40s, and the final 28 passed in 4.55s.
+Tests used actual subprocesses for Unicode and literal-code text, maximum input boundaries, policy output limit, OS resource configuration, real timeout using a trusted sleeping test worker, memory allocation failure above 128 MiB and CPU termination in a trusted resource test process. Additional tests used simulated malformed responses and timeout. Production worker accepts no such test-only executable code.
+Exact Git blob hashes verified: skill_worker.py 23bfcd8caa39ad1fc1b165a6893ea16ad3cca98e; skill_process.py b7c25ecf059231a43063190531559a4af1e34f51; skill_installation.py 51d7b05b2d8a8fb522d42e0c5c23590d3a7c9b42; skill_policies.py e3cad7a3dad587408d96d4dba92f2706c67097ab; migration 016 72a94de29a002809c627b93819555ba4b2d5a55c; tests/test_skill_process.py b3f154dfda1dd0962cc8cc5e011a852ecec9b10f. Installation fixture uses selected repository test bodies, actual migrations 006, 010–013, 015–016, minimal auth/control schema, extracted upstream helpers and mocked research evidence. This is not a full application test.
+An attempted rerun of the older correction fixture in the new fixture directory had 12 setup errors because its synthetic auth schema did not match the extracted current auth helper. The original separate correction fixture directory /tmp/vs20lineage reran successfully: 13 passed in 0.08s. Do not combine those results into a full application pass. Local copied learning modules compiled.
+
+## Remaining acceptance and design limits
+
+CI for 18f3c63: verification 46358621634, compatibility 46358621621, runner diagnostic 46358621635 all completed failure. Prior billing restriction remains unresolved; cause of these particular runs not independently established. Flask is unavailable locally. Full HTTP/UI, full migration sequence, backup/restore, live model and CI acceptance remain open.
+The worker is a resource-limited trusted interpreter, not a general-purpose OS security sandbox. No seccomp, namespace, container isolation, filesystem or network prohibition at OS level, privilege drop or aggregate memory/concurrency quota is established. Non-Linux execution fails closed; deployment compatibility must be verified. The adapter holds the existing write transaction during bounded subprocess execution so an approval/policy change cannot interleave; this can delay other DB writers for the duration of the worker call. Deterministic declarative testing and replay still use the bounded in-process interpreter. Policy history is application-append-only, not protected from a privileged database administrator; revisions older than the migration baseline cannot be recovered. The resource ceilings are fixed defaults, not production performance certification.
+
+Restricted implementation milestones 20.4 and 20.9 have measured evidence. Broader arbitrary-code execution is not authorized. Part 20.5 and 20.10 remain open; do not mark full Part 20 accepted.
