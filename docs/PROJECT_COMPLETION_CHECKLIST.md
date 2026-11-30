@@ -35,6 +35,11 @@ Common-chat correction: one assistant composer and shared timeline for Admin, Ma
 - [ ] S07 — Human approval and cross-personality implementation gateway; enforce separate research and implementation authorizations, Admin-originated scoped research, revocation and no approval reuse.
 - [ ] S08 — Collaborative Admin/shared-system development, isolated testing and rollback.
 - [ ] S09 — Complete intelligence and admin-only multimedia departments, including authorized application/device automation, advanced coding and document workflows inspired by JARVIS, VRINDA and Claude.
+  - [ ] S09.a — Capability inventory, gap assessment and measurable baseline.
+  - [ ] S09.b — Discover and learn new capabilities through approved research; evidence and license validation.
+  - [ ] S09.c — Versioned capability registration and equal personality access through existing S06–S08 approvals and staged updates.
+  - [ ] S09.d — Regression, resource, security and real task improvement benchmarks; disable/rollback and revocation tests.
+  - [ ] S09.e — Optional separately authorized model upgrade or fine-tuning with evaluation and recovery; no mandatory retraining.
 - [ ] S10 — Local installers, hardware/model management and offline dependencies.
 - [ ] S11 — Full backup/recovery and controlled network/GitHub synchronization.
 - [ ] S12 — Live model, browser, security and local deployment acceptance.
