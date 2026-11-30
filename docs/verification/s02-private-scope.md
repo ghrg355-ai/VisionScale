@@ -18,3 +18,10 @@ Result: 12 passed in 0.06s. Tested blob hashes: security/private_scope.py 1add3b
 - Audit remaining deployment docs/configuration, legacy background workloads, access routes and safe data migration before final acceptance.
 - Verify actual browser and private staging. Prior CI runner failures unresolved.
 - Do not delete historical accounts, migration history, or reusable public media code without a safe reviewed migration. S02 remains open.
+
+## Follow-up: private route contract
+- 54e8566b: exact endpoint/path/method exception contract for login, static/PWA assets, health, independently authenticated AI service endpoints and admin-owned preview retrieval; other registered routes must carry the admin decorator marker. Retired registration and public-session endpoints denied even when marked. Security boundary enforces this policy before route execution. Removed obsolete registration environment switches from both Compose files.
+- Added fresh-process application route map and HTTP preview regression with obsolete public flags enabled; **not executed locally** (Flask and Werkzeug unavailable). Unknown future routes are rejected, not automatically exposed. Existing preview owner keys retained for data compatibility.
+- Reran original and new policy suites together in /tmp/vision-s02 using PYTHONPATH=. python -m pytest -q tests/test_private_scope_policy.py tests/test_route_policy.py: 28 passed in 0.06s. New exact tested blob hashes: route_policy.py 75750efd9ce80c463248b38c52ceaa815e174d61; test_route_policy.py 040fd888042e57a3a3aea58d7390f699b76e6f4a. This is an isolated suite, not proof of HTTP integration.
+- Latest completed verification run checked at baseline b237f93f: 46459299614 failed; runner diagnostic 46459299494 also failed. No claim of new CI acceptance.
+- Updated local deployment guidance; public website and user-account operation remain outside active scope. Full runtime tests, background workload review, legacy-data migration review and final security acceptance are outstanding.

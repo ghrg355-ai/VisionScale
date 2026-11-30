@@ -1,6 +1,6 @@
-# VisionScale Pro — Admin & Private AI milestone 1
+# VisionScale Pro — Private local Admin and AI
 
-Local development only. Install Python 3.10+, run `pip install -r requirements.txt`, set `VISION_ADMIN_PASSWORD` to a strong unique password, and optionally set `VISION_MODEL` to an installed local Ollama model. Start Ollama separately, then run `python app.py`. Open http://127.0.0.1:5000 and authenticate as admin. Prompts are stored locally in SQLite in plaintext; use non-sensitive test data only. No autonomous execution, public deployment, or production authentication is implemented. Automation levels are a roadmap, not active capabilities.
+Development only; not yet a production-ready local installation. Use Python 3.12 or 3.13, install the requirements, initialize the sole Main Admin with `flask --app app bootstrap-admin`, and optionally configure `VISION_MODEL` for a locally installed Ollama model. Start the local model server separately and run `python app.py`. Prefer the localhost TLS deployment described in [deployment](docs/DEPLOYMENT.md); for trusted loopback HTTP testing only, set `VISION_LOCAL_HTTP=1`. Public access and registration are not part of the active scope. Legacy account records remain preserved but cannot authenticate. Local database contents are plaintext unless protected by the host. Use non-sensitive test data until security acceptance.
 
 See [architecture](docs/ARCHITECTURE.md).
 
