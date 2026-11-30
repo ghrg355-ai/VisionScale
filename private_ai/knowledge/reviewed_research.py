@@ -4,8 +4,15 @@ from datetime import datetime, timezone, timedelta
 import unicodedata
 import json
 from .research_store import get_draft, _identifier, _digest, _canonical
+from private_ai.research.read_snapshot import read_snapshot
 
 def evidence_snapshot(con, owner, draft_id):
+    """Read report and evidence in one snapshot, including nested callers."""
+    with read_snapshot(con):
+        return _evidence_snapshot(con, owner, draft_id)
+
+
+def _evidence_snapshot(con, owner, draft_id):
     draft = get_draft(con, owner, draft_id)
     if draft is None:
         return None
@@ -95,6 +102,12 @@ def approve_claim(con,owner,draft_id,candidate_id,report_sha256,review_note,cate
         return kid
 
 def search_reviewed(con,owner,query="",include_history=False):
+    """Read knowledge, reports and source evidence from one consistent view."""
+    with read_snapshot(con):
+        return _search_reviewed(con,owner,query,include_history)
+
+
+def _search_reviewed(con,owner,query="",include_history=False):
     _identifier(owner)
     if not isinstance(query,str) or len(query)>500:
         raise ValueError("Invalid query")
