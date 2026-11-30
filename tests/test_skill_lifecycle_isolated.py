@@ -419,3 +419,52 @@ def test_rollback_disables_old_and_requires_new_test_and_review(seeded,monkeypat
     set_enabled(con,"1",iid,True)
     assert execute_skill(con,"1",iid," a ")=="a"
     recovery.verify_skill_history(con)
+
+
+def test_disabled_admin_cannot_manage_or_execute(seeded):
+    con,pd=seeded
+    iid,_=activate(con,pd)
+    rid=current_approval(con,"1","p")["review_id"]
+    with con:
+        con.execute("UPDATE auth_accounts SET disabled=1 WHERE id=1")
+    for action in (lambda:install_skill(con,"1","p",rid),
+                   lambda:set_enabled(con,"1",iid,True),
+                   lambda:execute_skill(con,"1",iid," a "),
+                   lambda:inventory(con,"1")):
+        with pytest.raises(PermissionError):
+            action()
+
+
+def test_missing_pause_control_denies_execution_and_activation(seeded):
+    con,pd=seeded
+    iid,_=activate(con,pd)
+    with con:
+        con.execute("DELETE FROM ai_control")
+    with pytest.raises(SkillPaused):
+        execute_skill(con,"1",iid," a ")
+    set_enabled(con,"1",iid,False)
+    with pytest.raises(SkillPaused):
+        set_enabled(con,"1",iid,True)
+
+
+def test_revoked_review_cannot_reinstall(seeded):
+    con,pd=seeded
+    iid,_=activate(con,pd)
+    rid=current_approval(con,"1","p")["review_id"]
+    review(con,"1","p",pd,"revoked","Withdrawn")
+    with pytest.raises(ValueError):
+        install_skill(con,"1","p",rid)
+    with pytest.raises(ValueError):
+        execute_skill(con,"1",iid," a ")
+
+
+def test_recovery_rejects_tampered_installation(seeded,monkeypatch):
+    from private_ai.learning import skill_recovery as recovery
+    con,pd=seeded
+    monkeypatch.setattr(recovery,"evidence_snapshot",store.evidence_snapshot)
+    iid,_=activate(con,pd)
+    recovery.verify_skill_history(con)
+    with con:
+        con.execute("UPDATE research_skill_installations SET artifact_sha256=? WHERE id=?",("0"*64,iid))
+    with pytest.raises(ValueError,match="Installation binding mismatch"):
+        recovery.verify_skill_history(con)
