@@ -101,21 +101,26 @@ def approve_claim(con,owner,draft_id,candidate_id,report_sha256,review_note,cate
                     (kid,owner,draft_id,candidate_id,report_sha256,content,digest,category,_canonical(citations),review_note.strip(),version,parent_id))
         return kid
 
-def search_reviewed(con,owner,query="",include_history=False):
+def search_reviewed(con,owner,query="",include_history=False,*,category=None,limit=100):
     """Read knowledge, reports and source evidence from one consistent view."""
     with read_snapshot(con):
-        return _search_reviewed(con,owner,query,include_history)
+        return _search_reviewed(con,owner,query,include_history,category=category,limit=limit)
 
 
-def _search_reviewed(con,owner,query="",include_history=False):
+def _search_reviewed(con,owner,query="",include_history=False,*,category=None,limit=100):
     _identifier(owner)
     if not isinstance(query,str) or len(query)>500:
         raise ValueError("Invalid query")
+    if type(include_history) is not bool or type(limit) is not int or not 1<=limit<=100:
+        raise ValueError("Invalid retrieval filter")
+    if category is not None:
+        category=_category(category)
     entries=[]
     for i,c,cat,cites,v,p,r,digest,did,cid,report_hash in con.execute(
         "SELECT id,content,category,citations_json,version,parent_id,revoked_at,content_sha256,draft_id,candidate_id,report_sha256 FROM research_knowledge_versions "
         "WHERE owner_id=? AND (? OR revoked_at IS NULL) AND instr(lower(content||' '||category),lower(?))>0 "
-        "ORDER BY created_at DESC,id DESC LIMIT 100",(owner,int(include_history),query)):
+        "AND (? IS NULL OR category=?) ORDER BY created_at DESC,id DESC LIMIT ?",
+        (owner,int(include_history),query,category,category,limit)):
         if _digest(" ".join(unicodedata.normalize("NFKC",c).casefold().split()))!=digest:
             raise ValueError("Reviewed knowledge integrity mismatch")
         snapshot=evidence_snapshot(con,owner,did)
