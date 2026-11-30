@@ -1190,6 +1190,7 @@ def chat():
 
 def process_chat(prompt,cid,model_response=None,job_scope=None):
     from private_ai.personalities.common_chat import active as personality_active, target as job_target, scoped_notes
+    from backend.repositories.queue_authority import processing_allowed
     personality=None
     account=job_scope[0] if job_scope else (g.identity[0] if has_request_context() and getattr(g,"identity",None) else None)
     with closing(db()) as con:
@@ -1198,6 +1199,7 @@ def process_chat(prompt,cid,model_response=None,job_scope=None):
         if con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0]:
             return jsonify(error="Private AI is paused"),503
         if job_scope:
+            if not processing_allowed(con,account,job_scope[1]): return jsonify(error='Job no longer active'),409
             personality=job_target(con,account,job_scope[1])
         if personality is not None and not personality_active(con,account):
             return jsonify(error='Conversation assistance disabled'),503
@@ -1228,7 +1230,7 @@ def process_chat(prompt,cid,model_response=None,job_scope=None):
         if job_scope:
             account,job=job_scope
             con.execute("BEGIN IMMEDIATE")
-            allowed=con.execute("SELECT 1 FROM messaging_jobs j JOIN auth_accounts a ON a.id=j.account_id WHERE j.id=? AND j.account_id=? AND j.status='processing' AND a.disabled=0 AND a.role='admin' AND EXISTS (SELECT 1 FROM main_admin_identity m WHERE m.account_id=a.id) AND j.conversation_id=? AND j.prompt=? AND EXISTS (SELECT 1 FROM conversations WHERE id=j.conversation_id AND archived=0 AND EXISTS (SELECT 1 FROM conversation_metadata m WHERE m.conversation_id=j.conversation_id AND (m.owner_account_id IS NULL OR m.owner_account_id=j.account_id))) AND EXISTS (SELECT 1 FROM ai_control WHERE id=1 AND paused=0)",(job,account,cid,prompt)).fetchone()
+            allowed=processing_allowed(con,account,job) and con.execute("SELECT 1 FROM messaging_jobs WHERE id=? AND account_id=? AND conversation_id=? AND prompt=?",(job,account,cid,prompt)).fetchone()
             if not allowed or (personality is not None and not personality_active(con,account)):
                 return jsonify(error="Job no longer active"),409
         con.execute("INSERT INTO history(prompt,status) VALUES (?,?)",(prompt,result["status"]))
