@@ -138,6 +138,21 @@ def verify_workspace(device_name, engine='chromium'):
                     assert page.locator("html").get_attribute("data-online-hint") == str(state["onlineHint"]).lower()
                 verify_capabilities()
                 page.goto(base+"/assistant")
+                management=page.locator("#skill-management")
+                expect(management).to_have_count(1)
+                management.locator("summary").click()
+                expect(page.locator("#skill-management-save")).to_be_disabled()
+                with page.expect_response(lambda response: response.url.endswith("/api/research/skill-installations") and response.request.method=="GET") as inventory_response:
+                    page.locator("#skill-management-inventory").click()
+                assert inventory_response.value.status==200
+                expect(page.locator("#skill-management-result")).to_contain_text("installations")
+                page.locator("#skill-management-name").fill("missing-browser-skill")
+                with page.expect_response(lambda response: response.url.endswith("/api/research/skill-policies/missing-browser-skill")) as missing_response:
+                    page.locator("#skill-management-load").click()
+                assert missing_response.value.status==409
+                expect(page.locator("#skill-management-result")).to_contain_text("unavailable")
+                expect(page.locator("#skill-management-save")).to_be_disabled()
+                management.locator("summary").click()
                 verify_responsive_layout()
                 verify_accessibility()
                 expect(page.get_by_role("log", name="Conversation messages")).to_have_count(1)
