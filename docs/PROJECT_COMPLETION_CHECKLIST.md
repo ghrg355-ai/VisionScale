@@ -16,11 +16,19 @@ Common-chat correction: one assistant composer and shared timeline; per-message 
 - [ ] S02 — Private authentication and route restrictions committed (d9e133c6, e5cebc85, 3a23883a, 54e8566b); 28/28 isolated policy tests passed; obsolete registration config removed; fresh-process route-map and preview HTTP regression added. Full HTTP, worker, browser and private staging acceptance pending. [Evidence](verification/s02-private-scope.md).
 - [ ] S03 — Dual AI registry, shared policy, existing queue/model transport personality integration committed; real model, HTTP and effective tool parity pending. [Evidence](verification/s04-common-chat.md).
 - [ ] S04 — Common chat composer and shared timeline, scoped private notes and per-message recipient metadata committed; common-history retention, old workspace archive migration, runtime and browser acceptance pending. [Evidence](verification/s04-common-chat.md).
-- [ ] S05 — Internal AI collaboration and voice engines.
+- [ ] S05 — Internal AI collaboration and advanced local voice experience. [Detailed specification](ADVANCED_ASSISTANT_VOICE.md).
+  - [ ] S05.1 — Internal collaboration and equal capability routing.
+  - [ ] S05.2 — Local speech recognition and multilingual evaluation.
+  - [ ] S05.3 — Distinct natural voice synthesis and streaming audio.
+  - [ ] S05.4 — Voice activity, echo/noise handling and interruption.
+  - [ ] S05.5 — Common chat voice console, transcripts and accessible responsive UI.
+  - [ ] S05.6 — Optional continuous listening and local wake words with explicit consent.
+  - [ ] S05.7 — Authenticated voice command routing and approval security.
+  - [ ] S05.8 — Real device, offline, language quality and latency acceptance.
 - [ ] S06 — Immutable update proposals and file manifests.
 - [ ] S07 — Human approval and cross-personality implementation gateway.
 - [ ] S08 — Collaborative Admin/shared-system development, isolated testing and rollback.
-- [ ] S09 — Complete intelligence and admin-only multimedia departments.
+- [ ] S09 — Complete intelligence and admin-only multimedia departments, including authorized application/device automation, advanced coding and document workflows inspired by JARVIS, VRINDA and Claude.
 - [ ] S10 — Local installers, hardware/model management and offline dependencies.
 - [ ] S11 — Full backup/recovery and controlled network/GitHub synchronization.
 - [ ] S12 — Live model, browser, security and local deployment acceptance.
