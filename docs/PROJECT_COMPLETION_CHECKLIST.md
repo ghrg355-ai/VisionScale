@@ -11,7 +11,7 @@ User accounts, registration, membership and KYC removed from active scope. Publi
 ## Revised development checklist
 
 - [x] S01 — Revise master requirements and checklist.
-- [ ] S02 — Enforce private-only access; audit registration, existing accounts and public routes.
+- [ ] S02 — Private-only source restrictions committed (d9e133c6, e5cebc85, 3a23883a); 12/12 isolated database policy tests passed. Legacy HTTP regressions updated; full application/route/browser acceptance pending. [Evidence](verification/s02-private-scope.md).
 - [ ] S03 — Dual personality registry and equal capabilities.
 - [ ] S04 — Separate contexts, individual/shared memory and admin selection.
 - [ ] S05 — Internal AI collaboration and voice engines.
