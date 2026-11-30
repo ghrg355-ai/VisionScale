@@ -100,6 +100,8 @@ Reuse app.py; apps/{admin_panel,assistant,static}; backend/{controllers,services
 
 ## Part 24 — Roadmap
 
+[Detailed development and implementation guide](DEVELOPMENT_IMPLEMENTATION_GUIDE.md) — S01–S12 work packages, per-change verification procedure, local deployment prerequisites and continuous improvement.
+
 S01 requirements; S02 private access; S03 equal personalities; S04 common chat/context/memory; S05 collaboration/voice/UI; S06 immutable proposals/manifests; S07 approval/mutual updates; S08 collaborative development/testing/rollback; S09 intelligence/automation/multimedia; S10 local installers/models; S11 recovery/sync; S12 final acceptance. S05 detailed gates: internal messaging, task distribution, mutual review, ASR, natural voices, multilingual speech, audio streaming, interruption, noise/echo, UI, continuous/wake, authorized commands, browsers/devices, offline performance, security acceptance. Preserve existing S05.1–S05.8 IDs as parent gates; detailed gates are subdivisions.
 
 ## Part 25 — Excluded scope

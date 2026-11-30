@@ -33,4 +33,6 @@ Registered user accounts, registration, user panel, membership, KYC and user-spe
 See [Technology stack and performance architecture](TECHNOLOGY_STACK_AND_PERFORMANCE.md) for the proposed hybrid stack, hardware compatibility, incremental adoption and measurable performance targets. Preserve existing working components; new dependencies require evidence, license review, security checks and approved staged integration.
 
 ## Development and acceptance
+
+[Detailed development and implementation guide](DEVELOPMENT_IMPLEMENTATION_GUIDE.md) — S01–S12 work packages, per-change verification procedure, local deployment prerequisites and continuous improvement.
 Keep source private and commit actual changes to main with tests and evidence. Preserve historical verification and open gates. Source presence is not acceptance. Verify authenticated integration, real browsers, live local models, offline operation, controlled network access, update authorization, isolation, rollback and recovery before final acceptance.

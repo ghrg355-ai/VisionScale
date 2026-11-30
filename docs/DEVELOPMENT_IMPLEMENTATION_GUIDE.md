@@ -1,0 +1,190 @@
+# VisionScale Pro — Detailed development and implementation guide
+
+Status: planning document; not a new implementation or acceptance claim. Preserve S01–S12 IDs and existing checklist statuses. Substeps below are work packages, not replacements for existing S05.1–S05.8 or S09.a–e gates. Source remains private on main. Start with existing source audit, not a greenfield rewrite.
+
+## Development procedure for every work package
+
+1. Read current main HEAD, requirements, checklist, source and prior evidence; identify dependencies and exact acceptance criteria.
+2. Inspect existing code, schema and tests; reproduce current failures. Record baseline and proposed changes.
+3. Implement the smallest complete source change using the suitable technology; preserve compatibility and additive migrations. Do not add speculative dependencies.
+4. Add positive, negative, security, cancellation/recovery and regression tests as applicable. Run tests in an actual supported environment; distinguish unrun tests from passed tests.
+5. Review permissions, privacy, licenses, resource use, migration and rollback. No secrets or private conversations in GitHub.
+6. Commit source, tests and documentation to private main with expected-head protection; verify remote commit and CI. If CI cannot execute, record blocker and leave acceptance open.
+7. Update checklist only for verified scope; record commit, test commands, results, limitations and next work package. Do not mark acceptance based on source presence.
+
+## Work packages
+
+### S01 — Requirements and architecture
+
+Baseline: Recorded; preserve existing acceptance.
+
+- [ ] S01-W01 — Inventory current source and requirements; reconcile active and deferred scope.
+- [ ] S01-W02 — Document singleton Admin and dual personality architecture.
+- [ ] S01-W03 — Document common communication, research and implementation approvals.
+- [ ] S01-W04 — Document technology selection, capability expansion and acceptance targets.
+- [ ] S01-W05 — Map existing files and migrations to requirements; record gaps without deleting reusable source.
+
+Gate: implementation, applicable real tests, security review, documented evidence and rollback; preserve existing formal acceptance criteria.
+
+### S02 — Private foundation and authentication
+
+Baseline: Partial; acceptance open.
+
+- [ ] S02-W01 — Audit existing route map and singleton Admin bootstrap.
+- [ ] S02-W02 — Verify session, CSRF, service identity and capability authorization.
+- [ ] S02-W03 — Disable public registration, public downloader and commercial routes without destructive migration.
+- [ ] S02-W04 — Validate local configuration, secrets and database migration integrity.
+- [ ] S02-W05 — Test revocation, rate limits, HTTP routes, workers and private staging.
+
+Gate: implementation, applicable real tests, security review, documented evidence and rollback; preserve existing formal acceptance criteria.
+
+### S03 — Dual AI intelligence
+
+Baseline: Partial; acceptance open.
+
+- [ ] S03-W01 — Audit existing personality registry and common model integration.
+- [ ] S03-W02 — Verify Male/Female immutable identities and equal effective tool permissions.
+- [ ] S03-W03 — Share model weights while isolating inference contexts and resource budgets.
+- [ ] S03-W04 — Validate local Ollama inference, model selection, streaming and cancellation.
+- [ ] S03-W05 — Run regression, live model and authorization tests.
+
+Gate: implementation, applicable real tests, security review, documented evidence and rollback; preserve existing formal acceptance criteria.
+
+### S04 — Common communication and memory
+
+Baseline: Partial; acceptance open.
+
+- [ ] S04-W01 — Audit existing common chat source and fix schema/queue/route regressions.
+- [ ] S04-W02 — Persist sender/recipient and shared transcript; preserve old exchanges without invented attribution.
+- [ ] S04-W03 — Implement common history retention, search, archive and private note isolation.
+- [ ] S04-W04 — Verify authenticated queue, SSE replay, idempotency and revocation.
+- [ ] S04-W05 — Test actual browsers, restart recovery and common chat acceptance.
+
+Gate: implementation, applicable real tests, security review, documented evidence and rollback; preserve existing formal acceptance criteria.
+
+### S05 — Collaboration and voice
+
+Baseline: Pending acceptance.
+
+- [ ] S05-W01 — S05.1: implement peer messaging in same timeline, bounded task collaboration, Admin intervention, replay and equal routing.
+- [ ] S05-W02 — S05.2: integrate local ASR and English/Bengali/Hindi evaluation.
+- [ ] S05-W03 — S05.3: evaluate and integrate distinct natural local TTS voices.
+- [ ] S05-W04 — S05.4: implement VAD, audio transport, echo/noise processing, interruption and stale-chunk fencing.
+- [ ] S05-W05 — S05.5: responsive common chat voice console and accessible live transcripts.
+- [ ] S05-W06 — S05.6: optional consent-based continuous listening and wake words.
+- [ ] S05-W07 — S05.7: authenticated voice command routing through approval gateway.
+- [ ] S05-W08 — S05.8: actual microphone/speaker, browser, offline, quality and latency acceptance.
+
+Gate: implementation, applicable real tests, security review, documented evidence and rollback; preserve existing formal acceptance criteria.
+
+### S06 — Research and immutable requirements
+
+Baseline: Pending.
+
+- [ ] S06-W01 — Create preliminary requirement schema and review cards in common timeline.
+- [ ] S06-W02 — Bind research authorization to scope, sources/tools, budgets, expiry and permission revision.
+- [ ] S06-W03 — Implement controlled research adapters and evidence/provenance collection.
+- [ ] S06-W04 — Implement source credibility, contradiction, license and dependency review.
+- [ ] S06-W05 — Produce final reports, exact file manifests, diffs, tests, risk and rollback plans.
+- [ ] S06-W06 — Version immutable proposal packages and digests; test scope changes and rejection.
+
+Gate: implementation, applicable real tests, security review, documented evidence and rollback; preserve existing formal acceptance criteria.
+
+### S07 — Admin approvals and mutual updates
+
+Baseline: Pending.
+
+- [ ] S07-W01 — Implement separate authenticated research and implementation decisions.
+- [ ] S07-W02 — Enforce Admin-originated research scope and no research-to-write escalation.
+- [ ] S07-W03 — Bind implementation approval to target, implementer, base version and digest.
+- [ ] S07-W04 — Enforce Male updates Female and Female updates Male; shared-system cooperation.
+- [ ] S07-W05 — Implement pause, cancellation, revocation, expiry and audit at execution checkpoints.
+- [ ] S07-W06 — Verify unauthorized operations, stale approvals, replay and policy tampering are blocked.
+
+Gate: implementation, applicable real tests, security review, documented evidence and rollback; preserve existing formal acceptance criteria.
+
+### S08 — Controlled software development
+
+Baseline: Pending.
+
+- [ ] S08-W01 — Implement approved project/file workspace and code/diff review.
+- [ ] S08-W02 — Add restricted staging workers and least-privilege filesystem/network access.
+- [ ] S08-W03 — Integrate programming, debugging and test tools with bounded execution.
+- [ ] S08-W04 — Run independent verification, security/license/dependency scans and baseline benchmarks.
+- [ ] S08-W05 — Create backups and explicit activation authorization; verify rollback.
+- [ ] S08-W06 — Report actual results in common timeline and verify recovery after interruption.
+
+Gate: implementation, applicable real tests, security review, documented evidence and rollback; preserve existing formal acceptance criteria.
+
+### S09 — Intelligence and expandable capabilities
+
+Baseline: Partial reusable source; acceptance open.
+
+- [ ] S09-W01 — Inventory existing research, reasoning, knowledge, memory, learning and multimedia modules.
+- [ ] S09-W02 — Implement capability registry with version, policy, resource limits, evidence and rollback.
+- [ ] S09-W03 — Implement validated knowledge acquisition, correction and retrieval.
+- [ ] S09-W04 — Integrate planning, math, coding, education, document and data tools.
+- [ ] S09-W05 — Integrate permissioned computer control and scheduled automation.
+- [ ] S09-W06 — Integrate image/video/audio processing, OCR and forensic reports.
+- [ ] S09-W07 — Integrate licensed generation engines for image/video/music/voice/3D, authorized cloning and editing.
+- [ ] S09-W08 — Implement long video scene pipelines, multilingual documents and artifact validation.
+- [ ] S09-W09 — Benchmark new capabilities, equal access, resource limits and rollback; optional separately approved model upgrades.
+
+Gate: implementation, applicable real tests, security review, documented evidence and rollback; preserve existing formal acceptance criteria.
+
+### S10 — Local installation and performance
+
+Baseline: Pending.
+
+- [ ] S10-W01 — Detect OS, CPU/GPU/NPU/TPU, drivers, RAM/VRAM and storage.
+- [ ] S10-W02 — Select compatible local inference engines and CPU fallback.
+- [ ] S10-W03 — Build Windows and Linux installers, dependency/model management and offline bundles.
+- [ ] S10-W04 — Implement service start/stop, repair, uninstall and portable migration.
+- [ ] S10-W05 — Profile latency, throughput, memory and quality; introduce Rust/C++ only for justified bottlenecks.
+- [ ] S10-W06 — Prioritize chat/voice, bounded concurrency, lazy loading and responsive browser/PWA support.
+- [ ] S10-W07 — Test clean installs, upgrades, offline operation and hardware/browser matrix.
+
+Gate: implementation, applicable real tests, security review, documented evidence and rollback; preserve existing formal acceptance criteria.
+
+### S11 — Storage, backup and synchronization
+
+Baseline: Partial reusable source; acceptance open.
+
+- [ ] S11-W01 — Inventory storage and retention for messages, notes, attachments, analysis and exports.
+- [ ] S11-W02 — Implement scheduled/manual backup and two protected copies.
+- [ ] S11-W03 — Verify integrity, encryption/key handling, restore and corruption rejection.
+- [ ] S11-W04 — Implement monthly storage reports and retention cleanup.
+- [ ] S11-W05 — Implement optional approved private GitHub source synchronization without secrets or conversation data.
+- [ ] S11-W06 — Test disaster recovery, migrations, rollback and interrupted synchronization.
+
+Gate: implementation, applicable real tests, security review, documented evidence and rollback; preserve existing formal acceptance criteria.
+
+### S12 — Final acceptance
+
+Baseline: Pending.
+
+- [ ] S12-W01 — Run full unit, integration, security and real browser suites.
+- [ ] S12-W02 — Verify live local models, common chat, AI-to-AI routing, voice and approval workflows.
+- [ ] S12-W03 — Verify research, mutual updates, capability growth, actual tools and multimedia.
+- [ ] S12-W04 — Verify Windows/Linux installation, offline operation, hardware fallback and performance.
+- [ ] S12-W05 — Verify backup/restore, revocation, cancellation, accessibility and retention.
+- [ ] S12-W06 — Resolve failures without weakening assertions; record exact commit and evidence.
+- [ ] S12-W07 — Publish local deployment, Admin operation, maintenance and recovery manuals; formal acceptance only after all required gates pass.
+
+Gate: implementation, applicable real tests, security review, documented evidence and rollback; preserve existing formal acceptance criteria.
+
+## Immediate next sequence
+
+Audit S02–S04 current source and CI; prioritize S03/S04 common-chat integration regressions, real model and browser verification before S05. Existing S02 acceptance remains open. No claim that later stages are complete. Do not start a new voice or collaboration implementation until prerequisites are verified or a documented dependency exception is approved.
+
+## Local development and deployment guide
+
+Prerequisites: owner-controlled Windows/Linux machine, Git, supported Python environment, existing repository dependencies, local Ollama/model, SQLite, browser and optional Docker/private staging. Exact commands must follow actual repository README, requirements and compose configuration at the implementation commit; do not invent installer commands. Use isolated virtual environment, private clone and local secrets outside Git. Inspect migrations and back up before upgrade. Run documented tests, start local services, verify Admin-only access, then test chat, voice, research and approved execution as features become available. Select acceleration only after hardware detection. Install optional engines only when required. For final release, provide reproducible tested installation commands, offline bundle manifest, checksums, service controls, restore and uninstall instructions.
+
+## Technology policy
+
+Python/Flask and SQLite retained; TypeScript incremental UI; existing SSE; WebRTC/Web Audio and local ASR/TTS when voice gates permit; Ollama/llama.cpp; native C++ libraries and Rust for measured hot paths; hardware-specific acceleration as supported. See TECHNOLOGY_STACK_AND_PERFORMANCE.md. Security is continuous, not deferred to final testing.
+
+## Continuous post-release improvement
+
+Identify gap -> common AI discussion -> Admin research review -> scoped research -> report and immutable proposal -> separate implementation approval -> cross-personality implementation -> independent tests and backup -> explicit activation -> versioned capability registry -> monitor/rollback. No automatic privilege expansion or unapproved model training. See AI_CAPABILITY_EXPANSION.md and COMMON_COMMUNICATION_WORKFLOW.md.
