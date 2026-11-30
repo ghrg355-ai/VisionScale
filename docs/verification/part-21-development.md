@@ -8,7 +8,7 @@ Part 20.5 and 20.10 remain pending. Classical processing source is not an accept
 - [ ] 21.4 Autocontrast and explicit-colour transparency tested; segmentation, colour profiles and authorized editing pending.
 - [ ] 21.5 Classical video resizing, restoration, encoding and conversion tested with synthetic silent MP4; additional fixtures and AI engine pending.
 - [ ] 21.6 Image EXIF/ICC presence and metadata stripping tested; controlled PNG text replacement tested (11/11 separate local tests); broader metadata editing and video inspection pending.
-- [ ] 21.7 Owner-scoped SQLite state and cancellation capacity retention tested; atomic owner-scoped result storage tested; source authorization, worker authentication and independent output verification, isolated execution, migration, retention, physical cancellation and recovery pending.
+- [ ] 21.7 Owner-scoped SQLite state and cancellation capacity retention tested; atomic owner-scoped result storage tested; source authorization, worker authentication and isolated execution (output verification primitive tested locally), migration, retention, physical cancellation and recovery pending.
 - [ ] 21.8 Public/User/Admin UI and API integration pending.
 - [ ] 21.9 Selected security regression and real generated fixtures passed locally; full application, browser, Docker and deployment verification pending.
 - [ ] 21.10 Final acceptance pending.
@@ -22,3 +22,5 @@ Evidence: [image](part-21-image-engine.md), [video](part-21-video-engine.md), [j
 [Cancellation capacity verification](part-21-cancellation-capacity.md) — 4 new job tests passed alongside 11 PNG metadata tests. Full suite not rerun.
 
 [Atomic result publication](part-21-result-publication.md) — 10/10 separate local tests passed; prior suites not rerun.
+
+[Output verification primitive](part-21-output-verification.md) — 25/25 combined local tests (10 storage + 15 verifier). Actual isolated deployment and publication wiring remain pending.
