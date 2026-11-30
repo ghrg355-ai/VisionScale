@@ -15,7 +15,7 @@ def event(con,uid,name): con.execute("INSERT INTO auth_events(account_id,event) 
 def identity(con):
     token=request.cookies.get("vision_session","")
     if not token or len(token)>128: return None
-    return con.execute("SELECT a.id,a.username,a.role FROM auth_sessions s JOIN auth_accounts a ON a.id=s.account_id WHERE s.token_hash=? AND s.expires>? AND a.disabled=0 AND (a.role!=\'admin\' OR EXISTS (SELECT 1 FROM main_admin_identity m WHERE m.account_id=a.id))",(digest(token),int(time.time()))).fetchone()
+    return con.execute("SELECT a.id,a.username,a.role FROM auth_sessions s JOIN auth_accounts a ON a.id=s.account_id WHERE s.token_hash=? AND s.expires>? AND a.disabled=0 AND a.role='admin' AND EXISTS (SELECT 1 FROM main_admin_identity m WHERE m.account_id=a.id)",(digest(token),int(time.time()))).fetchone()
 def install(app,db):
     def protected(role=None):
         def deco(f):
@@ -38,18 +38,7 @@ def install(app,db):
         return deco
     @app.get("/login")
     def login_page():
-        return """<!doctype html><meta charset=utf-8><title>VisionScale login</title><h1>VisionScale Pro</h1><form id=f><label>Username <input id=u autocomplete=username required></label><label>Password <input id=p type=password autocomplete=current-password required></label><button>Login</button></form><p id=o role=status></p><script nonce="NONCE_PLACEHOLDER">f.onsubmit=async e=>{e.preventDefault();try{const r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json','X-Vision-Request':'1'},body:JSON.stringify({username:u.value,password:p.value})});const d=await r.json();if(r.ok)location.href=d.role==='admin'?'/':'/api/auth/me';else o.textContent=d.error}catch(e){o.textContent='Login unavailable'}}</script>""".replace("NONCE_PLACEHOLDER",g.csp_nonce)
-    @app.post("/api/auth/register")
-    def register():
-        if request.headers.get("X-Vision-Request")!="1": return jsonify(error="Request header required"),403
-        d=request.get_json(silent=True)
-        if not isinstance(d,dict) or not username_ok(d.get("username")) or not password_ok(d.get("password")) or d["username"]=="admin": return jsonify(error="Invalid registration"),400
-        if os.environ.get("VISION_ALLOW_REGISTRATION")!="1": return jsonify(error="Registration disabled"),403
-        with closing(db()) as con, con:
-            cur=con.execute("INSERT OR IGNORE INTO auth_accounts(username,password_hash,role) VALUES (?,?,'user')",(d["username"],generate_password_hash(d["password"])))
-            if not cur.rowcount: return jsonify(error="Registration unavailable"),409
-            event(con,cur.lastrowid,"registered")
-        return jsonify(status="registered"),201
+        return """<!doctype html><meta charset=utf-8><title>VisionScale login</title><h1>VisionScale Pro</h1><form id=f><label>Username <input id=u autocomplete=username required></label><label>Password <input id=p type=password autocomplete=current-password required></label><button>Login</button></form><p id=o role=status></p><script nonce="NONCE_PLACEHOLDER">f.onsubmit=async e=>{e.preventDefault();try{const r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json','X-Vision-Request':'1'},body:JSON.stringify({username:u.value,password:p.value})});const d=await r.json();if(r.ok)location.href='/';else o.textContent=d.error}catch(e){o.textContent='Login unavailable'}}</script>""".replace("NONCE_PLACEHOLDER",g.csp_nonce)
     @app.post("/api/auth/login")
     def login():
         if request.headers.get("X-Vision-Request")!="1": return jsonify(error="Request header required"),403
@@ -59,7 +48,7 @@ def install(app,db):
         with closing(db()) as con, con:
             con.execute("BEGIN IMMEDIATE")
             row=con.execute("SELECT id,password_hash,role,disabled,failures,locked_until FROM auth_accounts WHERE username=?",(d["username"],)).fetchone()
-            if row and row[2]=="admin" and not con.execute("SELECT 1 FROM main_admin_identity WHERE account_id=?",(row[0],)).fetchone(): return jsonify(error="Invalid credentials"),401
+            if row and (row[2]!="admin" or not con.execute("SELECT 1 FROM main_admin_identity WHERE account_id=?",(row[0],)).fetchone()): return jsonify(error="Invalid credentials"),401
             if not row or row[3] or row[5]>now: return jsonify(error="Invalid credentials"),401
             if not check_password_hash(row[1],d["password"]):
                 failures=row[4]+1 if row[5]==0 else 1
