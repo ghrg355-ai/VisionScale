@@ -9,14 +9,15 @@ Administrator, Admin, Main Administrator and Main Admin are the same human autho
 | Measure | Count |
 |---|---:|
 | Current numbered roadmap | 25 |
-| Parts reached | 18 |
+| Parts reached | 19 |
 | Developed, acceptance not fully audited | 14 |
-| Partial implementation or verification | 4 |
-| Pending numbered stages | 7 |
+| Partial implementation or verification | 5 |
+| Pending numbered stages | 6 |
 | Fully accepted parts | Not yet established |
-| Latest recorded isolated local tests | 52/52 |
+| Part 18 isolated local tests | 52/52 |
+| Part 19.1 isolated snapshot helper tests | 4/4 (separate suite) |
 
-18/25 = 72% roadmap position, not verified completion. Parts 01–16 labels are a functional reconstruction of prior research stages, not an independently verified original numbered register. The full master scope exceeds this roadmap.
+19/25 = 76% roadmap position, not verified completion. Parts 01–16 labels are a functional reconstruction of prior research stages, not an independently verified original numbered register. The full master scope exceeds this roadmap.
 
 ## 1. Part-by-part source development checklist
 
@@ -40,7 +41,7 @@ Checked boxes in this section mean developed source scope as recorded in the bas
 - [ ] **Part 16 — Research and skill integration testing** — Partial
 - [ ] **Part 17 — Main branch consolidation and corrections** — Partial
 - [ ] **Part 18 — Private AI research automation** — Partial
-- [ ] **Part 19 — Knowledge and learning improvements** — Pending
+- [ ] **Part 19 — Knowledge and learning improvements** — In progress; partial verification
 - [ ] **Part 20 — AI skill development and controlled execution** — Pending
 - [ ] **Part 21 — Advanced image and video processing** — Pending
 - [ ] **Part 22 — Complete multimedia generation ecosystem** — Pending
@@ -124,4 +125,16 @@ These are overlapping platform systems, not additional numbered parts. No system
 
 For each part, record actual source commit, test commands and results, verification report, unresolved blockers and acceptance decision. Update the relevant checkbox and status only when supported by evidence; do not equate source implementation with final acceptance. Keep counts consistent with checklist changes. Extend the numbered roadmap to cover the entire master specification rather than treating Part 25 as a guarantee of completion.
 
-Next development: **Part 19 — Knowledge and Learning Improvements**, with prior outstanding acceptance gates retained.
+## 6. Part 19 — Knowledge and learning improvements
+
+- [x] 19.1 Consistent knowledge and evidence read snapshots — source committed; isolated helper tests passed; repository regression tests not executed.
+- [ ] 19.2 Knowledge classification and retrieval filters.
+- [ ] 19.3 Knowledge correction and version history.
+- [ ] 19.4 Explicit knowledge revocation and learning history.
+- [ ] 19.5 Approved knowledge retrieval integration with Private AI.
+- [ ] 19.6 Controlled learning, security and recovery verification.
+- [ ] 19.7 Full Part 19 acceptance.
+
+[Part 19.1 evidence and limitations](verification/part-19-01-knowledge-snapshot.md).
+
+Next development: **Part 19.2 — Knowledge classification and retrieval filters**, with prior outstanding acceptance gates retained.
