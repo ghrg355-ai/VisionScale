@@ -106,6 +106,26 @@ def test_authenticated_skill_lifecycle(clients,monkeypatch):
     call(admin,"PATCH",installs+"/"+iid,200,{"confirm":True,"enabled":True})
     assert call(admin,"POST",run,200,inp)["output"]=="a"
     call(user,"POST",run,403,inp)
+    policy_path=root+"/skill-policies/strip"
+    current=call(admin,"GET",policy_path,200)
+    assert current["revision"]==0
+    history=call(admin,"GET",policy_path+"/history",200)["history"]
+    assert len(history)==1 and history[0]["event"]=="created"
+    policy={"operations":["strip"],"max_input":10,"max_output":2}
+    change={"confirm":True,"expected_revision":0,"policy":policy}
+    call(user,"PATCH",policy_path,403,change)
+    call(user,"GET",policy_path+"/history",403)
+    call(admin,"PATCH",policy_path,400,{"expected_revision":0,"policy":policy})
+    call(admin,"PATCH",policy_path,409,{**change,"policy":dict(policy,network=True)})
+    assert call(admin,"PATCH",policy_path,200,change)=={"revision":1,"policy":policy}
+    call(admin,"PATCH",policy_path,409,change)
+    assert call(admin,"GET",installs,200)["installations"][0]["enabled"]==0
+    call(admin,"POST",run,409,inp)
+    call(admin,"PATCH",installs+"/"+iid,200,{"confirm":True,"enabled":True})
+    assert call(admin,"POST",run,200,inp)["output"]=="a"
+    call(admin,"POST",run,409,{"confirm":True,"input":"abc"})
+    call(admin,"POST",run,409,{"confirm":True,"input":"a"*11})
+    assert [entry["revision"] for entry in call(admin,"GET",policy_path+"/history",200)["history"]]==[1,0]
     with closing(application.db()) as con,con:
         con.execute("UPDATE ai_control SET paused=1 WHERE id=1")
     call(admin,"POST",run,503,inp)
