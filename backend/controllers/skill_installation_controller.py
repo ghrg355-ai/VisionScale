@@ -2,7 +2,18 @@ from contextlib import closing
 from flask import g,request,jsonify
 from private_ai.learning.skill_installation import install_skill,set_enabled,inventory,execute_skill,SkillPaused
 
+from private_ai.learning.skill_capabilities import capability_contract
+from private_ai.research.job_queue import active_admin
+
 def install(app,db,admin):
+    @app.get("/api/research/skill-capabilities")
+    @admin
+    def skill_capabilities():
+        with closing(db()) as con:
+            if not active_admin(con,str(g.identity[0])):
+                return jsonify(error="Forbidden"),403
+        return jsonify(capability_contract())
+
     @app.route("/api/research/skill-installations",methods=["GET","POST"])
     @admin
     def skill_installations():
