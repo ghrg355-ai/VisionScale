@@ -13,6 +13,8 @@ jobs:
           find apps/static -name '*.js' -print0 | xargs -0 -r -n 1 node --check
       - name: Execute compatibility module smoke tests
         run: node tests/compatibility_modules.cjs
+      - name: Execute skill management control tests
+        run: node tests/assistant_skill_management.cjs
       - name: Execute PWA worker privacy tests
         run: node tests/pwa_worker.cjs
       - name: Check Python syntax without installing dependencies

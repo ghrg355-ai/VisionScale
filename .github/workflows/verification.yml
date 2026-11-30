@@ -33,6 +33,8 @@ jobs:
       - run: node --check apps/static/assistant/js/assistant.js
       - run: node --check apps/static/assistant/js/research.js
       - run: node --check apps/static/assistant/js/skill-review.js
+      - run: node --check apps/static/assistant/js/skill-management.js
+      - run: node tests/assistant_skill_management.cjs
       - run: node tests/assistant_research_controls.cjs
       - run: node tests/compatibility_modules.cjs
       - run: node tests/pwa_worker.cjs
