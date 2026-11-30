@@ -28,7 +28,7 @@ ROUTES=[
     ("GET","/api/research/drafts"),("POST","/api/research/drafts"),
     ("GET","/api/research/drafts/missing"),("PATCH","/api/research/drafts/missing"),
     ("POST","/api/research/drafts/missing/approve-claim"),
-    ("GET","/api/research/reviewed"),("POST","/api/research/drafts/purge"),
+    ("GET","/api/research/reviewed"),("POST","/api/research/reviewed/missing/revoke"),("POST","/api/research/drafts/purge"),
     ("POST","/api/research/command"),("GET","/api/research/jobs"),("GET","/api/research/jobs/missing"),("POST","/api/research/jobs/missing/stop"),
     ("GET","/api/research/schedules"),("POST","/api/research/schedules"),
     ("PATCH","/api/research/schedules/missing"),
@@ -62,7 +62,7 @@ def call(client,method,path,status,body=None):
 def test_research_command_and_schedule(clients):
     _,admin,_=clients
     with closing(application.db()) as con:
-        assert [tuple(row) for row in con.execute("SELECT version FROM schema_migrations ORDER BY version")]==[(i,) for i in range(1,14)]
+        assert [tuple(row) for row in con.execute("SELECT version FROM schema_migrations ORDER BY version")]==[(i,) for i in range(1,15)]
     path="/api/research/command"
     data={"message":"/research text normalization"}
     assert call(admin,"POST",path,200,data)["status"]=="confirmation_required"

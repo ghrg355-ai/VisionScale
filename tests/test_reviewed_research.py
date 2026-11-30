@@ -4,14 +4,14 @@ from hashlib import sha256
 import pytest
 from private_ai.knowledge.research_store import save_draft,get_draft
 from private_ai.knowledge.reviewed_research import (
-    evidence_snapshot,categorize,search_drafts,approve_claim,search_reviewed,purge_old_drafts)
+    evidence_snapshot,categorize,search_drafts,approve_claim,search_reviewed,purge_old_drafts,revoke_knowledge)
 
 @pytest.fixture
 def con():
     db=sqlite3.connect(":memory:")
     db.execute("PRAGMA foreign_keys=ON")
     root=Path(__file__).resolve().parents[1]/"database/migrations"
-    for name in ("006_research_drafts.sql","007_research_knowledge.sql","010_skill_proposals.sql"):
+    for name in ("006_research_drafts.sql","007_research_knowledge.sql","010_skill_proposals.sql","014_knowledge_revocation.sql"):
         db.executescript((root/name).read_text())
     db.executescript("CREATE TABLE auth_accounts(id INTEGER PRIMARY KEY,role TEXT,disabled INTEGER);"
                      "CREATE TABLE main_admin_identity(account_id INTEGER);"
@@ -155,3 +155,49 @@ def test_evidence_snapshot_consistent_during_concurrent_change(con,tmp_path,monk
     finally:
         reader.close()
         writer.close()
+
+
+def test_reviewed_filters_and_bounds(con):
+    first=approve(con,"1",draft(con))
+    second=approve_claim(con,"1",*draft(con,body="The manual describes a separate expansion connector."),"Reviewed","Connectivity")
+    assert [x["id"] for x in search_reviewed(con,"1",category=" Hardware ")]==[first]
+    assert [x["id"] for x in search_reviewed(con,"1",category="Connectivity",query="connector")]==[second]
+    assert len(search_reviewed(con,"1",limit=1))==1
+    assert search_reviewed(con,"2",category="Hardware")==[]
+    for limit in (0,101,True,"1"):
+        with pytest.raises(ValueError):
+            search_reviewed(con,"1",limit=limit)
+    with pytest.raises(ValueError):
+        search_reviewed(con,"1",include_history="false")
+
+
+def test_correction_history_and_lineage(con):
+    first=approve(con,"1",draft(con))
+    second=approve(con,"1",draft(con,body="The revised specification describes six available ports."),first)
+    history={x["id"]:x for x in search_reviewed(con,"1",include_history=True)}
+    assert history[first]["revocation_reason"]=="Superseded by approved correction"
+    assert history[second]["version"]==2 and history[second]["parent_id"]==first
+    assert history[second]["review_note"]=="Reviewed source manually"
+    with con:
+        con.execute("UPDATE research_knowledge_versions SET version=3 WHERE id=?",(second,))
+    with pytest.raises(ValueError,match="lineage mismatch"):
+        search_reviewed(con,"1")
+
+
+def test_revocation_preserves_sources_and_reason(con):
+    args=draft(con)
+    kid=approve(con,"1",args)
+    with pytest.raises(PermissionError):
+        revoke_knowledge(con,"2",kid,"Incorrect")
+    with pytest.raises(ValueError):
+        revoke_knowledge(con,"1",kid," ")
+    assert not revoke_knowledge(con,"1","missing","Not available")
+    assert revoke_knowledge(con,"1",kid,"Outdated specification")
+    assert search_reviewed(con,"1")==[]
+    history=search_reviewed(con,"1",include_history=True)
+    assert history[0]["revoked_at"] and history[0]["revocation_reason"]=="Outdated specification"
+    assert evidence_snapshot(con,"1",args[0])
+    with pytest.raises(ValueError,match="already inactive"):
+        revoke_knowledge(con,"1",kid,"Again")
+    with pytest.raises(ValueError,match="version already exists"):
+        approve(con,"1",args)

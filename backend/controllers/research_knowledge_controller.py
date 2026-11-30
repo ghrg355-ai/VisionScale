@@ -2,7 +2,7 @@ from contextlib import closing
 from flask import g, jsonify, request
 from private_ai.knowledge.research_store import save_draft
 from private_ai.knowledge.reviewed_research import (
-    evidence_snapshot, categorize, search_drafts, approve_claim, search_reviewed, purge_old_drafts)
+    evidence_snapshot, categorize, search_drafts, approve_claim, search_reviewed, purge_old_drafts, revoke_knowledge)
 
 def install(app,db,admin):
     def owner():
@@ -69,6 +69,21 @@ def install(app,db,admin):
                                                        category=request.args.get("category"),limit=int(raw_limit)))
         except ValueError:
             return jsonify(error="Invalid query"),400
+
+    @app.post("/api/research/reviewed/<kid>/revoke")
+    @admin
+    def research_revoke(kid):
+        d=request.get_json(silent=True)
+        if not isinstance(d,dict) or d.get("confirm") is not True:
+            return jsonify(error="Explicit revocation confirmation required"),400
+        try:
+            with closing(db()) as con:
+                result=revoke_knowledge(con,owner(),kid,d.get("reason"))
+            return jsonify(status="revoked") if result else (jsonify(error="Knowledge unavailable"),404)
+        except PermissionError:
+            return jsonify(error="Forbidden"),403
+        except ValueError:
+            return jsonify(error="Invalid revocation or inactive knowledge"),400
 
     @app.post("/api/research/drafts/purge")
     @admin

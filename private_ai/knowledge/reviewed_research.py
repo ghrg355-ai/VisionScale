@@ -93,7 +93,7 @@ def approve_claim(con,owner,draft_id,candidate_id,report_sha256,review_note,cate
             if parent is None:
                 raise ValueError("Unavailable parent version")
             version=parent[0]+1
-            con.execute("UPDATE research_knowledge_versions SET revoked_at=CURRENT_TIMESTAMP WHERE owner_id=? AND id=?",(owner,parent_id))
+            con.execute("UPDATE research_knowledge_versions SET revoked_at=CURRENT_TIMESTAMP, revocation_reason='Superseded by approved correction' WHERE owner_id=? AND id=?",(owner,parent_id))
         if con.execute("SELECT 1 FROM research_knowledge_versions WHERE owner_id=? AND content_sha256=? AND version=?",
                        (owner,digest,version)).fetchone():
             raise ValueError("Knowledge version already exists; review existing history")
@@ -120,8 +120,8 @@ def _search_reviewed(con,owner,query="",include_history=False,*,category=None,li
     if category is not None:
         category=_category(category)
     entries=[]
-    for i,c,cat,cites,v,p,r,digest,did,cid,report_hash,note,created in con.execute(
-        "SELECT id,content,category,citations_json,version,parent_id,revoked_at,content_sha256,draft_id,candidate_id,report_sha256,review_note,created_at FROM research_knowledge_versions "
+    for i,c,cat,cites,v,p,r,digest,did,cid,report_hash,note,created,reason in con.execute(
+        "SELECT id,content,category,citations_json,version,parent_id,revoked_at,content_sha256,draft_id,candidate_id,report_sha256,review_note,created_at,revocation_reason FROM research_knowledge_versions "
         "WHERE owner_id=? AND (? OR revoked_at IS NULL) AND instr(lower(content||' '||category),lower(?))>0 "
         "AND (? IS NULL OR category=?) ORDER BY created_at DESC,id DESC LIMIT ?",
         (owner,int(include_history),query,category,category,limit)):
@@ -145,8 +145,30 @@ def _search_reviewed(con,owner,query="",include_history=False,*,category=None,li
                 (owner,p,v-1)).fetchone())):
             raise ValueError("Knowledge version lineage mismatch")
         entries.append(dict(id=i,content=c,category=cat,citations=citations,version=v,parent_id=p,revoked_at=r,
-                            review_note=note,created_at=created))
+                            review_note=note,created_at=created,revocation_reason=reason))
     return entries
+
+
+def revoke_knowledge(con,owner,kid,reason):
+    """Withdraw active knowledge without destroying its review or source evidence."""
+    _identifier(owner)
+    _identifier(kid)
+    if not isinstance(reason,str) or not 1<=len(reason.strip())<=2000:
+        raise ValueError("Revocation reason required")
+    with con:
+        _begin(con)
+        if not con.execute("SELECT 1 FROM auth_accounts a JOIN main_admin_identity m ON m.account_id=a.id "
+                           "WHERE CAST(a.id AS TEXT)=? AND a.role='admin' AND a.disabled=0",(owner,)).fetchone():
+            raise PermissionError("Administrator required")
+        row=con.execute("SELECT revoked_at FROM research_knowledge_versions WHERE owner_id=? AND id=?",
+                        (owner,kid)).fetchone()
+        if row is None:
+            return False
+        if row[0] is not None:
+            raise ValueError("Knowledge already inactive")
+        con.execute("UPDATE research_knowledge_versions SET revoked_at=CURRENT_TIMESTAMP, revocation_reason=? "
+                    "WHERE owner_id=? AND id=?",(reason.strip(),owner,kid))
+        return True
 
 
 def purge_old_drafts(con,owner,days):
