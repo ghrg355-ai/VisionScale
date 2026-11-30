@@ -99,6 +99,8 @@ def db():
         hierarchy_schema(con)
         attachment_schema(con)
         generated_schema(con)
+        from private_ai.personalities.workspace import schema as personality_schema
+        personality_schema(con)
         con.commit()
     except Exception:
         con.close()
@@ -179,6 +181,8 @@ def research_cycle():
 install_hierarchy(app,db,admin)
 from backend.controllers.personalities import install as install_personalities
 install_personalities(app,db,admin,selected_model)
+from backend.controllers.personality_workspace import install as install_personality_workspace
+install_personality_workspace(app,db,admin,selected_model)
 install_attachments(app,db,admin)
 install_generated(app,db,admin)
 install_specialized(app,db,admin)
