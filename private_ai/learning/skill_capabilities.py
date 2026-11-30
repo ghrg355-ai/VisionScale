@@ -24,3 +24,31 @@ def authorize_artifact_scope(approval, artifact):
     if not isinstance(approval,dict) or approval.get("scope")!=RUNNER_ID:
         raise ValueError("Unsupported approval capability scope")
     return validate_artifact(artifact)
+
+
+def validate_restrictions(policy):
+    """A restrictive policy cannot expand the built-in execution capabilities."""
+    if not isinstance(policy,dict) or set(policy)!={"operations","max_input","max_output"}:
+        raise ValueError("Invalid restriction policy")
+    ops=policy["operations"]
+    if not isinstance(ops,list) or not ops or any(not isinstance(op,str) or op not in OPERATIONS for op in ops) or len(set(ops))!=len(ops):
+        raise ValueError("Invalid operation restrictions")
+    for key,maximum in (("max_input",MAX_INPUT),("max_output",MAX_OUTPUT)):
+        if type(policy[key]) is not int or not 1<=policy[key]<=maximum:
+            raise ValueError("Invalid resource restriction")
+    return {"operations":sorted(ops),"max_input":policy["max_input"],"max_output":policy["max_output"]}
+
+
+def restricted_transform(approval,artifact,value,policy):
+    """Execute only an approved declarative artifact within narrower limits."""
+    from .skill_test_runner import transform
+    artifact=authorize_artifact_scope(approval,artifact)
+    policy=validate_restrictions(policy)
+    if not set(artifact["operations"]).issubset(policy["operations"]):
+        raise ValueError("Operation denied by policy")
+    if not isinstance(value,str) or len(value)>policy["max_input"]:
+        raise ValueError("Policy input limit exceeded")
+    result=transform(artifact["operations"],value)
+    if len(result)>policy["max_output"]:
+        raise ValueError("Policy output limit exceeded")
+    return result
