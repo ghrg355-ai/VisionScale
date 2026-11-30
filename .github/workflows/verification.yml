@@ -89,6 +89,11 @@ jobs:
             docker compose exec -T "$service" python -c 'from backend.services.malware_scan import scan; assert scan(b"staging harmless probe")=="clean"'
             docker compose exec -T "$service" sh -c '! touch /var/lib/clamav/vision-write-probe'
           done
+      - name: Verify packaged skill worker under deployment identity
+        run: |
+          for service in app worker; do
+            docker compose exec -T "$service" python - --require-uid 10001 < tests/staging_skill_worker.py
+          done
       - name: Verify the deployed file pipeline with live services
         run: |
           docker compose exec -T ollama ollama pull qwen2.5:0.5b
