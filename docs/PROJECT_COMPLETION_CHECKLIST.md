@@ -147,14 +147,16 @@ For each part, record actual source commit, test commands and results, verificat
 - [ ] 20.3 Skill capability and permission management — Admin capability endpoint committed; isolated capability check passed; broader permission management pending.
 - [ ] 20.4 Controlled execution environment — existing bounded interpreter retained; early input validation committed (2ab1d9f); general sandbox pending.
 - [ ] 20.5 Automatic skill testing and error detection — deterministic persistence and preflight retained; isolated correction test persistence passed; full integration pending.
-- [x] 20.6 AI-assisted skill correction — restricted source integration committed (443624d); simulated model lifecycle tests passed; live model and API verification pending.
+- [x] 20.6 AI-assisted skill correction — restricted source integration committed (443624d); simulated model lifecycle tests passed; digest-bound correction ancestry and 16-step limit added (c764318); 13/13 isolated correction fixture tests passed; live model and API verification pending.
 - [ ] 20.7 Admin approval and installation — existing exact approval and disabled-by-default installation retained; full verification pending.
-- [ ] 20.8 Skill version management and rollback — existing version and rollback services retained; full verification pending.
+- [ ] 20.8 Skill version management and rollback — existing version and rollback services retained; correction ancestry verification added; full recovery and rollback verification pending.
 - [ ] 20.9 Skill security and resource restrictions — bounded operations and early input limit retained; broader isolation pending.
 - [ ] 20.10 Integration and final acceptance — full CI and runtime tests pending.
 
 [Part 20.1 audit and verification](verification/part-20-01-skill-audit.md).
 
 [Part 20 acceptance status and isolated test evidence](verification/part-20-acceptance-status.md).
+
+[Part 20 correction ancestry verification](verification/part-20-correction-lineage.md).
 
 Next source development: **Complete remaining Part 20 integration and verification**, while Part 19.6–19.7 and earlier acceptance gates remain open.
