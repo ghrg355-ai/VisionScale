@@ -45,9 +45,14 @@ class MessagingTests(unittest.TestCase):
             job=c.post(p,json={"conversation_id":cid,"client_id":"worker-message-123456","prompt":"Hello"},headers=H).get_json()["job"]
             url=p+"/"+job["id"]
             other=app.test_client()
-            login(other,"other")
-            self.assertEqual(other.get(url).status_code,403)
-            self.assertEqual(other.get(url+"/events").status_code,403)
+            self.assertEqual(other.post("/api/auth/login",json={"username":"other","password":"test-password-123"},headers=H).status_code,401)
+            from security.authentication import digest
+            with closing(db()) as con, con:
+                uid=con.execute("SELECT id FROM auth_accounts WHERE username='other'").fetchone()[0]
+                con.execute("INSERT INTO auth_sessions VALUES (?,?,9999999999)",(digest("legacy-message-token"),uid))
+            other.set_cookie("vision_session","legacy-message-token")
+            self.assertEqual(other.get(url).status_code,401)
+            self.assertEqual(other.get(url+"/events").status_code,401)
             with patch("workers.messaging_worker.process_chat",return_value=({"error":"Paused"},503)):
                 self.assertTrue(tick())
             self.assertEqual(c.get(url).get_json()["job"]["status"],"failed")

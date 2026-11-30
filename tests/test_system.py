@@ -27,10 +27,15 @@ class SystemTests(unittest.TestCase):
     def test_anonymous(self):
         self.assertEqual(self.client.get("/api/departments").status_code,401)
     def test_user_isolation(self):
-        self.assertEqual(self.client.post("/api/auth/register",json={"username":"student","password":"test-password-123","role":"admin"},headers=H).status_code,201)
-        self.assertEqual(self.login("student").json["role"],"user")
+        self.assertEqual(self.client.post("/api/auth/register",json={"username":"student","password":"test-password-123","role":"admin"},headers=H).status_code,404)
+        with closing(db()) as con, con:
+            uid=con.execute("INSERT INTO auth_accounts(username,password_hash,role) VALUES ('student',?,'user')",(generate_password_hash("test-password-123"),)).lastrowid
+            from security.authentication import digest
+            con.execute("INSERT INTO auth_sessions VALUES (?,?,9999999999)",(digest("legacy-test-token"),uid))
+        self.assertEqual(self.login("student").status_code,401)
+        self.client.set_cookie("vision_session","legacy-test-token")
         for path in ("/api/departments","/api/security/status","/api/media/jobs","/api/ai/messages"):
-            self.assertEqual(self.client.get(path).status_code,403,path)
+            self.assertEqual(self.client.get(path).status_code,401,path)
     def test_admin_reads(self):
         self.assertEqual(self.login().status_code,200)
         for path in ("/","/api/departments","/api/ai/control","/api/ai/messages","/api/conversations","/api/ai/memory","/api/knowledge","/api/research","/api/math","/api/reasoning","/api/plans","/api/decisions","/api/automations","/api/agents","/api/tools","/api/workflows","/api/learning","/api/corrections","/api/improvements","/api/media/jobs","/api/security/status"):
