@@ -85,17 +85,34 @@ def test_authenticated_skill_lifecycle(clients,monkeypatch):
     did=call(admin,"POST",root+"/drafts",201,{"question":"Text normalization","sources":[src]})["id"]
     report=call(admin,"GET",root+"/drafts/"+did,200)["result"]["draft"]["report"]
     spec={"summary":"Strip text","requirements":["Text input"],"implementation_steps":["Strip whitespace"],"test_cases":["Compare output"],"risks":["Input size"],"candidate_ids":[report["claims"][0]["candidate"]["candidate_id"]]}
+    corrected={"operations":["strip"],"cases":[{"input":" a ","expected":"a"}]}
     def fake_respond(prompt,model):
-        return {"status":"ok","message":json.dumps(spec)}
+        result=corrected if prompt.startswith("Suggest only a JSON object containing operations and cases") else spec
+        return {"status":"ok","message":json.dumps(result)}
     monkeypatch.setattr(application,"respond",fake_respond)
     proposals=root+"/skill-proposals"
     pid=call(admin,"POST",proposals,201,{"confirm":True,"draft_id":did,"report_sha256":report["report_sha256"],"skill_name":"strip","objective":"Normalize text"})["id"]
     p=proposals+"/"+pid
     digest=call(admin,"GET",p,200)["sha256"]
-    artifact={"operations":["strip"],"cases":[{"input":" a ","expected":"a"}]}
-    rid=call(admin,"POST",p+"/tests",201,{"confirm":True,"proposal_sha256":digest,"artifact":artifact})["id"]
+    artifact={"operations":["casefold"],"cases":[{"input":" a ","expected":"a"}]}
+    failed_id=call(admin,"POST",p+"/tests",201,{"confirm":True,"proposal_sha256":digest,"artifact":artifact})["id"]
+    failed=call(admin,"GET",root+"/skill-tests/"+failed_id,200)
+    assert failed["report"]["status"]=="failed"
+    correction={"confirm":True,"proposal_sha256":digest,"test_run_id":failed_id,
+                "test_report_sha256":failed["report_sha256"]}
+    call(user,"POST",p+"/corrections",403,correction)
+    call(admin,"POST",p+"/corrections",400,{**correction,"test_report_sha256":"0"*64})
+    result=call(admin,"POST",p+"/corrections",201,correction)
+    assert result["approval_required"] is True and result["installation_allowed"] is False
+    rid=result["id"]
+    assert rid!=failed_id
     test=call(admin,"GET",root+"/skill-tests/"+rid,200)
     assert test["report"]["status"]=="passed"
+    assert test["correction_depth"]==1
+    assert test["report"]["correction_source"]=={"test_run_id":failed_id,"report_sha256":failed["report_sha256"]}
+    assert call(admin,"GET",root+"/skill-tests/"+failed_id,200)["report"]["status"]=="failed"
+    assert call(admin,"GET",root+"/skill-installations",200)["installations"]==[]
+    call(admin,"POST",root+"/skill-installations",409,{"confirm":True,"proposal_id":pid,"review_id":1})
     review={"confirm":True,"proposal_sha256":digest,"decision":"approved","note":"Reviewed","test_run_id":rid,"test_report_sha256":test["report_sha256"],"artifact_sha256":test["report"]["artifact_sha256"],"acknowledge_scope":True}
     review_id=call(admin,"POST",p+"/reviews",201,review)["id"]
     installs=root+"/skill-installations"
