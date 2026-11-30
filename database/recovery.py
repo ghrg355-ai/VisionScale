@@ -3,7 +3,21 @@ import os, sqlite3, hashlib
 from pathlib import Path
 from contextlib import closing
 
+def _verify_skill_schema(con):
+    """A recorded skill migration must not lose its required table."""
+    tables={row[0] for row in con.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+    if "schema_migrations" not in tables:
+        return
+    required={10:"research_skill_proposals",11:"research_skill_test_runs",
+              12:"research_skill_reviews",13:"research_skill_installations",
+              15:"research_skill_policies",16:"research_skill_policy_history"}
+    for (version,) in con.execute("SELECT version FROM schema_migrations"):
+        if version in required and required[version] not in tables:
+            raise ValueError("Missing migrated skill table: "+required[version])
+
+
 def verify(con):
+    _verify_skill_schema(con)
     if [tuple(r) for r in con.execute("PRAGMA integrity_check")]!=[("ok",)] or con.execute("PRAGMA foreign_key_check").fetchone():
         raise ValueError("Database integrity failure")
     if con.execute("SELECT 1 FROM sqlite_master WHERE type=\u0027table\u0027 AND name=\u0027attachments\u0027").fetchone():
