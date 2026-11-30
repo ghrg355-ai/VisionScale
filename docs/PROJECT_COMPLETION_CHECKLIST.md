@@ -16,6 +16,7 @@ Administrator, Admin, Main Administrator and Main Admin are the same human autho
 | Fully accepted parts | Not yet established |
 | Part 18 isolated local tests | 52/52 |
 | Part 19.1 isolated snapshot helper tests | 4/4 (separate suite) |
+| Part 19 isolated lifecycle tests | 10/10 (separate suite; synthetic report builder) |
 
 19/25 = 76% roadmap position, not verified completion. Parts 01–16 labels are a functional reconstruction of prior research stages, not an independently verified original numbered register. The full master scope exceeds this roadmap.
 
@@ -41,7 +42,7 @@ Checked boxes in this section mean developed source scope as recorded in the bas
 - [ ] **Part 16 — Research and skill integration testing** — Partial
 - [ ] **Part 17 — Main branch consolidation and corrections** — Partial
 - [ ] **Part 18 — Private AI research automation** — Partial
-- [ ] **Part 19 — Knowledge and learning improvements** — In progress; partial verification
+- [ ] **Part 19 — Knowledge and learning improvements** — Source milestones 19.1–19.6 implemented in restricted scope; final acceptance pending
 - [ ] **Part 20 — AI skill development and controlled execution** — Pending
 - [ ] **Part 21 — Advanced image and video processing** — Pending
 - [ ] **Part 22 — Complete multimedia generation ecosystem** — Pending
@@ -128,13 +129,15 @@ For each part, record actual source commit, test commands and results, verificat
 ## 6. Part 19 — Knowledge and learning improvements
 
 - [x] 19.1 Consistent knowledge and evidence read snapshots — source committed; isolated helper tests passed; repository regression tests not executed.
-- [ ] 19.2 Knowledge classification and retrieval filters.
-- [ ] 19.3 Knowledge correction and version history.
-- [ ] 19.4 Explicit knowledge revocation and learning history.
-- [ ] 19.5 Approved knowledge retrieval integration with Private AI.
-- [ ] 19.6 Controlled learning, security and recovery verification.
-- [ ] 19.7 Full Part 19 acceptance.
+- [x] 19.2 Knowledge classification and retrieval filters — source and isolated lifecycle tested.
+- [x] 19.3 Knowledge correction and version history — source and isolated lifecycle tested.
+- [x] 19.4 Explicit knowledge revocation and learning history — migration 014 and isolated lifecycle tested.
+- [x] 19.5 Approved knowledge retrieval integration with Private AI — confirmed explicit lookup only; live integration not verified.
+- [ ] 19.6 Controlled learning, security and recovery verification — source implemented; isolated history verification passed; full recovery/security integration pending.
+- [ ] 19.7 Full Part 19 acceptance — CI and full runtime verification pending.
 
 [Part 19.1 evidence and limitations](verification/part-19-01-knowledge-snapshot.md).
 
-Next development: **Part 19.2 — Knowledge classification and retrieval filters**, with prior outstanding acceptance gates retained.
+[Part 19 lifecycle evidence and acceptance status](verification/part-19-acceptance-status.md).
+
+Next source development: **Part 20 — AI skill development and controlled execution**, while Part 19.6–19.7 and earlier acceptance gates remain open.
