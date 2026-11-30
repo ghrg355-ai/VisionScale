@@ -7,7 +7,8 @@ from private_ai.research.job_queue import active_admin
 from private_ai.research.read_snapshot import read_snapshot
 from .skill_review import current_approval
 from .skill_proposals import get_proposal
-from .skill_test_runner import validate_artifact,run_tests,transform,MAX_INPUT
+from .skill_test_runner import run_tests,transform,MAX_INPUT
+from .skill_capabilities import authorize_artifact_scope
 
 class SkillPaused(PermissionError):
     pass
@@ -23,11 +24,22 @@ def _artifact(con,owner,pid,review_id,digest,skill_name=None):
                     (owner,approval["test_run_id"])).fetchone()
     if not row or _digest(row[0])!=digest:
         raise ValueError("Artifact integrity failure")
-    return validate_artifact(json.loads(row[0]))
+    return authorize_artifact_scope(approval,json.loads(row[0]))
+
+def _require_unpaused(con):
+    control=con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()
+    if not control or control[0]!=0:
+        raise SkillPaused("Private AI paused or unavailable")
+
 
 def install_skill(con,owner,pid,review_id):
     with con:
         _begin(con)
+        if not active_admin(con,owner):
+            raise PermissionError("Administrator required")
+        _require_unpaused(con)
+        if type(review_id) is not int or review_id<=0:
+            raise ValueError("Invalid review identifier")
         approval=current_approval(con,owner,pid)
         if not approval or approval["review_id"]!=review_id:
             raise ValueError("Current approval required")
@@ -36,8 +48,10 @@ def install_skill(con,owner,pid,review_id):
         if run_tests(artifact)["status"]!="passed":
             raise ValueError("Installation retest failed")
         proposal=get_proposal(con,owner,pid)
-        existing=con.execute("SELECT id FROM research_skill_installations WHERE owner_id=? AND review_id=?",(owner,review_id)).fetchone()
+        existing=con.execute("SELECT id,proposal_id,skill_name,artifact_sha256 FROM research_skill_installations WHERE owner_id=? AND review_id=?",(owner,review_id)).fetchone()
         if existing:
+            if tuple(existing[1:])!=(pid,proposal["spec"]["skill_name"],digest):
+                raise ValueError("Existing installation binding mismatch")
             return existing[0]
         iid=uuid4().hex
         con.execute("INSERT INTO research_skill_installations(id,owner_id,proposal_id,review_id,skill_name,artifact_sha256) VALUES(?,?,?,?,?,?)",
@@ -55,6 +69,7 @@ def set_enabled(con,owner,iid,enabled):
         if not row:
             raise ValueError("Installation unavailable")
         if enabled:
+            _require_unpaused(con)
             _artifact(con,owner,*row)
             con.execute("UPDATE research_skill_installations SET enabled=0 WHERE owner_id=? AND skill_name=?",(owner,row[3]))
         con.execute("UPDATE research_skill_installations SET enabled=? WHERE owner_id=? AND id=?",(int(enabled),owner,iid))
@@ -87,9 +102,7 @@ def execute_skill(con,owner,iid,value):
         _begin(con)
         if not active_admin(con,owner):
             raise PermissionError("Administrator required")
-        control=con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()
-        if not control or control[0]!=0:
-            raise SkillPaused("Private AI paused or unavailable")
+        _require_unpaused(con)
         row=con.execute("SELECT proposal_id,review_id,artifact_sha256,skill_name FROM research_skill_installations WHERE owner_id=? AND id=? AND enabled=1",(owner,iid)).fetchone()
         if not row:
             raise ValueError("Enabled skill unavailable")

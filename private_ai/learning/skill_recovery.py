@@ -4,6 +4,7 @@ from uuid import uuid4
 from private_ai.knowledge.reviewed_research import _begin,evidence_snapshot
 from private_ai.knowledge.research_store import _canonical,_digest
 from private_ai.research.job_queue import active_admin
+from private_ai.research.read_snapshot import read_snapshot
 from .skill_proposals import get_proposal
 
 def prepare_rollback(con,owner,pid,expected_sha256,expected_latest,note):
@@ -35,6 +36,11 @@ def prepare_rollback(con,owner,pid,expected_sha256,expected_latest,note):
 
 def verify_skill_history(con):
     """Check persisted digests and relationships, including obsolete decisions."""
+    with read_snapshot(con):
+        return _verify_skill_history(con)
+
+
+def _verify_skill_history(con):
     from .skill_test_store import get_test_run
     tables={r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")}
     stages=("research_skill_proposals","research_skill_test_runs","research_skill_reviews","research_skill_installations")
@@ -83,7 +89,7 @@ def verify_skill_history(con):
             raise ValueError("Review proposal mismatch")
         if decision=="approved":
             t=get_test_run(con,owner,rid)
-            if not t or t["report_sha256"]!=rd or t["report"]["artifact_sha256"]!=ad or t["report"]["proposal_id"]!=pid or t["report"]["status"]!="passed":
+            if not t or t["report_sha256"]!=rd or t["report"]["artifact_sha256"]!=ad or t["report"]["proposal_id"]!=pid or t["report"]["proposal_sha256"]!=digest or t["report"]["status"]!="passed":
                 raise ValueError("Review test mismatch")
     if "research_skill_installations" not in tables:
         return

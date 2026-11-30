@@ -12,3 +12,15 @@ def capability_contract():
         "admin_approval_required": True,
         "execution_authorized": False,
     }
+
+
+def authorize_artifact_scope(approval, artifact):
+    """Accept only the supported runner scope and its exact declarative operations.
+
+    This is a deny-by-default capability gate, not a general-purpose sandbox.
+    The caller must still verify the owner, approval and artifact digest.
+    """
+    from .skill_test_runner import validate_artifact
+    if not isinstance(approval,dict) or approval.get("scope")!=RUNNER_ID:
+        raise ValueError("Unsupported approval capability scope")
+    return validate_artifact(artifact)

@@ -27,6 +27,8 @@ def install(app,db,admin):
                     return jsonify(error="Explicit installation confirmation required"),400
                 iid=install_skill(con,owner,d.get("proposal_id"),d["review_id"])
                 return jsonify(id=iid),201
+        except SkillPaused:
+            return jsonify(error="Private AI paused or unavailable"),503
         except PermissionError:
             return jsonify(error="Forbidden"),403
         except (ValueError,TypeError,KeyError):
@@ -42,6 +44,8 @@ def install(app,db,admin):
             with closing(db()) as con:
                 set_enabled(con,str(g.identity[0]),iid,d.get("enabled"))
             return jsonify(status="updated")
+        except SkillPaused:
+            return jsonify(error="Private AI paused or unavailable"),503
         except PermissionError:
             return jsonify(error="Forbidden"),403
         except (ValueError,TypeError,KeyError):

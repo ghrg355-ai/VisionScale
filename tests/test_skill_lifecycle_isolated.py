@@ -349,3 +349,73 @@ def test_recovery_rejects_corrupt_correction_history(correction_lineage,monkeypa
         con.execute("DELETE FROM research_skill_test_runs WHERE id=?",(rid,))
     with pytest.raises(ValueError,match="parent unavailable"):
         recovery.verify_skill_history(con)
+
+
+def test_installation_pause_and_emergency_disable(seeded):
+    con,pd=seeded
+    data=inputs(con,pd)
+    rid=review(con,"1","p",pd,"approved","Reviewed",**data)
+    with con:
+        con.execute("UPDATE ai_control SET paused=1")
+    with pytest.raises(SkillPaused):
+        install_skill(con,"1","p",rid)
+    with con:
+        con.execute("UPDATE ai_control SET paused=0")
+    iid=install_skill(con,"1","p",rid)
+    set_enabled(con,"1",iid,True)
+    with con:
+        con.execute("UPDATE ai_control SET paused=1")
+    set_enabled(con,"1",iid,False)
+    with pytest.raises(SkillPaused):
+        set_enabled(con,"1",iid,True)
+    assert inventory(con,"1")[0]["enabled"]==0
+
+
+def test_reinstall_rejects_corrupt_existing_binding(seeded):
+    con,pd=seeded
+    iid,_=activate(con,pd)
+    rid=current_approval(con,"1","p")["review_id"]
+    with con:
+        con.execute("UPDATE research_skill_installations SET skill_name='incorrect' WHERE id=?",(iid,))
+    with pytest.raises(ValueError,match="Existing installation binding mismatch"):
+        install_skill(con,"1","p",rid)
+
+
+def test_execution_denies_unknown_scope(seeded,monkeypatch):
+    from private_ai.learning import skill_installation as installation
+    con,pd=seeded
+    iid,_=activate(con,pd)
+    original=installation.current_approval
+    monkeypatch.setattr(installation,"current_approval",
+                        lambda *args:dict(original(*args),scope="arbitrary_code"))
+    with pytest.raises(ValueError,match="Unsupported approval capability scope"):
+        execute_skill(con,"1",iid," a ")
+    assert inventory(con,"1")[0]["enabled"]==0
+
+
+def test_rollback_disables_old_and_requires_new_test_and_review(seeded,monkeypatch):
+    from private_ai.learning import skill_recovery as recovery
+    from private_ai.learning.skill_proposals import get_proposal
+    con,pd=seeded
+    monkeypatch.setattr(recovery,"evidence_snapshot",store.evidence_snapshot)
+    old_iid,_=activate(con,pd)
+    old_rid=current_approval(con,"1","p")["review_id"]
+    raw=_canonical(dict(get_proposal(con,"1","p")["spec"],objective="Updated objective"))
+    with con:
+        con.execute("INSERT INTO research_skill_proposals(id,owner_id,skill_name,objective,draft_id,report_sha256,spec_json,spec_sha256,version,parent_id) VALUES('p2','1','strip','Updated objective','d',?,?,?,2,'p')",("a"*64,raw,_digest(raw)))
+    new_pid=recovery.prepare_rollback(con,"1","p",pd,"p2","Restore approved design")
+    new_digest=get_proposal(con,"1",new_pid)["sha256"]
+    with pytest.raises(ValueError):
+        execute_skill(con,"1",old_iid," a ")
+    with pytest.raises(ValueError):
+        install_skill(con,"1",new_pid,old_rid)
+    tid=store.create_test_run(con,"1",new_pid,new_digest,ARTIFACT)
+    t=store.get_test_run(con,"1",tid)
+    rid=review(con,"1",new_pid,new_digest,"approved","Fresh review",test_run_id=tid,
+               test_report_sha256=t["report_sha256"],artifact_sha256=t["report"]["artifact_sha256"],
+               acknowledge_scope=True)
+    iid=install_skill(con,"1",new_pid,rid)
+    assert iid!=old_iid
+    set_enabled(con,"1",iid,True)
+    assert execute_skill(con,"1",iid," a ")=="a"
+    recovery.verify_skill_history(con)
