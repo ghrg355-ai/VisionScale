@@ -8,7 +8,8 @@ from private_ai.research.read_snapshot import read_snapshot
 from .skill_review import current_approval
 from .skill_proposals import get_proposal
 from .skill_test_runner import run_tests,MAX_INPUT
-from .skill_capabilities import authorize_artifact_scope,check_artifact_restrictions,transform_with_policy
+from .skill_capabilities import authorize_artifact_scope,check_artifact_restrictions
+from .skill_process import execute_isolated
 from .skill_policies import load_policy,ensure_policy_locked
 
 class SkillPaused(PermissionError):
@@ -113,4 +114,4 @@ def execute_skill(con,owner,iid,value):
         if not row:
             raise ValueError("Enabled skill unavailable")
         artifact=_artifact(con,owner,*row)
-        return transform_with_policy(artifact,value,load_policy(con,owner,row[3])["policy"])
+        return execute_isolated(artifact,value,load_policy(con,owner,row[3])["policy"])

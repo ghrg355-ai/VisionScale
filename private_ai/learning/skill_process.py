@@ -1,6 +1,5 @@
 """Separate trusted interpreter process; no generated Python or shell commands."""
 import json
-import os
 from pathlib import Path
 import subprocess
 import sys
@@ -14,16 +13,21 @@ def execute_isolated(artifact,value,policy):
         raise ValueError("Resource-limited worker unavailable on this platform")
     worker=Path(__file__).resolve().with_name("skill_worker.py")
     payload=json.dumps({"operations":artifact["operations"],"value":value,
-                        "max_output":policy["max_output"]},ensure_ascii=False).encode("utf-8")
+                        "max_output":policy["max_output"]},ensure_ascii=True).encode("ascii")
     try:
-        result=subprocess.run([sys.executable,"-I",str(worker)],input=payload,
+        result=subprocess.run([sys.executable,"-I","-B",str(worker)],input=payload,
                               stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,
                               env={},cwd="/",close_fds=True,timeout=3,check=True)
     except (OSError,subprocess.SubprocessError) as exc:
         raise ValueError("Isolated worker failed or exceeded limits") from exc
     if len(result.stdout)>200000:
         raise ValueError("Worker response too large")
-    data=json.loads(result.stdout)
+    try:
+        data=json.loads(result.stdout)
+    except (ValueError,UnicodeError) as exc:
+        raise ValueError("Invalid worker response") from exc
+    if data=={"error":"policy_output_limit"}:
+        raise ValueError("Policy output limit exceeded")
     if not isinstance(data,dict) or set(data)!={"output"} or not isinstance(data["output"],str) or len(data["output"])>policy["max_output"]:
         raise ValueError("Invalid worker response")
     return data["output"]

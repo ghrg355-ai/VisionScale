@@ -10,8 +10,8 @@ def main():
     from pathlib import Path
     sys.path.insert(0,str(Path(__file__).resolve().parent))
     from skill_test_runner import transform
-    raw=sys.stdin.buffer.read(32769)
-    if len(raw)>32768:
+    raw=sys.stdin.buffer.read(65537)
+    if len(raw)>65536:
         raise ValueError("Worker request too large")
     data=json.loads(raw)
     if not isinstance(data,dict) or set(data)!={"operations","value","max_output"}:
@@ -21,7 +21,8 @@ def main():
         raise ValueError("Invalid output limit")
     result=transform(data["operations"],data["value"])
     if len(result)>limit:
-        raise ValueError("Policy output limit exceeded")
+        sys.stdout.write(json.dumps({"error":"policy_output_limit"}))
+        return
     sys.stdout.write(json.dumps({"output":result},ensure_ascii=True))
 
 if __name__=="__main__":

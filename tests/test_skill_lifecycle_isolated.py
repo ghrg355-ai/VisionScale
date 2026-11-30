@@ -14,7 +14,7 @@ def seeded(monkeypatch):
     con=sqlite3.connect(":memory:")
     con.execute("PRAGMA foreign_keys=ON")
     root=Path(__file__).resolve().parents[1]/"database/migrations"
-    for n in (6,10,11,12,13,15):
+    for n in (6,10,11,12,13,15,16):
         con.executescript(next(root.glob(f"{n:03d}_*.sql")).read_text())
     con.executescript("CREATE TABLE auth_accounts(id INTEGER PRIMARY KEY,role TEXT,disabled INTEGER);"
                      "CREATE TABLE main_admin_identity(account_id INTEGER);"
@@ -530,9 +530,11 @@ def test_policy_migration_backfills_existing_installation(seeded):
     con,pd=seeded
     iid,_=activate(con,pd)
     with con:
+        con.execute("DROP TABLE research_skill_policy_history")
         con.execute("DROP TABLE research_skill_policies")
     root=Path(__file__).resolve().parents[1]/"database/migrations"
     con.executescript((root/"015_skill_restrictions.sql").read_text())
+    con.executescript((root/"016_skill_policy_history.sql").read_text())
     assert get_policy(con,"1","strip")["revision"]==0
     assert execute_skill(con,"1",iid," a ")=="a"
     assert con.execute("PRAGMA foreign_key_check").fetchall()==[]
@@ -563,3 +565,48 @@ def test_policy_persists_through_fresh_rollback(seeded,monkeypatch):
     with pytest.raises(ValueError,match="Policy output"):
         execute_skill(con,"1",iid,"abc")
     assert execute_skill(con,"1",iid," a ")=="a"
+
+
+def test_policy_history_lifecycle_and_tamper(seeded,monkeypatch):
+    from private_ai.learning.skill_policies import get_policy_history,update_policy
+    from private_ai.learning import skill_recovery as recovery
+    con,pd=seeded
+    iid,_=activate(con,pd)
+    policy={"operations":["strip"],"max_input":10,"max_output":2}
+    update_policy(con,"1","strip",policy,0)
+    update_policy(con,"1","strip",dict(policy,max_output=3),1)
+    entries=get_policy_history(con,"1","strip")
+    assert [e["revision"] for e in entries]==[2,1,0]
+    assert [e["event"] for e in entries]==["updated","updated","created"]
+    assert entries[1]["policy"]==policy
+    with pytest.raises(PermissionError):
+        get_policy_history(con,"2","strip")
+    monkeypatch.setattr(recovery,"evidence_snapshot",store.evidence_snapshot)
+    recovery.verify_skill_history(con)
+    with con:
+        con.execute("DELETE FROM research_skill_policy_history WHERE revision=1")
+    with pytest.raises(ValueError,match="history sequence"):
+        recovery.verify_skill_history(con)
+    with con:
+        con.execute("DELETE FROM research_skill_policy_history WHERE revision=2")
+    with pytest.raises(ValueError,match="history mismatch"):
+        set_enabled(con,"1",iid,True)
+
+
+def test_policy_history_migration_preserves_current_revision(seeded,monkeypatch):
+    from private_ai.learning.skill_policies import get_policy_history,update_policy
+    from private_ai.learning import skill_recovery as recovery
+    con,pd=seeded
+    activate(con,pd)
+    policy={"operations":["strip"],"max_input":10,"max_output":2}
+    update_policy(con,"1","strip",policy,0)
+    with con:
+        con.execute("DROP TABLE research_skill_policy_history")
+    root=Path(__file__).resolve().parents[1]/"database/migrations"
+    con.executescript((root/"016_skill_policy_history.sql").read_text())
+    history=get_policy_history(con,"1","strip")
+    assert len(history)==1 and history[0]["revision"]==1 and history[0]["event"]=="baseline"
+    assert history[0]["policy"]==policy
+    update_policy(con,"1","strip",dict(policy,max_output=3),1)
+    monkeypatch.setattr(recovery,"evidence_snapshot",store.evidence_snapshot)
+    recovery.verify_skill_history(con)
