@@ -1,6 +1,7 @@
 """Approval for restricted declarative artifacts only; does not install or execute."""
 from private_ai.knowledge.reviewed_research import _begin
 from private_ai.research.job_queue import active_admin
+from private_ai.research.read_snapshot import read_snapshot
 from .skill_test_store import _current,get_test_run
 
 DECISIONS=("approved","rejected","changes_requested","revoked")
@@ -57,12 +58,24 @@ def review(con,owner,pid,proposal_sha256,decision,note,*,test_run_id=None,
         return cur.lastrowid
 
 def history(con,owner,pid):
+    """Read owner-scoped decisions from one snapshot."""
+    with read_snapshot(con):
+        return _history(con,owner,pid)
+
+
+def _history(con,owner,pid):
     if not active_admin(con,owner):
         raise PermissionError("Administrator required")
     keys=("id","proposal_sha256","test_run_id","test_report_sha256","artifact_sha256","decision","review_note","created_at")
     return [dict(zip(keys,row)) for row in con.execute("SELECT "+",".join(keys)+" FROM research_skill_reviews WHERE owner_id=? AND proposal_id=? ORDER BY id DESC LIMIT 100",(owner,pid))]
 
 def current_approval(con,owner,pid):
+    """Check current approval and all bindings in one snapshot."""
+    with read_snapshot(con):
+        return _current_approval(con,owner,pid)
+
+
+def _current_approval(con,owner,pid):
     """Never trust a stored approval without rechecking its exact bindings."""
     if not active_admin(con,owner):
         raise PermissionError("Administrator required")

@@ -4,6 +4,7 @@ from uuid import uuid4
 from private_ai.knowledge.reviewed_research import _begin
 from private_ai.knowledge.research_store import _digest
 from private_ai.research.job_queue import active_admin
+from private_ai.research.read_snapshot import read_snapshot
 from .skill_review import current_approval
 from .skill_proposals import get_proposal
 from .skill_test_runner import validate_artifact,run_tests,transform
@@ -59,6 +60,12 @@ def set_enabled(con,owner,iid,enabled):
         con.execute("UPDATE research_skill_installations SET enabled=? WHERE owner_id=? AND id=?",(int(enabled),owner,iid))
 
 def inventory(con,owner):
+    """Read registry and effective approval state in one snapshot."""
+    with read_snapshot(con):
+        return _inventory(con,owner)
+
+
+def _inventory(con,owner):
     if not active_admin(con,owner):
         raise PermissionError("Administrator required")
     rows=con.execute("SELECT id,proposal_id,review_id,skill_name,enabled,artifact_sha256 FROM research_skill_installations WHERE owner_id=? ORDER BY created_at DESC,id DESC LIMIT 100",(owner,)).fetchall()

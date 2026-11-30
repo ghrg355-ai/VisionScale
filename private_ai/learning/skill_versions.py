@@ -1,9 +1,16 @@
 """Historical versions remain inspectable; superseded approvals cannot authorize execution."""
 from private_ai.research.job_queue import active_admin
+from private_ai.research.read_snapshot import read_snapshot
 from .skill_proposals import get_proposal
 from .skill_review import current_approval
 
 def versions(con,owner,name):
+    """Read historical versions and approval states consistently."""
+    with read_snapshot(con):
+        return _versions(con,owner,name)
+
+
+def _versions(con,owner,name):
     if not active_admin(con,owner):
         raise PermissionError("Administrator required")
     if not isinstance(name,str) or not 1<=len(name)<=80:
@@ -18,6 +25,12 @@ def versions(con,owner,name):
     return result
 
 def compare_versions(con,owner,left,right):
+    """Compare both owner-scoped versions in one snapshot."""
+    with read_snapshot(con):
+        return _compare_versions(con,owner,left,right)
+
+
+def _compare_versions(con,owner,left,right):
     if not active_admin(con,owner):
         raise PermissionError("Administrator required")
     a,b=get_proposal(con,owner,left),get_proposal(con,owner,right)

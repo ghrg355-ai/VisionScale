@@ -189,3 +189,42 @@ def test_inventory_fails_closed_for_superseded_proposal(seeded):
     assert inventory(con,"1")[0]["enabled"]==0
     with pytest.raises(ValueError):
         execute_skill(con,"1",iid," a ")
+
+
+def test_skill_inventory_snapshot_during_revocation(seeded,tmp_path,monkeypatch):
+    from private_ai.learning import skill_installation as installation
+    con,pd=seeded
+    iid,_=activate(con,pd)
+    filename=tmp_path/"skill-snapshot.sqlite"
+    reader=sqlite3.connect(filename)
+    writer=sqlite3.connect(filename)
+    try:
+        con.backup(reader)
+        reader.execute("PRAGMA journal_mode=WAL")
+        writer.execute("PRAGMA foreign_keys=ON")
+        original=installation._artifact
+        def revoke_before_artifact(db,owner,*args):
+            review(writer,"1","p",pd,"revoked","Concurrent withdrawal")
+            return original(db,owner,*args)
+        monkeypatch.setattr(installation,"_artifact",revoke_before_artifact)
+        assert inventory(reader,"1")[0]["enabled"]==1
+        assert not reader.in_transaction
+        monkeypatch.setattr(installation,"_artifact",original)
+        assert inventory(reader,"1")[0]["enabled"]==0
+        assert not reader.in_transaction
+    finally:
+        reader.close()
+        writer.close()
+
+
+def test_approval_snapshot_preserves_caller_transaction(seeded):
+    con,pd=seeded
+    activate(con,pd)
+    con.execute("BEGIN")
+    con.execute("UPDATE auth_accounts SET disabled=1 WHERE id=1")
+    with pytest.raises(PermissionError):
+        current_approval(con,"1","p")
+    assert con.in_transaction
+    con.rollback()
+    assert current_approval(con,"1","p") is not None
+    assert not con.in_transaction
