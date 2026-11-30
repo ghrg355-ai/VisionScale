@@ -30,7 +30,7 @@ def test_actual_worker_resource_configuration():
           "assert resource.getrlimit(resource.RLIMIT_CPU)==(1,1);"
           "assert resource.getrlimit(resource.RLIMIT_AS)==(134217728,134217728);"
           "assert resource.getrlimit(resource.RLIMIT_CORE)==(0,0)")
-    result=subprocess.run([sys.executable,"-I","-B","-c",code,str(worker)],
+    result=subprocess.run([sys.executable,"-I","-B","-S","-c",code,str(worker)],
         input=json.dumps({"operations":["strip"],"value":" a ","max_output":2}).encode(),
         capture_output=True,check=True,timeout=3)
     assert json.loads(result.stdout)=={"output":"a"}

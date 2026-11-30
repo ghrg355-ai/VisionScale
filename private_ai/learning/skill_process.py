@@ -15,7 +15,7 @@ def execute_isolated(artifact,value,policy):
     payload=json.dumps({"operations":artifact["operations"],"value":value,
                         "max_output":policy["max_output"]},ensure_ascii=True).encode("ascii")
     try:
-        result=subprocess.run([sys.executable,"-I","-B",str(worker)],input=payload,
+        result=subprocess.run([sys.executable,"-I","-B","-S",str(worker)],input=payload,
                               stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,
                               env={},cwd="/",close_fds=True,timeout=3,check=True)
     except (OSError,subprocess.SubprocessError) as exc:
