@@ -213,3 +213,26 @@ def test_full_history_verification_includes_revoked(con):
     assert search_reviewed(con,"1")==[]
     with pytest.raises(ValueError,match="citation mismatch"):
         verify_knowledge_history(con)
+
+
+def test_correction_conflict_preserves_previous_active_versions(con):
+    first=approve(con,"1",draft(con))
+    other=draft(con,body="The manual describes a separate expansion connector.")
+    second=approve(con,"1",other)
+    with pytest.raises(ValueError,match="Duplicate active knowledge"):
+        approve(con,"1",other,first)
+    assert {x["id"] for x in search_reviewed(con,"1")}=={first,second}
+
+
+def test_pre_014_knowledge_history_and_upgrade(con):
+    from private_ai.knowledge.reviewed_research import verify_knowledge_history
+    kid=approve(con,"1",draft(con))
+    con.execute("ALTER TABLE research_knowledge_versions DROP COLUMN revocation_reason")
+    con.commit()
+    verify_knowledge_history(con)
+    root=Path(__file__).resolve().parents[1]/"database/migrations"
+    con.executescript((root/"014_knowledge_revocation.sql").read_text())
+    assert search_reviewed(con,"1")[0]["id"]==kid
+    assert con.execute("PRAGMA foreign_key_check").fetchall()==[]
+    with pytest.raises(sqlite3.IntegrityError),con:
+        con.execute("UPDATE research_knowledge_versions SET revocation_reason='invalid'")
