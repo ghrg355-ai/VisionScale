@@ -1,0 +1,127 @@
+# VisionScale Pro — Project Completion Checklist
+
+Baseline: 30 November 2026. Branch: `main`. Scope: [Master project requirements](MASTER_PROJECT_REQUIREMENTS.md).
+
+Administrator, Admin, Main Administrator and Main Admin are the same human authority.
+
+## Status summary
+
+| Measure | Count |
+|---|---:|
+| Current numbered roadmap | 25 |
+| Parts reached | 18 |
+| Developed, acceptance not fully audited | 14 |
+| Partial implementation or verification | 4 |
+| Pending numbered stages | 7 |
+| Fully accepted parts | Not yet established |
+| Latest recorded isolated local tests | 52/52 |
+
+18/25 = 72% roadmap position, not verified completion. Parts 01–16 labels are a functional reconstruction of prior research stages, not an independently verified original numbered register. The full master scope exceeds this roadmap.
+
+## 1. Part-by-part source development checklist
+
+Checked boxes in this section mean developed source scope as recorded in the baseline, NOT final acceptance.
+
+- [x] **Part 01 — Private AI research foundation** — Developed; acceptance not fully audited
+- [x] **Part 02 — Internet research connectivity** — Developed; acceptance not fully audited
+- [x] **Part 03 — Research information collection** — Developed; acceptance not fully audited
+- [x] **Part 04 — Research security and validation** — Developed; acceptance not fully audited
+- [x] **Part 05 — Multi-source research** — Developed; acceptance not fully audited
+- [ ] **Part 06 — Claim extraction and evidence verification** — Partial
+- [x] **Part 07 — Research knowledge storage** — Developed; acceptance not fully audited
+- [x] **Part 08 — Research commands and task queue** — Developed; acceptance not fully audited
+- [x] **Part 09 — Research scheduling** — Developed; acceptance not fully audited
+- [x] **Part 10 — AI skill proposal generation** — Developed; acceptance not fully audited
+- [x] **Part 11 — AI skill testing** — Developed; acceptance not fully audited
+- [x] **Part 12 — Administrator review and approval** — Developed; acceptance not fully audited
+- [x] **Part 13 — Controlled skill installation** — Developed; acceptance not fully audited
+- [x] **Part 14 — Skill version management** — Developed; acceptance not fully audited
+- [x] **Part 15 — Skill rollback and recovery** — Developed; acceptance not fully audited
+- [ ] **Part 16 — Research and skill integration testing** — Partial
+- [ ] **Part 17 — Main branch consolidation and corrections** — Partial
+- [ ] **Part 18 — Private AI research automation** — Partial
+- [ ] **Part 19 — Knowledge and learning improvements** — Pending
+- [ ] **Part 20 — AI skill development and controlled execution** — Pending
+- [ ] **Part 21 — Advanced image and video processing** — Pending
+- [ ] **Part 22 — Complete multimedia generation ecosystem** — Pending
+- [ ] **Part 23 — Admin, user and public panel integration** — Pending
+- [ ] **Part 24 — Performance and resource optimization** — Pending
+- [ ] **Part 25 — Final security, deployment and acceptance** — Pending
+
+## 2. Part-by-part final acceptance checklist
+
+Check only after evidence supports all applicable acceptance gates. Unchecked means acceptance has not been established in this register, not that no work exists.
+
+- [ ] Part 01 — Private AI research foundation
+- [ ] Part 02 — Internet research connectivity
+- [ ] Part 03 — Research information collection
+- [ ] Part 04 — Research security and validation
+- [ ] Part 05 — Multi-source research
+- [ ] Part 06 — Claim extraction and evidence verification
+- [ ] Part 07 — Research knowledge storage
+- [ ] Part 08 — Research commands and task queue
+- [ ] Part 09 — Research scheduling
+- [ ] Part 10 — AI skill proposal generation
+- [ ] Part 11 — AI skill testing
+- [ ] Part 12 — Administrator review and approval
+- [ ] Part 13 — Controlled skill installation
+- [ ] Part 14 — Skill version management
+- [ ] Part 15 — Skill rollback and recovery
+- [ ] Part 16 — Research and skill integration testing
+- [ ] Part 17 — Main branch consolidation and corrections
+- [ ] Part 18 — Private AI research automation
+- [ ] Part 19 — Knowledge and learning improvements
+- [ ] Part 20 — AI skill development and controlled execution
+- [ ] Part 21 — Advanced image and video processing
+- [ ] Part 22 — Complete multimedia generation ecosystem
+- [ ] Part 23 — Admin, user and public panel integration
+- [ ] Part 24 — Performance and resource optimization
+- [ ] Part 25 — Final security, deployment and acceptance
+
+## 3. Complete platform checklist
+
+These are overlapping platform systems, not additional numbered parts. No system is marked fully accepted without evidence.
+
+- [ ] Main Admin panel — Partial
+- [ ] Central Private AI — Under development
+- [ ] Specialized AI departments — Partial
+- [ ] User panel — Partial
+- [ ] Public panel — Partial
+- [ ] Image processing studio — Partial
+- [ ] Video processing studio — Partial
+- [ ] Media downloader — Partial
+- [ ] Digital forensics — Partial
+- [ ] Document processing and OCR — Partial
+- [ ] AI image generation — Major work remaining
+- [ ] AI video and movie generation — Major work remaining
+- [ ] AI voice cloning — Major work remaining
+- [ ] AI music generation — Major work remaining
+- [ ] AI face editing — Major work remaining
+- [ ] AI education studio — Major work remaining
+- [ ] 3D graphics and rendering — Pending
+- [ ] Membership and subscriptions — Major work remaining
+- [ ] KYC and payment gateway — Major work remaining
+- [ ] Wallet and accounting — Pending
+- [ ] Device-side processing — Partial
+- [ ] Backup and recovery — Partial
+- [ ] Production security — Pending
+- [ ] Hostinger deployment — Pending
+- [ ] AWS migration — Future
+
+## 4. Outstanding verification gates
+
+- [ ] Resolve GitHub CI payment/spending-limit restriction and verify new runs.
+- [ ] Full application integration testing.
+- [ ] Actual browser and device testing.
+- [ ] Live AI model and research worker verification.
+- [ ] Production security and deployment acceptance.
+
+## 5. Evidence and update procedure
+
+- [Part 16 verification](verification/r16-acceptance-status.md)
+- [Part 17 verification](verification/part-17-post-merge.md)
+- [Part 18 verification](verification/part-18-automation.md)
+
+For each part, record actual source commit, test commands and results, verification report, unresolved blockers and acceptance decision. Update the relevant checkbox and status only when supported by evidence; do not equate source implementation with final acceptance. Keep counts consistent with checklist changes. Extend the numbered roadmap to cover the entire master specification rather than treating Part 25 as a guarantee of completion.
+
+Next development: **Part 19 — Knowledge and Learning Improvements**, with prior outstanding acceptance gates retained.
