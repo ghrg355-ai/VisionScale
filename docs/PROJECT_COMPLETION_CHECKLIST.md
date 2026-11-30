@@ -12,6 +12,8 @@ User accounts, registration, membership and KYC removed from active scope. Publi
 
 ## Revised development checklist
 
+Technology selection: [hybrid stack and performance targets](TECHNOLOGY_STACK_AND_PERFORMANCE.md). Candidate technologies are not installed or accepted by this documentation update. Measure performance and compatibility within existing S03–S12 gates; preserve current milestone status.
+
 Common-chat correction: one assistant composer and shared timeline for Admin, Male AI and Female AI, including all direct AI-to-AI exchanged messages and research/approval records; per-message sender and recipient, separate private notes, and no second personality chat. Existing legacy records preserved. [Common communication workflow](COMMON_COMMUNICATION_WORKFLOW.md). New requirements below are pending, not evidence of implementation.
 
 - [x] S01 — Revise master requirements and checklist.

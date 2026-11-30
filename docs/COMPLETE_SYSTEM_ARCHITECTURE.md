@@ -90,6 +90,8 @@ Windows/Linux installers, dependency checks, hardware detection, model downloads
 
 ## Part 22 — Candidate technologies
 
+See [Technology stack and performance architecture](TECHNOLOGY_STACK_AND_PERFORMANCE.md) for the proposed hybrid stack, hardware compatibility, incremental adoption and measurable performance targets. Preserve existing working components; new dependencies require evidence, license review, security checks and approved staged integration.
+
 HTML/CSS/JS/TS; Python/Flask, FastAPI only if justified; SSE/WebSocket, WebRTC/Web Audio; Ollama/llama.cpp; PyTorch/ONNX; Whisper/faster-whisper/whisper.cpp; Piper or evaluated multilingual TTS; Silero VAD; Pillow/OpenCV; diffusion/ComfyUI; FFmpeg; Blender; SQLite/optional PostgreSQL; FAISS/Qdrant; Tesseract/PaddleOCR; ReportLab/python-docx/openpyxl/python-pptx; Python workers; PowerShell/Bash; containers; Docker/local services; Git; Pytest/Playwright. Candidates, not installed dependencies.
 
 ## Part 23 — Logical file architecture

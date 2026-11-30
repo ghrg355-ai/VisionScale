@@ -29,5 +29,8 @@ Operate on owner-controlled computer/private server. Local model inference, data
 ## Excluded or deferred
 Registered user accounts, registration, user panel, membership, KYC and user-specific commercial entitlements are removed from active requirements. Public website, public downloader access, public payments and commercial launch are deferred until explicitly requested. Preserve reusable public media source offline but disable public routes; do not delete shared security, processing or historical evidence blindly. Hostinger/AWS deployment is not an active requirement. Existing user records require safe migration, not silent destruction.
 
+## Technology and performance
+See [Technology stack and performance architecture](TECHNOLOGY_STACK_AND_PERFORMANCE.md) for the proposed hybrid stack, hardware compatibility, incremental adoption and measurable performance targets. Preserve existing working components; new dependencies require evidence, license review, security checks and approved staged integration.
+
 ## Development and acceptance
 Keep source private and commit actual changes to main with tests and evidence. Preserve historical verification and open gates. Source presence is not acceptance. Verify authenticated integration, real browsers, live local models, offline operation, controlled network access, update authorization, isolation, rollback and recovery before final acceptance.
