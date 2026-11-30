@@ -236,3 +236,6 @@ Integrate the approved direction in [external agent, plugin and skill integratio
 ## P01 programming foundation
 
 Partial: 400-entry descriptive target catalog integrated with existing capability contract; 7 isolated tests passed on exact blob-matched source. Full database, HTTP, worker, browser, live model and CI acceptance remain open. [P01 evidence](verification/p01-programming-foundation.md). P01–P20 are programming work groupings; existing S01–S12, EXT and EDU gates remain binding.
+
+
+P01 follow-up: 134 isolated tests passed, including actual restricted worker and all 17 historical migration boundaries plus 3 new populated skill-policy upgrade tests. Full application lifecycle and CI acceptance remain open. See docs/verification/p01-followup-worker-migration.md.

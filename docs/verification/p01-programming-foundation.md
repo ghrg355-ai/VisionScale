@@ -10,3 +10,6 @@ Source commit: 561ec9a878bc9360b278b2c27f5f4e5a00ce9aa4. Baseline 893fff6db7b953
 Local Git blob hash checks matched committed catalog ea31ea391355bd97dcf1d2c99598177b40c615c0, catalog tests cdc0a3e107efc5841d49e5283791bc31a0a29b7f, capability module c0360482fd697db02828aaf36c0e94f00feecb28, capability tests 042791f4d287d65f34f54430c8bf03b9d8b6b2d9, unchanged runner c12bf18193ddbf83a9a7b3748dc8a83d78dd9707. No external packages installed. No schema changes. Catalog entries are not proof of working skills or grants to either personality.
 
 Next: restore CI execution, exercise actual database lifecycle, authenticated endpoint, browser and worker tests; fix failures; preserve S02 acceptance gate. P01 stays partial.
+
+
+P01 follow-up: 134 isolated tests passed, including actual restricted worker and all 17 historical migration boundaries plus 3 new populated skill-policy upgrade tests. Full application lifecycle and CI acceptance remain open. See docs/verification/p01-followup-worker-migration.md.
