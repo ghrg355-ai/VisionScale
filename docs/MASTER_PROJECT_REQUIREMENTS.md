@@ -36,3 +36,8 @@ See [Technology stack and performance architecture](TECHNOLOGY_STACK_AND_PERFORM
 
 [Detailed development and implementation guide](DEVELOPMENT_IMPLEMENTATION_GUIDE.md) — S01–S12 work packages, per-change verification procedure, local deployment prerequisites and continuous improvement.
 Keep source private and commit actual changes to main with tests and evidence. Preserve historical verification and open gates. Source presence is not acceptance. Verify authenticated integration, real browsers, live local models, offline operation, controlled network access, update authorization, isolation, rollback and recovery before final acceptance.
+
+
+## External agents, plugins and skills
+
+Integrate the approved direction in [external agent, plugin and skill integration](AI_AGENTS_PLUGINS_SKILLS_RESEARCH.md). EXT01–EXT12 are pending cross-cutting work packages; preserve existing stage gates, local-first operation and Admin authority. Candidate selection does not authorize installation or external data disclosure.

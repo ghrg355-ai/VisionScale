@@ -188,3 +188,8 @@ Python/Flask and SQLite retained; TypeScript incremental UI; existing SSE; WebRT
 ## Continuous post-release improvement
 
 Identify gap -> common AI discussion -> Admin research review -> scoped research -> report and immutable proposal -> separate implementation approval -> cross-personality implementation -> independent tests and backup -> explicit activation -> versioned capability registry -> monitor/rollback. No automatic privilege expansion or unapproved model training. See AI_CAPABILITY_EXPANSION.md and COMMON_COMMUNICATION_WORKFLOW.md.
+
+
+## External agents, plugins and skills
+
+Integrate the approved direction in [external agent, plugin and skill integration](AI_AGENTS_PLUGINS_SKILLS_RESEARCH.md). EXT01–EXT12 are pending cross-cutting work packages; preserve existing stage gates, local-first operation and Admin authority. Candidate selection does not authorize installation or external data disclosure.

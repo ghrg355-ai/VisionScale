@@ -31,3 +31,8 @@ Use validated knowledge, retrieval, skill installation and model routing first. 
 - [ ] Real local model, browser and worker integration verified.
 
 See COMMON_COMMUNICATION_WORKFLOW.md and PROJECT_COMPLETION_CHECKLIST.md.
+
+
+## External agents, plugins and skills
+
+Integrate the approved direction in [external agent, plugin and skill integration](AI_AGENTS_PLUGINS_SKILLS_RESEARCH.md). EXT01–EXT12 are pending cross-cutting work packages; preserve existing stage gates, local-first operation and Admin authority. Candidate selection does not authorize installation or external data disclosure.

@@ -221,3 +221,8 @@ Next acceptance work: **Execute the existing HTTP, browser, live-model and stagi
 [Development roadmap and initial source scope](verification/part-21-development.md). Part 20.5 and 20.10 remain pending.
 
 [Part 21 local acceptance status](verification/part-21-development.md): 55/55 selected local tests passed. 21.1 initial contract checked; broader feature and deployment acceptance pending.
+
+
+## External agents, plugins and skills
+
+Integrate the approved direction in [external agent, plugin and skill integration](AI_AGENTS_PLUGINS_SKILLS_RESEARCH.md). EXT01–EXT12 are pending cross-cutting work packages; preserve existing stage gates, local-first operation and Admin authority. Candidate selection does not authorize installation or external data disclosure.
