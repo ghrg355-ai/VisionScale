@@ -143,8 +143,8 @@ For each part, record actual source commit, test commands and results, verificat
 ## 7. Part 20 — AI skill development and controlled execution
 
 - [x] 20.1 Existing AI skill system audit — selected source audited; snapshot correction committed; 3/3 isolated version fixture tests passed; full approval/inventory regression tests pending.
-- [ ] 20.2 Advanced skill development architecture.
-- [ ] 20.3 Skill capability and permission management.
+- [x] 20.2 Advanced skill development architecture — initial bounded runner contract and centralized limits committed (cdb2eb9, 652d3e0); broader architecture pending.
+- [ ] 20.3 Skill capability and permission management — read-only Admin capability endpoint committed (8026eec); regression tests added (104e440), not executed; full permission management pending.
 - [ ] 20.4 Controlled execution environment.
 - [ ] 20.5 Automatic skill testing and error detection.
 - [ ] 20.6 AI-assisted skill correction.
@@ -155,4 +155,4 @@ For each part, record actual source commit, test commands and results, verificat
 
 [Part 20.1 audit and verification](verification/part-20-01-skill-audit.md).
 
-Next source development: **Part 20.2 — Advanced skill development architecture**, while Part 19.6–19.7 and earlier acceptance gates remain open.
+Next source development: **Part 20.3 — Capability verification and permission management**, while Part 19.6–19.7 and earlier acceptance gates remain open.
