@@ -17,3 +17,11 @@ def test_contract_never_grants_authority():
     assert c["execution_authorized"] is False
     c["permissions"]["network"]=True
     assert capability_contract()["permissions"]["network"] is False
+
+
+def test_target_catalog_is_not_execution_authority():
+    contract = capability_contract()
+    assert contract["target_catalog"]["target_entry_count"] == 400
+    assert contract["target_catalog"]["execution_authorized"] is False
+    assert contract["execution_authorized"] is False
+    assert contract["runner"] == "bounded_text_v1"
