@@ -10,6 +10,8 @@ from .skill_test_runner import validate_artifact,run_tests
 from .skill_report_verification import verify_report
 from .skill_correction import evaluate_correction
 
+MAX_CORRECTION_DEPTH=16
+
 def _current(con,owner,pid,digest):
     if not active_admin(con,owner):
         raise PermissionError("Administrator required")
@@ -66,6 +68,8 @@ def _correction_source(con,owner,pid,digest,rid,report_digest):
             test["report"]["proposal_id"]!=pid or test["report"]["proposal_sha256"]!=digest or
             test["report"]["status"]!="failed"):
         raise ValueError("Current failed test required")
+    if test["correction_depth"]>=MAX_CORRECTION_DEPTH:
+        raise ValueError("Correction history limit reached")
     row=con.execute("SELECT artifact_json FROM research_skill_test_runs WHERE owner_id=? AND id=?",(owner,rid)).fetchone()
     if not row or _digest(row[0])!=test["report"]["artifact_sha256"]:
         raise ValueError("Correction source integrity failure")
@@ -90,9 +94,10 @@ def create_corrected_test(con,owner,pid,digest,rid,report_digest,generate):
         _begin(con)
         if _correction_source(con,owner,pid,digest,rid,report_digest)!=original:
             raise ValueError("Correction source changed")
-        return _persist_test_locked(con,owner,pid,digest,encoded,result["report"])
+        report=dict(result["report"],correction_source={"test_run_id":rid,"report_sha256":report_digest})
+        return _persist_test_locked(con,owner,pid,digest,encoded,report)
 
-def get_test_run(con,owner,rid):
+def _read_test_run(con,owner,rid):
     row=con.execute("SELECT proposal_id,proposal_sha256,artifact_json,artifact_sha256,report_json,report_sha256,status,created_at FROM research_skill_test_runs WHERE owner_id=? AND id=?",(owner,rid)).fetchone()
     if row is None:
         return None
@@ -104,5 +109,39 @@ def get_test_run(con,owner,rid):
             or report.get("proposal_sha256")!=pdigest or report.get("artifact_sha256")!=adigest
             or report.get("status")!=status or report.get("installation_allowed") is not False):
         raise ValueError("Test run binding mismatch")
-    verify_report(validate_artifact(json.loads(artifact)),report)
-    return {"id":rid,"report":report,"report_sha256":digest,"created_at":created}
+    validated=validate_artifact(json.loads(artifact))
+    verify_report(validated,{key:value for key,value in report.items() if key!="correction_source"})
+    return {"id":rid,"report":report,"report_sha256":digest,"created_at":created},validated
+
+
+def get_test_run(con,owner,rid):
+    """Validate exact correction ancestry; legacy reports remain readable."""
+    with read_snapshot(con):
+        first=_read_test_run(con,owner,rid)
+        if first is None:
+            return None
+        result,artifact=first
+        current=result
+        depth=0
+        seen={rid}
+        while "correction_source" in current["report"]:
+            link=current["report"]["correction_source"]
+            if (not isinstance(link,dict) or set(link)!={"test_run_id","report_sha256"}
+                    or not isinstance(link["test_run_id"],str)
+                    or not isinstance(link["report_sha256"],str)
+                    or link["test_run_id"] in seen or depth>=MAX_CORRECTION_DEPTH):
+                raise ValueError("Invalid correction lineage")
+            parent=_read_test_run(con,owner,link["test_run_id"])
+            if parent is None:
+                raise ValueError("Correction parent unavailable")
+            previous,previous_artifact=parent
+            if (previous["report_sha256"]!=link["report_sha256"]
+                    or previous["report"]["status"]!="failed"
+                    or previous["report"]["proposal_id"]!=result["report"]["proposal_id"]
+                    or previous["report"]["proposal_sha256"]!=result["report"]["proposal_sha256"]
+                    or previous_artifact["cases"]!=artifact["cases"]):
+                raise ValueError("Correction parent binding mismatch")
+            depth+=1
+            seen.add(link["test_run_id"])
+            current=previous
+        return dict(result,correction_depth=depth)
