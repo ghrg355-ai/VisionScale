@@ -4,6 +4,8 @@ Baseline: 30 November 2026. Branch: `main`. Scope: [Master project requirements]
 
 Administrator, Admin, Main Administrator and Main Admin are the same human authority.
 
+Full target specification: [Complete system architecture and feature specification](COMPLETE_SYSTEM_ARCHITECTURE.md). This expands the active scope without changing verified completion status or existing milestone IDs.
+
 ## Revised active scope (30 November 2026)
 
 User accounts, registration, membership and KYC removed from active scope. Public website, public downloader and payments deferred; preserve reusable source and disable public access. Local-first private Admin/AI only. Prior numbered milestones below are historical source evidence, not the revised roadmap or final acceptance.

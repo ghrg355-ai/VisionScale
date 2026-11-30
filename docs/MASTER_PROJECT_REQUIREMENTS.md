@@ -2,6 +2,8 @@
 
 Authoritative revised scope, 30 November 2026. Owner: Shayan Das. Private proprietary repository; development on main only.
 
+Full target specification: [Complete system architecture and feature specification](COMPLETE_SYSTEM_ARCHITECTURE.md). This expands the active scope without changing verified completion status or existing milestone IDs.
+
 ## Active scope
 One human Main Admin (Administrator and Admin mean the same person) and one delegated Central Private AI service identity with two equal personalities, Male AI and Female AI. No additional administrator identities. Admin selects either personality as recipient inside the same common chat and conversation timeline, never a combined selection mode or separate chat workspace. Every exchange records sender/recipient; both personalities can reference common conversation history but private memory remains scoped. Attachments, approvals, proposals and progress belong in the common conversation; voice and internal cooperation remain future work. Distinct configurable personality and voice, independent reasoning contexts and individual memory, approved shared knowledge, equal model/tool access and permissions. No fixed gender stereotypes. Internal collaboration, mutual review, learning, correction, task division and disagreement reporting are required. Admin-only text, voice, attachments, streaming, history, search, multilingual English/Bengali/Hindi and responsive major-browser interface. No manually entered service token for admin chat; authenticated sessions and internal service authentication remain mandatory.
 
