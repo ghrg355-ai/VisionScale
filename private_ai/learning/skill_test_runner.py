@@ -2,6 +2,9 @@
 import time
 import unicodedata
 
+RUNNER_ID = "bounded_text_v1"
+MAX_OPERATIONS = 8
+MAX_CASES = 20
 OPERATIONS = frozenset({"strip", "casefold", "normalize_nfc", "collapse_whitespace"})
 MAX_INPUT = 4096
 MAX_OUTPUT = 16384
@@ -10,10 +13,10 @@ def validate_artifact(artifact):
     if not isinstance(artifact, dict) or set(artifact) != {"operations", "cases"}:
         raise ValueError("Expected declarative operations and cases")
     ops, cases = artifact["operations"], artifact["cases"]
-    if (not isinstance(ops, list) or not 1 <= len(ops) <= 8
+    if (not isinstance(ops, list) or not 1 <= len(ops) <= MAX_OPERATIONS
             or any(not isinstance(op, str) or op not in OPERATIONS for op in ops)):
         raise ValueError("Unsupported operation")
-    if not isinstance(cases, list) or not 1 <= len(cases) <= 20:
+    if not isinstance(cases, list) or not 1 <= len(cases) <= MAX_CASES:
         raise ValueError("Expected one to twenty test cases")
     for case in cases:
         if (not isinstance(case, dict) or set(case) != {"input", "expected"}
@@ -23,7 +26,7 @@ def validate_artifact(artifact):
     return {"operations": list(ops), "cases": [dict(c) for c in cases]}
 
 def transform(operations, value):
-    if (not isinstance(operations, list) or not 1 <= len(operations) <= 8
+    if (not isinstance(operations, list) or not 1 <= len(operations) <= MAX_OPERATIONS
             or any(not isinstance(op, str) or op not in OPERATIONS for op in operations)):
         raise ValueError("Unsupported operation")
     if not isinstance(value, str) or len(value) > MAX_INPUT:
@@ -66,7 +69,7 @@ def run_tests(artifact):
         fixed.append({"check": name, "passed": ok})
     elapsed = time.perf_counter_ns() - start
     passed = all(r["passed"] for r in results + fixed)
-    return {"schema_version": 1, "runner": "bounded_text_v1",
+    return {"schema_version": 1, "runner": RUNNER_ID,
             "status": "passed" if passed else "failed",
             "functional_cases": results, "boundary_checks": fixed,
             "elapsed_ns": elapsed, "arbitrary_code_executed": False,
