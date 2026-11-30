@@ -144,13 +144,13 @@ For each part, record actual source commit, test commands and results, verificat
 
 - [x] 20.1 Existing AI skill system audit — selected source audited; snapshot correction committed; 3/3 isolated version fixture tests passed; full approval/inventory regression tests pending.
 - [x] 20.2 Advanced skill development architecture — initial bounded runner contract and centralized limits committed (cdb2eb9, 652d3e0); broader architecture pending.
-- [ ] 20.3 Skill capability and permission management — restricted scope enforced during installation, activation and execution; isolated denial test passed; configurable broader policies pending.
-- [ ] 20.4 Controlled execution environment — bounded interpreter, early input rejection and fail-closed pause control tested in isolated lifecycle; general sandbox pending.
-- [ ] 20.5 Automatic skill testing and error detection — deterministic persistence and preflight retained; isolated correction test persistence passed; full integration pending.
+- [x] 20.3 Skill capability and permission management — persistent per-skill restrictive policy, Admin API, revision checks, migration 015 and lifecycle enforcement implemented (edeb6ce); isolated tests passed; broader capabilities and HTTP verification pending.
+- [ ] 20.4 Controlled execution environment — bounded interpreter, persistent operation restrictions, input/output limits and pause control tested locally; OS-level isolation pending.
+- [ ] 20.5 Automatic skill testing and error detection — deterministic persistence and preflight retained; correction and policy lifecycle fixtures passed; full integration pending.
 - [x] 20.6 AI-assisted skill correction — restricted source integration committed (443624d); simulated model lifecycle tests passed; digest-bound correction ancestry and 16-step limit added (c764318); 13/13 isolated correction fixture tests passed; live model and API verification pending.
 - [x] 20.7 Admin approval and installation — restricted lifecycle locally tested; pause and idempotent binding enforced (3daee12); full application verification pending.
 - [x] 20.8 Skill version management and rollback — fresh rollback test, review, installation and activation verified in isolated lifecycle; full recovery verification pending.
-- [ ] 20.9 Skill security and resource restrictions — scope denial, revoked Admin, missing control, revocation and corrupt installation tests passed; broader isolation pending.
+- [ ] 20.9 Skill security and resource restrictions — persistent restrictions, missing-policy denial, stale revisions and rollback preservation tested locally; broader runtime isolation and policy audit history pending.
 - [ ] 20.10 Integration and final acceptance — full CI and runtime tests pending.
 
 [Part 20.1 audit and verification](verification/part-20-01-skill-audit.md).
@@ -161,4 +161,6 @@ For each part, record actual source commit, test commands and results, verificat
 
 [Part 20 permission, installation and rollback verification](verification/part-20-security-installation-rollback.md) — 8/8 isolated lifecycle tests passed; separate prior correction suite 13/13 passed.
 
-Next source development: **Part 20 remaining broader permission/runtime isolation and full application verification**, while Part 19.6–19.7 and earlier acceptance gates remain open.
+[Part 20 persistent skill policy verification](verification/part-20-persistent-policies.md) — 13/13 isolated lifecycle tests passed (8 prior + 5 new).
+
+Next source development: **Part 20.4 and 20.9 controlled runtime isolation; 20.5 and 20.10 full integration and verification**, while Part 19.6–19.7 and earlier acceptance gates remain open.
