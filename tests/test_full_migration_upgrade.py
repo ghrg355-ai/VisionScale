@@ -53,3 +53,37 @@ def test_real_migrations(tmp_path,upgrade):
         assert con.execute("SELECT revision FROM conversation_metadata WHERE conversation_id='new'").fetchone()==(2,)
         assert con.execute("PRAGMA foreign_key_check").fetchall()==[]
         assert con.execute("PRAGMA integrity_check").fetchall()==[("ok",)]
+
+
+@pytest.mark.parametrize("table",[
+    "research_skill_proposals","research_skill_test_runs","research_skill_reviews",
+    "research_skill_installations","research_skill_policies","research_skill_policy_history",
+])
+def test_backup_rejects_missing_migrated_skill_table(tmp_path,table):
+    from database.recovery import copy_database
+    source=tmp_path/"source.sqlite"
+    destination=tmp_path/"backup.sqlite"
+    with closing(sqlite3.connect(source)) as con:
+        legacy(con)
+        migrate(con,ROOT)
+        # Simulate schema damage with foreign keys disabled, retaining migration ledger.
+        con.execute("PRAGMA foreign_keys=OFF")
+        with con:
+            con.execute('DROP TABLE "'+table+'"')
+    with pytest.raises(ValueError,match="Missing migrated skill table: "+table):
+        copy_database(source,destination)
+    assert not destination.exists()
+
+
+def test_migrated_skill_schema_backup(tmp_path):
+    from database.recovery import copy_database
+    source=tmp_path/"source.sqlite"
+    destination=tmp_path/"backup.sqlite"
+    with closing(sqlite3.connect(source)) as con:
+        legacy(con)
+        migrate(con,ROOT)
+    copy_database(source,destination)
+    with closing(sqlite3.connect(destination)) as con:
+        assert con.execute("SELECT max(version) FROM schema_migrations").fetchone()==(16,)
+        assert con.execute("PRAGMA integrity_check").fetchone()==("ok",)
+        assert con.execute("PRAGMA foreign_key_check").fetchall()==[]
