@@ -75,3 +75,83 @@ def test_retention_preserves_reviewed_sources(con):
     assert evidence_snapshot(con,"1",args[0])
     assert evidence_snapshot(con,"1",old[0]) is None
     assert con.execute("SELECT count(*) FROM research_draft_sources").fetchone()[0]==1
+
+
+def test_reviewed_retrieval_rejects_normalized_equivalent_tampering(con):
+    approve(con,"1",draft(con))
+    with con:
+        con.execute("UPDATE research_knowledge_versions SET content=upper(content)")
+    with pytest.raises(ValueError,match="evidence mismatch"):
+        search_reviewed(con,"1")
+
+
+def test_reviewed_retrieval_rejects_citation_tampering(con):
+    approve(con,"1",draft(con))
+    with con:
+        con.execute("UPDATE research_knowledge_versions SET citations_json='[]'")
+    with pytest.raises(ValueError,match="citation mismatch"):
+        search_reviewed(con,"1")
+
+
+def test_reviewed_read_preserves_caller_transaction(con):
+    approve(con,"1",draft(con))
+    con.execute("BEGIN")
+    con.execute("UPDATE research_knowledge_versions SET category='Temporary'")
+    assert search_reviewed(con,"1")[0]["category"]=="Temporary"
+    assert con.in_transaction
+    con.rollback()
+    assert search_reviewed(con,"1")[0]["category"]=="Hardware"
+    assert not con.in_transaction
+
+
+def test_reviewed_retrieval_consistent_during_concurrent_change(con,tmp_path,monkeypatch):
+    from private_ai.knowledge import reviewed_research as module
+    approve(con,"1",draft(con))
+    filename=tmp_path/"knowledge.sqlite"
+    reader=sqlite3.connect(filename)
+    writer=sqlite3.connect(filename)
+    try:
+        con.backup(reader)
+        reader.execute("PRAGMA journal_mode=WAL")
+        original=module.evidence_snapshot
+        def change_before_evidence(db,owner,did):
+            with writer:
+                writer.execute("UPDATE research_draft_sources SET source_text='Changed'")
+            return original(db,owner,did)
+        monkeypatch.setattr(module,"evidence_snapshot",change_before_evidence)
+        assert len(search_reviewed(reader,"1"))==1
+        assert not reader.in_transaction
+        monkeypatch.setattr(module,"evidence_snapshot",original)
+        with pytest.raises(ValueError,match="Source integrity mismatch"):
+            search_reviewed(reader,"1")
+        assert not reader.in_transaction
+    finally:
+        reader.close()
+        writer.close()
+
+
+def test_evidence_snapshot_consistent_during_concurrent_change(con,tmp_path,monkeypatch):
+    from private_ai.knowledge import reviewed_research as module
+    did,_,_=draft(con)
+    filename=tmp_path/"evidence.sqlite"
+    reader=sqlite3.connect(filename)
+    writer=sqlite3.connect(filename)
+    try:
+        con.backup(reader)
+        reader.execute("PRAGMA journal_mode=WAL")
+        original=module.get_draft
+        def change_after_report(db,owner,draft_id):
+            report=original(db,owner,draft_id)
+            with writer:
+                writer.execute("UPDATE research_draft_sources SET source_text='Changed'")
+            return report
+        monkeypatch.setattr(module,"get_draft",change_after_report)
+        assert len(evidence_snapshot(reader,"1",did)["sources"])==1
+        assert not reader.in_transaction
+        monkeypatch.setattr(module,"get_draft",original)
+        with pytest.raises(ValueError,match="Source integrity mismatch"):
+            evidence_snapshot(reader,"1",did)
+        assert not reader.in_transaction
+    finally:
+        reader.close()
+        writer.close()
