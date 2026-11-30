@@ -7,6 +7,8 @@ def main():
     resource.setrlimit(resource.RLIMIT_CPU,(1,1))
     resource.setrlimit(resource.RLIMIT_AS,(128*1024*1024,128*1024*1024))
     resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+    from pathlib import Path
+    sys.path.insert(0,str(Path(__file__).resolve().parent))
     from skill_test_runner import transform
     raw=sys.stdin.buffer.read(32769)
     if len(raw)>32768:
