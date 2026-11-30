@@ -28,7 +28,7 @@ Gate: implementation, applicable real tests, security review, documented evidenc
 
 ### S02 — Private foundation and authentication
 
-Baseline: partial; W01–W05 reviewed, atomic bootstrap implemented and 35 isolated tests passed; full runtime acceptance open. [S02 evidence](verification/s02-private-scope.md).
+Baseline: partial; W01–W05 reviewed, atomic bootstrap implemented and 54 isolated tests passed; service-credential and unused-approval revocation hardening added; full runtime acceptance open. [S02 evidence](verification/s02-private-scope.md).
 
 - [ ] S02-W01 — Audit existing route map and singleton Admin bootstrap.
 - [ ] S02-W02 — Verify session, CSRF, service identity and capability authorization.

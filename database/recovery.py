@@ -77,6 +77,11 @@ def copy_database(source,destination,restore=False):
                             target.execute("UPDATE ai_control SET paused=1 WHERE id=1")
                         if "ai_admin_identity" in tables:
                             target.execute("UPDATE ai_admin_identity SET enabled=0 WHERE id=1")
+                        from security.approval_revocation import revoke_unexecuted
+                        revoked=revoke_unexecuted(target)
+                        if revoked and "ai_admin_audit" in tables:
+                            import json
+                            target.execute("INSERT INTO ai_admin_audit(actor,event,detail) VALUES ('recovery','unused_approvals_revoked',?)",(json.dumps({"count":revoked}),))
                         if "ai_service_credentials" in tables:
                             target.execute("INSERT INTO ai_service_credentials(id,digest,expires) VALUES(1,?,0) ON CONFLICT(id) DO UPDATE SET digest=excluded.digest,expires=0",("0"*64,))
                         if "research_skill_installations" in tables:

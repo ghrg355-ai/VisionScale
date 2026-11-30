@@ -63,3 +63,28 @@ def test_restore_discards_temporary_previews(source,tmp_path,monkeypatch):
         assert c.execute('SELECT content FROM generated_documents').fetchone()==(b'abc',)
     with closing(sqlite3.connect(backup)) as c:
         assert c.execute('SELECT count(*) FROM media_previews').fetchone()==(1,)
+
+
+def test_restore_revokes_unused_approvals(source,tmp_path,monkeypatch):
+    with closing(sqlite3.connect(source)) as c,c:
+        c.executescript("""
+        CREATE TABLE ai_admin_approvals(id INTEGER PRIMARY KEY, capability TEXT, status TEXT);
+        CREATE TABLE ai_admin_execution(approval_id INTEGER PRIMARY KEY);
+        CREATE TABLE ai_admin_audit(actor TEXT,event TEXT,detail TEXT);
+        CREATE TABLE ai_admin_identity(id INTEGER PRIMARY KEY, enabled INTEGER);
+        CREATE TABLE ai_service_credentials(id INTEGER PRIMARY KEY,digest TEXT,expires INTEGER);
+        INSERT INTO ai_admin_identity VALUES (1,1);
+        INSERT INTO ai_service_credentials VALUES (1,'old',9999999999);
+        INSERT INTO ai_admin_approvals VALUES (1,'diagnostics','approved'),(2,'diagnostics','approved');
+        INSERT INTO ai_admin_execution VALUES (2);
+        """)
+    monkeypatch.setenv('VISION_OFFLINE_RESTORE','1')
+    restored=tmp_path/'restored.db'
+    copy_database(source,restored,restore=True)
+    with closing(sqlite3.connect(restored)) as c:
+        assert c.execute('SELECT id,status FROM ai_admin_approvals ORDER BY id').fetchall()==[(1,'rejected'),(2,'approved')]
+        assert c.execute('SELECT enabled FROM ai_admin_identity').fetchone()==(0,)
+        assert c.execute('SELECT expires FROM ai_service_credentials').fetchone()==(0,)
+        assert c.execute('SELECT event FROM ai_admin_audit').fetchone()==('unused_approvals_revoked',)
+    with closing(sqlite3.connect(source)) as c:
+        assert c.execute('SELECT status FROM ai_admin_approvals WHERE id=1').fetchone()==('approved',)

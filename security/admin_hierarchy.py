@@ -1,7 +1,9 @@
 """Singleton administrator authority; AI has no browser credentials."""
 from contextlib import closing
 from flask import jsonify, request, g
-import json, os, hmac, time, secrets, hashlib
+import json, os, time, secrets, hashlib
+from security.approval_revocation import revoke_unexecuted
+from security.service_credentials import verify_service_credential
 CAPABILITIES=("research","draft_update","diagnostics","conversation_assistance")
 def schema(con):
     con.execute("CREATE TABLE IF NOT EXISTS main_admin_identity (id INTEGER PRIMARY KEY CHECK(id=1), account_id INTEGER UNIQUE NOT NULL REFERENCES auth_accounts(id))")
@@ -23,18 +25,7 @@ def audit(con,event,detail):
 def permitted(con,capability):
     return bool(con.execute("SELECT 1 FROM ai_admin_identity a JOIN ai_admin_permissions p ON p.capability=? WHERE a.id=1 AND a.enabled=1 AND p.enabled=1",(capability,)).fetchone())
 def service_authenticated(con):
-    row=con.execute('SELECT digest,expires FROM ai_service_credentials WHERE id=1').fetchone()
-    supplied=request.headers.get('Authorization','')
-    if row:
-        return len(supplied)<=4096 and supplied.startswith('Bearer ') and row[1]>int(time.time()) and hmac.compare_digest(hashlib.sha256(supplied[7:].encode()).hexdigest(),row[0])
-    secret=os.environ.get("VISION_AI_SERVICE_TOKEN","")
-    supplied=request.headers.get("Authorization","")
-    expiry=os.environ.get("VISION_AI_SERVICE_EXPIRY","")
-    if expiry:
-        try:
-            if int(expiry)<=int(time.time()): return False
-        except ValueError: return False
-    return len(secret)>=32 and len(supplied)<=4096 and hmac.compare_digest(supplied.encode(),("Bearer "+secret).encode())
+    return verify_service_credential(con, request.headers.get('Authorization',''), int(time.time()), os.environ)
 
 def auto_proposal(con,cid,account,rid,response):
     if not permitted(con,"diagnostics"): return
@@ -99,9 +90,13 @@ def install(app,db,admin):
         d=request.get_json(silent=True)
         if not isinstance(d,dict) or set(d)!={"enabled","permissions"} or type(d["enabled"]) is not bool or not isinstance(d["permissions"],dict) or any(k not in CAPABILITIES or type(v) is not bool for k,v in d["permissions"].items()): return jsonify(error="Invalid configuration"),400
         with closing(db()) as con, con:
+            con.execute("BEGIN IMMEDIATE")
             con.execute("UPDATE ai_admin_identity SET enabled=?",(d["enabled"],))
             con.executemany("UPDATE ai_admin_permissions SET enabled=? WHERE capability=?",[(v,k) for k,v in d["permissions"].items()])
+            revoked=revoke_unexecuted(con, None if not d["enabled"] else [k for k,v in d["permissions"].items() if not v])
             audit(con,"configuration",d)
+            if revoked:
+                audit(con,"unused_approvals_revoked",{"count":revoked})
         return jsonify(status="saved")
     @app.post("/api/administration/approvals")
     @admin
