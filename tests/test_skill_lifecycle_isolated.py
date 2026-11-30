@@ -610,3 +610,45 @@ def test_policy_history_migration_preserves_current_revision(seeded,monkeypatch)
     update_policy(con,"1","strip",dict(policy,max_output=3),1)
     monkeypatch.setattr(recovery,"evidence_snapshot",store.evidence_snapshot)
     recovery.verify_skill_history(con)
+
+
+def test_offline_restore_preserves_policy_but_revokes_execution(seeded,tmp_path,monkeypatch):
+    from database.recovery import copy_database
+    from private_ai.knowledge import reviewed_research
+    from private_ai.learning import skill_recovery
+    from private_ai.learning.skill_policies import get_policy_history,update_policy
+    con,pd=seeded
+    iid,_=activate(con,pd)
+    policy={"operations":["strip"],"max_input":10,"max_output":2}
+    update_policy(con,"1","strip",policy,0)
+    set_enabled(con,"1",iid,True)
+    history=get_policy_history(con,"1","strip")
+    monkeypatch.setattr(reviewed_research,"evidence_snapshot",store.evidence_snapshot)
+    monkeypatch.setattr(skill_recovery,"evidence_snapshot",store.evidence_snapshot)
+    con.executescript("CREATE TABLE auth_sessions(token TEXT); INSERT INTO auth_sessions VALUES('session'); CREATE TABLE messaging_jobs(status TEXT); INSERT INTO messaging_jobs VALUES('processing');")
+    source=tmp_path/"source.sqlite"
+    backup=tmp_path/"backup.sqlite"
+    restored=tmp_path/"restored.sqlite"
+    from contextlib import closing
+    with closing(sqlite3.connect(source)) as db:
+        con.backup(db)
+    copy_database(source,backup)
+    monkeypatch.setenv("VISION_OFFLINE_RESTORE","1")
+    copy_database(backup,restored,restore=True)
+    with closing(sqlite3.connect(restored)) as db:
+        db.execute("PRAGMA foreign_keys=ON")
+        assert get_policy_history(db,"1","strip")==history
+        assert current_approval(db,"1","p") is None
+        assert inventory(db,"1")[0]["enabled"]==0
+        assert db.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()==(1,)
+        assert db.execute("SELECT count(*) FROM auth_sessions").fetchone()==(0,)
+        with pytest.raises(SkillPaused):
+            execute_skill(db,"1",iid," a ")
+        with db:
+            db.execute("UPDATE ai_control SET paused=0 WHERE id=1")
+        with pytest.raises(ValueError):
+            set_enabled(db,"1",iid,True)
+    with closing(sqlite3.connect(backup)) as db:
+        assert current_approval(db,"1","p") is not None
+        assert inventory(db,"1")[0]["enabled"]==1
+        assert get_policy_history(db,"1","strip")==history
