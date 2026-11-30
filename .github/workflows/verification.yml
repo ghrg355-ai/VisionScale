@@ -147,5 +147,8 @@ jobs:
       - run: python -m tests.live_model
         env:
           VISION_MODEL: qwen2.5:0.5b
+      - run: python -m tests.live_skill_lifecycle
+        env:
+          VISION_MODEL: qwen2.5:0.5b
       - if: always()
         run: docker rm -f vision-ollama
