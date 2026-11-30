@@ -8,7 +8,7 @@ Part 20.5 and 20.10 remain pending. Classical processing source is not an accept
 - [ ] 21.4 Autocontrast and explicit-colour transparency tested; segmentation, colour profiles and authorized editing pending.
 - [ ] 21.5 Classical video resizing, restoration, encoding and conversion tested with synthetic silent MP4; additional fixtures and AI engine pending.
 - [ ] 21.6 Image EXIF/ICC presence and metadata stripping tested; controlled PNG text replacement tested (11/11 separate local tests); broader metadata editing and video inspection pending.
-- [ ] 21.7 Owner-scoped SQLite state tested; source/result authorization, isolated execution, migration, retention, physical cancellation and recovery pending.
+- [ ] 21.7 Owner-scoped SQLite state and cancellation capacity retention tested; source/result authorization, isolated execution, migration, retention, physical cancellation and recovery pending.
 - [ ] 21.8 Public/User/Admin UI and API integration pending.
 - [ ] 21.9 Selected security regression and real generated fixtures passed locally; full application, browser, Docker and deployment verification pending.
 - [ ] 21.10 Final acceptance pending.
@@ -18,3 +18,5 @@ Actual isolated combined run /tmp/vs21: 55 passed in 3.53s (10 contract, 15 imag
 Evidence: [image](part-21-image-engine.md), [video](part-21-video-engine.md), [job state](part-21-job-state.md). Existing CI blocker remains; do not mark Part 21 complete.
 
 [PNG text metadata verification](part-21-png-metadata.md) — 11/11 separate local tests; not a combined rerun.
+
+[Cancellation capacity verification](part-21-cancellation-capacity.md) — 4 new job tests passed alongside 11 PNG metadata tests. Full suite not rerun.

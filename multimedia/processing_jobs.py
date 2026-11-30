@@ -37,7 +37,7 @@ def submit(con, owner, source_id, request):
     job = uuid4().hex
     with con:
         con.execute("BEGIN IMMEDIATE")
-        active = "state IN ('queued','running')"
+        active = "(state IN ('queued','running') OR (state='cancelled' AND lease IS NOT NULL))"
         if con.execute("SELECT count(*) FROM processing_jobs_v1 WHERE owner=? AND " + active, (owner,)).fetchone()[0] >= 3:
             raise ValueError("Owner capacity exceeded")
         if con.execute("SELECT count(*) FROM processing_jobs_v1 WHERE " + active).fetchone()[0] >= 32:
@@ -55,7 +55,7 @@ def get(con, owner, job):
 
 def cancel(con, owner, job):
     with con:
-        cur = con.execute("UPDATE processing_jobs_v1 SET state='cancelled',lease=NULL WHERE owner=? AND id=? AND state IN ('queued','running')", (_owner(owner),_key(job)))
+        cur = con.execute("UPDATE processing_jobs_v1 SET state='cancelled' WHERE owner=? AND id=? AND state IN ('queued','running')", (_owner(owner),_key(job)))
         if cur.rowcount != 1:
             raise LookupError("Job unavailable or not cancellable")
 
@@ -80,3 +80,13 @@ def finish(con, job, lease, result_id=None):
         cur = con.execute("UPDATE processing_jobs_v1 SET state=?,result_id=?,lease=NULL WHERE id=? AND lease=? AND state='running'", ("done" if result_id else "failed",result_id,_key(job),lease))
         if cur.rowcount != 1:
             raise LookupError("Job no longer claimable")
+
+
+def acknowledge_cancelled(con, job, lease):
+    """Private worker only: call after execution has stopped and output was discarded."""
+    if type(lease) is not str or len(lease) != 64:
+        raise ValueError("Invalid lease")
+    with con:
+        cur = con.execute("UPDATE processing_jobs_v1 SET lease=NULL WHERE id=? AND lease=? AND state='cancelled'", (_key(job),lease))
+        if cur.rowcount != 1:
+            raise LookupError("Cancelled lease unavailable")
