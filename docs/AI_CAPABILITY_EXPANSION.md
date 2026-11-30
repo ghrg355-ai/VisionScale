@@ -36,3 +36,8 @@ See COMMON_COMMUNICATION_WORKFLOW.md and PROJECT_COMPLETION_CHECKLIST.md.
 ## External agents, plugins and skills
 
 Integrate the approved direction in [external agent, plugin and skill integration](AI_AGENTS_PLUGINS_SKILLS_RESEARCH.md). EXT01–EXT12 are pending cross-cutting work packages; preserve existing stage gates, local-first operation and Admin authority. Candidate selection does not authorize installation or external data disclosure.
+
+
+## Teaching and education intelligence
+
+[Teaching and education intelligence](TEACHING_EDUCATION_INTELLIGENCE.md) adds EDU01–EDU10 pending work packages for verified learning-to-teaching, age and knowledge level adaptation, universal simple explanations, curriculum, assessment and multilingual educational outputs. Both personalities share approved capabilities; owner-only access and existing approval and acceptance gates remain binding.
