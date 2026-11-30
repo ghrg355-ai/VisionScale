@@ -144,15 +144,17 @@ For each part, record actual source commit, test commands and results, verificat
 
 - [x] 20.1 Existing AI skill system audit — selected source audited; snapshot correction committed; 3/3 isolated version fixture tests passed; full approval/inventory regression tests pending.
 - [x] 20.2 Advanced skill development architecture — initial bounded runner contract and centralized limits committed (cdb2eb9, 652d3e0); broader architecture pending.
-- [ ] 20.3 Skill capability and permission management — read-only Admin capability endpoint committed (8026eec); regression tests added (104e440), not executed; full permission management pending.
+- [ ] 20.3 Skill capability and permission management — Admin capability endpoint committed; isolated capability check passed; broader permission management pending.
 - [ ] 20.4 Controlled execution environment — existing bounded interpreter retained; early input validation committed (2ab1d9f); general sandbox pending.
-- [ ] 20.5 Automatic skill testing and error detection — existing deterministic tests retained; consistent preflight committed (3853e8a); full integration pending.
-- [ ] 20.6 AI-assisted skill correction — inert candidate evaluator committed (7865551); tests added (9b21813), not executed; model and persistence integration pending.
+- [ ] 20.5 Automatic skill testing and error detection — deterministic persistence and preflight retained; isolated correction test persistence passed; full integration pending.
+- [x] 20.6 AI-assisted skill correction — restricted source integration committed (443624d); simulated model lifecycle tests passed; live model and API verification pending.
 - [ ] 20.7 Admin approval and installation — existing exact approval and disabled-by-default installation retained; full verification pending.
 - [ ] 20.8 Skill version management and rollback — existing version and rollback services retained; full verification pending.
 - [ ] 20.9 Skill security and resource restrictions — bounded operations and early input limit retained; broader isolation pending.
 - [ ] 20.10 Integration and final acceptance — full CI and runtime tests pending.
 
 [Part 20.1 audit and verification](verification/part-20-01-skill-audit.md).
+
+[Part 20 acceptance status and isolated test evidence](verification/part-20-acceptance-status.md).
 
 Next source development: **Complete remaining Part 20 integration and verification**, while Part 19.6–19.7 and earlier acceptance gates remain open.
