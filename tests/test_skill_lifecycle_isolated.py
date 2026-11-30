@@ -261,3 +261,25 @@ def test_correction_rechecks_pause_after_model(seeded):
     with pytest.raises(store.CorrectionPaused):
         store.create_corrected_test(con,"1","p",pd,rid,digest,generate)
     assert con.execute("SELECT count(*) FROM research_skill_test_runs").fetchone()[0]==1
+
+
+@pytest.mark.parametrize("change",["disabled","superseded"])
+def test_correction_rechecks_authority_and_version_after_model(seeded,change):
+    import json
+    from private_ai.learning.skill_proposals import get_proposal
+    con,pd=seeded
+    original={"operations":["casefold"],"cases":[{"input":" A ","expected":"a"}]}
+    rid=store.create_test_run(con,"1","p",pd,original)
+    digest=store.get_test_run(con,"1",rid)["report_sha256"]
+    def generate(_):
+        with con:
+            if change=="disabled":
+                con.execute("UPDATE auth_accounts SET disabled=1 WHERE id=1")
+            else:
+                spec=get_proposal(con,"1","p")["spec"]
+                raw=_canonical(dict(spec,objective="Updated objective"))
+                con.execute("INSERT INTO research_skill_proposals(id,owner_id,skill_name,objective,draft_id,report_sha256,spec_json,spec_sha256,version,parent_id) VALUES('p2','1','strip','Updated objective','d',?,?,?,2,'p')",("a"*64,raw,_digest(raw)))
+        return json.dumps(dict(original,operations=["strip","casefold"]))
+    with pytest.raises(PermissionError if change=="disabled" else ValueError):
+        store.create_corrected_test(con,"1","p",pd,rid,digest,generate)
+    assert con.execute("SELECT count(*) FROM research_skill_test_runs").fetchone()[0]==1
