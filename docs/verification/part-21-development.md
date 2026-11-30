@@ -28,3 +28,5 @@ Evidence: [image](part-21-image-engine.md), [video](part-21-video-engine.md), [j
 [Admin attachment source binding](part-21-attachment-binding.md) — 40/40 selected local tests (25 previous plus 15 new); private service only. Remaining public/user source authorization, worker deployment, production schema, routes and runtime acceptance are pending. Part 20.5 and 20.10 remain pending.
 
 [Image worker process protocol](part-21-image-worker.md) — 49/49 selected local tests (40 existing + 9 new). Container isolation and host publication wiring pending.
+
+[Private image dispatcher](part-21-image-dispatch.md) — 54/54 selected local tests (5 new). Real subprocess round trip with mocked Docker/cleanup; deployed isolation and recovery remain open.
