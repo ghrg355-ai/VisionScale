@@ -44,7 +44,7 @@ Checked boxes in this section mean developed source scope as recorded in the bas
 - [ ] **Part 18 — Private AI research automation** — Partial
 - [ ] **Part 19 — Knowledge and learning improvements** — Source milestones 19.1–19.6 implemented in restricted scope; final acceptance pending
 - [ ] **Part 20 — AI skill development and controlled execution** — In progress; partial verification
-- [ ] **Part 21 — Advanced image and video processing** — Pending
+- [ ] **Part 21 — Advanced image and video processing** — Started; initial contract source added, tests pending
 - [ ] **Part 22 — Complete multimedia generation ecosystem** — Pending
 - [ ] **Part 23 — Admin, user and public panel integration** — Pending
 - [ ] **Part 24 — Performance and resource optimization** — Pending
@@ -74,7 +74,7 @@ Check only after evidence supports all applicable acceptance gates. Unchecked me
 - [ ] Part 18 — Private AI research automation
 - [ ] Part 19 — Knowledge and learning improvements
 - [ ] Part 20 — AI skill development and controlled execution
-- [ ] Part 21 — Advanced image and video processing
+- [ ] Part 21 — Advanced image and video processing (started; acceptance pending)
 - [ ] Part 22 — Complete multimedia generation ecosystem
 - [ ] Part 23 — Admin, user and public panel integration
 - [ ] Part 24 — Performance and resource optimization
@@ -174,3 +174,7 @@ For each part, record actual source commit, test commands and results, verificat
 [Part 20 live model acceptance readiness](verification/part-20-live-model-acceptance.md) — real-model acceptance script and workflow added; correction decoder regression passed locally; runtime gates blocked.
 
 Next acceptance work: **Execute the existing HTTP, browser, live-model and staging verification gates on a functioning test runner; fix any failures before formal Part 20 acceptance.**, while Part 19.6–19.7 and earlier acceptance gates remain open.
+
+## 8. Part 21 — Advanced image and video processing
+
+[Development roadmap and initial source scope](verification/part-21-development.md). Part 20.5 and 20.10 remain pending.
