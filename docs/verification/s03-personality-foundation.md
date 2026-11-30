@@ -8,3 +8,6 @@ Result: 47 passed in 0.11s (28 existing S02 cases plus 19 S03 cases). Verified o
 The new admin GET /api/ai/personalities is wired into app.py but not executed locally because Flask/Werkzeug are absent. Actual chat selection, context binding, memory, streaming and voice are later stages. Model payload constructor is tested but not yet wired into live generation. Live model quality and effective tool execution parity are not established. Existing authorization gateway remains authoritative. No mutual update execution implemented.
 
 S02 remains open: CI run 46459970153 had seven failed jobs with zero steps. HTTP, browser, worker and private staging gates outstanding. No full acceptance claim.
+
+## S03 communication follow-up
+The dedicated S04 workspace now uses the shared personality model payload and local NDJSON streaming transport. Simulated stream tests pass; actual model and HTTP acceptance, existing conversation/queue integration and effective tool parity are open. See [S04 verification](s04-personality-workspace.md).

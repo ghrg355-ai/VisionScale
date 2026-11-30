@@ -69,3 +69,11 @@ def test_stream_transport(monkeypatch):
 def test_stream_rejects_incomplete(monkeypatch,raw):
     monkeypatch.setattr(w.urllib.request,'urlopen',lambda *a,**k:io.BytesIO(raw))
     with pytest.raises(ValueError): list(w.stream('male','hello','local-model',{}))
+
+
+def test_longer_retention_cannot_restore_expired_history(con):
+    w.save_exchange(con,1,'male','expired','answer')
+    con.execute("UPDATE personality_exchanges SET created_at=unixepoch('now','-2 months')")
+    assert not w.context(con,1,'male')['history']
+    assert w.set_retention(con,1,12)==1
+    assert not w.context(con,1,'male')['history']

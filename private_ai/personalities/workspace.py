@@ -79,8 +79,9 @@ def cleanup(con,account):
 def set_retention(con,account,months):
     if type(months) is not int or months not in (1,6,12): raise ValueError('Invalid retention')
     invalidate(con,account)
+    removed=cleanup(con,account)
     con.execute('INSERT INTO personality_settings VALUES (?,?) ON CONFLICT(account) DO UPDATE SET months=excluded.months',(account,months))
-    return cleanup(con,account)
+    return removed+cleanup(con,account)
 
 
 def clear_history(con,account,personality):
