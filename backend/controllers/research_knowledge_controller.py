@@ -61,7 +61,12 @@ def install(app,db,admin):
     def research_reviewed():
         try:
             with closing(db()) as con:
-                return jsonify(entries=search_reviewed(con,owner(),request.args.get("q",""),request.args.get("history")=="1"))
+                raw_limit=request.args.get("limit","100")
+                history=request.args.get("history","0")
+                if not raw_limit.isascii() or not raw_limit.isdecimal() or len(raw_limit)>3 or history not in ("0","1"):
+                    raise ValueError("Invalid retrieval filter")
+                return jsonify(entries=search_reviewed(con,owner(),request.args.get("q",""),history=="1",
+                                                       category=request.args.get("category"),limit=int(raw_limit)))
         except ValueError:
             return jsonify(error="Invalid query"),400
 
