@@ -146,12 +146,12 @@ For each part, record actual source commit, test commands and results, verificat
 - [x] 20.2 Advanced skill development architecture — initial bounded runner contract and centralized limits committed (cdb2eb9, 652d3e0); broader architecture pending.
 - [x] 20.3 Skill capability and permission management — persistent per-skill restrictive policy, Admin API, revision checks, migration 015 and lifecycle enforcement implemented (edeb6ce); isolated tests passed; broader capabilities and HTTP verification pending.
 - [x] 20.4 Controlled execution environment — restricted Linux worker integrated with CPU, address-space and wall-time ceilings; real subprocess and limit tests passed; general OS sandbox and deployment verification pending.
-- [ ] 20.5 Automatic skill testing and error detection — deterministic persistence and preflight retained; 28 isolated worker and policy lifecycle tests passed; full integration pending.
+- [ ] 20.5 Automatic skill testing and error detection — 28 isolated worker/policy lifecycle tests and simulated Admin controls passed; HTTP policy regression expanded; full application verification pending.
 - [x] 20.6 AI-assisted skill correction — restricted source integration committed (443624d); simulated model lifecycle tests passed; digest-bound correction ancestry and 16-step limit added (c764318); 13/13 isolated correction fixture tests passed; live model and API verification pending.
 - [x] 20.7 Admin approval and installation — restricted lifecycle locally tested; pause and idempotent binding enforced (3daee12); full application verification pending.
 - [x] 20.8 Skill version management and rollback — fresh rollback test, review, installation and activation verified in isolated lifecycle; full recovery verification pending.
 - [x] 20.9 Skill security and resource restrictions — restricted runtime limits and persistent policy audit history (migration 016) implemented and tested locally; broader OS isolation and full security acceptance pending.
-- [ ] 20.10 Integration and final acceptance — full CI and runtime tests pending.
+- [ ] 20.10 Integration and final acceptance — Admin installation, policy and execution interface integrated (f58845c); simulated control tests passed; live HTTP/browser/model, deployment and CI acceptance pending.
 
 [Part 20.1 audit and verification](verification/part-20-01-skill-audit.md).
 
@@ -165,4 +165,6 @@ For each part, record actual source commit, test commands and results, verificat
 
 [Part 20 isolated worker and audit verification](verification/part-20-isolated-worker-and-audit.md) — 28/28 local tests passed; full runtime and CI acceptance remain open.
 
-Next source development: **Part 20.5 and 20.10 full application integration, deployment compatibility and final verification**, while Part 19.6–19.7 and earlier acceptance gates remain open.
+[Part 20 Admin skill-management integration](verification/part-20-admin-skill-integration.md) — JavaScript syntax and simulated controls passed; HTTP regression added but not executed.
+
+Next source development: **Part 20.5 and 20.10 full HTTP/browser/model integration, deployment compatibility and final verification**, while Part 19.6–19.7 and earlier acceptance gates remain open.
