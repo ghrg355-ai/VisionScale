@@ -5,6 +5,14 @@ import subprocess
 import sys
 from .skill_capabilities import check_artifact_restrictions
 
+def _unique_object(pairs):
+    result={}
+    for key,value in pairs:
+        if key in result:
+            raise ValueError("Duplicate worker response key")
+        result[key]=value
+    return result
+
 def execute_isolated(artifact,value,policy):
     artifact,policy=check_artifact_restrictions(artifact,policy)
     if not isinstance(value,str) or len(value)>policy["max_input"]:
@@ -23,8 +31,8 @@ def execute_isolated(artifact,value,policy):
     if len(result.stdout)>200000:
         raise ValueError("Worker response too large")
     try:
-        data=json.loads(result.stdout)
-    except (ValueError,UnicodeError) as exc:
+        data=json.loads(result.stdout,object_pairs_hook=_unique_object)
+    except (ValueError,UnicodeError,RecursionError) as exc:
         raise ValueError("Invalid worker response") from exc
     if data=={"error":"policy_output_limit"}:
         raise ValueError("Policy output limit exceeded")
