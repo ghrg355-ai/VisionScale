@@ -7,7 +7,7 @@ from private_ai.research.job_queue import active_admin
 from private_ai.research.read_snapshot import read_snapshot
 from .skill_review import current_approval
 from .skill_proposals import get_proposal
-from .skill_test_runner import validate_artifact,run_tests,transform
+from .skill_test_runner import validate_artifact,run_tests,transform,MAX_INPUT
 
 class SkillPaused(PermissionError):
     pass
@@ -81,6 +81,8 @@ def _inventory(con,owner):
     return result
 
 def execute_skill(con,owner,iid,value):
+    if not isinstance(value,str) or len(value)>MAX_INPUT:
+        raise ValueError("Input limit exceeded")
     with con:
         _begin(con)
         if not active_admin(con,owner):
