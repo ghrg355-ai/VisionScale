@@ -1,0 +1,5 @@
+# Part 21.6 — PNG metadata editing
+
+Baseline e058d663d4df046af9050a1ee1bea2d83281286e. Actual local isolated run /tmp/vs21next with Pillow 12.3.0 and pytest 9.0.2: initially 9 passed, 2 failed because Pillow's iTXt values are str subclasses; corrected reading to accept str subclasses and convert to plain strings. Final 11 passed in 0.07s. Exact tested hashes: source 5d31d54dfc18831fa2334128973a0090e7eb5aee, tests c32ba5dbea9c6673e89b260497191827c024c2c6. Empty local package initializer; no full checkout or application test.
+
+Controlled replacement/removal of title, description, copyright and author for normalized RGB/RGBA PNG. Unicode supported. Verified decoded pixel equality, rejects unsupported fields, invalid input and color-profile-bearing images. Unlisted text is omitted. Other metadata and file types, integration, resource isolation and full acceptance remain pending. Does not constitute secure redaction or copyright ownership verification. No public execution path. Part 20.5 and 20.10 remain open.

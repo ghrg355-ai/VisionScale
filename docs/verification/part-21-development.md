@@ -7,7 +7,7 @@ Part 20.5 and 20.10 remain pending. Classical processing source is not an accept
 - [ ] 21.3 Compression and measurement — bounded image target-size search, encoding MAE and byte measurement tested; video target-size search and advanced perceptual metrics pending.
 - [ ] 21.4 Autocontrast and explicit-colour transparency tested; segmentation, colour profiles and authorized editing pending.
 - [ ] 21.5 Classical video resizing, restoration, encoding and conversion tested with synthetic silent MP4; additional fixtures and AI engine pending.
-- [ ] 21.6 Image EXIF/ICC presence and metadata stripping tested; metadata editing and comprehensive video metadata inspection pending.
+- [ ] 21.6 Image EXIF/ICC presence and metadata stripping tested; controlled PNG text replacement tested (11/11 separate local tests); broader metadata editing and video inspection pending.
 - [ ] 21.7 Owner-scoped SQLite state tested; source/result authorization, isolated execution, migration, retention, physical cancellation and recovery pending.
 - [ ] 21.8 Public/User/Admin UI and API integration pending.
 - [ ] 21.9 Selected security regression and real generated fixtures passed locally; full application, browser, Docker and deployment verification pending.
@@ -16,3 +16,5 @@ Part 20.5 and 20.10 remain pending. Classical processing source is not an accept
 Actual isolated combined run /tmp/vs21: 55 passed in 3.53s (10 contract, 15 image, 12 video, 8 job state, 10 image budget). Initial contract test blob f3919723c78dc2235d844408958828e5f48b107e; budget source 230b322868c60206753cf1ac33700cc84c74c957; tests 3b576982f84df7cf4cc78b14398b4be428603042. Initial contract check only, not full architecture acceptance. Finite quality search tries at most seven encodes and preserves dimensions; rejects unattainable size rather than promise lossless compression. Requires trusted isolated worker. No public execution route, production database change or deployment.
 
 Evidence: [image](part-21-image-engine.md), [video](part-21-video-engine.md), [job state](part-21-job-state.md). Existing CI blocker remains; do not mark Part 21 complete.
+
+[PNG text metadata verification](part-21-png-metadata.md) — 11/11 separate local tests; not a combined rerun.
