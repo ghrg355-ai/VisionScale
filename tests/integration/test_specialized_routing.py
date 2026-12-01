@@ -10,6 +10,8 @@ class RoutingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ,{"VISION_DB":tmp+"/db"}):
             with closing(db()) as con, con:
                 con.execute("INSERT INTO auth_accounts(id,username,password_hash,role) VALUES (1,'admin','unused','admin')")
+                from security.private_scope import bind_legacy_main_admin
+                bind_legacy_main_admin(con)
                 con.execute("INSERT INTO conversations(id,title) VALUES ('c','Test')")
                 con.execute("UPDATE specialized_assistants SET enabled=1,model='test:model' WHERE id='programming'")
                 con.execute("UPDATE departments SET enabled=1 WHERE name='Programming'")

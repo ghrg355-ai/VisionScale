@@ -30,6 +30,8 @@ class StreamingTests(unittest.TestCase):
             cid="a"*32
             with closing(db()) as con, con:
                 account=con.execute("INSERT INTO auth_accounts(username,password_hash,role) VALUES ('admin',?,'admin')",(generate_password_hash("test-password-123"),)).lastrowid
+                from security.private_scope import bind_legacy_main_admin
+                bind_legacy_main_admin(con)
                 con.execute("INSERT INTO conversations(id,title) VALUES (?,?)",(cid,"Streaming"))
                 con.execute("UPDATE departments SET enabled=1 WHERE name='Communication'")
                 job=enqueue(con,account,cid,"client-atomic-123456","Hello")["id"]
@@ -57,6 +59,8 @@ class StreamingTests(unittest.TestCase):
             cid="b"*32
             with closing(db()) as con, con:
                 account=con.execute("INSERT INTO auth_accounts(username,password_hash,role) VALUES ('admin',?,'admin')",(generate_password_hash("test-password-123"),)).lastrowid
+                from security.private_scope import bind_legacy_main_admin
+                bind_legacy_main_admin(con)
                 con.execute("INSERT INTO conversations(id,title) VALUES (?,?)",(cid,"Rollback"))
                 con.execute("UPDATE departments SET enabled=1 WHERE name='Communication'")
                 job=enqueue(con,account,cid,"rollback-client-123456","Hello")["id"]
