@@ -7,6 +7,7 @@ from security.private_scope import bind_legacy_main_admin
 from security.authentication import write_session_active
 from security.service_credentials import verify_service_credential
 from security.capability_gateway import CAPABILITIES, delegated, active_capability
+from security import approval_binding
 def schema(con):
     con.execute("CREATE TABLE IF NOT EXISTS main_admin_identity (id INTEGER PRIMARY KEY CHECK(id=1), account_id INTEGER UNIQUE NOT NULL REFERENCES auth_accounts(id))")
     con.execute("CREATE TABLE IF NOT EXISTS ai_admin_identity (id INTEGER PRIMARY KEY CHECK(id=1), enabled INTEGER NOT NULL DEFAULT 0 CHECK(enabled IN (0,1)))")
@@ -18,6 +19,7 @@ def schema(con):
     con.execute("CREATE TABLE IF NOT EXISTS ai_service_credentials (id INTEGER PRIMARY KEY CHECK(id=1), digest TEXT NOT NULL, expires INTEGER NOT NULL)")
     con.execute("CREATE TABLE IF NOT EXISTS ai_conversation_proposals (approval_id INTEGER PRIMARY KEY REFERENCES ai_admin_approvals(id), request_id TEXT UNIQUE NOT NULL REFERENCES communications(request_id))")
     con.execute("CREATE TABLE IF NOT EXISTS ai_admin_execution (approval_id INTEGER PRIMARY KEY REFERENCES ai_admin_approvals(id), result TEXT NOT NULL, created_at TEXT DEFAULT CURRENT_TIMESTAMP)")
+    approval_binding.schema(con)
     bind_legacy_main_admin(con)
     con.execute("CREATE TRIGGER IF NOT EXISTS singleton_main_admin BEFORE INSERT ON auth_accounts WHEN NEW.role=\'admin\' AND EXISTS (SELECT 1 FROM auth_accounts WHERE role=\'admin\') BEGIN SELECT RAISE(ABORT,\'Main administrator already exists\'); END")
     con.execute("CREATE TRIGGER IF NOT EXISTS singleton_main_promote BEFORE UPDATE OF role ON auth_accounts WHEN NEW.role=\'admin\' AND OLD.role!=\'admin\' AND EXISTS (SELECT 1 FROM auth_accounts WHERE role=\'admin\') BEGIN SELECT RAISE(ABORT,\'Main administrator already exists\'); END")
@@ -37,6 +39,7 @@ def auto_proposal(con,cid,account,rid,response):
     if not isinstance(p,dict) or set(p)!={"capability","instruction"} or p["capability"]!="diagnostics" or not isinstance(p["instruction"],str) or not 1<=len(p["instruction"])<=2000: return
     cur=con.execute("INSERT INTO ai_admin_approvals(capability,instruction,requested_by) VALUES ('diagnostics',?,?)",(p["instruction"],account))
     con.execute("INSERT INTO ai_conversation_proposals VALUES (?,?)",(cur.lastrowid,rid))
+    approval_binding.bind_proposal(con,cur.lastrowid)
     con.execute("INSERT INTO ai_admin_audit(actor,event,detail) VALUES ('ai_admin','chat_proposal',?)",(json.dumps({"id":cur.lastrowid,"request_id":rid}),))
 
 def record_denial(con,event,status):
@@ -53,6 +56,9 @@ def execute_approved(con,aid):
     if not active_capability(con,row[1],row[0]):
         record_denial(con,"paused_execution",503)
         return {"error":"AI paused"},503
+    if not approval_binding.approved_binding(con,aid):
+        record_denial(con,"approval_binding_denied",409)
+        return {"error":"Approval binding unavailable; submit a fresh request"},409
     result={"database_ok":con.execute("PRAGMA quick_check").fetchone()[0]=="ok","enabled_departments":con.execute("SELECT COUNT(*) FROM departments WHERE enabled=1").fetchone()[0]}
     con.execute("INSERT INTO ai_admin_execution(approval_id,result) VALUES (?,?)",(aid,json.dumps(result)))
     con.execute("INSERT INTO ai_admin_audit(actor,event,detail) VALUES ('ai_admin','executed',?)",(json.dumps({"id":aid,"capability":row[0]}),))
@@ -63,8 +69,12 @@ def dispatch_approved(db):
     with closing(db()) as con, con:
         con.execute("BEGIN IMMEDIATE")
         if not permitted(con,"diagnostics") or not con.execute("SELECT 1 FROM ai_control WHERE id=1 AND paused=0").fetchone(): return False
-        row=con.execute("SELECT p.id FROM ai_admin_approvals p JOIN main_admin_identity m ON m.account_id=p.reviewed_by JOIN auth_accounts a ON a.id=m.account_id WHERE p.status='approved' AND p.capability='diagnostics' AND m.id=1 AND p.requested_by=m.account_id AND a.disabled=0 AND a.role='admin' AND NOT EXISTS (SELECT 1 FROM ai_admin_execution e WHERE e.approval_id=p.id) ORDER BY p.id LIMIT 1").fetchone()
+        row=con.execute("SELECT p.id FROM ai_admin_approvals p JOIN main_admin_identity m ON m.account_id=p.reviewed_by JOIN auth_accounts a ON a.id=m.account_id WHERE p.status='approved' AND p.capability='diagnostics' AND m.id=1 AND p.requested_by=m.account_id AND a.disabled=0 AND a.role='admin' AND NOT EXISTS (SELECT 1 FROM ai_admin_execution e WHERE e.approval_id=p.id) AND EXISTS (SELECT 1 FROM ai_approval_bindings b JOIN ai_approval_decisions d ON d.approval_id=b.approval_id JOIN ai_permission_revision v ON v.id=1 AND v.revision=b.revision WHERE b.approval_id=p.id AND d.revision=b.revision AND d.digest=b.digest) ORDER BY p.id LIMIT 1").fetchone()
         if not row: return False
+        if not approval_binding.approved_binding(con,row[0]):
+            con.execute("UPDATE ai_admin_approvals SET status='rejected' WHERE id=? AND status='approved'",(row[0],))
+            record_denial(con,"approval_binding_denied",409)
+            return False
         _,status=execute_approved(con,row[0])
         return status==200
 
@@ -129,6 +139,7 @@ def install(app,db,admin):
             con.execute("BEGIN IMMEDIATE")
             if not write_session_active(con): return jsonify(error="Authentication required"),401
             cur=con.execute("INSERT INTO ai_admin_approvals(capability,instruction,requested_by) VALUES (?,?,?)",(d["capability"],d["instruction"],g.identity[0]))
+            approval_binding.bind_proposal(con,cur.lastrowid)
             audit(con,"approval_requested",{"id":cur.lastrowid})
             return jsonify(id=cur.lastrowid,status="pending"),201
     @app.patch("/api/administration/approvals/<int:aid>")
@@ -141,6 +152,8 @@ def install(app,db,admin):
             if not write_session_active(con): return jsonify(error="Authentication required"),401
             row=con.execute("SELECT capability FROM ai_admin_approvals WHERE id=? AND status='pending' AND requested_by=?",(aid,g.identity[0])).fetchone()
             if not row or (d["status"]=="approved" and not permitted(con,row[0])): return jsonify(error="Unavailable"),409
+            if d["status"]=="approved" and not approval_binding.bind_decision(con,aid,g.identity[0]):
+                return jsonify(error="Stale or unbound proposal; submit a fresh request"),409
             con.execute("UPDATE ai_admin_approvals SET status=?,reviewed_by=? WHERE id=?",(d["status"],g.identity[0],aid))
             audit(con,"approval_reviewed",{"id":aid,"status":d["status"]})
         return jsonify(status=d["status"],executed=False)
@@ -171,6 +184,7 @@ def install(app,db,admin):
                 record_denial(con,"proposal_denied",403)
                 return jsonify(error="Capability unavailable"),403
             cur=con.execute("INSERT INTO ai_admin_approvals(capability,instruction,requested_by) VALUES (?,?,?)",(d["capability"],d["instruction"],owner[0]))
+            approval_binding.bind_proposal(con,cur.lastrowid)
             con.execute("INSERT INTO ai_admin_audit(actor,event,detail) VALUES ('ai_admin','proposal',?)",(json.dumps({"id":cur.lastrowid,"capability":d["capability"]}),))
             return jsonify(id=cur.lastrowid,status="pending",executed=False),201
 
@@ -208,5 +222,6 @@ def install(app,db,admin):
             if con.execute("SELECT 1 FROM ai_conversation_proposals WHERE request_id=?",(rid,)).fetchone(): return jsonify(error="Proposal already registered"),409
             cur=con.execute("INSERT INTO ai_admin_approvals(capability,instruction,requested_by) VALUES ('diagnostics',?,?)",(proposal["instruction"],g.identity[0]))
             con.execute("INSERT INTO ai_conversation_proposals VALUES (?,?)",(cur.lastrowid,rid))
+            approval_binding.bind_proposal(con,cur.lastrowid)
             con.execute("INSERT INTO ai_admin_audit(actor,event,detail) VALUES ('ai_admin','chat_proposal',?)",(json.dumps({"id":cur.lastrowid,"request_id":rid}),))
             return jsonify(id=cur.lastrowid,status="pending"),201
