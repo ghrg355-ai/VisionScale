@@ -227,10 +227,10 @@ Accepted within P01 programming foundation scope: 400-entry descriptive target c
 ## P03 — Male/Female Private AI engines
 
 - [x] P03.1 Existing private AI engine audit — initial source inventory and gaps recorded; see [P03 initial audit](verification/p03-initial-audit.md).
-- [ ] P03.2 Male AI engine configuration — existing fixed profile; end-to-end acceptance pending.
-- [ ] P03.3 Female AI engine configuration — existing fixed profile; end-to-end acceptance pending.
-- [ ] P03.4 Shared central intelligence and permissions — existing P02 policy reused; P03 regression verification pending.
-- [ ] P03.5 Model selection and routing — existing local/specialized model routing; deterministic binding audit pending.
+- [x] P03.2 Male AI engine configuration — fixed profile and queued live inference verified.
+- [x] P03.3 Female AI engine configuration — fixed profile and queued live inference verified.
+- [x] P03.4 Shared central intelligence and permissions — shared P02 gateway and regression verified.
+- [x] P03.5 Model selection and routing — immutable routing and stale configuration rejection verified within supported scope.
 - [ ] P03.6 Conversation and knowledge integration — scoped notes and shared conversation path exist; queued personality binding hardened; CI pending.
 - [ ] P03.7 Admin–AI communication — existing authenticated messaging; further integration verification pending.
 - [ ] P03.8 Engine security and failure recovery — bounded stream and immutable job personality changes authored; further recovery audit pending.
@@ -245,3 +245,8 @@ P03 follow-up: immutable queued model binding, database configuration revision c
 
 ## Standing source-first development policy (owner directive)
 Before every work package, inspect current private main source, tests, documentation, dependencies and prior implementation across relevant modules. Compare multiple credible upstream sources where applicable (official documentation, maintained upstream GitHub repositories, releases and security advisories). Prefer existing working components; update or extend rather than duplicate. Evaluate compatibility, maintenance, security, licensing, privacy, performance and tests; do not import untrusted code or disclose private source to public services. Record rationale and source references, preserve owner approval boundaries for installations and external disclosure, run targeted and full regression checks, commit actual source privately, and mark acceptance only on verified evidence. Latest is not automatically best; pin compatible versions and avoid gratuitous updates.
+
+P03.2–P03.5 acceptance evidence: source 6325651f84472c21eb9cf410d62903bf46c92abc, CI 46681743727 (7/7); see [scoped acceptance](verification/p03-engine-acceptance.md). Historical pending notes above are superseded for these four steps.
+
+### Mandatory external repository comparison for each work package
+Owner directive: for each active implementation part, research other relevant public GitHub repositories before choosing an implementation. Search for the specific problem, compare multiple maintained upstream projects where available, inspect actual source, tests, license, recent releases/commits and security advisories, and document candidate URLs and pinned revisions plus selection/rejection rationale. Prefer the strongest fit for VisionScale's requirements, not popularity or recency alone. Reuse compatible licensed code with required notices only after review; otherwise implement the relevant design independently. Adapt and improve existing VisionScale modules rather than cloning entire projects. Preserve local-first execution, private repository confidentiality, owner-only access, approval gates and both-personality parity. Do not install or execute untrusted third-party code or transmit private project details; record when external search is unavailable or no suitable source exists. Verify targeted behavior, security, regression, compatibility and measurable performance where relevant before acceptance.
