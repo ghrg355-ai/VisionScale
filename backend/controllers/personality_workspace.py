@@ -1,19 +1,10 @@
 """Admin-only personality memory and bounded streaming chat."""
-import json
 from contextlib import closing
-from flask import jsonify, request, g, Response, stream_with_context
+from flask import jsonify, request, g
 from private_ai.personalities import workspace as w
-from security.authentication import identity
-from security.private_scope import is_main_admin
-
-def active(con,account):
-    return is_main_admin(con,account) and bool(con.execute("SELECT 1 FROM ai_control c JOIN ai_admin_identity a ON a.id=1 JOIN ai_admin_permissions p ON p.capability='conversation_assistance' AND p.enabled=1 WHERE c.id=1 AND c.paused=0 AND a.enabled=1").fetchone())
+from private_ai.personalities.common_chat import active, cancel_active
 
 def install(app,db,admin,selected_model):
-    def authorized(con,account):
-        user=identity(con)
-        return user is not None and user[0]==account and active(con,account)
-
     @app.get("/api/ai/personality-workspace")
     @admin
     def personality_workspace():
@@ -44,6 +35,7 @@ def install(app,db,admin,selected_model):
             with closing(db()) as con, con:
                 con.execute("BEGIN IMMEDIATE")
                 key=w.note(con,g.identity[0],d["scope"],d["body"])
+                cancel_active(con,g.identity[0])
         except ValueError: return jsonify(error="Invalid note or limit reached"),400
         return jsonify(id=key),201
 
@@ -60,6 +52,7 @@ def install(app,db,admin,selected_model):
                 else:
                     if not isinstance(d,dict) or set(d)!={"scope","body"}: return jsonify(error="Invalid note"),400
                     ok=w.edit_note(con,g.identity[0],key,d["scope"],d["body"])
+                if ok: cancel_active(con,g.identity[0])
         except ValueError: return jsonify(error="Invalid note"),400
         return (jsonify(status="saved"),200) if ok else (jsonify(error="Note unavailable"),404)
 
@@ -93,5 +86,6 @@ def install(app,db,admin,selected_model):
         with closing(db()) as con, con:
             con.execute("BEGIN IMMEDIATE")
             w.invalidate(con,g.identity[0])
-        return jsonify(status="cancellation_requested")
+            cancelled=cancel_active(con,g.identity[0])
+        return jsonify(status="cancellation_requested",cancelled_jobs=cancelled)
 

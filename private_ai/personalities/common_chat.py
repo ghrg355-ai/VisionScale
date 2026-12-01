@@ -24,3 +24,12 @@ def target(con,account,job):
 def scoped_notes(con,account,personality):
     resolve(personality)
     return con.execute("SELECT scope,body FROM personality_notes WHERE account=? AND scope IN (?, 'shared') ORDER BY id DESC LIMIT 12",(account,personality)).fetchall()
+
+def cancel_active(con,account):
+    """Cancel only this owner's labelled queued/processing jobs in caller's write transaction."""
+    if not con.in_transaction:
+        raise ValueError("Cancellation requires a transaction")
+    from security.private_scope import is_main_admin
+    if not is_main_admin(con,account):
+        return 0
+    return con.execute("UPDATE messaging_jobs SET status='cancelled',response=NULL,updated_at=CURRENT_TIMESTAMP WHERE account_id=? AND personality IN ('male','female') AND status IN ('queued','processing')",(account,)).rowcount
