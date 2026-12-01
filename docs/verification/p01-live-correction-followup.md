@@ -1,0 +1,5 @@
+# P01 live correction follow-up
+
+Baseline 76022488906f172c7015c7f8382b81762e071b92, verification run 46570216239: six of seven jobs passed (Python 3.12/3.13, Chromium, Firefox, WebKit and private Docker staging). The live model completed queued chat, proposal, human approval, worker and durable result verification. The live skill lifecycle created a proposal and a correction, but the measured correction failed its original cases.
+
+The bounded text correction schema now incorporates a deterministic search of up to 84 allowlisted operation sequences, selecting only the shortest passing sequences when any exist. The local model still generates the correction candidate. The existing independent evaluator, immutable cases, source binding, approval and installation checks remain unchanged. If no short repair passes, the original restricted generation schema is retained. This is hybrid bounded repair, not proof of general autonomous coding or learning. Three regression tests added; full verification pending. No formal P01 acceptance and no P02 start until the entire required matrix passes.

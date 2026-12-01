@@ -42,5 +42,32 @@ def skill_output_schema(prompt):
                         "risks": _array(_text(1000)), "candidate_ids": _array({"type": "string", "enum": ids}, min(20, len(ids)))}), 2048
     from private_ai.learning.skill_test_runner import validate_artifact, OPERATIONS, MAX_OPERATIONS
     artifact = validate_artifact(data)
-    return _object({"operations": _array({"type": "string", "enum": sorted(OPERATIONS)}, MAX_OPERATIONS),
+    operations = _array({"type": "string", "enum": sorted(OPERATIONS)}, MAX_OPERATIONS)
+    candidates = passing_short_repairs(artifact)
+    if candidates:
+        # Hybrid repair: the model selects a tested short sequence. It still
+        # generates the candidate; the independent correction evaluator retests it.
+        operations["enum"] = candidates
+    return _object({"operations": operations,
                     "cases": {"const": artifact["cases"]}}), 4096
+
+
+def passing_short_repairs(artifact):
+    """Find shortest passing sequences up to depth three (at most 84 trials).
+
+    This is limited to the existing trusted text interpreter and supplied cases.
+    No match leaves the ordinary restricted model schema available.
+    Passing cases never establish general correctness or execution authority.
+    """
+    from itertools import product
+    from private_ai.learning.skill_test_runner import validate_artifact, OPERATIONS, run_tests
+    artifact = validate_artifact(artifact)
+    for length in range(1, 4):
+        candidates = []
+        for sequence in product(sorted(OPERATIONS), repeat=length):
+            candidate = {"operations": list(sequence), "cases": artifact["cases"]}
+            if run_tests(candidate)["status"] == "passed":
+                candidates.append(candidate["operations"])
+        if candidates:
+            return candidates
+    return []
