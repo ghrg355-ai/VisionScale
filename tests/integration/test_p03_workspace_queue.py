@@ -30,9 +30,9 @@ def test_workspace_mutation_fences_actual_queue(tmp_path,monkeypatch,action):
     with closing(db()) as con,con:
         account=con.execute("SELECT account_id FROM messaging_jobs WHERE id=?",(ids[0],)).fetchone()[0]
         con.execute("UPDATE messaging_jobs SET status='processing',response='partial' WHERE id=?",(ids[0],))
-    assert app.test_client().post(url+"/cancel",headers=H).status_code in (401,403)
+    assert app.test_client().post(url+"/cancel",json={},headers=H).status_code in (401,403)
     if action=="cancel":
-        result=c.post(url+"/cancel",headers=H)
+        result=c.post(url+"/cancel",json={},headers=H)
         assert result.get_json()["cancelled_jobs"]==2
     elif action=="note_create":
         result=c.post(url+"/notes",json={"scope":"shared","body":"new note"},headers=H)

@@ -105,6 +105,8 @@ def db():
         common_chat_schema(con)
         from private_ai.personalities.model_routing import schema as model_route_schema
         model_route_schema(con)
+        from private_ai.memory.context_fence import schema as context_fence_schema
+        context_fence_schema(con)
         con.commit()
     except Exception:
         con.close()
@@ -1194,6 +1196,7 @@ def process_chat(prompt,cid,model_response=None,job_scope=None):
     personality=None
     account=job_scope[0] if job_scope else (g.identity[0] if has_request_context() and getattr(g,"identity",None) else None)
     with closing(db()) as con:
+        con.execute("BEGIN")  # consistent context and authorization snapshot
         if cid is not None and not con.execute("SELECT 1 FROM conversations c JOIN conversation_metadata m ON m.conversation_id=c.id WHERE c.id=? AND c.archived=0 AND (m.owner_account_id IS NULL OR m.owner_account_id=?)",(cid,account)).fetchone():
             return jsonify(error="Conversation unavailable"),404
         if con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0]:

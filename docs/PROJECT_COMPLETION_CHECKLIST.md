@@ -284,3 +284,5 @@ P03 regression follow-up: run 46681110065 failed both Python jobs on the histori
 P03.2–P03.5 accepted within supported scope at 6325651f84472c21eb9cf410d62903bf46c92abc, CI 46681743727 7/7; both queued personality live inference paths verified. P03 overall remains open; 2/20 programming phases accepted. [Evidence](verification/p03-engine-acceptance.md).
 
 P03.6–P03.7 first implementation: reused common capability gateway for workspace status, wired explicit workspace cancel and note mutations to actual owner-labelled queued/processing jobs, cleared partial output, and added four authenticated integration cases. CI pending; conversation retention and broader knowledge correction fencing remain open.
+
+P03.6–P03.7 follow-up: corrected workspace integration requests to include JSON content type (previous four failures HTTP 415). Added transaction-scoped context invalidation for approved durable memory, approved global knowledge, knowledge source changes and memory enablement; processing only, queued jobs retain eligibility to read fresh context. Added targeted rollback and scope tests; verification pending.
