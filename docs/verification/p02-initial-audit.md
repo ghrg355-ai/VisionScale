@@ -1,0 +1,3 @@
+# P02.1 initial authentication audit
+
+Baseline cdbf183cc6be31fd5be846e35e2694d0687503ed. Existing security/authentication.py uses singleton Admin identity checks, hashed session tokens, eight-hour expiry, login lockout, mutation header checks and password-change session revocation. Initial source review identifies a transaction-boundary gap: password change and session revocation authorize in the decorator before opening their write transaction. Revalidate the current session and singleton identity inside the write transaction before mutation; test revoked/expired sessions and disabled identities. Review nullable conversation ownership separately against legacy migration requirements. P02.2–P02.9 remain open; no runtime changes in this documentation commit.

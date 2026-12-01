@@ -235,7 +235,21 @@ Integrate the approved direction in [external agent, plugin and skill integratio
 
 ## P01 programming foundation
 
-Partial: 400-entry descriptive target catalog integrated with existing capability contract; 7 isolated tests passed on exact blob-matched source. Full database, HTTP, worker, browser, live model and CI acceptance remain open. [P01 evidence](verification/p01-programming-foundation.md). P01–P20 are programming work groupings; existing S01–S12, EXT and EDU gates remain binding.
+Accepted within P01 programming foundation scope: 400-entry descriptive target catalog, restricted skill lifecycle and required seven-job CI matrix passed at cdbf183cc6be31fd5be846e35e2694d0687503ed. [Acceptance evidence](verification/p01-final-acceptance.md). P01–P20 remain programming work groupings; existing S01–S12, EXT and EDU gates remain binding.
 
 
-P01 follow-up: 134 isolated tests passed, including actual restricted worker and all 17 historical migration boundaries plus 3 new populated skill-policy upgrade tests. Full application lifecycle and CI acceptance remain open. See docs/verification/p01-followup-worker-migration.md.
+P01 follow-up: 134 isolated tests passed, including actual restricted worker and all 17 historical migration boundaries plus 3 new populated skill-policy upgrade tests. Historical isolated verification; superseded for P01 by the final CI acceptance report. See docs/verification/p01-followup-worker-migration.md.
+
+## P02 — Admin authentication and permissions
+
+- [ ] P02.1 Main Admin authentication audit (started).
+- [ ] P02.2 Singleton administrator enforcement.
+- [ ] P02.3 Session security and revocation.
+- [ ] P02.4 Central Private AI service identity.
+- [ ] P02.5 Equal Male/Female AI permissions.
+- [ ] P02.6 Capability authorization gateway.
+- [ ] P02.7 Research and implementation approval security.
+- [ ] P02.8 Security regression tests.
+- [ ] P02.9 Full integration and acceptance.
+
+[P02 initial audit](verification/p02-initial-audit.md). Existing source is reused; no new human administrators or public accounts.
