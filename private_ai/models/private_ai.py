@@ -24,7 +24,7 @@ def generation_payload(prompt,model,stream):
     return payload
 
 def respond(prompt, model=None, personality=None):
-    model=model or os.environ.get("VISION_MODEL")
+    model=os.environ.get("VISION_MODEL") if model is None else model
     if not model:
         return {"status":"unconfigured","message":"Configure VISION_MODEL and start local Ollama."}
     if personality is not None:
@@ -34,7 +34,13 @@ def respond(prompt, model=None, personality=None):
         payload=json.dumps(generation_payload(prompt,model,False)).encode()
     req=urllib.request.Request(model_url("/api/generate"),data=payload,headers={"Content-Type":"application/json"})
     with urllib.request.urlopen(req,timeout=60) as response:
-        return {"status":"ok","message":json.load(response)["response"]}
+        result=json.load(response)
+        if not isinstance(result,dict) or result.get("error"):
+            raise ValueError("Invalid model response")
+        message=result.get("response")
+        if not isinstance(message,str) or not message.strip() or len(message)>262144 or ("done" in result and result["done"] is not True):
+            raise ValueError("Invalid model response")
+        return {"status":"ok","message":message}
 
 def installed_models():
     with urllib.request.urlopen(model_url("/api/tags"),timeout=5) as response:

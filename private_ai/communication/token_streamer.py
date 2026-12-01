@@ -7,7 +7,7 @@ MAX_SECONDS = 180
 MAX_OUTPUT = 262144
 
 def stream_response(prompt,model,checkpoint,personality=None):
-    model=model or os.environ.get("VISION_MODEL")
+    model=os.environ.get("VISION_MODEL") if model is None else model
     if not model: return {"status":"unconfigured","message":"Configure local model."}
     text=""
     try:

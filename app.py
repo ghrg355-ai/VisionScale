@@ -109,9 +109,7 @@ def db():
         raise
     return con
 
-def selected_model(con):
-    row=con.execute("SELECT name FROM model_config WHERE id=1").fetchone()
-    return row[0] if row else os.environ.get("VISION_MODEL","")
+from private_ai.personalities.model_routing import selected_model, resolve_route
 admin=install_auth(app,db)
 install_security(app,db,admin)
 install_assistant(app,db,admin)
@@ -1208,9 +1206,11 @@ def process_chat(prompt,cid,model_response=None,job_scope=None):
         proposal_mode=cid is not None and permitted(con,'diagnostics')
         route=None
         if job_scope:
-            route=con.execute("SELECT assistant_id,department,model FROM job_assistant_config WHERE job_id=?",(job_scope[1],)).fetchone()
+            try:
+                route=resolve_route(con,job_scope[1])
+            except ValueError:
+                return jsonify(error="Assistant unavailable or configuration changed"),409
             if route:
-                if not con.execute("SELECT 1 FROM specialized_assistants a JOIN departments d ON d.name=a.department WHERE a.id=? AND a.department=? AND a.enabled=1 AND d.enabled=1",(route[0],route[1])).fetchone(): return jsonify(error="Assistant unavailable"),409
                 model=route[2]
         memory_on=con.execute("SELECT enabled FROM memory_config WHERE id=1").fetchone()[0]
         context=load_context(con,cid) if memory_on else []
@@ -1233,6 +1233,11 @@ def process_chat(prompt,cid,model_response=None,job_scope=None):
             allowed=processing_allowed(con,account,job) and con.execute("SELECT 1 FROM messaging_jobs WHERE id=? AND account_id=? AND conversation_id=? AND prompt=?",(job,account,cid,prompt)).fetchone()
             if not allowed or (personality is not None and not personality_active(con,account)):
                 return jsonify(error="Job no longer active"),409
+            try:
+                if resolve_route(con,job)!=route:
+                    return jsonify(error="Assistant configuration changed"),409
+            except ValueError:
+                return jsonify(error="Assistant configuration changed"),409
         con.execute("INSERT INTO history(prompt,status) VALUES (?,?)",(prompt,result["status"]))
         con.execute("INSERT INTO communications(request_id,prompt,response,department,model,status,duration_ms) VALUES (?,?,?,?,?,?,?)",(request_id,prompt,result["message"],result["department"],model,result["status"],duration_ms))
         if personality is not None:
