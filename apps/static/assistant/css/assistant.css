@@ -45,3 +45,6 @@ body.light :focus-visible{outline-color:#006b57}
 header h1{font-size:1rem;margin:0;overflow-wrap:anywhere}
 
 #personality-workspace{padding:12px;border-bottom:1px solid #40505a;min-width:0}#personality-workspace label{display:block;margin:8px 0}#personality-workspace textarea{display:block;width:100%;min-height:72px}#personality-workspace pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:35vh;overflow:auto}#personality-workspace button{margin:4px}#personality-notes{padding-inline-start:24px;overflow-wrap:anywhere}
+
+/* Keep exchange actions usable on touch screens and avoid inline link overflow. */
+.exchange-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0;padding:4px 0}.exchange-actions a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;overflow-wrap:anywhere;padding:6px 8px;box-sizing:border-box}

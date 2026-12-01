@@ -212,8 +212,13 @@ def verify_workspace(device_name, engine='chromium'):
                 expect(messages.get_by_text("ORCHID", exact=True)).to_have_count(2)
                 expect(messages.get_by_text("Attachment analysis (SHA-256:", exact=False)).to_have_count(2)
                 messages.get_by_role("button", name="Generate document", exact=True).last.click()
+                generated_link=messages.get_by_role("link", name="Download Attachment Analysis.txt")
+                expect(generated_link).to_be_visible()
+                # Reopening the same conversation must not discard a just-created export link.
+                page.get_by_role("button", name="Browser workspace", exact=True).click()
+                expect(generated_link).to_be_visible()
                 with page.expect_download() as analysis_event:
-                    messages.get_by_role("link", name="Download Attachment Analysis.txt").click()
+                    generated_link.click()
                 assert b"ORCHID" in analysis_event.value.path().read_bytes()
                 page.locator("#attach").click()
                 expect(card).to_contain_text("Scan: clean")
@@ -225,7 +230,7 @@ def verify_workspace(device_name, engine='chromium'):
                 with page.expect_download() as event:
                     page.locator("#messages .bubble").filter(has_text="Browser Report.txt").get_by_role("link",name="Download",exact=True).click()
                 download=event.value
-                assert download.suggested_filename=="Browser Report.txt"
+                assert download.suggested_filename=="Browser Report.txt", (engine, device_name, download.suggested_filename, download.url)
                 assert b"browser-approve" in download.path().read_bytes()
                 page.locator("#messages .bubble").filter(has_text="Browser Report.txt").get_by_role("button",name="Version history",exact=True).click()
                 panel=page.locator(".version-panel")
