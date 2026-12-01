@@ -6,7 +6,7 @@ from security.approval_revocation import revoke_unexecuted
 from security.private_scope import bind_legacy_main_admin
 from security.authentication import write_session_active
 from security.service_credentials import verify_service_credential
-CAPABILITIES=("research","draft_update","diagnostics","conversation_assistance")
+from security.capability_gateway import CAPABILITIES, delegated
 def schema(con):
     con.execute("CREATE TABLE IF NOT EXISTS main_admin_identity (id INTEGER PRIMARY KEY CHECK(id=1), account_id INTEGER UNIQUE NOT NULL REFERENCES auth_accounts(id))")
     con.execute("CREATE TABLE IF NOT EXISTS ai_admin_identity (id INTEGER PRIMARY KEY CHECK(id=1), enabled INTEGER NOT NULL DEFAULT 0 CHECK(enabled IN (0,1)))")
@@ -25,7 +25,7 @@ def schema(con):
 def audit(con,event,detail):
     con.execute("INSERT INTO ai_admin_audit(actor,event,detail) VALUES ('main_admin',?,?)",(event,json.dumps(detail)))
 def permitted(con,capability):
-    return bool(con.execute("SELECT 1 FROM ai_admin_identity a JOIN ai_admin_permissions p ON p.capability=? WHERE a.id=1 AND a.enabled=1 AND p.enabled=1",(capability,)).fetchone())
+    return delegated(con,capability)
 def service_authenticated(con):
     return verify_service_credential(con, request.headers.get('Authorization',''), int(time.time()), os.environ)
 

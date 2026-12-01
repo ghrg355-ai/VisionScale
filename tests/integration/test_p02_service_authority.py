@@ -1,3 +1,4 @@
+import json
 """Service credentials and authority mutation tests against real private HTTP routes."""
 import sqlite3
 from contextlib import closing
@@ -96,4 +97,9 @@ def test_revoked_browser_session_cannot_mutate_authority(owner, monkeypatch, act
     response = client.open(route, method=method, headers=H, json=body)
     assert changed and response.status_code == 401, response.get_json()
     with closing(sqlite3.connect(path)) as con:
-        assert snapshot(con) == before
+        after = snapshot(con)
+        assert after[:4] == before[:4]
+        assert after[4][:-1] == before[4]
+        denial = after[4][-1]
+        assert denial[1:3] == ("request_boundary", "request_denied")
+        assert json.loads(denial[3]) == {"status": 401, "route": route, "method": method}
