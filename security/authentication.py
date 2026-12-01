@@ -17,7 +17,7 @@ def identity(con):
     token=request.cookies.get("vision_session","")
     if not token or len(token)>128: return None
     return main_admin_session(con,digest(token),int(time.time()))
-def _write_session_active(con):
+def write_session_active(con):
     token=request.cookies.get("vision_session","")
     if not token or len(token)>128:
         return False
@@ -79,7 +79,7 @@ def install(app,db):
     def logout():
         with closing(db()) as con, con:
             con.execute("BEGIN IMMEDIATE")
-            if not _write_session_active(con): return jsonify(error="Authentication required"),401
+            if not write_session_active(con): return jsonify(error="Authentication required"),401
             con.execute("DELETE FROM auth_sessions WHERE token_hash=?",(digest(request.cookies["vision_session"]),))
             event(con,g.identity[0],"logout")
         response=jsonify(status="logged_out"); response.delete_cookie("vision_session",secure=os.environ.get("VISION_LOCAL_HTTP")!="1",httponly=True,samesite="Strict"); return response
@@ -90,7 +90,7 @@ def install(app,db):
         if not isinstance(d,dict) or not password_ok(d.get("new_password")) or not isinstance(d.get("old_password"),str) or len(d["old_password"])>128: return jsonify(error="Invalid password"),400
         with closing(db()) as con, con:
             con.execute("BEGIN IMMEDIATE")
-            if not _write_session_active(con): return jsonify(error="Authentication required"),401
+            if not write_session_active(con): return jsonify(error="Authentication required"),401
             uid=g.identity[0]
             row=con.execute("SELECT password_hash FROM auth_accounts WHERE id=?",(uid,)).fetchone()
             if not check_password_hash(row[0],d["old_password"]): return jsonify(error="Invalid credentials"),403
@@ -108,7 +108,7 @@ def install(app,db):
     def revoke(uid):
         with closing(db()) as con, con:
             con.execute("BEGIN IMMEDIATE")
-            if not _write_session_active(con): return jsonify(error="Authentication required"),401
+            if not write_session_active(con): return jsonify(error="Authentication required"),401
             if not con.execute("SELECT 1 FROM auth_accounts WHERE id=?",(uid,)).fetchone(): return jsonify(error="Account unavailable"),404
             con.execute("DELETE FROM auth_sessions WHERE account_id=?",(uid,))
             event(con,uid,"sessions_revoked")

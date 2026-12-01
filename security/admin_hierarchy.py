@@ -4,6 +4,7 @@ from flask import jsonify, request, g
 import json, os, time, secrets, hashlib
 from security.approval_revocation import revoke_unexecuted
 from security.private_scope import bind_legacy_main_admin
+from security.authentication import write_session_active
 from security.service_credentials import verify_service_credential
 CAPABILITIES=("research","draft_update","diagnostics","conversation_assistance")
 def schema(con):
@@ -71,12 +72,31 @@ def install(app,db,admin):
     @app.post("/api/administration/service-token/rotate")
     @admin
     def hierarchy_rotate():
-        token=secrets.token_urlsafe(32)
-        expiry=int(time.time())+86400
         with closing(db()) as con, con:
+            con.execute("BEGIN IMMEDIATE")
+            if not write_session_active(con): return jsonify(error="Authentication required"),401
+            token=secrets.token_urlsafe(32)
+            expiry=int(time.time())+86400
             con.execute("INSERT INTO ai_service_credentials VALUES (1,?,?) ON CONFLICT(id) DO UPDATE SET digest=excluded.digest,expires=excluded.expires",(hashlib.sha256(token.encode()).hexdigest(),expiry))
             audit(con,"token_rotated",{"expires":expiry})
         response=jsonify(token=token,expires=expiry)
+        response.headers["Cache-Control"]="no-store"
+        return response
+
+    @app.post("/api/administration/service-token/revoke")
+    @admin
+    def hierarchy_revoke_token():
+        d=request.get_json(silent=True)
+        if not isinstance(d,dict) or set(d)!={"confirm"} or d["confirm"] is not True:
+            return jsonify(error="Explicit credential revocation confirmation required"),400
+        with closing(db()) as con, con:
+            con.execute("BEGIN IMMEDIATE")
+            if not write_session_active(con): return jsonify(error="Authentication required"),401
+            # Keep an expired record even for an environment-only credential:
+            # deletion would permit the legacy environment fallback again.
+            con.execute("INSERT INTO ai_service_credentials VALUES (1,?,0) ON CONFLICT(id) DO UPDATE SET digest=excluded.digest,expires=0",("0"*64,))
+            audit(con,"token_revoked",{})
+        response=jsonify(status="revoked")
         response.headers["Cache-Control"]="no-store"
         return response
 
@@ -92,6 +112,7 @@ def install(app,db,admin):
         if not isinstance(d,dict) or set(d)!={"enabled","permissions"} or type(d["enabled"]) is not bool or not isinstance(d["permissions"],dict) or any(k not in CAPABILITIES or type(v) is not bool for k,v in d["permissions"].items()): return jsonify(error="Invalid configuration"),400
         with closing(db()) as con, con:
             con.execute("BEGIN IMMEDIATE")
+            if not write_session_active(con): return jsonify(error="Authentication required"),401
             con.execute("UPDATE ai_admin_identity SET enabled=?",(d["enabled"],))
             con.executemany("UPDATE ai_admin_permissions SET enabled=? WHERE capability=?",[(v,k) for k,v in d["permissions"].items()])
             revoked=revoke_unexecuted(con, None if not d["enabled"] else [k for k,v in d["permissions"].items() if not v])
@@ -105,6 +126,8 @@ def install(app,db,admin):
         d=request.get_json(silent=True)
         if not isinstance(d,dict) or d.get("capability") not in CAPABILITIES or not isinstance(d.get("instruction"),str) or not 1<=len(d["instruction"])<=2000: return jsonify(error="Invalid request"),400
         with closing(db()) as con, con:
+            con.execute("BEGIN IMMEDIATE")
+            if not write_session_active(con): return jsonify(error="Authentication required"),401
             cur=con.execute("INSERT INTO ai_admin_approvals(capability,instruction,requested_by) VALUES (?,?,?)",(d["capability"],d["instruction"],g.identity[0]))
             audit(con,"approval_requested",{"id":cur.lastrowid})
             return jsonify(id=cur.lastrowid,status="pending"),201
@@ -115,6 +138,7 @@ def install(app,db,admin):
         if not isinstance(d,dict) or d.get("status") not in ("approved","rejected"): return jsonify(error="Invalid decision"),400
         with closing(db()) as con, con:
             con.execute("BEGIN IMMEDIATE")
+            if not write_session_active(con): return jsonify(error="Authentication required"),401
             row=con.execute("SELECT capability FROM ai_admin_approvals WHERE id=? AND status='pending'",(aid,)).fetchone()
             if not row or (d["status"]=="approved" and not permitted(con,row[0])): return jsonify(error="Unavailable"),409
             con.execute("UPDATE ai_admin_approvals SET status=?,reviewed_by=? WHERE id=?",(d["status"],g.identity[0],aid))
@@ -174,6 +198,7 @@ def install(app,db,admin):
         if not isinstance(rid,str): return jsonify(error="Invalid request"),400
         with closing(db()) as con, con:
             con.execute("BEGIN IMMEDIATE")
+            if not write_session_active(con): return jsonify(error="Authentication required"),401
             row=con.execute("SELECT c.response FROM communications c JOIN conversation_messages cm ON cm.request_id=c.request_id JOIN conversation_metadata m ON m.conversation_id=cm.conversation_id WHERE c.request_id=? AND cm.conversation_id=? AND m.owner_account_id=? AND m.deleted_at IS NULL AND c.status='ok'",(rid,cid,g.identity[0])).fetchone()
             if not row or not permitted(con,"diagnostics"): return jsonify(error="Unavailable"),409
             # Model output is untrusted; accept only an exact structured diagnostic proposal.

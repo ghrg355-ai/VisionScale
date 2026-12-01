@@ -1,0 +1,7 @@
+# P02 service credential and hierarchy mutation fencing
+
+Accepted P02.1–P02.3 source: 05746f34b634bce6421c0b0e6bdb114e4ffee000. CI run 46578614394 passed all seven jobs. Python 3.12 reported 873 tests and 232 subtests passed. The follow-up documentation commit 7d89fe0643f08a17f832ea9fb5e090b279f02eeb had six successful jobs and staging still running at initial inspection.
+
+P02.4: extend the existing Admin write-session check to credential rotation and explicit revocation. POST /api/administration/service-token/revoke requires the active human Admin session, mutation header and exact confirmation. Retain an expired credential record to prevent environment-token fallback. The operation affects internal service HTTP credentials only; it does not revoke all previously approved work or stop trusted local dispatch. Use the separate AI disable/pause controls for those purposes. Browser chat requires no service credential.
+
+P02.7 initial: apply the same transactional session revalidation to hierarchy configuration, proposal creation, review and chat proposal registration. Six real HTTP regression cases authored (credential separation/rotation/revocation plus five stale-session mutation cases). Tests have not been executed locally. CI pending. No new dependencies, schema migrations, Admin accounts, token values or live credential changes. P02.5–P02.6, broader permission policy and final acceptance remain open.

@@ -243,12 +243,12 @@ P01 follow-up: 134 isolated tests passed, including actual restricted worker and
 ## P02 — Admin authentication and permissions
 
 - [x] P02.1 Main Admin authentication audit — initial audit and targeted fixes recorded; remaining P02 capability/approval audit is separate.
-- [ ] P02.2 Singleton administrator enforcement — stricter unambiguous legacy binding implemented, isolated regressions passed, application CI pending.
-- [ ] P02.3 Session security and revocation — write-transaction session revalidation implemented for password change, logout and account session revocation; isolated regressions passed, application CI pending.
-- [ ] P02.4 Central Private AI service identity.
+- [x] P02.2 Singleton administrator enforcement — accepted within tested scope, CI 46578614394 passed 7/7.
+- [x] P02.3 Session security and revocation — accepted within authentication-route scope, CI 46578614394 passed 7/7.
+- [ ] P02.4 Central Private AI service identity — credential revocation, rotation and transaction fences implemented; CI pending.
 - [ ] P02.5 Equal Male/Female AI permissions.
 - [ ] P02.6 Capability authorization gateway.
-- [ ] P02.7 Research and implementation approval security.
+- [ ] P02.7 Research and implementation approval security — initial Admin hierarchy write fencing implemented; broader immutable scope/approval requirements remain pending.
 - [ ] P02.8 Security regression tests.
 - [ ] P02.9 Full integration and acceptance.
 
