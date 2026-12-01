@@ -6,7 +6,7 @@ from security.approval_revocation import revoke_unexecuted
 from security.private_scope import bind_legacy_main_admin
 from security.authentication import write_session_active
 from security.service_credentials import verify_service_credential
-from security.capability_gateway import CAPABILITIES, delegated, active_capability
+from security.capability_gateway import CAPABILITIES, delegated, active_capability, proposal_allowed, execution_allowed
 from security import approval_binding, work_fence
 def schema(con):
     con.execute("CREATE TABLE IF NOT EXISTS main_admin_identity (id INTEGER PRIMARY KEY CHECK(id=1), account_id INTEGER UNIQUE NOT NULL REFERENCES auth_accounts(id))")
@@ -33,7 +33,7 @@ def service_authenticated(con):
     return verify_service_credential(con, request.headers.get('Authorization',''), int(time.time()), os.environ)
 
 def auto_proposal(con,cid,account,rid,response):
-    if not active_capability(con,account,"diagnostics"): return
+    if not proposal_allowed(con,account,"diagnostics"): return
     if not con.execute("SELECT 1 FROM conversation_metadata m JOIN main_admin_identity a ON a.account_id=m.owner_account_id WHERE m.conversation_id=? AND a.account_id=? AND m.deleted_at IS NULL",(cid,account)).fetchone(): return
     try: p=json.loads(response)
     except (TypeError,ValueError): return
@@ -57,7 +57,7 @@ def execute_approved(con,aid):
     if not active_capability(con,row[1],row[0]):
         record_denial(con,"paused_execution",503)
         return {"error":"AI paused"},503
-    if not approval_binding.approved_binding(con,aid):
+    if not execution_allowed(con,row[1],row[0],aid):
         record_denial(con,"approval_binding_denied",409)
         return {"error":"Approval binding unavailable; submit a fresh request"},409
     result={"database_ok":con.execute("PRAGMA quick_check").fetchone()[0]=="ok","enabled_departments":con.execute("SELECT COUNT(*) FROM departments WHERE enabled=1").fetchone()[0]}
@@ -181,7 +181,7 @@ def install(app,db,admin):
                 record_denial(con,"authentication_denied",401)
                 return jsonify(error="Authentication required"),401
             owner=con.execute("SELECT m.account_id FROM main_admin_identity m JOIN auth_accounts a ON a.id=m.account_id WHERE a.disabled=0 AND a.role='admin'").fetchone()
-            if not owner or not active_capability(con,owner[0],d["capability"]):
+            if not owner or not proposal_allowed(con,owner[0],d["capability"]):
                 record_denial(con,"proposal_denied",403)
                 return jsonify(error="Capability unavailable"),403
             cur=con.execute("INSERT INTO ai_admin_approvals(capability,instruction,requested_by) VALUES (?,?,?)",(d["capability"],d["instruction"],owner[0]))
@@ -215,7 +215,7 @@ def install(app,db,admin):
             con.execute("BEGIN IMMEDIATE")
             if not write_session_active(con): return jsonify(error="Authentication required"),401
             row=con.execute("SELECT c.response FROM communications c JOIN conversation_messages cm ON cm.request_id=c.request_id JOIN conversation_metadata m ON m.conversation_id=cm.conversation_id WHERE c.request_id=? AND cm.conversation_id=? AND m.owner_account_id=? AND m.deleted_at IS NULL AND c.status='ok'",(rid,cid,g.identity[0])).fetchone()
-            if not row or not active_capability(con,g.identity[0],"diagnostics"): return jsonify(error="Unavailable"),409
+            if not row or not proposal_allowed(con,g.identity[0],"diagnostics"): return jsonify(error="Unavailable"),409
             # Model output is untrusted; accept only an exact structured diagnostic proposal.
             try: proposal=json.loads(row[0])
             except (ValueError,TypeError): return jsonify(error="No structured proposal"),400

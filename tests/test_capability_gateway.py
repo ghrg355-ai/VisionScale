@@ -46,3 +46,21 @@ def test_unknown_capability_and_personality(con):
     assert not delegated(con,"arbitrary_shell")
     assert not active_capability(con,1,"research","admin")
     assert not active_capability(con,1,"research","both")
+
+
+@pytest.mark.parametrize("personality", ["male", "female"])
+def test_scope_matrix(con, personality):
+    from security.capability_gateway import OPERATIONS, operation_allowed
+    for operation, capability in OPERATIONS.items():
+        for candidate in CAPABILITIES:
+            assert operation_allowed(con,1,operation,candidate,personality) == (candidate == capability)
+    for operation in ("network_fetch","install_package","execute_shell","execute_update","grant_permission"):
+        for capability in CAPABILITIES:
+            assert not operation_allowed(con,1,operation,capability,personality)
+
+
+def test_invalid_scope_types(con):
+    from security.capability_gateway import operation_allowed, proposal_allowed
+    for invalid in (None, True, [], {}, 1):
+        assert not operation_allowed(con,1,invalid,"research")
+        assert not proposal_allowed(con,1,invalid)

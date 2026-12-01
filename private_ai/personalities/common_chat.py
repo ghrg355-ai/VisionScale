@@ -1,6 +1,6 @@
 """Shared conversation identity bindings; legacy records remain unlabelled."""
 from private_ai.personalities.registry import resolve
-from security.capability_gateway import active_capability
+from security.capability_gateway import operation_allowed
 
 def schema(con):
     for table in ("messaging_jobs","communications"):
@@ -8,7 +8,7 @@ def schema(con):
             con.execute("ALTER TABLE "+table+" ADD COLUMN personality TEXT CHECK(personality IN ('male','female'))")
 
 def active(con,account):
-    return active_capability(con,account,"conversation_assistance")
+    return operation_allowed(con,account,"conversation","conversation_assistance")
 
 def target(con,account,job):
     row=con.execute("SELECT personality FROM messaging_jobs WHERE account_id=? AND id=?",(account,job)).fetchone()

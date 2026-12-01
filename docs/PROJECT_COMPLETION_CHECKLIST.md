@@ -243,15 +243,16 @@ P01 follow-up: 134 isolated tests passed, including actual restricted worker and
 ## P02 — Admin authentication and permissions
 
 - [x] P02.1 Main Admin authentication audit — initial audit and targeted fixes recorded; remaining P02 capability/approval audit is separate.
-- [x] P02.2 Singleton administrator enforcement — accepted within tested scope, CI 46578614394 passed 7/7.
-- [x] P02.3 Session security and revocation — accepted within authentication-route scope, CI 46578614394 passed 7/7.
-- [ ] P02.4 Central Private AI service identity — credential revocation, rotation and transaction fences implemented; CI pending.
-- [ ] P02.5 Equal Male/Female AI permissions.
-- [ ] P02.6 Capability authorization gateway.
-- [ ] P02.7 Research and implementation approval security — initial Admin hierarchy write fencing implemented; broader immutable scope/approval requirements remain pending.
-- [ ] P02.8 Security regression tests.
-- [ ] P02.9 Full integration and acceptance.
+- [x] P02.2 Singleton administrator enforcement — verified CI 46610690642 (7/7).
+- [x] P02.3 Session security and revocation — verified within authentication and hierarchy-route scope.
+- [x] P02.4 Central Private AI service identity — verified credential rotation, revocation and separation.
+- [x] P02.5 Equal Male/Female AI permissions — verified shared delegation within existing capabilities.
+- [ ] P02.6 Capability authorization gateway — shared operation map and execution gate implemented; latest CI pending.
+- [ ] P02.7 Research and implementation approval security — hierarchy exact binding and worker fencing verified; broader task-specific manifests pending.
+- [ ] P02.8 Security regression tests — baseline 46610690642 all seven jobs passed; latest scope tests pending.
+- [ ] P02.9 Full integration and acceptance — not accepted; remaining manifest scope and CI evidence required.
 
 [P02 initial audit](verification/p02-initial-audit.md). Existing source is reused; no new human administrators or public accounts.
 
 [P02.1–P02.3 source and evidence](verification/p02-authentication-transactions.md).
+[P02 scoped operations and verification](verification/p02-scoped-operations.md).
