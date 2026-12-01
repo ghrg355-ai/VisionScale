@@ -103,13 +103,15 @@ def db():
         personality_schema(con)
         from private_ai.personalities.common_chat import schema as common_chat_schema
         common_chat_schema(con)
+        from private_ai.personalities.model_routing import schema as model_route_schema
+        model_route_schema(con)
         con.commit()
     except Exception:
         con.close()
         raise
     return con
 
-from private_ai.personalities.model_routing import selected_model, resolve_route
+from private_ai.personalities.model_routing import selected_model, resolve_route, bound_model
 admin=install_auth(app,db)
 install_security(app,db,admin)
 install_assistant(app,db,admin)
@@ -1208,6 +1210,7 @@ def process_chat(prompt,cid,model_response=None,job_scope=None):
         if job_scope:
             try:
                 route=resolve_route(con,job_scope[1])
+                model=bound_model(con,job_scope[1])
             except ValueError:
                 return jsonify(error="Assistant unavailable or configuration changed"),409
             if route:
@@ -1234,7 +1237,7 @@ def process_chat(prompt,cid,model_response=None,job_scope=None):
             if not allowed or (personality is not None and not personality_active(con,account)):
                 return jsonify(error="Job no longer active"),409
             try:
-                if resolve_route(con,job)!=route:
+                if resolve_route(con,job)!=route or bound_model(con,job)!=model:
                     return jsonify(error="Assistant configuration changed"),409
             except ValueError:
                 return jsonify(error="Assistant configuration changed"),409

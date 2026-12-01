@@ -13,6 +13,12 @@ def main():
     assert model in installed_models()
     result=respond("Reply with a short greeting.",model)
     assert result["status"]=="ok" and result["message"].strip()
+    from private_ai.communication.token_streamer import stream_response
+    for personality in ("male","female"):
+        answer=respond("Reply with a short greeting.",model,personality)
+        assert answer["status"]=="ok" and answer["message"].strip()
+        streamed=stream_response("Reply with a short greeting.",model,lambda _:True,personality)
+        assert streamed["status"]=="ok" and streamed["message"].strip()
     with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ,{"VISION_DB":tmp+"/db","VISION_LOCAL_HTTP":"1"}):
         with closing(db()) as con, con:
             con.execute("INSERT INTO auth_accounts(username,password_hash,role) VALUES ('admin',?,'admin')",(generate_password_hash("live-test-password"),))

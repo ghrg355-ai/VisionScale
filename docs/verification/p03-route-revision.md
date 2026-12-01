@@ -1,0 +1,3 @@
+# P03 route revision hardening
+
+Bind effective model and database configuration revision at enqueue. Database model, department and specialized assistant changes conservatively cancel all queued/processing jobs, including change-and-restore. Legacy unbound active jobs are cancelled on migration. Check binding before inference, during checkpoints and at finalization. Environment changes are checked by effective value, not revisioned; external model weight replacement is not covered. Live test now exercises both profiles in streaming and nonstreaming inference. Tests authored; CI and full queued personality live integration pending. No phase acceptance claimed.

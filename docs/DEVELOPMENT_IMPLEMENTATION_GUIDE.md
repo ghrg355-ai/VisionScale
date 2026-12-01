@@ -240,3 +240,5 @@ Accepted within P01 programming foundation scope: 400-entry descriptive target c
 P03 is in progress. No change to the 2/20 accepted programming phase count.
 
 P03 routing follow-up: shared model resolver, stale specialized route checks at admission and finalization, explicit empty model handling, nonstream response validation and both-profile regression tests authored. [Evidence and limits](verification/p03-model-routing.md). P03.2–P03.5 remain open pending CI and live-profile integration.
+
+P03 follow-up: immutable queued model binding, database configuration revision cancellation, streaming/finalization checks and both-profile live inference tests authored; CI pending. See [revision evidence](verification/p03-route-revision.md).

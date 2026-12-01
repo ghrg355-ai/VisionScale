@@ -22,4 +22,6 @@ def enqueue(con,account,cid,client,prompt,personality=None):
     if created:
         from private_ai.personalities.model_routing import selected_model
         con.execute("""INSERT OR IGNORE INTO job_assistant_config(job_id,assistant_id,department,model) SELECT j.id,a.id,a.department,COALESCE(NULLIF(a.model,''),?) FROM messaging_jobs j JOIN assistant_selection s ON s.account_id=j.account_id JOIN specialized_assistants a ON a.id=s.assistant_id WHERE j.id=? AND j.attempts=0""",(selected_model(con),job))
+        from private_ai.personalities.model_routing import bind
+        bind(con,job)
     return read(con,account,job)

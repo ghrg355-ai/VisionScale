@@ -10,4 +10,7 @@ def checkpoint(db,account,job,text):
         except ValueError: return False
         if personality is not None and not active(con,account): return False
         if not processing_allowed(con,account,job): return False
+        from private_ai.personalities.model_routing import bound_model
+        try: bound_model(con,job)
+        except ValueError: return False
         return con.execute("UPDATE messaging_jobs SET response=?,updated_at=CURRENT_TIMESTAMP WHERE id=? AND account_id=? AND status='processing'",(text,job,account)).rowcount==1
