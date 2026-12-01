@@ -6,7 +6,7 @@ from io import BytesIO
 from PIL import Image
 import pytest
 from multimedia import image_dispatch as dispatch
-from test_attachment_processing import fixture, claimed, SPEC
+from tests.test_attachment_processing import fixture, claimed, SPEC
 from multimedia import processing_jobs as jobs, processing_results as results
 
 IMAGE = 'sha256:' + 'a'*64

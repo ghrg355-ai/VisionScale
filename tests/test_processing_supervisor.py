@@ -1,7 +1,7 @@
 from types import SimpleNamespace
 import pytest
 from multimedia import processing_supervisor as supervisor, processing_jobs as jobs, attachment_processing as attachments
-from test_attachment_processing import fixture, claimed, SPEC
+from tests.test_attachment_processing import fixture, claimed, SPEC
 
 IMAGE = 'sha256:' + 'a'*64
 
