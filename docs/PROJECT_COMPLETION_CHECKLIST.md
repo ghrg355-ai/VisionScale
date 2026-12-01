@@ -263,10 +263,10 @@ P01 follow-up: 134 isolated tests passed, including actual restricted worker and
 ## P03 — Male/Female Private AI engines
 
 - [x] P03.1 Existing private AI engine audit — initial source inventory and gaps recorded; see [P03 initial audit](verification/p03-initial-audit.md).
-- [ ] P03.2 Male AI engine configuration — existing fixed profile; end-to-end acceptance pending.
-- [ ] P03.3 Female AI engine configuration — existing fixed profile; end-to-end acceptance pending.
-- [ ] P03.4 Shared central intelligence and permissions — existing P02 policy reused; P03 regression verification pending.
-- [ ] P03.5 Model selection and routing — existing local/specialized model routing; deterministic binding audit pending.
+- [x] P03.2 Male AI engine configuration — fixed profile and real queued live inference verified.
+- [x] P03.3 Female AI engine configuration — fixed profile and real queued live inference verified.
+- [x] P03.4 Shared central intelligence and permissions — shared P02 policy and both-profile regression verified.
+- [x] P03.5 Model selection and routing — immutable model/revision bindings, stale-route rejection and fresh dispatch verified within supported scope.
 - [ ] P03.6 Conversation and knowledge integration — scoped notes and shared conversation path exist; queued personality binding hardened; CI pending.
 - [ ] P03.7 Admin–AI communication — existing authenticated messaging; further integration verification pending.
 - [ ] P03.8 Engine security and failure recovery — bounded stream and immutable job personality changes authored; further recovery audit pending.
@@ -280,3 +280,5 @@ P03 routing follow-up: shared model resolver, stale specialized route checks at 
 P03 follow-up: immutable queued model binding, database configuration revision cancellation, streaming/finalization checks and both-profile live inference tests authored; CI pending. See [revision evidence](verification/p03-route-revision.md).
 
 P03 regression follow-up: run 46681110065 failed both Python jobs on the historical specialized-route snapshot test (965 passed each). Updated integration contract verifies stale job cancellation, no inference on stale job, and successful fresh dispatch. Added real queued Male/Female live inference and durable identity assertions. Corrective CI pending; P03.2–P03.5 remain open.
+
+P03.2–P03.5 accepted within supported scope at 6325651f84472c21eb9cf410d62903bf46c92abc, CI 46681743727 7/7; both queued personality live inference paths verified. P03 overall remains open; 2/20 programming phases accepted. [Evidence](verification/p03-engine-acceptance.md).
