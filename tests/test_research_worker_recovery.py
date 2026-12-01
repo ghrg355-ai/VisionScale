@@ -16,6 +16,10 @@ def database(tmp_path):
         root=Path(__file__).resolve().parents[1]/'database/migrations'
         for name in ('008_research_jobs.sql','009_research_schedules.sql'):
             con.executescript((root/name).read_text())
+        from security.research_manifest import schema
+        con.executescript('CREATE TABLE ai_permission_revision(id INTEGER PRIMARY KEY,revision INTEGER); INSERT INTO ai_permission_revision VALUES(1,0);')
+        with con:
+            schema(con)
     return path
 
 def connect(path):

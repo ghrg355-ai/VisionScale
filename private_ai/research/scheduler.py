@@ -2,6 +2,7 @@
 import time
 from uuid import uuid4
 from .job_queue import active_admin,research_allowed,_expire_locked
+from security.research_manifest import schedule_matches, renew_schedule
 
 INTERVALS={"daily":86400,"weekly":604800,"monthly":2592000,"continuous":900}
 
@@ -58,6 +59,7 @@ def change_status(con,owner,sid,action,*,now=None):
                 raise PermissionError("Research unavailable")
             if status!="paused":
                 raise ValueError("Only paused schedules can resume")
+            renew_schedule(con,sid)
             con.execute("UPDATE private_research_schedules SET status='active',next_run=? WHERE id=?",(_now(now)+interval,sid))
         else:
             con.execute("UPDATE private_research_schedules SET status=? WHERE id=?",("paused" if action=="pause" else "cancelled",sid))
@@ -74,7 +76,7 @@ def tick(con,*,now=None,limit=5):
         _expire_locked(con)
         rows=con.execute("SELECT id,owner_id,command,topic,interval_seconds FROM private_research_schedules WHERE status='active' AND next_run<=? ORDER BY next_run,id LIMIT 100",(now,)).fetchall()
         for sid,owner,command,topic,interval in rows:
-            if not research_allowed(con,owner):
+            if not research_allowed(con,owner) or not schedule_matches(con,sid):
                 con.execute("UPDATE private_research_schedules SET status='paused' WHERE id=?",(sid,))
                 con.execute("UPDATE private_research_jobs SET status='failed',updated_at=CURRENT_TIMESTAMP WHERE schedule_id=? AND owner_id=? AND status IN ('queued','running')",(sid,owner))
                 continue

@@ -15,6 +15,10 @@ def con():
                      "INSERT INTO auth_accounts VALUES(1,'admin',0),(2,'user',0);"
                      "INSERT INTO main_admin_identity VALUES(1);")
     db.executescript("CREATE TABLE ai_control(id INTEGER PRIMARY KEY,paused INTEGER); INSERT INTO ai_control VALUES(1,0);")
+    from security.research_manifest import schema
+    db.executescript('CREATE TABLE ai_permission_revision(id INTEGER PRIMARY KEY,revision INTEGER); INSERT INTO ai_permission_revision VALUES(1,0);')
+    with db:
+        schema(db)
     yield db
     db.close()
 
@@ -125,3 +129,22 @@ def test_revocation_invalidates_queued_job(con):
     assert tick(con,now=2800)==[]
     assert con.execute("SELECT status FROM private_research_jobs WHERE id=?",(jid,)).fetchone()[0]=="failed"
     assert list_schedules(con,"1")[0]["status"]=="paused"
+
+
+def test_scope_change_blocks_scheduler_and_resume(con):
+    sid=create(con)
+    with con:
+        con.execute("UPDATE private_research_schedules SET topic='Changed'")
+    assert tick(con,now=1900)==[]
+    assert list_schedules(con,"1")[0]["status"]=="paused"
+    with pytest.raises(ValueError):
+        change_status(con,"1",sid,"resume",now=2000)
+
+
+def test_revision_change_requires_explicit_resume(con):
+    sid=create(con)
+    with con:
+        con.execute("UPDATE ai_permission_revision SET revision=revision+1")
+    assert tick(con,now=1900)==[]
+    assert change_status(con,"1",sid,"resume",now=2000)
+    assert len(tick(con,now=2900))==1

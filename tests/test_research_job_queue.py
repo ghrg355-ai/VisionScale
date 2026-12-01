@@ -15,6 +15,10 @@ def con():
                      "INSERT INTO auth_accounts VALUES(1,'admin',0),(2,'user',0);"
                      "INSERT INTO main_admin_identity VALUES(1);")
     db.executescript("CREATE TABLE ai_control(id INTEGER PRIMARY KEY,paused INTEGER); INSERT INTO ai_control VALUES(1,0);")
+    from security.research_manifest import schema
+    db.executescript('CREATE TABLE ai_permission_revision(id INTEGER PRIMARY KEY,revision INTEGER); INSERT INTO ai_permission_revision VALUES(1,0);')
+    with db:
+        schema(db)
     yield db
     db.close()
 
@@ -93,3 +97,31 @@ def test_completion_failure_rolls_back_draft(con):
     assert get_job(con,"1",jid)["status"]=="failed"
     assert not con.execute("SELECT 1 FROM research_drafts").fetchone()
     assert not con.execute("SELECT 1 FROM research_draft_sources").fetchone()
+
+
+@pytest.mark.parametrize("sql", [
+    "UPDATE private_research_jobs SET topic='Unapproved topic'",
+    "UPDATE private_research_jobs SET command='skill-research'",
+    "UPDATE ai_permission_revision SET revision=revision+1",
+    "DELETE FROM research_task_manifests",
+])
+def test_manifest_rejects_stale_or_changed_task(con,sql):
+    jid=enqueue(con,"1",INTENT)
+    with con:
+        con.execute(sql)
+    class NoNetwork:
+        def search(self,*args):
+            pytest.fail("Invalid scope reached network")
+    assert run_one(con,provider=NoNetwork(),fetcher=None,allow_network=True)==jid
+    assert get_job(con,"1",jid)["status"]=="failed"
+
+
+def test_manifest_rechecked_during_fetch(con):
+    jid=enqueue(con,"1",INTENT)
+    def change(url):
+        with con:
+            con.execute("UPDATE private_research_jobs SET topic='Changed'")
+        return page(url)
+    run_one(con,provider=Provider(),fetcher=change,allow_network=True)
+    assert get_job(con,"1",jid)["status"]=="failed"
+    assert not con.execute("SELECT 1 FROM research_drafts").fetchone()

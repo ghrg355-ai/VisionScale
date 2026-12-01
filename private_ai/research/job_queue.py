@@ -2,13 +2,15 @@
 from uuid import uuid4
 from private_ai.knowledge.research_store import save_draft_locked
 from .admin_commands import dispatch_command
+from security.research_manifest import current_job, schedule_matches
+from security.approval_binding import revision
 
 def active_admin(con,owner):
     return bool(con.execute("SELECT 1 FROM auth_accounts a JOIN main_admin_identity m ON m.account_id=a.id WHERE CAST(a.id AS TEXT)=? AND a.role='admin' AND a.disabled=0",(owner,)).fetchone())
 
 def research_allowed(con,owner):
     # Direct, explicitly confirmed human research is not delegated AI authority.
-    return active_admin(con,owner) and con.execute("SELECT 1 FROM ai_control WHERE id=1 AND paused=0").fetchone() is not None
+    return active_admin(con,owner) and revision(con) is not None and con.execute("SELECT 1 FROM ai_control WHERE id=1 AND paused=0").fetchone() is not None
 
 
 def enqueue(con,owner,intent):
@@ -52,12 +54,12 @@ def run_one(con,*,provider,fetcher,allow_network=False):
             return None
         jid,owner,command,topic=row
         schedule=con.execute("SELECT j.schedule_id,s.status FROM private_research_jobs j LEFT JOIN private_research_schedules s ON s.id=j.schedule_id AND s.owner_id=j.owner_id WHERE j.id=?",(jid,)).fetchone()
-        if not research_allowed(con,owner) or (schedule[0] is not None and schedule[1]!="active"):
+        if not research_allowed(con,owner) or not current_job(con,jid) or (schedule[0] is not None and (schedule[1]!="active" or not schedule_matches(con,schedule[0]))):
             con.execute("UPDATE private_research_jobs SET status='failed',updated_at=CURRENT_TIMESTAMP WHERE id=?",(jid,))
             return jid
         con.execute("UPDATE private_research_jobs SET status='running',updated_at=CURRENT_TIMESTAMP WHERE id=?",(jid,))
     def check_current():
-        if not research_allowed(con,owner) or not con.execute("SELECT 1 FROM private_research_jobs j LEFT JOIN private_research_schedules s ON s.id=j.schedule_id AND s.owner_id=j.owner_id WHERE j.id=? AND j.owner_id=? AND j.status='running' AND (j.schedule_id IS NULL OR s.status='active')",(jid,owner)).fetchone():
+        if not research_allowed(con,owner) or not current_job(con,jid) or (schedule[0] is not None and not schedule_matches(con,schedule[0])) or not con.execute("SELECT 1 FROM private_research_jobs j LEFT JOIN private_research_schedules s ON s.id=j.schedule_id AND s.owner_id=j.owner_id WHERE j.id=? AND j.owner_id=? AND j.status='running' AND (j.schedule_id IS NULL OR s.status='active')",(jid,owner)).fetchone():
             raise PermissionError("Research job no longer authorized")
 
     class GuardedProvider:
@@ -77,8 +79,7 @@ def run_one(con,*,provider,fetcher,allow_network=False):
             raise ValueError("No retrieved evidence")
         with con:
             con.execute("BEGIN IMMEDIATE")
-            if not research_allowed(con,owner):
-                raise PermissionError("Research unavailable")
+            check_current()
             _expire_locked(con)
             current=con.execute("SELECT j.status,j.schedule_id,s.status FROM private_research_jobs j LEFT JOIN private_research_schedules s ON s.id=j.schedule_id AND s.owner_id=j.owner_id WHERE j.id=? AND j.owner_id=?",(jid,owner)).fetchone()
             if not current or current[0]!="running" or (current[1] is not None and current[2]!="active"):
