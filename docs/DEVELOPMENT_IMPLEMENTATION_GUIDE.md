@@ -206,17 +206,20 @@ Accepted within P01 programming foundation scope: 400-entry descriptive target c
 
 ## P02 — Admin authentication and permissions
 
-- [x] P02.1 Main Admin authentication audit — initial audit and targeted fixes recorded; remaining P02 capability/approval audit is separate.
-- [x] P02.2 Singleton administrator enforcement — verified CI 46610690642 (7/7).
-- [x] P02.3 Session security and revocation — verified within authentication and hierarchy-route scope.
-- [x] P02.4 Central Private AI service identity — verified credential rotation, revocation and separation.
-- [x] P02.5 Equal Male/Female AI permissions — verified shared delegation within existing capabilities.
-- [ ] P02.6 Capability authorization gateway — shared operation map and execution gate implemented; latest CI pending.
-- [ ] P02.7 Research and implementation approval security — hierarchy exact binding and worker fencing verified; broader task-specific manifests pending.
-- [ ] P02.8 Security regression tests — baseline 46610690642 all seven jobs passed; latest scope tests pending.
-- [ ] P02.9 Full integration and acceptance — not accepted; remaining manifest scope and CI evidence required.
+- [x] P02.1 Main Admin authentication audit — targeted audit and corrections verified.
+- [x] P02.2 Singleton administrator enforcement — verified within owner-only architecture.
+- [x] P02.3 Session security and revocation — authentication and hierarchy mutation transaction fences verified.
+- [x] P02.4 Central Private AI service identity — credential separation, rotation, expiry and revocation verified.
+- [x] P02.5 Equal Male/Female AI permissions — shared delegation and operation scopes verified.
+- [x] P02.6 Capability authorization gateway — server-owned scoped operations, restricted diagnostics and queued-work authority checks verified.
+- [x] P02.7 Research and implementation approval security — exact hierarchy proposal/decision bindings, revision fences, research task/schedule scopes and existing bounded text skill artifact/test/review/policy bindings verified within supported scope.
+- [x] P02.8 Security regression tests — Python 3.12 and 3.13 each 931 passed and 236 subtests passed; browser, staging and live-model jobs passed.
+- [x] P02.9 Full integration and acceptance — accepted within implemented P02 scope at f0a42b433a0dd0d51a148487d3ebbbd9b30ac12e, CI 46627370124 passed 7/7.
 
 [P02 initial audit](verification/p02-initial-audit.md). Existing source is reused; no new human administrators or public accounts.
 
 [P02.1–P02.3 source and evidence](verification/p02-authentication-transactions.md).
 [P02 scoped operations and verification](verification/p02-scoped-operations.md).
+[P02 final acceptance evidence and limits](verification/p02-final-acceptance.md).
+
+**Programming phase progress:** 2/20 accepted within verified scope (P01 and P02); 18 remaining (P03–P20). Next: P03 — Male/Female private AI engines. S01–S12, EXT and EDU acceptance gates remain separate and binding.
