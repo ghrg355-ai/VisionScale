@@ -259,3 +259,18 @@ P01 follow-up: 134 isolated tests passed, including actual restricted worker and
 [P02 final acceptance evidence and limits](verification/p02-final-acceptance.md).
 
 **Programming phase progress:** 2/20 accepted within verified scope (P01 and P02); 18 remaining (P03–P20). Next: P03 — Male/Female private AI engines. S01–S12, EXT and EDU acceptance gates remain separate and binding.
+
+## P03 — Male/Female Private AI engines
+
+- [x] P03.1 Existing private AI engine audit — initial source inventory and gaps recorded; see [P03 initial audit](verification/p03-initial-audit.md).
+- [ ] P03.2 Male AI engine configuration — existing fixed profile; end-to-end acceptance pending.
+- [ ] P03.3 Female AI engine configuration — existing fixed profile; end-to-end acceptance pending.
+- [ ] P03.4 Shared central intelligence and permissions — existing P02 policy reused; P03 regression verification pending.
+- [ ] P03.5 Model selection and routing — existing local/specialized model routing; deterministic binding audit pending.
+- [ ] P03.6 Conversation and knowledge integration — scoped notes and shared conversation path exist; queued personality binding hardened; CI pending.
+- [ ] P03.7 Admin–AI communication — existing authenticated messaging; further integration verification pending.
+- [ ] P03.8 Engine security and failure recovery — bounded stream and immutable job personality changes authored; further recovery audit pending.
+- [ ] P03.9 Integration and regression testing — new regression cases authored; CI not yet verified.
+- [ ] P03.10 Formal P03 acceptance — pending all scoped requirements and CI.
+
+P03 is in progress. No change to the 2/20 accepted programming phase count.

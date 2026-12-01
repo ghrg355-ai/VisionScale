@@ -7,6 +7,12 @@ def schema(con):
         if "personality" not in {r[1] for r in con.execute("PRAGMA table_info("+table+")")}:
             con.execute("ALTER TABLE "+table+" ADD COLUMN personality TEXT CHECK(personality IN ('male','female'))")
 
+    # Bind the chosen personality at enqueue; neither retry nor processing may retarget it.
+    con.execute("""CREATE TRIGGER IF NOT EXISTS p03_fixed_job_personality
+        BEFORE UPDATE OF personality ON messaging_jobs
+        WHEN OLD.personality IS NOT NEW.personality
+        BEGIN SELECT RAISE(ABORT,'Messaging personality is immutable'); END""")
+
 def active(con,account):
     return operation_allowed(con,account,"conversation","conversation_assistance")
 
