@@ -3,6 +3,7 @@ from contextlib import closing
 from flask import jsonify, request, g
 from private_ai.personalities import workspace as w
 from private_ai.personalities.common_chat import active, cancel_active
+from private_ai.memory import shared_retention as shared
 
 def install(app,db,admin,selected_model):
     @app.get("/api/ai/personality-workspace")
@@ -64,9 +65,13 @@ def install(app,db,admin,selected_model):
         try:
             with closing(db()) as con, con:
                 con.execute("BEGIN IMMEDIATE")
-                removed=w.set_retention(con,g.identity[0],d["months"])
+                account=g.identity[0]
+                shared.remember_cutoff(con,account)
+                removed=w.set_retention(con,account,d["months"])
+                shared.remember_cutoff(con,account)
+                cancelled=shared.cancel_processing(con,account)
         except ValueError: return jsonify(error="Invalid retention"),400
-        return jsonify(removed=removed,months=d["months"])
+        return jsonify(removed=removed,months=d["months"],cancelled_jobs=cancelled,shared_context_only=True)
 
     @app.post("/api/ai/personality-workspace/clear")
     @admin
@@ -76,9 +81,12 @@ def install(app,db,admin,selected_model):
         try:
             with closing(db()) as con, con:
                 con.execute("BEGIN IMMEDIATE")
-                removed=w.clear_history(con,g.identity[0],d["personality"])
+                account=g.identity[0]
+                removed=w.clear_history(con,account,d["personality"])
+                excluded=shared.clear(con,account,d["personality"])
+                cancelled=shared.cancel_processing(con,account)
         except ValueError: return jsonify(error="Invalid personality"),400
-        return jsonify(removed=removed)
+        return jsonify(removed=removed,excluded_context=excluded,cancelled_jobs=cancelled,shared_records_preserved=True)
 
     @app.post("/api/ai/personality-workspace/cancel")
     @admin

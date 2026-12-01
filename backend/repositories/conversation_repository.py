@@ -14,5 +14,7 @@ def fork(con,cid,rid,account,action,replacement):
         fresh=secrets.token_hex(16)
         con.execute("INSERT INTO communications(request_id,prompt,response,department,model,status,duration_ms,created_at,personality) SELECT ?,prompt,response,department,model,status,duration_ms,created_at,personality FROM communications WHERE request_id=?",(fresh,old))
         con.execute("INSERT INTO conversation_messages(conversation_id,request_id) VALUES (?,?)",(new,fresh))
+        from private_ai.memory.shared_retention import inherit_exclusion
+        inherit_exclusion(con,old,fresh)
     con.execute("INSERT INTO conversation_branches(conversation_id,source_conversation_id,source_request_id,account_id,action,replacement_prompt) VALUES (?,?,?,?,?,?)",(new,cid,rid,account,action,replacement if action=="edit" else None))
     return new,replacement if action=="edit" else prompt

@@ -107,6 +107,8 @@ def db():
         model_route_schema(con)
         from private_ai.memory.context_fence import schema as context_fence_schema
         context_fence_schema(con)
+        from private_ai.memory.shared_retention import schema as shared_retention_schema
+        shared_retention_schema(con)
         con.commit()
     except Exception:
         con.close()
@@ -1219,7 +1221,7 @@ def process_chat(prompt,cid,model_response=None,job_scope=None):
             if route:
                 model=route[2]
         memory_on=con.execute("SELECT enabled FROM memory_config WHERE id=1").fetchone()[0]
-        context=load_context(con,cid) if memory_on else []
+        context=load_context(con,cid,account=account) if memory_on else []
         durable=retrieve(con,cid,prompt) if memory_on else []
         if personality is not None and memory_on:
             durable=durable+[{'category':'personality_note','content':body,'scope':scope} for scope,body in scoped_notes(con,account,personality)]
