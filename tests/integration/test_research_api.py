@@ -49,8 +49,9 @@ ROUTES=[
 def test_route_authorization(clients):
     anonymous,admin,user=clients
     for method,path in ROUTES:
-        assert anonymous.open(path,method=method,headers=H).status_code==401,(method,path)
-        assert user.open(path,method=method,headers=H).status_code==401,(method,path)
+        payload = {"json": {}} if method != "GET" else {}
+        assert anonymous.open(path,method=method,headers=H,**payload).status_code==401,(method,path)
+        assert user.open(path,method=method,headers=H,**payload).status_code==401,(method,path)
         if method!="GET":
             assert admin.open(path,method=method,json={}).status_code==403,(method,path)
 
