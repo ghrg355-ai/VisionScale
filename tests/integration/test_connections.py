@@ -40,13 +40,15 @@ class ConnectionTests(unittest.TestCase):
             self.assertEqual(response.status_code,200)
             html = response.get_data(as_text=True)
             assets = re.findall(r'(?:src|href)="(/static/[^"]+)"',html)
-            self.assertEqual(len(assets),2)
+            expected = {"/":["/static/shared/pwa/manifest.webmanifest","/static/shared/pwa/icon-180.png","/static/admin_panel/css/admin.css","/static/shared/js/capabilities.js","/static/shared/js/processing.js","/static/shared/js/workload.js","/static/shared/js/network.js","/static/admin_panel/js/admin.js","/static/shared/js/pwa.js"],"/assistant":["/static/shared/pwa/manifest.webmanifest","/static/shared/pwa/icon-180.png","/static/assistant/css/assistant.css","/static/shared/js/capabilities.js","/static/shared/js/processing.js","/static/shared/js/workload.js","/static/shared/js/network.js","/static/assistant/js/assistant.js","/static/shared/js/pwa.js","/static/assistant/js/research.js","/static/assistant/js/skill-review.js","/static/assistant/js/research-history.js","/static/assistant/js/skill-management.js","/static/assistant/js/personality-workspace.js"]}
+            self.assertCountEqual(assets, expected[page])
             for asset in assets:
                 with self.subTest(asset=asset):
                     result = self.client.get(asset)
                     self.assertEqual(result.status_code,200)
                     self.assertTrue(result.data)
-                    self.assertIn("javascript" if asset.endswith(".js") else "text/css",result.content_type)
+                    expected_type = {".js": "javascript", ".css": "text/css", ".png": "image/png", ".webmanifest": "application/manifest+json"}[Path(asset).suffix]
+                    self.assertIn(expected_type,result.content_type)
             ids = re.findall(r'\bid="([^"]+)"',html)
             self.assertEqual(len(ids),len(set(ids)))
 

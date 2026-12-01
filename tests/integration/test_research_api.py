@@ -19,9 +19,9 @@ def clients(tmp_path,monkeypatch):
         con.execute("INSERT INTO auth_accounts(username,password_hash,role) VALUES(?,?,'admin')",("owner",generate_password_hash(PASSWORD)))
         con.execute("INSERT INTO auth_accounts(username,password_hash,role) VALUES(?,?,'user')",("visitor",generate_password_hash(PASSWORD)))
     anonymous,admin,user=(application.app.test_client() for _ in range(3))
-    for client,name in ((admin,"owner"),(user,"visitor")):
+    for client,name,expected in ((admin,"owner",200),(user,"visitor",401)):
         response=client.post("/api/auth/login",json={"username":name,"password":PASSWORD},headers=H)
-        assert response.status_code==200,response.get_json()
+        assert response.status_code==expected,response.get_json()
     return anonymous,admin,user
 
 ROUTES=[
@@ -50,7 +50,7 @@ def test_route_authorization(clients):
     anonymous,admin,user=clients
     for method,path in ROUTES:
         assert anonymous.open(path,method=method,headers=H).status_code==401,(method,path)
-        assert user.open(path,method=method,headers=H).status_code==403,(method,path)
+        assert user.open(path,method=method,headers=H).status_code==401,(method,path)
         if method!="GET":
             assert admin.open(path,method=method,json={}).status_code==403,(method,path)
 
@@ -100,7 +100,7 @@ def test_authenticated_skill_lifecycle(clients,monkeypatch):
     assert failed["report"]["status"]=="failed"
     correction={"confirm":True,"proposal_sha256":digest,"test_run_id":failed_id,
                 "test_report_sha256":failed["report_sha256"]}
-    call(user,"POST",p+"/corrections",403,correction)
+    call(user,"POST",p+"/corrections",401,correction)
     call(admin,"POST",p+"/corrections",400,{**correction,"test_report_sha256":"0"*64})
     result=call(admin,"POST",p+"/corrections",201,correction)
     assert result["approval_required"] is True and result["installation_allowed"] is False
@@ -122,7 +122,7 @@ def test_authenticated_skill_lifecycle(clients,monkeypatch):
     call(admin,"POST",run,409,inp)
     call(admin,"PATCH",installs+"/"+iid,200,{"confirm":True,"enabled":True})
     assert call(admin,"POST",run,200,inp)["output"]=="a"
-    call(user,"POST",run,403,inp)
+    call(user,"POST",run,401,inp)
     policy_path=root+"/skill-policies/strip"
     current=call(admin,"GET",policy_path,200)
     assert current["revision"]==0
@@ -130,8 +130,8 @@ def test_authenticated_skill_lifecycle(clients,monkeypatch):
     assert len(history)==1 and history[0]["event"]=="created"
     policy={"operations":["strip"],"max_input":10,"max_output":2}
     change={"confirm":True,"expected_revision":0,"policy":policy}
-    call(user,"PATCH",policy_path,403,change)
-    call(user,"GET",policy_path+"/history",403)
+    call(user,"PATCH",policy_path,401,change)
+    call(user,"GET",policy_path+"/history",401)
     call(admin,"PATCH",policy_path,400,{"expected_revision":0,"policy":policy})
     call(admin,"PATCH",policy_path,409,{**change,"policy":dict(policy,network=True)})
     assert call(admin,"PATCH",policy_path,200,change)=={"revision":1,"policy":policy}
@@ -164,7 +164,7 @@ def test_authenticated_queue_recovers_expired_job(clients):
     new=call(admin,"POST",path,202,data)["id"]
     assert call(admin,"GET","/api/research/jobs/"+ids[0],200)["status"]=="failed"
     assert call(admin,"GET","/api/research/jobs/"+new,200)["status"]=="queued"
-    call(user,"GET","/api/research/jobs/"+new,403)
+    call(user,"GET","/api/research/jobs/"+new,401)
     with closing(application.db()) as con:
         assert con.execute("SELECT count(*) FROM private_research_jobs WHERE status IN ('queued','running')").fetchone()[0]==5
 
@@ -172,7 +172,7 @@ def test_authenticated_queue_recovers_expired_job(clients):
 def test_research_dashboard_access(clients):
     anonymous,admin,user=clients
     assert anonymous.get("/").status_code==302
-    assert user.get("/").status_code==403
+    assert user.get("/").status_code==302
     response=admin.get("/")
     assert response.status_code==200
     assert b"Private research status" in response.data

@@ -25,9 +25,9 @@ def main():
     with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ,{"VISION_DB":tmp+"/skill-live.sqlite","VISION_LOCAL_HTTP":"1"}):
         with closing(db()) as con,con:
             con.execute("INSERT INTO auth_accounts(username,password_hash,role) VALUES(?,?,'admin')",
-                        ("live-skill-owner",generate_password_hash("live-skill-test-password")))
+                        ("live_skill_owner",generate_password_hash("live-skill-test-password")))
         admin=app.test_client()
-        call(admin,"POST","/api/auth/login",200,{"username":"live-skill-owner","password":"live-skill-test-password"})
+        call(admin,"POST","/api/auth/login",200,{"username":"live_skill_owner","password":"live-skill-test-password"})
         text="Whitespace normalization removes leading and trailing whitespace while preserving the text."
         source={"reference":1,"url":"https://example.com/normalization","title":"Text normalization fixture",
                 "text":text,"trusted":False,"normalized_text_sha256":sha256(text.encode()).hexdigest()}

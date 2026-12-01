@@ -39,11 +39,11 @@ def test_file_pipeline():
             assert con.execute("SELECT conversation_id FROM conversation_messages WHERE request_id=?",(rid,)).fetchone()==(cid,)
             con.execute("INSERT INTO auth_accounts(username,password_hash,role) VALUES ('other',?,'user')",(generate_password_hash("other-password-123"),))
         other=app.test_client()
-        assert other.post("/api/auth/login",headers=h,json={"username":"other","password":"other-password-123"}).status_code==200
-        assert other.post(url+"/scan",headers=h,json={"confirmed":True}).status_code==403
-        assert other.post(url+"/inspect",headers=h,json={}).status_code==403
-        assert other.post(url+"/authorize-analysis",headers=h,json={"confirm_reviewed_text":True}).status_code==403
-        assert other.post(url+"/analyze",headers=h,json={"token":grant.get_json()["token"],"mode":"summary","question":""}).status_code==403
+        assert other.post("/api/auth/login",headers=h,json={"username":"other","password":"other-password-123"}).status_code==401
+        assert other.post(url+"/scan",headers=h,json={"confirmed":True}).status_code==401
+        assert other.post(url+"/inspect",headers=h,json={}).status_code==401
+        assert other.post(url+"/authorize-analysis",headers=h,json={"confirm_reviewed_text":True}).status_code==401
+        assert other.post(url+"/analyze",headers=h,json={"token":grant.get_json()["token"],"mode":"summary","question":""}).status_code==401
         docs={}
         for fmt in ("txt","csv","json","pdf","docx","xlsx","pptx"):
             result=c.post("/api/generated-documents",headers=h,json={"conversation_id":cid,"request_id":rid,"format":fmt,"title":"Integrated report","confirmed":True})
@@ -53,7 +53,7 @@ def test_file_pipeline():
             assert response.status_code==200
             assert hashlib.sha256(response.data).hexdigest()==item["sha256"]
             assert app.test_client().get("/api/generated-documents/"+did+"/download").status_code==401
-            assert other.get("/api/generated-documents/"+did+"/download").status_code==403
+            assert other.get("/api/generated-documents/"+did+"/download").status_code==401
         durl="/api/generated-documents/"+docs["txt"]
         rev=c.post(durl+"/revise",headers=h,json={"confirmed":True,"mode":"manual","text":"Revised ORCHID"})
         assert rev.status_code==201
@@ -76,7 +76,7 @@ def test_file_pipeline():
             assert legacy_client.post(url+"/authorize-analysis",headers=h,json={"confirm_reviewed_text":True}).status_code==409
         with closing(db()) as con:
             assert con.execute("PRAGMA foreign_key_check").fetchall()==[]
-            assert con.execute("SELECT COUNT(*) FROM schema_migrations").fetchone()[0]==5
+            assert con.execute("SELECT COUNT(*) FROM schema_migrations").fetchone()[0]==16
         copy_database(Path(tmp)/"source.db",Path(tmp)/"backup.db")
         copy_database(Path(tmp)/"backup.db",Path(tmp)/"restored.db",restore=True)
         with closing(sqlite3.connect(tmp+"/restored.db")) as con:

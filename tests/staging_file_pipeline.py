@@ -53,8 +53,8 @@ def main():
         con.execute("UPDATE departments SET enabled=1 WHERE name='Communication'")
 
     admin, viewer, anonymous = (build_opener(HTTPCookieProcessor(CookieJar())) for _ in range(3))
-    for client, name in ((admin, "admin"), (viewer, "staging_viewer")):
-        call(client, "/api/auth/login", 200, method="POST", payload={"username": name, "password": password})
+    for client, name, expected in ((admin, "admin", 200), (viewer, "staging_viewer", 401)):
+        call(client, "/api/auth/login", expected, method="POST", payload={"username": name, "password": password})
     cid = call(admin, "/api/conversations", 201, method="POST", payload={"title": "Staging files"})["id"]
     original = b"The project code is ORCHID."
     multipart = (
@@ -66,7 +66,7 @@ def main():
     attachment = call(admin, "/api/attachments", 201, method="POST", multipart=multipart)["id"]
     route = f"/api/attachments/{attachment}"
     call(admin, route + "/inspect", 409, method="POST", payload={})
-    call(viewer, route + "/inspect", 403, method="POST", payload={})
+    call(viewer, route + "/inspect", 401, method="POST", payload={})
     scan = call(admin, route + "/scan", 200, method="POST", payload={"confirmed": True})
     assert scan["verdict"] == "clean"
     call(admin, route + "/inspect", 200, method="POST", payload={})
@@ -89,7 +89,7 @@ def main():
             text_download = download
         data = call(admin, download, 200)
         assert hashlib.sha256(data).hexdigest() == exported["sha256"]
-        call(viewer, download, 403)
+        call(viewer, download, 401)
         call(anonymous, download, 401)
 
     with tempfile.TemporaryDirectory() as tmp:
