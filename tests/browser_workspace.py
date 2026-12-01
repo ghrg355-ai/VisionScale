@@ -3,6 +3,8 @@ import io, os, tempfile, threading, json
 from contextlib import closing
 from PIL import Image, ImageDraw, ImageFont
 from unittest.mock import patch
+from hashlib import sha256
+from werkzeug.http import parse_options_header
 from werkzeug.serving import make_server
 from werkzeug.security import generate_password_hash
 from app import app,db
@@ -230,8 +232,21 @@ def verify_workspace(device_name, engine='chromium'):
                 with page.expect_download() as event:
                     page.locator("#messages .bubble").filter(has_text="Browser Report.txt").get_by_role("link",name="Download",exact=True).click()
                 download=event.value
-                assert download.suggested_filename=="Browser Report.txt", (engine, device_name, download.suggested_filename, download.url)
-                assert b"browser-approve" in download.path().read_bytes()
+                # WebKit may normalize spaces to underscores in a local save name.
+                # Require the exact server filename and digest on every browser.
+                doc = response.json()
+                assert doc["filename"] == "Browser Report.txt"
+                server_download = page.request.get(base+"/api/generated-documents/"+doc["id"]+"/download")
+                assert server_download.status == 200
+                disposition, parameters = parse_options_header(server_download.headers["content-disposition"])
+                assert disposition == "attachment" and parameters["filename"] == doc["filename"]
+                expected_names = {doc["filename"]}
+                if engine == "webkit":
+                    expected_names.add("Browser_Report.txt")
+                assert download.suggested_filename in expected_names, (engine, device_name, download.suggested_filename)
+                saved = download.path().read_bytes()
+                assert saved == server_download.body() and sha256(saved).hexdigest() == doc["sha256"]
+                assert b"browser-approve" in saved
                 page.locator("#messages .bubble").filter(has_text="Browser Report.txt").get_by_role("button",name="Version history",exact=True).click()
                 panel=page.locator(".version-panel")
                 expect(panel).to_contain_text("Version 1")

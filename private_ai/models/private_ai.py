@@ -10,6 +10,12 @@ LEVELS = ["Manual","Assisted","Rule-based","Task","Workflow","Context-aware","In
 
 def generation_payload(prompt,model,stream):
     payload={"model":model,"prompt":prompt,"stream":stream}
+    from .skill_output_schema import skill_output_schema
+    skill_format=skill_output_schema(prompt)
+    if skill_format is not None:
+        payload["format"],budget=skill_format
+        payload["options"]={"temperature":0,"num_predict":budget}
+        return payload
     # Explicit diagnostic-proposal requests use schema-constrained model output.
     # The schema is not an authorization grant; approval remains server-side.
     if "If a read-only system diagnostic is needed" in prompt and "diagnostic proposal" in prompt.casefold():
