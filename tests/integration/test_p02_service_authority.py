@@ -102,4 +102,21 @@ def test_revoked_browser_session_cannot_mutate_authority(owner, monkeypatch, act
         assert after[4][:-1] == before[4]
         denial = after[4][-1]
         assert denial[1:3] == ("request_boundary", "request_denied")
-        assert json.loads(denial[3]) == {"status": 401, "route": route, "method": method}
+        assert json.loads(denial[3]) == {"status": 401, "route": "/api/administration/approvals/<int:aid>" if action == "review" else route, "method": method}
+
+
+def test_paused_service_cannot_propose(owner):
+    path, uid, admin = owner
+    with closing(sqlite3.connect(path)) as con, con:
+        con.execute("UPDATE ai_control SET paused=1 WHERE id=1")
+    assert proposal(application.app.test_client(), BOOTSTRAP).status_code == 403
+
+
+def test_foreign_requester_cannot_receive_approval(owner):
+    path, uid, admin = owner
+    with closing(sqlite3.connect(path)) as con, con:
+        legacy = con.execute("INSERT INTO auth_accounts(username,password_hash,role) VALUES('legacy','unused','user')").lastrowid
+        aid = con.execute("INSERT INTO ai_admin_approvals(capability,instruction,requested_by) VALUES('research','legacy request',?)",(legacy,)).lastrowid
+    assert admin.patch(f"/api/administration/approvals/{aid}",headers=H,json={"status":"approved"}).status_code == 409
+    with closing(sqlite3.connect(path)) as con:
+        assert con.execute("SELECT status,reviewed_by FROM ai_admin_approvals WHERE id=?",(aid,)).fetchone() == ("pending",None)

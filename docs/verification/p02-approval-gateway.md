@@ -1,0 +1,3 @@
+# P02.6–P02.8 hierarchy gateway follow-up
+
+Baseline 76c86eb: CI 46579915540 passed five of seven jobs; both Python jobs failed the same normalized audit route assertion. Correct expected route template, retaining exact denial and unchanged authority checks. Route automatic diagnostic proposals, internal service proposals, chat proposal registration and diagnostic execution through active capability checks. Require approval requester and reviewer to match current singleton owner; reject foreign legacy requests. Missing pause state fails closed in dispatch. Two additional HTTP regressions authored. CI pending. This does not yet cover all research/skill/queue permission revision fences or immutable approval manifests; P02 remains partial.

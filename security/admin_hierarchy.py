@@ -6,7 +6,7 @@ from security.approval_revocation import revoke_unexecuted
 from security.private_scope import bind_legacy_main_admin
 from security.authentication import write_session_active
 from security.service_credentials import verify_service_credential
-from security.capability_gateway import CAPABILITIES, delegated
+from security.capability_gateway import CAPABILITIES, delegated, active_capability
 def schema(con):
     con.execute("CREATE TABLE IF NOT EXISTS main_admin_identity (id INTEGER PRIMARY KEY CHECK(id=1), account_id INTEGER UNIQUE NOT NULL REFERENCES auth_accounts(id))")
     con.execute("CREATE TABLE IF NOT EXISTS ai_admin_identity (id INTEGER PRIMARY KEY CHECK(id=1), enabled INTEGER NOT NULL DEFAULT 0 CHECK(enabled IN (0,1)))")
@@ -30,7 +30,7 @@ def service_authenticated(con):
     return verify_service_credential(con, request.headers.get('Authorization',''), int(time.time()), os.environ)
 
 def auto_proposal(con,cid,account,rid,response):
-    if not permitted(con,"diagnostics"): return
+    if not active_capability(con,account,"diagnostics"): return
     if not con.execute("SELECT 1 FROM conversation_metadata m JOIN main_admin_identity a ON a.account_id=m.owner_account_id WHERE m.conversation_id=? AND a.account_id=? AND m.deleted_at IS NULL",(cid,account)).fetchone(): return
     try: p=json.loads(response)
     except (TypeError,ValueError): return
@@ -43,14 +43,14 @@ def record_denial(con,event,status):
     con.execute("INSERT INTO ai_admin_audit(actor,event,detail) VALUES ('ai_admin',?,?)",(event,json.dumps({"status":status})))
 
 def execute_approved(con,aid):
-    row=con.execute("SELECT p.capability FROM ai_admin_approvals p JOIN main_admin_identity m ON m.account_id=p.reviewed_by JOIN auth_accounts a ON a.id=m.account_id WHERE p.id=? AND p.status='approved' AND a.disabled=0 AND a.role='admin'",(aid,)).fetchone()
+    row=con.execute("SELECT p.capability,p.requested_by FROM ai_admin_approvals p JOIN main_admin_identity m ON m.account_id=p.reviewed_by JOIN auth_accounts a ON a.id=m.account_id WHERE p.id=? AND p.status='approved' AND m.id=1 AND p.requested_by=m.account_id AND a.disabled=0 AND a.role='admin'",(aid,)).fetchone()
     if not row or not permitted(con,row[0]) or con.execute("SELECT 1 FROM ai_admin_execution WHERE approval_id=?",(aid,)).fetchone():
         record_denial(con,"execution_denied",409)
         return {"error":"Approval unavailable"},409
     if row[0]!="diagnostics":
         record_denial(con,"unsupported_execution",409)
         return {"error":"Capability executor unavailable"},409
-    if con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0]:
+    if not active_capability(con,row[1],row[0]):
         record_denial(con,"paused_execution",503)
         return {"error":"AI paused"},503
     result={"database_ok":con.execute("PRAGMA quick_check").fetchone()[0]=="ok","enabled_departments":con.execute("SELECT COUNT(*) FROM departments WHERE enabled=1").fetchone()[0]}
@@ -62,8 +62,8 @@ def dispatch_approved(db):
     # Trusted local worker, no HTTP credentials or arbitrary tool access.
     with closing(db()) as con, con:
         con.execute("BEGIN IMMEDIATE")
-        if not permitted(con,"diagnostics") or con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0]: return False
-        row=con.execute("SELECT p.id FROM ai_admin_approvals p JOIN main_admin_identity m ON m.account_id=p.reviewed_by JOIN auth_accounts a ON a.id=m.account_id WHERE p.status='approved' AND p.capability='diagnostics' AND a.disabled=0 AND a.role='admin' AND NOT EXISTS (SELECT 1 FROM ai_admin_execution e WHERE e.approval_id=p.id) ORDER BY p.id LIMIT 1").fetchone()
+        if not permitted(con,"diagnostics") or not con.execute("SELECT 1 FROM ai_control WHERE id=1 AND paused=0").fetchone(): return False
+        row=con.execute("SELECT p.id FROM ai_admin_approvals p JOIN main_admin_identity m ON m.account_id=p.reviewed_by JOIN auth_accounts a ON a.id=m.account_id WHERE p.status='approved' AND p.capability='diagnostics' AND m.id=1 AND p.requested_by=m.account_id AND a.disabled=0 AND a.role='admin' AND NOT EXISTS (SELECT 1 FROM ai_admin_execution e WHERE e.approval_id=p.id) ORDER BY p.id LIMIT 1").fetchone()
         if not row: return False
         _,status=execute_approved(con,row[0])
         return status==200
@@ -139,7 +139,7 @@ def install(app,db,admin):
         with closing(db()) as con, con:
             con.execute("BEGIN IMMEDIATE")
             if not write_session_active(con): return jsonify(error="Authentication required"),401
-            row=con.execute("SELECT capability FROM ai_admin_approvals WHERE id=? AND status='pending'",(aid,)).fetchone()
+            row=con.execute("SELECT capability FROM ai_admin_approvals WHERE id=? AND status='pending' AND requested_by=?",(aid,g.identity[0])).fetchone()
             if not row or (d["status"]=="approved" and not permitted(con,row[0])): return jsonify(error="Unavailable"),409
             con.execute("UPDATE ai_admin_approvals SET status=?,reviewed_by=? WHERE id=?",(d["status"],g.identity[0],aid))
             audit(con,"approval_reviewed",{"id":aid,"status":d["status"]})
@@ -167,7 +167,7 @@ def install(app,db,admin):
                 record_denial(con,"authentication_denied",401)
                 return jsonify(error="Authentication required"),401
             owner=con.execute("SELECT m.account_id FROM main_admin_identity m JOIN auth_accounts a ON a.id=m.account_id WHERE a.disabled=0 AND a.role='admin'").fetchone()
-            if not owner or not permitted(con,d["capability"]):
+            if not owner or not active_capability(con,owner[0],d["capability"]):
                 record_denial(con,"proposal_denied",403)
                 return jsonify(error="Capability unavailable"),403
             cur=con.execute("INSERT INTO ai_admin_approvals(capability,instruction,requested_by) VALUES (?,?,?)",(d["capability"],d["instruction"],owner[0]))
@@ -200,7 +200,7 @@ def install(app,db,admin):
             con.execute("BEGIN IMMEDIATE")
             if not write_session_active(con): return jsonify(error="Authentication required"),401
             row=con.execute("SELECT c.response FROM communications c JOIN conversation_messages cm ON cm.request_id=c.request_id JOIN conversation_metadata m ON m.conversation_id=cm.conversation_id WHERE c.request_id=? AND cm.conversation_id=? AND m.owner_account_id=? AND m.deleted_at IS NULL AND c.status='ok'",(rid,cid,g.identity[0])).fetchone()
-            if not row or not permitted(con,"diagnostics"): return jsonify(error="Unavailable"),409
+            if not row or not active_capability(con,g.identity[0],"diagnostics"): return jsonify(error="Unavailable"),409
             # Model output is untrusted; accept only an exact structured diagnostic proposal.
             try: proposal=json.loads(row[0])
             except (ValueError,TypeError): return jsonify(error="No structured proposal"),400
