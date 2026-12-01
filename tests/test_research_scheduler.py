@@ -14,6 +14,7 @@ def con():
                      "CREATE TABLE main_admin_identity(account_id INTEGER);"
                      "INSERT INTO auth_accounts VALUES(1,'admin',0),(2,'user',0);"
                      "INSERT INTO main_admin_identity VALUES(1);")
+    db.executescript("CREATE TABLE ai_control(id INTEGER PRIMARY KEY,paused INTEGER); INSERT INTO ai_control VALUES(1,0);")
     yield db
     db.close()
 

@@ -12,7 +12,7 @@ from private_ai.research import scheduler
 def database(tmp_path):
     path=tmp_path/'research.sqlite'
     with closing(connect(path)) as con:
-        con.executescript("CREATE TABLE auth_accounts(id INTEGER PRIMARY KEY,role TEXT,disabled INTEGER); INSERT INTO auth_accounts VALUES(1,'admin',0); CREATE TABLE main_admin_identity(account_id INTEGER); INSERT INTO main_admin_identity VALUES(1); CREATE TABLE research_drafts(id TEXT PRIMARY KEY);")
+        con.executescript("CREATE TABLE auth_accounts(id INTEGER PRIMARY KEY,role TEXT,disabled INTEGER); INSERT INTO auth_accounts VALUES(1,'admin',0); CREATE TABLE main_admin_identity(account_id INTEGER); INSERT INTO main_admin_identity VALUES(1); CREATE TABLE research_drafts(id TEXT PRIMARY KEY); CREATE TABLE ai_control(id INTEGER PRIMARY KEY,paused INTEGER); INSERT INTO ai_control VALUES(1,0);")
         root=Path(__file__).resolve().parents[1]/'database/migrations'
         for name in ('008_research_jobs.sql','009_research_schedules.sql'):
             con.executescript((root/name).read_text())

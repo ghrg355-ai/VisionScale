@@ -7,7 +7,7 @@ from security.private_scope import bind_legacy_main_admin
 from security.authentication import write_session_active
 from security.service_credentials import verify_service_credential
 from security.capability_gateway import CAPABILITIES, delegated, active_capability
-from security import approval_binding
+from security import approval_binding, work_fence
 def schema(con):
     con.execute("CREATE TABLE IF NOT EXISTS main_admin_identity (id INTEGER PRIMARY KEY CHECK(id=1), account_id INTEGER UNIQUE NOT NULL REFERENCES auth_accounts(id))")
     con.execute("CREATE TABLE IF NOT EXISTS ai_admin_identity (id INTEGER PRIMARY KEY CHECK(id=1), enabled INTEGER NOT NULL DEFAULT 0 CHECK(enabled IN (0,1)))")
@@ -20,6 +20,7 @@ def schema(con):
     con.execute("CREATE TABLE IF NOT EXISTS ai_conversation_proposals (approval_id INTEGER PRIMARY KEY REFERENCES ai_admin_approvals(id), request_id TEXT UNIQUE NOT NULL REFERENCES communications(request_id))")
     con.execute("CREATE TABLE IF NOT EXISTS ai_admin_execution (approval_id INTEGER PRIMARY KEY REFERENCES ai_admin_approvals(id), result TEXT NOT NULL, created_at TEXT DEFAULT CURRENT_TIMESTAMP)")
     approval_binding.schema(con)
+    work_fence.schema(con)
     bind_legacy_main_admin(con)
     con.execute("CREATE TRIGGER IF NOT EXISTS singleton_main_admin BEFORE INSERT ON auth_accounts WHEN NEW.role=\'admin\' AND EXISTS (SELECT 1 FROM auth_accounts WHERE role=\'admin\') BEGIN SELECT RAISE(ABORT,\'Main administrator already exists\'); END")
     con.execute("CREATE TRIGGER IF NOT EXISTS singleton_main_promote BEFORE UPDATE OF role ON auth_accounts WHEN NEW.role=\'admin\' AND OLD.role!=\'admin\' AND EXISTS (SELECT 1 FROM auth_accounts WHERE role=\'admin\') BEGIN SELECT RAISE(ABORT,\'Main administrator already exists\'); END")
