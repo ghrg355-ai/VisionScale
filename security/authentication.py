@@ -4,7 +4,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 from flask import request, jsonify, redirect, g
 from functools import wraps
 from contextlib import closing
-from security.private_scope import main_admin_session, is_main_admin
+from security.private_scope import main_admin_session, is_main_admin, session_allows_write
 def digest(token): return hashlib.sha256(token.encode()).hexdigest()
 def password_ok(p): return isinstance(p,str) and 12<=len(p)<=128
 def username_ok(u): return isinstance(u,str) and re.fullmatch(r"[a-z0-9_]{3,40}",u) is not None
@@ -17,6 +17,12 @@ def identity(con):
     token=request.cookies.get("vision_session","")
     if not token or len(token)>128: return None
     return main_admin_session(con,digest(token),int(time.time()))
+def _write_session_active(con):
+    token=request.cookies.get("vision_session","")
+    if not token or len(token)>128:
+        return False
+    return session_allows_write(con,digest(token),g.identity[0],int(time.time()))
+
 def install(app,db):
     def protected(role=None):
         def deco(f):
@@ -46,9 +52,9 @@ def install(app,db):
         if request.headers.get("X-Vision-Request")!="1": return jsonify(error="Request header required"),403
         d=request.get_json(silent=True)
         if not isinstance(d,dict) or not username_ok(d.get("username")) or not isinstance(d.get("password"),str) or len(d["password"])>128: return jsonify(error="Invalid credentials"),401
-        now=int(time.time())
         with closing(db()) as con, con:
             con.execute("BEGIN IMMEDIATE")
+            now=int(time.time())
             row=con.execute("SELECT id,password_hash,role,disabled,failures,locked_until FROM auth_accounts WHERE username=?",(d["username"],)).fetchone()
             if row and not is_main_admin(con,row[0]): return jsonify(error="Invalid credentials"),401
             if not row or row[3] or row[5]>now: return jsonify(error="Invalid credentials"),401
@@ -72,6 +78,8 @@ def install(app,db):
     @protected()
     def logout():
         with closing(db()) as con, con:
+            con.execute("BEGIN IMMEDIATE")
+            if not _write_session_active(con): return jsonify(error="Authentication required"),401
             con.execute("DELETE FROM auth_sessions WHERE token_hash=?",(digest(request.cookies["vision_session"]),))
             event(con,g.identity[0],"logout")
         response=jsonify(status="logged_out"); response.delete_cookie("vision_session",secure=os.environ.get("VISION_LOCAL_HTTP")!="1",httponly=True,samesite="Strict"); return response
@@ -82,13 +90,14 @@ def install(app,db):
         if not isinstance(d,dict) or not password_ok(d.get("new_password")) or not isinstance(d.get("old_password"),str) or len(d["old_password"])>128: return jsonify(error="Invalid password"),400
         with closing(db()) as con, con:
             con.execute("BEGIN IMMEDIATE")
+            if not _write_session_active(con): return jsonify(error="Authentication required"),401
             uid=g.identity[0]
             row=con.execute("SELECT password_hash FROM auth_accounts WHERE id=?",(uid,)).fetchone()
             if not check_password_hash(row[0],d["old_password"]): return jsonify(error="Invalid credentials"),403
             con.execute("UPDATE auth_accounts SET password_hash=? WHERE id=?",(generate_password_hash(d["new_password"]),uid))
             con.execute("DELETE FROM auth_sessions WHERE account_id=?",(uid,))
             event(con,uid,"password_changed")
-        response=jsonify(status="password_changed"); response.delete_cookie("vision_session"); return response
+        response=jsonify(status="password_changed"); response.delete_cookie("vision_session",secure=os.environ.get("VISION_LOCAL_HTTP")!="1",httponly=True,samesite="Strict"); return response
     @app.get("/api/auth/accounts")
     @protected("admin")
     def accounts():
@@ -98,6 +107,8 @@ def install(app,db):
     @protected("admin")
     def revoke(uid):
         with closing(db()) as con, con:
+            con.execute("BEGIN IMMEDIATE")
+            if not _write_session_active(con): return jsonify(error="Authentication required"),401
             if not con.execute("SELECT 1 FROM auth_accounts WHERE id=?",(uid,)).fetchone(): return jsonify(error="Account unavailable"),404
             con.execute("DELETE FROM auth_sessions WHERE account_id=?",(uid,))
             event(con,uid,"sessions_revoked")

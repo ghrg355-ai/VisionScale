@@ -3,6 +3,7 @@ from contextlib import closing
 from flask import jsonify, request, g
 import json, os, time, secrets, hashlib
 from security.approval_revocation import revoke_unexecuted
+from security.private_scope import bind_legacy_main_admin
 from security.service_credentials import verify_service_credential
 CAPABILITIES=("research","draft_update","diagnostics","conversation_assistance")
 def schema(con):
@@ -16,7 +17,7 @@ def schema(con):
     con.execute("CREATE TABLE IF NOT EXISTS ai_service_credentials (id INTEGER PRIMARY KEY CHECK(id=1), digest TEXT NOT NULL, expires INTEGER NOT NULL)")
     con.execute("CREATE TABLE IF NOT EXISTS ai_conversation_proposals (approval_id INTEGER PRIMARY KEY REFERENCES ai_admin_approvals(id), request_id TEXT UNIQUE NOT NULL REFERENCES communications(request_id))")
     con.execute("CREATE TABLE IF NOT EXISTS ai_admin_execution (approval_id INTEGER PRIMARY KEY REFERENCES ai_admin_approvals(id), result TEXT NOT NULL, created_at TEXT DEFAULT CURRENT_TIMESTAMP)")
-    con.execute("INSERT OR IGNORE INTO main_admin_identity SELECT 1,MIN(id) FROM auth_accounts WHERE role='admin' AND disabled=0 HAVING COUNT(*)=1")
+    bind_legacy_main_admin(con)
     con.execute("CREATE TRIGGER IF NOT EXISTS singleton_main_admin BEFORE INSERT ON auth_accounts WHEN NEW.role=\'admin\' AND EXISTS (SELECT 1 FROM auth_accounts WHERE role=\'admin\') BEGIN SELECT RAISE(ABORT,\'Main administrator already exists\'); END")
     con.execute("CREATE TRIGGER IF NOT EXISTS singleton_main_promote BEFORE UPDATE OF role ON auth_accounts WHEN NEW.role=\'admin\' AND OLD.role!=\'admin\' AND EXISTS (SELECT 1 FROM auth_accounts WHERE role=\'admin\') BEGIN SELECT RAISE(ABORT,\'Main administrator already exists\'); END")
     con.execute("UPDATE conversation_metadata SET owner_account_id=(SELECT account_id FROM main_admin_identity) WHERE owner_account_id IS NULL AND EXISTS (SELECT 1 FROM main_admin_identity)")
