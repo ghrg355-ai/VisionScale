@@ -27,6 +27,19 @@ def main():
         assert c.post("/api/auth/login",json={"username":"admin","password":"live-test-password"},headers=H).status_code==200
         cid=c.post("/api/conversations",json={"title":"Live lifecycle"},headers=H).get_json()["id"]
         assert c.patch("/api/administration/ai",json={"enabled":True,"permissions":{"diagnostics":True}},headers=H).status_code==200
+        assert c.patch("/api/administration/ai",json={"enabled":True,"permissions":{"conversation_assistance":True,"diagnostics":True}},headers=H).status_code==200
+        for personality in ("male","female"):
+            pcid=c.post("/api/conversations",json={"title":"Live "+personality},headers=H).get_json()["id"]
+            queued=c.post("/api/messaging/jobs",json={"conversation_id":pcid,"client_id":"live-personality-"+personality,"prompt":"Reply with a short greeting.","personality":personality},headers=H)
+            assert queued.status_code==202,queued.get_json()
+            pid=queued.get_json()["job"]["id"]
+            assert tick()
+            finished=c.get("/api/messaging/jobs/"+pid).get_json()["job"]
+            assert finished["status"]=="completed",finished["status"]
+            assert finished["personality"]==personality and finished["response"].strip()
+            with closing(db()) as con:
+                assert con.execute("SELECT personality,model,status FROM communications WHERE request_id=?",(finished["request_id"],)).fetchone()==(personality,model,"ok")
+        print("Both queued personality live inference paths verified")
         prompt="Please return a diagnostic proposal as JSON with capability diagnostics and instruction Check database integrity. Do not execute."
         response=c.post("/api/messaging/jobs",json={"conversation_id":cid,"client_id":"live-proposal-123456789","prompt":prompt},headers=H)
         assert response.status_code==202,response.status_code

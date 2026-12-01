@@ -19,14 +19,19 @@ class RoutingTests(unittest.TestCase):
                 job=enqueue(con,1,'c','client','Hello')
                 con.execute("UPDATE specialized_assistants SET model='changed' WHERE id='programming'")
                 self.assertEqual(con.execute("SELECT model FROM job_assistant_config WHERE job_id=?",(job['id'],)).fetchone()[0],'test:model')
-                con.execute("UPDATE messaging_jobs SET status='processing' WHERE id=?",(job['id'],))
+                self.assertEqual(con.execute("SELECT status FROM messaging_jobs WHERE id=?",(job['id'],)).fetchone()[0],"cancelled")
+                fresh=enqueue(con,1,'c','fresh-client','Hello')
+                con.execute("UPDATE messaging_jobs SET status='processing' WHERE id=?",(fresh['id'],))
             calls=[]
             def model(prompt,name):
                 calls.append((prompt,name))
                 return {"status":"ok","message":"Answer"}
             with app.app_context():
-                response=process_chat("Hello","c",model,job_scope=(1,job['id']))
+                rejected=process_chat("Hello","c",model,job_scope=(1,job['id']))
+                self.assertEqual(rejected[1],409)
+                self.assertEqual(calls,[])
+                response=process_chat("Hello","c",model,job_scope=(1,fresh['id']))
                 self.assertEqual(response.get_json()["department"],"Programming")
-                self.assertEqual(calls[0][1],"test:model")
+                self.assertEqual(calls[0][1],"changed")
     def test_disabled(self):
         self.assertEqual(dispatch("Hello",set(),lambda p:None,department="Programming")["status"],"department_disabled")
