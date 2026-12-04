@@ -103,6 +103,8 @@ def db():
         personality_schema(con)
         from private_ai.personalities.common_chat import schema as common_chat_schema
         common_chat_schema(con)
+        from private_ai.personalities.collaboration import schema as collaboration_schema
+        collaboration_schema(con)
         from private_ai.personalities.model_routing import schema as model_route_schema
         model_route_schema(con)
         from private_ai.memory.context_fence import schema as context_fence_schema
@@ -370,8 +372,9 @@ def conversation_history(cid):
         con.row_factory=sqlite3.Row
         if not con.execute("SELECT 1 FROM conversations WHERE id=?",(cid,)).fetchone():
             return jsonify(error="Conversation not found"),404
-        rows=con.execute("SELECT c.request_id,c.prompt,c.response,c.status,c.department,c.created_at,c.personality FROM communications c JOIN conversation_messages m ON m.request_id=c.request_id WHERE m.conversation_id=? ORDER BY c.id DESC LIMIT 100",(cid,)).fetchall()
-        return jsonify(messages=[dict(r) for r in reversed(rows)])
+        rows=con.execute("SELECT c.request_id,c.prompt,c.response,c.status,c.department,c.created_at,c.personality,c.peer_sender FROM communications c JOIN conversation_messages m ON m.request_id=c.request_id WHERE m.conversation_id=? ORDER BY c.id DESC LIMIT 100",(cid,)).fetchall()
+        from private_ai.personalities.collaboration import enabled as collaboration_enabled
+        return jsonify(messages=[dict(r) for r in reversed(rows)],collaboration_enabled=collaboration_enabled(con,cid))
 
 @app.get("/api/ai/memory")
 @admin
@@ -1195,7 +1198,9 @@ def chat():
 def process_chat(prompt,cid,model_response=None,job_scope=None):
     from private_ai.personalities.common_chat import active as personality_active, target as job_target, scoped_notes
     from backend.repositories.queue_authority import processing_allowed
+    from private_ai.personalities import collaboration as collab
     personality=None
+    peer=None
     account=job_scope[0] if job_scope else (g.identity[0] if has_request_context() and getattr(g,"identity",None) else None)
     with closing(db()) as con:
         con.execute("BEGIN")  # consistent context and authorization snapshot
@@ -1206,11 +1211,14 @@ def process_chat(prompt,cid,model_response=None,job_scope=None):
         if job_scope:
             if not processing_allowed(con,account,job_scope[1]): return jsonify(error='Job no longer active'),409
             personality=job_target(con,account,job_scope[1])
+            peer=collab.peer(con,job_scope[1])
+            if peer and not collab.enabled(con,cid):
+                return jsonify(error='AI collaboration is off'),409
         if personality is not None and not personality_active(con,account):
             return jsonify(error='Conversation assistance disabled'),503
         model_response=model_response or (lambda prompt,model: respond(prompt,model,personality=personality) if personality is not None else respond(prompt,model))
         model=selected_model(con)
-        proposal_mode=cid is not None and permitted(con,'diagnostics')
+        proposal_mode=not peer and cid is not None and permitted(con,'diagnostics')
         route=None
         if job_scope:
             try:
@@ -1222,7 +1230,10 @@ def process_chat(prompt,cid,model_response=None,job_scope=None):
                 model=route[2]
         memory_on=con.execute("SELECT enabled FROM memory_config WHERE id=1").fetchone()[0]
         # Named chats are private to their chosen profile while peer collaboration is off.
-        context=load_context(con,cid,account=account,visible_to=personality or 'legacy') if memory_on else []
+        joined=bool(personality and cid and collab.enabled(con,cid))
+        instruction=collab.instruction(peer) if peer else prompt
+        context=load_context(con,cid,account=account,visible_to=None if joined else personality or 'legacy',
+                             joined=joined,query=instruction if not peer else peer[1]) if memory_on else []
         durable=retrieve(con,cid,prompt) if memory_on else []
         if personality is not None and memory_on:
             durable=durable+[{'category':'personality_note','content':body,'scope':scope} for scope,body in scoped_notes(con,account,personality)]
@@ -1231,7 +1242,7 @@ def process_chat(prompt,cid,model_response=None,job_scope=None):
     request_id=secrets.token_hex(16)
     started=time.monotonic()
     try:
-        result=dispatch(prompt,enabled,lambda instruction: model_response(knowledge_context(inject(contextualize(instruction+ ('\nIf a read-only system diagnostic is needed, return only JSON with keys capability (diagnostics) and instruction (brief explanation). Otherwise answer normally. No approval is implied.' if proposal_mode else ''),context),durable),knowledge),model),department=route[1] if route else None)
+        result=dispatch(instruction,enabled,lambda instruction: model_response(knowledge_context(inject(contextualize(instruction+ ('\nIf a read-only system diagnostic is needed, return only JSON with keys capability (diagnostics) and instruction (brief explanation). Otherwise answer normally. No approval is implied.' if proposal_mode else ''),context),durable),knowledge),model),department='Communication' if peer else route[1] if route else None)
     except Exception:
         result={"status":"error","message":"Local model unavailable.","department":classify(prompt)}
     duration_ms=int((time.monotonic()-started)*1000)
@@ -1250,10 +1261,10 @@ def process_chat(prompt,cid,model_response=None,job_scope=None):
         con.execute("INSERT INTO history(prompt,status) VALUES (?,?)",(prompt,result["status"]))
         con.execute("INSERT INTO communications(request_id,prompt,response,department,model,status,duration_ms) VALUES (?,?,?,?,?,?,?)",(request_id,prompt,result["message"],result["department"],model,result["status"],duration_ms))
         if personality is not None:
-            con.execute("UPDATE communications SET personality=? WHERE request_id=?",(personality,request_id))
+            con.execute("UPDATE communications SET personality=?,peer_sender=? WHERE request_id=?",(personality,peer[0] if peer else None,request_id))
         if cid is not None:
             con.execute("INSERT INTO conversation_messages(conversation_id,request_id) VALUES (?,?)",(cid,request_id))
-            if result["status"]=="ok": auto_proposal(con,cid,account,request_id,result["message"])
+            if result["status"]=="ok" and not peer: auto_proposal(con,cid,account,request_id,result["message"])
         if job_scope:
             con.execute("UPDATE messaging_jobs SET status=?,response=?,request_id=?,updated_at=CURRENT_TIMESTAMP WHERE id=? AND account_id=?",("completed" if result["status"]=="ok" else "failed",result["message"],request_id,job,account))
     return jsonify(**result,request_id=request_id,model=model,duration_ms=duration_ms,conversation_id=cid,context_exchanges=len(context),long_memory_count=len(durable),knowledge_candidates=[{"id":k["id"],"url":k["url"]} for k in knowledge])

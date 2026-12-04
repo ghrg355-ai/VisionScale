@@ -37,6 +37,9 @@ def install(app,db,admin):
                 con.execute("BEGIN IMMEDIATE")
                 if action!="branch" and con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0]:
                     return jsonify(error="AI paused"),409
+                if action!="branch" and con.execute("""SELECT 1 FROM communications c JOIN conversation_messages m
+                    ON m.request_id=c.request_id WHERE m.conversation_id=? AND c.request_id=? AND c.peer_sender IS NOT NULL""",(cid,rid)).fetchone():
+                    return jsonify(error="Peer replies can only be branched as saved history"),409
                 result=fork(con,cid,rid,g.identity[0],action,replacement.strip() if action=="edit" else None)
                 if not result: return jsonify(error="Source unavailable"),404
                 new,prompt=result

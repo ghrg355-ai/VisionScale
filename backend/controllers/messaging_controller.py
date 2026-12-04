@@ -89,7 +89,7 @@ def install(app,db,admin,process_chat):
     @admin
     def retry_message(job):
         with closing(db()) as con, con:
-            changed=con.execute("UPDATE messaging_jobs SET status='queued',updated_at=CURRENT_TIMESTAMP WHERE id=? AND account_id=? AND status='failed' AND request_id IS NULL AND attempts<3",(job,g.identity[0])).rowcount
+            changed=con.execute("UPDATE messaging_jobs SET status='queued',updated_at=CURRENT_TIMESTAMP WHERE id=? AND account_id=? AND status='failed' AND request_id IS NULL AND attempts<3 AND NOT EXISTS (SELECT 1 FROM peer_message_jobs p WHERE p.job_id=messaging_jobs.id)",(job,g.identity[0])).rowcount
             row=read(con,g.identity[0],job)
         if not row: return jsonify(error="Not found"),404
         return (jsonify(job=row),202) if changed else (jsonify(error="Retry requires manual review"),409)

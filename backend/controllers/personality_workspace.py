@@ -1,11 +1,46 @@
 """Admin-only personality memory and bounded streaming chat."""
 from contextlib import closing
+import re
 from flask import jsonify, request, g
-from private_ai.personalities import workspace as w
+from private_ai.personalities import workspace as w, collaboration as collab
 from private_ai.personalities.common_chat import active, cancel_active
 from private_ai.memory import shared_retention as shared
 
 def install(app,db,admin,selected_model):
+    @app.route("/api/conversations/<cid>/collaboration",methods=["GET","PUT"])
+    @admin
+    def collaboration_setting(cid):
+        account=g.identity[0]
+        with closing(db()) as con, con:
+            con.execute("BEGIN IMMEDIATE" if request.method=="PUT" else "BEGIN")
+            if not collab.owned(con,cid,account): return jsonify(error="Conversation unavailable"),404
+            if request.method=="GET":
+                return jsonify(enabled=collab.enabled(con,cid))
+            d=request.get_json(silent=True)
+            if not isinstance(d,dict) or set(d)!={"enabled"} or type(d["enabled"]) is not bool:
+                return jsonify(error="Boolean enabled required"),400
+            cancelled=collab.set_enabled(con,cid,account,d["enabled"])
+            return jsonify(enabled=d["enabled"],cancelled_jobs=cancelled)
+
+    @app.post("/api/conversations/<cid>/collaboration/review")
+    @admin
+    def collaboration_review(cid):
+        d=request.get_json(silent=True)
+        source=d.get("request_id") if isinstance(d,dict) and set(d)=={"request_id"} else None
+        if not isinstance(source,str) or not re.fullmatch("[a-f0-9]{32}",source):
+            return jsonify(error="Invalid source reply"),400
+        account=g.identity[0]
+        with closing(db()) as con, con:
+            con.execute("BEGIN IMMEDIATE")
+            if not collab.owned(con,cid,account): return jsonify(error="Conversation unavailable"),404
+            if not collab.enabled(con,cid) or not active(con,account):
+                return jsonify(error="AI collaboration unavailable"),409
+            job=collab.enqueue_peer(con,cid,account,source)
+            if not job: return jsonify(error="Source reply unavailable"),404
+            if job["status"] in ("cancelled","failed","uncertain"):
+                return jsonify(error="Review is no longer active. Choose a new reply."),409
+            return jsonify(job=job),202
+
     @app.get("/api/ai/personality-workspace")
     @admin
     def personality_workspace():
