@@ -15,12 +15,6 @@ See [Project Completion Checklist](docs/PROJECT_COMPLETION_CHECKLIST.md) for num
 
 ## AI skill and research source library
 
-The [master skill catalogue](SKILL.md) contains 1,000 registered planning targets, not 1,000 accepted runtime capabilities. See the [unified skill and source index](docs/skills/UPLOADED_SKILL_INDEX.md) for the uploaded requirements, professional Agent Skills roadmap and combined candidate source register.
+Open the [master skills and GitHub source file](SKILL.md). It is the single reference for the internal catalogue, discoverable upstream packages, uploaded requirements, professional skill families, and source and verification status. A listed skill or package is not necessarily implemented or approved for installation.
 
-- [Uploaded requirements crosswalk](docs/skills/UPLOADED_SKILL_REQUIREMENTS.md): original 425 numbered skills and 1,497 extracted requirement rows, preserving development identifiers.
-- [Additional skill research](docs/skills/UPLOADED_SKILL_RESEARCH.md): 40 proposed cross-field workflows and 54 named technology references.
-- [Professional Agent Skills roadmap](docs/PROFESSIONAL_AGENT_SKILLS.md): beginner-to-expert curriculum and proposed expansion towards 3,000 skills.
-- [Combined source register](docs/skills/UPLOADED_SOURCE_REGISTER.json): 379 distinct candidate URLs, including all 323 existing master-ledger URLs.
-- [Existing verification ledger](docs/verification/master-skill-source-ledger.json): authoritative evidence for the original catalogue. The supplemental register is not an installation approval list.
-
-Preserve existing skill IDs, audit history, equal approved capabilities for Male and Female AI, separate learning evidence and administrator approval controls. New source links require individual suitability, licence, dependency and security review before use. Public/user-facing functionality remains outside the active private deployment scope.
+Older audit files and machine-readable inventories are preserved as supporting evidence. No existing skill IDs or approval controls are changed.
