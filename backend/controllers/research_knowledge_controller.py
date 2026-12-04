@@ -1,4 +1,6 @@
 from contextlib import closing
+import re
+from private_ai.research.evidence_review import compare_claim
 from flask import g, jsonify, request
 from private_ai.knowledge.research_store import save_draft
 from private_ai.research.read_snapshot import read_snapshot
@@ -41,6 +43,22 @@ def install(app,db,admin):
                 return jsonify(result=result)
         except ValueError:
             return jsonify(error="Invalid draft or evidence integrity failure"),400
+
+    @app.get("/api/research/drafts/<draft_id>/comparison")
+    @admin
+    def research_evidence_comparison(draft_id):
+        claim=request.args.get("claim","")
+        if not re.fullmatch("[a-f0-9]{64}",claim):
+            return jsonify(error="A saved claim ID is required"),400
+        try:
+            with closing(db()) as con, read_snapshot(con):
+                if not active_admin(con,owner()):
+                    return jsonify(error="Forbidden"),403
+                snapshot=evidence_snapshot(con,owner(),draft_id)
+                result=compare_claim(snapshot,claim) if snapshot else None
+                return jsonify(comparison=result) if result else (jsonify(error="Saved claim unavailable"),404)
+        except (ValueError,KeyError,TypeError):
+            return jsonify(error="Evidence integrity check failed"),400
 
     @app.post("/api/research/drafts/<draft_id>/approve-claim")
     @admin

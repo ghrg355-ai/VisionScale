@@ -1320,6 +1320,7 @@ The following are implemented as advisory chat modes, tested with a simulated mo
 - Office and spreadsheet helper · explains document steps and formulas with examples.
 - Everyday writing · drafts or revises text without sending it.
 - Research planner (no live browsing in this mode)
+- Research evidence review · compares saved, cited excerpts without browsing or approving claims.
 
 [Hermes Agent](https://github.com/NousResearch/hermes-agent) is a candidate reference for reusable skill learning, not an installed component. [VisionScale's evaluation plan](docs/AI_AGENTS_PLUGINS_SKILLS_RESEARCH.md) records the approval boundary.
 

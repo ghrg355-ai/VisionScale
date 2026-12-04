@@ -91,3 +91,5 @@ body.light .ai-avatar-card{background:#172535;color:#edf5ff}
 .camera-panel video,.camera-panel canvas{display:block;max-width:100%;max-height:45vh;background:#111;border-radius:8px}
 
 #everyday-skill{max-width:100%;min-width:0}#everyday-skill-hint{align-self:center;max-width:100%;overflow-wrap:anywhere}#everyday-skill-hint:empty{display:none}
+
+#research-job-evidence,.upgrade-research-evidence{min-width:0;overflow-wrap:anywhere}#research-job-evidence select,.upgrade-research-evidence select{max-width:100%}#research-job-evidence blockquote,.upgrade-research-evidence blockquote{margin-inline:12px}

@@ -4,7 +4,7 @@ Audit of private main at `2b263c0c4944fd3b79333f8878fc3832cd55f48e`: **152 Markd
 
 ## Connected to private chat
 
-Select a personality and an **Everyday skill** in the single chat page. These seven choices use the existing local model and Communication department. They are advisory text only: selecting a skill does not use a tool, start network research, alter a file, create a media file, or grant approval. Both personalities have equal access under ordinary admin and model settings.
+Select a personality and an **Everyday skill** in the single chat page. These eight choices use the existing local model and Communication department. They are advisory text only: selecting a skill does not use a tool, start network research, alter a file, create a media file, or grant approval. Both personalities have equal access under ordinary admin and model settings.
 
 | Skill | Typical task |
 | --- | --- |
@@ -14,11 +14,12 @@ Select a personality and an **Everyday skill** in the single chat page. These se
 | Narrated video planner | Storyboard, timing, narration, and production checklist; no actual rendering |
 | Office and spreadsheet helper | Explain document formatting or an Excel formula with an example |
 | Everyday writing | Draft a message, letter, summary, or checklist; no sending |
+| Research evidence review | Compare an editable draft of saved cited excerpts; do not browse or promote claims |
 | Research planner | Prepare a public question and a source/evidence plan; no browsing |
 
 ## Existing routes and remaining work
 
-- **Internet research:** use the existing Research controls or research-only approval on an update draft; both are separate from advisory planning. Verify the real provider on a local installation.
+- **Internet research:** use the existing Research controls or research-only approval on an update draft; both are separate from advisory planning. Finished reports now include a read-only evidence comparison: exact cited excerpts, matching wording, possible number differences and unreviewed support or contradiction proposals. These signals do not establish agreement or publish knowledge. Verify the real provider on a local installation.
 - **Documents and photos:** attachment and export workflows have scoped verification; full OCR and visual interpretation are different features. Inspect their own evidence before claiming support.
 - **Voice:** on-device dictation and local playback are initial browser features, not audio rendering.
 - **Narrated video rendering:** [local renderer](NARRATED_VIDEO.md) combines timed stills, narration, and optional music into MP4. Admin-chat job and private-download integration, generated artwork, advanced multilingual voices, and voice cloning remain separate.

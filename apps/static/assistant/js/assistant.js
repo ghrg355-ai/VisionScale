@@ -159,11 +159,10 @@ async function refreshUpgradeDrafts(id){
       if(cid===id)await refreshUpgradeDrafts(id);
    });
    if(d.research?.report_id)control('Read research evidence',async()=>{
-      const {result}=await api('/api/research/drafts/'+d.research.report_id);
       if(cid!==id||!detail.isConnected)return;
-      const evidence=document.createElement('div');evidence.textContent='Research evidence for review. No changes authorized.';
-      for(const source of result.sources){const p=document.createElement('p');p.textContent=source.title+' · '+source.url+' — '+source.text.slice(0,1200);evidence.append(p)}
-      const old=detail.querySelector('.upgrade-research-evidence');if(old)old.remove();evidence.className='upgrade-research-evidence';detail.append(evidence)
+      detail.querySelector('.upgrade-research-evidence')?.remove();
+      const evidence=document.createElement('div');evidence.className='upgrade-research-evidence';detail.append(evidence);
+      await window.visionResearchEvidence.show(d.research.report_id,evidence,api);
    });
    const basePlan='/api/conversations/'+id+'/upgrade-drafts/'+d.id+'/development';
    if(d.research?.status==='completed'&&d.research.report_id)control(d.development?'Revise development plan':'Prepare development plan',async()=>{
@@ -229,3 +228,16 @@ window.visionCameraBridge=Object.freeze({
     update();
   }).catch(()=>{hint.textContent='Skill list unavailable. General chat still works.'});
 })();
+
+window.visionEvidenceChat=Object.freeze({
+ prepare(text){
+  if(!cid||busy)return 'Open a conversation before preparing an AI comparison.';
+  const composer=q('#prompt'),chooser=q('#everyday-skill');
+  if(![...chooser.options].some(o=>o.value==='research-evidence'))return 'The evidence review skill is unavailable.';
+  if(composer.value.trim())return 'Your composer has an unsent draft. Send or clear it before adding evidence.';
+  q('#mode').value='chat';q('#mode').dispatchEvent(new Event('change'));
+  chooser.value='research-evidence';chooser.dispatchEvent(new Event('change'));
+  composer.value=text;composer.dispatchEvent(new Event('input',{bubbles:true}));composer.focus();
+  return 'Evidence draft ready. Select an AI and review before sending.';
+ }
+});

@@ -33,11 +33,17 @@
     const text=approvedText; approvedText=null;
     const result=await call("/api/research/command",{message:text,confirm:true});
     job=result.status==="queued"?result.id:null;
+    document.getElementById("research-job-evidence")?.remove();
     output.textContent=JSON.stringify(result,null,2);
   }));
   refresh.addEventListener("click",()=>execute(async()=>{
     if(!job) return;
     const result=await call("/api/research/jobs/"+encodeURIComponent(job));
     output.textContent=JSON.stringify(result,null,2);
+    document.getElementById("research-job-evidence")?.remove();
+    if(result.status==="completed"&&result.draft_id){
+      const area=document.createElement("div");area.id="research-job-evidence";output.after(area);
+      await window.visionResearchEvidence.show(result.draft_id,area,call);
+    }
   }));
 })();
