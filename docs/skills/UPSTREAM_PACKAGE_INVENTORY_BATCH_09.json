@@ -1,0 +1,463 @@
+{
+  "schema_version": 1,
+  "baseline": "a51f6ac4359f7aa9889c1372f6939c0b997e86c6",
+  "previous_inventory_blob": "eb34c74ee0b4db7edea97c57b3f60cb3f3eebe1c",
+  "catalogue_blob": "e72bb99e429995b164131c7f086b4717b7faa804",
+  "previous_package_count": 295,
+  "new_package_count": 653,
+  "cumulative_package_count": 948,
+  "excluded": [
+    {
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/example-plugin/skills/example-command/SKILL.md",
+      "blob": "a1793378ec4135b7638a97650492c6d80e3f9131",
+      "reason": "example plugin"
+    },
+    {
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/example-plugin/skills/example-skill/SKILL.md",
+      "blob": "9e0e268cac50d1c4016dc7e1dc5cddde54f594fb",
+      "reason": "example plugin"
+    }
+  ],
+  "index": [
+    {
+      "repository": "microsoft/skills",
+      "commit": "47eb3888eb42aef074fcb617931bf6e5934e45d9",
+      "path": "docs/skills/upstream-batch-09/microsoft-skills.json",
+      "count": 215,
+      "license_files": 10
+    },
+    {
+      "repository": "MicrosoftDocs/Agent-Skills",
+      "commit": "9b16b5c7c7716949c83fc4bbdc448e0ada7f93a3",
+      "path": "docs/skills/upstream-batch-09/microsoft-learn.json",
+      "count": 201,
+      "license_files": 1
+    },
+    {
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "docs/skills/upstream-batch-09/scientific-skills.json",
+      "count": 177,
+      "license_files": 4
+    },
+    {
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "docs/skills/upstream-batch-09/claude-code-plugins.json",
+      "count": 60,
+      "license_files": 51
+    }
+  ],
+  "licence_evidence": [
+    {
+      "repository": "microsoft/skills",
+      "commit": "47eb3888eb42aef074fcb617931bf6e5934e45d9",
+      "path": "LICENSE",
+      "blob": "79656060de00aa4659ad2c276d5be8830664d544",
+      "finding": "MIT",
+      "url": "https://github.com/microsoft/skills/blob/47eb3888eb42aef074fcb617931bf6e5934e45d9/LICENSE",
+      "scope": "repository root licence text",
+      "full_package_clearance": false
+    },
+    {
+      "repository": "MicrosoftDocs/Agent-Skills",
+      "commit": "9b16b5c7c7716949c83fc4bbdc448e0ada7f93a3",
+      "path": "LICENSE",
+      "blob": "e056e7c3ec54533985dfb3a4c6ef70dab8ca2e42",
+      "finding": "CC-BY-4.0",
+      "url": "https://github.com/MicrosoftDocs/Agent-Skills/blob/9b16b5c7c7716949c83fc4bbdc448e0ada7f93a3/LICENSE",
+      "scope": "repository root licence text",
+      "full_package_clearance": false
+    },
+    {
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "LICENSE.md",
+      "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+      "finding": "MIT",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/LICENSE.md",
+      "scope": "repository root licence text",
+      "full_package_clearance": false
+    },
+    {
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "finding": "Apache-2.0",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/LICENSE",
+      "scope": "repository root licence text",
+      "full_package_clearance": false
+    },
+    {
+      "repository": "microsoft/skills",
+      "commit": "47eb3888eb42aef074fcb617931bf6e5934e45d9",
+      "path": ".github/plugins/azure-observability/LICENSE",
+      "blob": "7304135edce0306a5ab57c218dcfbcfd3747df19",
+      "finding": "MIT",
+      "url": "https://github.com/microsoft/skills/blob/47eb3888eb42aef074fcb617931bf6e5934e45d9/.github/plugins/azure-observability/LICENSE",
+      "scope": "plugin licence text",
+      "full_package_clearance": false
+    },
+    {
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/claude-code-setup/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "finding": "Apache-2.0",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/claude-code-setup/LICENSE",
+      "scope": "plugin licence text",
+      "full_package_clearance": false
+    },
+    {
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/claude-for-manufacturing/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "finding": "Apache-2.0",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/claude-for-manufacturing/LICENSE",
+      "scope": "plugin licence text",
+      "full_package_clearance": false
+    }
+  ],
+  "instruction_reviews": [
+    {
+      "repository": "microsoft/skills",
+      "commit": "47eb3888eb42aef074fcb617931bf6e5934e45d9",
+      "path": ".github/plugins/azure-observability/skills/assess-observability-health/SKILL.md",
+      "blob": "ca9af3bdf7aef95151890577abf33f69feddd9cb",
+      "declared_license": "MIT",
+      "target_level": "L05",
+      "summary": "Read-only operational health assessment and ranked findings; supplied evidence can be assessed offline; live telemetry requires approved tools, optional helper Python 3.9+.",
+      "decision": "Adapt evidence-ranking workflow to local monitoring; no provisioning or changes.",
+      "scope": "Retrieved SKILL.md; reviewed front matter and selected instruction sections; references/scripts/dependencies not audited",
+      "installation_approved": false
+    },
+    {
+      "repository": "microsoft/skills",
+      "commit": "47eb3888eb42aef074fcb617931bf6e5934e45d9",
+      "path": ".github/plugins/azure-sdk-dotnet/skills/azure-ai-document-intelligence-dotnet/SKILL.md",
+      "blob": "249ebfabf8eef0e94a39079d3968434a56eab4ef",
+      "declared_license": "MIT",
+      "target_level": "L05",
+      "summary": "Document extraction with Azure .NET SDK; requires Azure resource endpoint and credentials, with invoice, receipt and layout models.",
+      "decision": "Compare local Docling/PaddleOCR before cloud integration; no sensitive document transmission or credentials.",
+      "scope": "Retrieved SKILL.md; reviewed front matter and selected instruction sections; references/scripts/dependencies not audited",
+      "installation_approved": false
+    },
+    {
+      "repository": "MicrosoftDocs/Agent-Skills",
+      "commit": "9b16b5c7c7716949c83fc4bbdc448e0ada7f93a3",
+      "path": "skills/azure-architecture/SKILL.md",
+      "blob": "d8cb5682dc80b148b2e7a4d6fced850c5f6b2896",
+      "declared_license": null,
+      "target_level": "L05",
+      "summary": "Azure design patterns, reference architectures, migration and security guidance; network documentation retrieval required.",
+      "decision": "Reference for architecture research; cloud access, attribution and current docs must be checked.",
+      "scope": "Retrieved SKILL.md; reviewed front matter and selected instruction sections; references/scripts/dependencies not audited",
+      "installation_approved": false
+    },
+    {
+      "repository": "MicrosoftDocs/Agent-Skills",
+      "commit": "9b16b5c7c7716949c83fc4bbdc448e0ada7f93a3",
+      "path": "skills/azure-backup/SKILL.md",
+      "blob": "4a7f27f18a5fff885e5ecda16aea6096f8d3268a",
+      "declared_license": null,
+      "target_level": "L05",
+      "summary": "Azure backup/restore troubleshooting, recovery patterns, limits and protection controls; requires network documentation.",
+      "decision": "Research backup policies and compare existing local recovery tooling; no cloud changes.",
+      "scope": "Retrieved SKILL.md; reviewed front matter and selected instruction sections; references/scripts/dependencies not audited",
+      "installation_approved": false
+    },
+    {
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/biopython/SKILL.md",
+      "blob": "0394ffc8a5a03a06c32999ab5fbe3fdc5aa8c185",
+      "declared_license": "Biopython License Agreement",
+      "target_level": "L06",
+      "summary": "Sequence formats, alignment and phylogenetics; declares Python 3.10+, NumPy and Biopython 1.88, optional separate executables and network access.",
+      "decision": "Root MIT and manifest licence wording differ; resolve scope and third-party terms before use. No live biology execution.",
+      "scope": "Retrieved SKILL.md; reviewed front matter and selected instruction sections; references/scripts/dependencies not audited",
+      "installation_approved": false
+    },
+    {
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/citation-management/SKILL.md",
+      "blob": "b63b589d4d423969a63e032e62c2b74969147c1c",
+      "declared_license": "MIT License",
+      "target_level": "L04",
+      "summary": "Bibliographic search, citation verification and BibTeX; Python 3.9+, requests and external research APIs; optional scholarly scraper.",
+      "decision": "Potential overlap with AI-027; use approved scholarly APIs and verify actual references.",
+      "scope": "Retrieved SKILL.md; reviewed front matter and selected instruction sections; references/scripts/dependencies not audited",
+      "installation_approved": false
+    },
+    {
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/claude-code-setup/skills/claude-automation-recommender/SKILL.md",
+      "blob": "07712a231e19c498391dd819417136c89e142b81",
+      "declared_license": null,
+      "target_level": "L05",
+      "summary": "Read-only codebase analysis recommending hooks, agents, skills, plugins and MCP servers.",
+      "decision": "Adapt recommendation-only workflow; do not run supplied commands, auto-install plugins or expand permissions.",
+      "scope": "Retrieved SKILL.md; reviewed front matter and selected instruction sections; references/scripts/dependencies not audited",
+      "installation_approved": false
+    },
+    {
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/claude-for-manufacturing/skills/daily-production-report/SKILL.md",
+      "blob": "11d20dfae9b99a6fe5f237fd262c43042a8c39d6",
+      "declared_license": null,
+      "target_level": "L05",
+      "summary": "Reports output versus plan, OEE components, downtime, costs and exceptions from consolidated data; changes are drafted, not applied.",
+      "decision": "Adapt to synthetic/local production data; connectors and dependent scripts require review; no scheduling or production writes.",
+      "scope": "Retrieved SKILL.md; reviewed front matter and selected instruction sections; references/scripts/dependencies not audited",
+      "installation_approved": false
+    }
+  ],
+  "possible_duplicate_groups": [
+    {
+      "normalized_slug": "frontenddesign",
+      "candidate_ids": [
+        "PKG-0009",
+        "PKG-0929"
+      ],
+      "disposition": "manual semantic review pending"
+    },
+    {
+      "normalized_slug": "mcpbuilder",
+      "candidate_ids": [
+        "PKG-0011",
+        "PKG-0507"
+      ],
+      "disposition": "manual semantic review pending"
+    },
+    {
+      "normalized_slug": "skillcreator",
+      "candidate_ids": [
+        "PKG-0014",
+        "PKG-0510",
+        "PKG-0948"
+      ],
+      "disposition": "manual semantic review pending"
+    },
+    {
+      "normalized_slug": "scvitools",
+      "candidate_ids": [
+        "PKG-0023",
+        "PKG-0864"
+      ],
+      "disposition": "manual semantic review pending"
+    },
+    {
+      "normalized_slug": "start",
+      "candidate_ids": [
+        "PKG-0025",
+        "PKG-0157",
+        "PKG-0189"
+      ],
+      "disposition": "manual semantic review pending"
+    },
+    {
+      "normalized_slug": "statisticalanalysis",
+      "candidate_ids": [
+        "PKG-0040",
+        "PKG-0869"
+      ],
+      "disposition": "manual semantic review pending"
+    },
+    {
+      "normalized_slug": "onboarding",
+      "candidate_ids": [
+        "PKG-0076",
+        "PKG-0913"
+      ],
+      "disposition": "manual semantic review pending"
+    },
+    {
+      "normalized_slug": "competitivebrief",
+      "candidate_ids": [
+        "PKG-0093",
+        "PKG-0180"
+      ],
+      "disposition": "manual semantic review pending"
+    },
+    {
+      "normalized_slug": "prospect",
+      "candidate_ids": [
+        "PKG-0109",
+        "PKG-0118"
+      ],
+      "disposition": "manual semantic review pending"
+    },
+    {
+      "normalized_slug": "accountresearch",
+      "candidate_ids": [
+        "PKG-0114",
+        "PKG-0194"
+      ],
+      "disposition": "manual semantic review pending"
+    },
+    {
+      "normalized_slug": "callprep",
+      "candidate_ids": [
+        "PKG-0115",
+        "PKG-0196"
+      ],
+      "disposition": "manual semantic review pending"
+    },
+    {
+      "normalized_slug": "android",
+      "candidate_ids": [
+        "PKG-0127",
+        "PKG-0135",
+        "PKG-0161",
+        "PKG-0171"
+      ],
+      "disposition": "manual semantic review pending"
+    },
+    {
+      "normalized_slug": "ios",
+      "candidate_ids": [
+        "PKG-0128",
+        "PKG-0137",
+        "PKG-0163",
+        "PKG-0172"
+      ],
+      "disposition": "manual semantic review pending"
+    },
+    {
+      "normalized_slug": "web",
+      "candidate_ids": [
+        "PKG-0129",
+        "PKG-0142",
+        "PKG-0168",
+        "PKG-0173"
+      ],
+      "disposition": "manual semantic review pending"
+    },
+    {
+      "normalized_slug": "linux",
+      "candidate_ids": [
+        "PKG-0138",
+        "PKG-0164"
+      ],
+      "disposition": "manual semantic review pending"
+    },
+    {
+      "normalized_slug": "macos",
+      "candidate_ids": [
+        "PKG-0139",
+        "PKG-0165"
+      ],
+      "disposition": "manual semantic review pending"
+    },
+    {
+      "normalized_slug": "reactnative",
+      "candidate_ids": [
+        "PKG-0140",
+        "PKG-0166"
+      ],
+      "disposition": "manual semantic review pending"
+    },
+    {
+      "normalized_slug": "windows",
+      "candidate_ids": [
+        "PKG-0145",
+        "PKG-0169"
+      ],
+      "disposition": "manual semantic review pending"
+    },
+    {
+      "normalized_slug": "leadtriage",
+      "candidate_ids": [
+        "PKG-0215",
+        "PKG-0250"
+      ],
+      "disposition": "manual semantic review pending"
+    },
+    {
+      "normalized_slug": "azureadvisor",
+      "candidate_ids": [
+        "PKG-0304",
+        "PKG-0512"
+      ],
+      "disposition": "manual semantic review pending"
+    },
+    {
+      "normalized_slug": "azurelocal",
+      "candidate_ids": [
+        "PKG-0313",
+        "PKG-0624"
+      ],
+      "disposition": "manual semantic review pending"
+    },
+    {
+      "normalized_slug": "applicationinsightswebts",
+      "candidate_ids": [
+        "PKG-0421",
+        "PKG-0498"
+      ],
+      "disposition": "manual semantic review pending"
+    },
+    {
+      "normalized_slug": "azurequotas",
+      "candidate_ids": [
+        "PKG-0464",
+        "PKG-0661"
+      ],
+      "disposition": "manual semantic review pending"
+    },
+    {
+      "normalized_slug": "azurereliability",
+      "candidate_ids": [
+        "PKG-0465",
+        "PKG-0665"
+      ],
+      "disposition": "manual semantic review pending"
+    },
+    {
+      "normalized_slug": "entraagentid",
+      "candidate_ids": [
+        "PKG-0472",
+        "PKG-0503"
+      ],
+      "disposition": "manual semantic review pending"
+    },
+    {
+      "normalized_slug": "microsoftfoundry",
+      "candidate_ids": [
+        "PKG-0474",
+        "PKG-0711"
+      ],
+      "disposition": "manual semantic review pending"
+    },
+    {
+      "normalized_slug": "access",
+      "candidate_ids": [
+        "PKG-0889",
+        "PKG-0891",
+        "PKG-0893"
+      ],
+      "disposition": "manual semantic review pending"
+    },
+    {
+      "normalized_slug": "configure",
+      "candidate_ids": [
+        "PKG-0890",
+        "PKG-0892",
+        "PKG-0894"
+      ],
+      "disposition": "manual semantic review pending"
+    }
+  ],
+  "initial_source_evidence_count": 115,
+  "fully_approved_packages": 0
+}

@@ -1,0 +1,4282 @@
+{
+  "schema_version": 1,
+  "repository": "K-Dense-AI/scientific-agent-skills",
+  "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+  "raw_skill_file_count": 177,
+  "package_count": 177,
+  "license_paths": [
+    {
+      "path": "LICENSE.md",
+      "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d"
+    },
+    {
+      "path": "skills/pacsomatic/LICENSE",
+      "blob": "ce77b3c19783faef213aac04759b539019f934f7"
+    },
+    {
+      "path": "tests/flowkit/fixtures/LICENSE",
+      "blob": "59f540742d071b368fe2e77908f3dbe7da1e75cb"
+    },
+    {
+      "path": "tests/qiime2-amplicon/fixtures/LICENSE",
+      "blob": "114f26f0dbf9511fd9e9f198c2ff774fe641af93"
+    }
+  ],
+  "entries": [
+    {
+      "candidate_id": "PKG-0712",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/13c-metabolic-flux/SKILL.md",
+      "blob": "66081586c20b2e042496bee48a4921cf617e7716",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/13c-metabolic-flux/SKILL.md",
+      "slug": "13c-metabolic-flux",
+      "department": "skills/13c-metabolic-flux/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0713",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/adaptyv/SKILL.md",
+      "blob": "da6ae7d3eb08602cf2c02535de7921b9cf790712",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/adaptyv/SKILL.md",
+      "slug": "adaptyv",
+      "department": "skills/adaptyv/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0714",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/aeon/SKILL.md",
+      "blob": "2a08747d404a77c7dd7d46ce3e3688d998f36882",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/aeon/SKILL.md",
+      "slug": "aeon",
+      "department": "skills/aeon/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0715",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/alphagenome/SKILL.md",
+      "blob": "87117aa6afef6ce92b08120bf7c928f8208d1c8b",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/alphagenome/SKILL.md",
+      "slug": "alphagenome",
+      "department": "skills/alphagenome/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0716",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/analytical-method-validation/SKILL.md",
+      "blob": "27f59e7e543d076b55c930c13f776a8612bd7cde",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/analytical-method-validation/SKILL.md",
+      "slug": "analytical-method-validation",
+      "department": "skills/analytical-method-validation/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0717",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/anndata/SKILL.md",
+      "blob": "c07814b8785967d62a172692fb5d3a948c3bb12e",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/anndata/SKILL.md",
+      "slug": "anndata",
+      "department": "skills/anndata/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0718",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/arbor/SKILL.md",
+      "blob": "2625b4351b6380d6398a43752c280d70d560d0fe",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/arbor/SKILL.md",
+      "slug": "arbor",
+      "department": "skills/arbor/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0719",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/arboreto/SKILL.md",
+      "blob": "c4863e6fc542c2b21f22234a97ae74d801bd5375",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/arboreto/SKILL.md",
+      "slug": "arboreto",
+      "department": "skills/arboreto/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0720",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/astropy/SKILL.md",
+      "blob": "4fea5000c63c3b2c4884c070a63f16eb85f13f66",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/astropy/SKILL.md",
+      "slug": "astropy",
+      "department": "skills/astropy/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0721",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/autoskill/SKILL.md",
+      "blob": "a9eb95dd53035439fa8ef91d90b8522b441f5baa",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/autoskill/SKILL.md",
+      "slug": "autoskill",
+      "department": "skills/autoskill/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0722",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/benchling-integration/SKILL.md",
+      "blob": "fa9539266a9ea41d24bea882da1aeaad4efd0df1",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/benchling-integration/SKILL.md",
+      "slug": "benchling-integration",
+      "department": "skills/benchling-integration/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0723",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/bgpt-paper-search/SKILL.md",
+      "blob": "a9c13151600fd910db786b79b08d4c2ebe4cab75",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/bgpt-paper-search/SKILL.md",
+      "slug": "bgpt-paper-search",
+      "department": "skills/bgpt-paper-search/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0724",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/bids/SKILL.md",
+      "blob": "0436279f5822fa8b5fec1a137eca4bbcdb6aec32",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/bids/SKILL.md",
+      "slug": "bids",
+      "department": "skills/bids/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0725",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/biopython/SKILL.md",
+      "blob": "0394ffc8a5a03a06c32999ab5fbe3fdc5aa8c185",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/biopython/SKILL.md",
+      "slug": "biopython",
+      "department": "skills/biopython/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "selected_sections_reviewed",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "L06",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0726",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/bioservices/SKILL.md",
+      "blob": "f7e598612df1d81d665d54cfaf25007113ed95ee",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/bioservices/SKILL.md",
+      "slug": "bioservices",
+      "department": "skills/bioservices/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0727",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/bulk-rnaseq/SKILL.md",
+      "blob": "6ff6d3c7c585dd3d1859166cefe5383d304941d6",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/bulk-rnaseq/SKILL.md",
+      "slug": "bulk-rnaseq",
+      "department": "skills/bulk-rnaseq/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0728",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/cantera/SKILL.md",
+      "blob": "8c004860ef2cdf04ed4e43d654a134a1ec57b68a",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/cantera/SKILL.md",
+      "slug": "cantera",
+      "department": "skills/cantera/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0729",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/cellprofiler/SKILL.md",
+      "blob": "e68a8b4e77871fa31887e90d5d16e4b2e775d971",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/cellprofiler/SKILL.md",
+      "slug": "cellprofiler",
+      "department": "skills/cellprofiler/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0730",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/cellxgene-census/SKILL.md",
+      "blob": "e0caaab56be37dce020cf3c28a4b98061013e827",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/cellxgene-census/SKILL.md",
+      "slug": "cellxgene-census",
+      "department": "skills/cellxgene-census/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0731",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/cirq/SKILL.md",
+      "blob": "d83e8bfeb78ba10828f4327c629b41f357b573fc",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/cirq/SKILL.md",
+      "slug": "cirq",
+      "department": "skills/cirq/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0732",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/citation-management/SKILL.md",
+      "blob": "b63b589d4d423969a63e032e62c2b74969147c1c",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/citation-management/SKILL.md",
+      "slug": "citation-management",
+      "department": "skills/citation-management/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "selected_sections_reviewed",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "L04",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0733",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/clinical-decision-support/SKILL.md",
+      "blob": "23622c2917d8a944af861687b068f55d1a09d27d",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/clinical-decision-support/SKILL.md",
+      "slug": "clinical-decision-support",
+      "department": "skills/clinical-decision-support/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0734",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/clinical-reports/SKILL.md",
+      "blob": "0d8e48e786764da375823906c1ca34f13b660701",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/clinical-reports/SKILL.md",
+      "slug": "clinical-reports",
+      "department": "skills/clinical-reports/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0735",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/cobrapy/SKILL.md",
+      "blob": "fe0f307cde6f81f4a263d5ed998265f60e94fe4c",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/cobrapy/SKILL.md",
+      "slug": "cobrapy",
+      "department": "skills/cobrapy/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0736",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/consciousness-council/SKILL.md",
+      "blob": "bbb11c23221ed1d65f3194e9d0ff2202967657e1",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/consciousness-council/SKILL.md",
+      "slug": "consciousness-council",
+      "department": "skills/consciousness-council/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0737",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/dask/SKILL.md",
+      "blob": "db2f8e7b31a219cb40ea2af2d56cfa4e4f6b3072",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/dask/SKILL.md",
+      "slug": "dask",
+      "department": "skills/dask/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0738",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/database-lookup/SKILL.md",
+      "blob": "f5f3d4921ed5a0a205f07e643fbaf48fc39521f6",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/database-lookup/SKILL.md",
+      "slug": "database-lookup",
+      "department": "skills/database-lookup/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0739",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/datalad/SKILL.md",
+      "blob": "7f54f85b7bedc05794a704c0ebc90683cc41b5f1",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/datalad/SKILL.md",
+      "slug": "datalad",
+      "department": "skills/datalad/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0740",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/datamol/SKILL.md",
+      "blob": "4dfa8686f63bdc9492dc94a56476ddd95a0c3da2",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/datamol/SKILL.md",
+      "slug": "datamol",
+      "department": "skills/datamol/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0741",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/deepchem/SKILL.md",
+      "blob": "be31f697f99831a587da25e892e21221ec654cad",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/deepchem/SKILL.md",
+      "slug": "deepchem",
+      "department": "skills/deepchem/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0742",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/deepspot-m/SKILL.md",
+      "blob": "629487ca20bc9993aa83956d2e9b0f28090f8fc5",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/deepspot-m/SKILL.md",
+      "slug": "deepspot-m",
+      "department": "skills/deepspot-m/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0743",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/deeptools/SKILL.md",
+      "blob": "6d5a7d7a527e3bdb4ab2b2335d2ffd4ec346cfa2",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/deeptools/SKILL.md",
+      "slug": "deeptools",
+      "department": "skills/deeptools/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0744",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/depmap/SKILL.md",
+      "blob": "646ee21e9c87d217cf199a139e9851a5b176da19",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/depmap/SKILL.md",
+      "slug": "depmap",
+      "department": "skills/depmap/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0745",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/dhdna-profiler/SKILL.md",
+      "blob": "ef30a1b1527abb6f14512019db491e4aa166a06f",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/dhdna-profiler/SKILL.md",
+      "slug": "dhdna-profiler",
+      "department": "skills/dhdna-profiler/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0746",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/diffdock/SKILL.md",
+      "blob": "a4c6e9c243878274345d234e189b91889812de03",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/diffdock/SKILL.md",
+      "slug": "diffdock",
+      "department": "skills/diffdock/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0747",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/dnanexus-integration/SKILL.md",
+      "blob": "aa8ddd97235cbe11cea7554807a436f23676af9c",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/dnanexus-integration/SKILL.md",
+      "slug": "dnanexus-integration",
+      "department": "skills/dnanexus-integration/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0748",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/esm/SKILL.md",
+      "blob": "378c008e0cee28ce8445cced64ded88e98679d0b",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/esm/SKILL.md",
+      "slug": "esm",
+      "department": "skills/esm/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0749",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/etetoolkit/SKILL.md",
+      "blob": "b43a4a889808234612f52c3670fd7bdd8a7cce07",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/etetoolkit/SKILL.md",
+      "slug": "etetoolkit",
+      "department": "skills/etetoolkit/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0750",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/exa-search/SKILL.md",
+      "blob": "3f9ba4d45b1281832e89236416be1c4da367d911",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/exa-search/SKILL.md",
+      "slug": "exa-search",
+      "department": "skills/exa-search/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0751",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/experimental-design/SKILL.md",
+      "blob": "ee14f9ed795c791ac80e3ea946858d97d09c3e50",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/experimental-design/SKILL.md",
+      "slug": "experimental-design",
+      "department": "skills/experimental-design/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0752",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/exploratory-data-analysis/SKILL.md",
+      "blob": "c461f99dea057872298ce6f04e7c090a83d80d01",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/exploratory-data-analysis/SKILL.md",
+      "slug": "exploratory-data-analysis",
+      "department": "skills/exploratory-data-analysis/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0753",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/fictiv/SKILL.md",
+      "blob": "5fc90aaaccaf6804578685bb5b131c46b09b84e0",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/fictiv/SKILL.md",
+      "slug": "fictiv",
+      "department": "skills/fictiv/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0754",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/flowio/SKILL.md",
+      "blob": "6cbf727e8d05c422d94a07df7613149941b1dc86",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/flowio/SKILL.md",
+      "slug": "flowio",
+      "department": "skills/flowio/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0755",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/flowkit/SKILL.md",
+      "blob": "29d2f2488ea9ec16b3bb8919432d636c5bb4290a",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/flowkit/SKILL.md",
+      "slug": "flowkit",
+      "department": "skills/flowkit/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0756",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/fluidsim/SKILL.md",
+      "blob": "28ae0813b2a35438612cb5e748a7860e21f4a51c",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/fluidsim/SKILL.md",
+      "slug": "fluidsim",
+      "department": "skills/fluidsim/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0757",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/folklore-variant-evidence/SKILL.md",
+      "blob": "84f3fd02fab81f0aea248b7f8fce4b74e606c609",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/folklore-variant-evidence/SKILL.md",
+      "slug": "folklore-variant-evidence",
+      "department": "skills/folklore-variant-evidence/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0758",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/generate-image/SKILL.md",
+      "blob": "7389c55a049c9dd6ef62fccbe89f23786a3d11ef",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/generate-image/SKILL.md",
+      "slug": "generate-image",
+      "department": "skills/generate-image/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0759",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/geniml/SKILL.md",
+      "blob": "ddfa31aaa72764cf6cc3c5dec62f927ef974bcbf",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/geniml/SKILL.md",
+      "slug": "geniml",
+      "department": "skills/geniml/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0760",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/genomic-coordinates/SKILL.md",
+      "blob": "582ef692616a7ac5c4765ea96b1504d80b91616f",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/genomic-coordinates/SKILL.md",
+      "slug": "genomic-coordinates",
+      "department": "skills/genomic-coordinates/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0761",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/genomic-intelligence/SKILL.md",
+      "blob": "a895ee654c6fe5b4d99ef49e2e7b3da405a5a610",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/genomic-intelligence/SKILL.md",
+      "slug": "genomic-intelligence",
+      "department": "skills/genomic-intelligence/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0762",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/geomaster/SKILL.md",
+      "blob": "aa91810c5b9be21e0d832d1358e7f700ae8ad635",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/geomaster/SKILL.md",
+      "slug": "geomaster",
+      "department": "skills/geomaster/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0763",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/geopandas/SKILL.md",
+      "blob": "c8f1aa3a3912306b8df89805c6d63c697f27f827",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/geopandas/SKILL.md",
+      "slug": "geopandas",
+      "department": "skills/geopandas/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0764",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/get-available-resources/SKILL.md",
+      "blob": "f81efbf4cd407dfe6a8aaa53eedc95c0bbefad86",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/get-available-resources/SKILL.md",
+      "slug": "get-available-resources",
+      "department": "skills/get-available-resources/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0765",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/gget/SKILL.md",
+      "blob": "c6a98857462d7df4f5e2fea1cf7e26c99a713464",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/gget/SKILL.md",
+      "slug": "gget",
+      "department": "skills/gget/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0766",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/ginkgo-cloud-lab/SKILL.md",
+      "blob": "f80e48551f6d2ba683dc971e5159562c5ae2d559",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/ginkgo-cloud-lab/SKILL.md",
+      "slug": "ginkgo-cloud-lab",
+      "department": "skills/ginkgo-cloud-lab/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0767",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/glycoengineering/SKILL.md",
+      "blob": "c9ad1e217d693ea0edf61ec4ac978d9122d0d5da",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/glycoengineering/SKILL.md",
+      "slug": "glycoengineering",
+      "department": "skills/glycoengineering/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0768",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/gtars/SKILL.md",
+      "blob": "a6514dff05372acf9fd56ce14ec40c7cdf11e01b",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/gtars/SKILL.md",
+      "slug": "gtars",
+      "department": "skills/gtars/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0769",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/histolab/SKILL.md",
+      "blob": "07ecf539e78c381b3633227f8e013f51cb8db6aa",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/histolab/SKILL.md",
+      "slug": "histolab",
+      "department": "skills/histolab/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0770",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/hugging-science/SKILL.md",
+      "blob": "9ca2c59dc856c511bb2ca72c7da0f06f4f74030e",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/hugging-science/SKILL.md",
+      "slug": "hugging-science",
+      "department": "skills/hugging-science/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0771",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/hypogenic/SKILL.md",
+      "blob": "cb9cff944a77f2ad5258e65c1cb9c0efe604287b",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/hypogenic/SKILL.md",
+      "slug": "hypogenic",
+      "department": "skills/hypogenic/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0772",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/hypothesis-generation/SKILL.md",
+      "blob": "cac00e1e0980402f14722af084e9305fdf965a57",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/hypothesis-generation/SKILL.md",
+      "slug": "hypothesis-generation",
+      "department": "skills/hypothesis-generation/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0773",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/imaging-data-commons/SKILL.md",
+      "blob": "9eefc0f2c3bc5beeb0063fd8ddf612b0876d28b6",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/imaging-data-commons/SKILL.md",
+      "slug": "imaging-data-commons",
+      "department": "skills/imaging-data-commons/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0774",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/infographics/SKILL.md",
+      "blob": "075153e7d61cefdae881364210c60cd57ebf9873",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/infographics/SKILL.md",
+      "slug": "infographics",
+      "department": "skills/infographics/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0775",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/iso-standards-readiness/SKILL.md",
+      "blob": "c9dffcff25a86111f243e2bcf6450e354748a540",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/iso-standards-readiness/SKILL.md",
+      "slug": "iso-standards-readiness",
+      "department": "skills/iso-standards-readiness/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0776",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/lab-hardware-cad/SKILL.md",
+      "blob": "1d925b978826579707c226ba3fff1e337f913443",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/lab-hardware-cad/SKILL.md",
+      "slug": "lab-hardware-cad",
+      "department": "skills/lab-hardware-cad/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0777",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/labarchive-integration/SKILL.md",
+      "blob": "cc0fb8ad0eb2d012d01c067116d666769fb5e7f3",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/labarchive-integration/SKILL.md",
+      "slug": "labarchive-integration",
+      "department": "skills/labarchive-integration/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0778",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/lamindb/SKILL.md",
+      "blob": "5ce539ad18332aa2a12e5a136d4cd921e1a3bab6",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/lamindb/SKILL.md",
+      "slug": "lamindb",
+      "department": "skills/lamindb/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0779",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/latchbio-integration/SKILL.md",
+      "blob": "da04c33b2f9f7b3fd8539c828eabfa5035c31228",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/latchbio-integration/SKILL.md",
+      "slug": "latchbio-integration",
+      "department": "skills/latchbio-integration/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0780",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/latex-posters/SKILL.md",
+      "blob": "b4e21b6ef09013a494efbeb04c2bfdc1597a74a8",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/latex-posters/SKILL.md",
+      "slug": "latex-posters",
+      "department": "skills/latex-posters/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0781",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/liteparse/SKILL.md",
+      "blob": "fbc0e936973baf3ccf52a3df40e825a625288c26",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/liteparse/SKILL.md",
+      "slug": "liteparse",
+      "department": "skills/liteparse/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0782",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/literature-review/SKILL.md",
+      "blob": "5178dce6419cee412155e7b9dd523d5b2ef703f5",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/literature-review/SKILL.md",
+      "slug": "literature-review",
+      "department": "skills/literature-review/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0783",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/mageck/SKILL.md",
+      "blob": "ee44ab1545ed6d81bec2afd46b7b978817d47f49",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/mageck/SKILL.md",
+      "slug": "mageck",
+      "department": "skills/mageck/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0784",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/marine-carbonate-chemistry/SKILL.md",
+      "blob": "3b46a3b83644b09f58dc5377f18f5d26d1fcb0a2",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/marine-carbonate-chemistry/SKILL.md",
+      "slug": "marine-carbonate-chemistry",
+      "department": "skills/marine-carbonate-chemistry/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0785",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/markdown-mermaid-writing/SKILL.md",
+      "blob": "b9ba161092e8dc26584d22111bdadbee2b8f5428",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/markdown-mermaid-writing/SKILL.md",
+      "slug": "markdown-mermaid-writing",
+      "department": "skills/markdown-mermaid-writing/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0786",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/market-research-reports/SKILL.md",
+      "blob": "b49b023b7a95b70d1c61e9cfa820d01ddb79ae83",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/market-research-reports/SKILL.md",
+      "slug": "market-research-reports",
+      "department": "skills/market-research-reports/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0787",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/markitdown/SKILL.md",
+      "blob": "e59db02cb8ba0809b2d72f6a423898d38e9e48d1",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/markitdown/SKILL.md",
+      "slug": "markitdown",
+      "department": "skills/markitdown/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0788",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/matchms/SKILL.md",
+      "blob": "8afbc206522754c9d4dc7663ae20f8109e759fd7",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/matchms/SKILL.md",
+      "slug": "matchms",
+      "department": "skills/matchms/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0789",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/matlab/SKILL.md",
+      "blob": "7d521444a2b94ff43e3fc32fcb78e023915c658e",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/matlab/SKILL.md",
+      "slug": "matlab",
+      "department": "skills/matlab/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0790",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/matplotlib/SKILL.md",
+      "blob": "d85bd0d9aab3f9be3240a0530100481cbaa194d6",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/matplotlib/SKILL.md",
+      "slug": "matplotlib",
+      "department": "skills/matplotlib/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0791",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/medchem/SKILL.md",
+      "blob": "fd722ce76900260947707428339841d8a10fcd08",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/medchem/SKILL.md",
+      "slug": "medchem",
+      "department": "skills/medchem/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0792",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/modal/SKILL.md",
+      "blob": "75474c9ebd8c4db8e5871fba8cb477130142216a",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/modal/SKILL.md",
+      "slug": "modal",
+      "department": "skills/modal/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0793",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/molecular-dynamics/SKILL.md",
+      "blob": "e1a81a09291e33467dee3fda41c4581b8db7fe18",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/molecular-dynamics/SKILL.md",
+      "slug": "molecular-dynamics",
+      "department": "skills/molecular-dynamics/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0794",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/molfeat/SKILL.md",
+      "blob": "8bb82b9f85afcc2343ebffc10b93cb51ce3cbf01",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/molfeat/SKILL.md",
+      "slug": "molfeat",
+      "department": "skills/molfeat/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0795",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/ncats-arax/SKILL.md",
+      "blob": "eff884528e08e31d95fbaf29c0ce8b08576341bf",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/ncats-arax/SKILL.md",
+      "slug": "ncats-arax",
+      "department": "skills/ncats-arax/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0796",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/networkx/SKILL.md",
+      "blob": "148367741e1b568eb9a8838931beb7786738e373",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/networkx/SKILL.md",
+      "slug": "networkx",
+      "department": "skills/networkx/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0797",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/neurokit2/SKILL.md",
+      "blob": "3aa8fe2cad25ded70b97b6ae98cbf6303e700fe2",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/neurokit2/SKILL.md",
+      "slug": "neurokit2",
+      "department": "skills/neurokit2/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0798",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/neuropixels-analysis/SKILL.md",
+      "blob": "d66b7b45838808a7ccb8ceaea355c612c77fa057",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/neuropixels-analysis/SKILL.md",
+      "slug": "neuropixels-analysis",
+      "department": "skills/neuropixels-analysis/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0799",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/nextflow/SKILL.md",
+      "blob": "984e3b0fc06fbad95168d363bcb87d57ca3da8d0",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/nextflow/SKILL.md",
+      "slug": "nextflow",
+      "department": "skills/nextflow/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0800",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/nmrglue/SKILL.md",
+      "blob": "87c142a5b98e4fca3a82b75bdd08a4577382aa92",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/nmrglue/SKILL.md",
+      "slug": "nmrglue",
+      "department": "skills/nmrglue/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0801",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/nwb-conversion/SKILL.md",
+      "blob": "65d262c2ac32bfc2235ad8435adb8daba38281a9",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/nwb-conversion/SKILL.md",
+      "slug": "nwb-conversion",
+      "department": "skills/nwb-conversion/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0802",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/omero-integration/SKILL.md",
+      "blob": "62da1ebc27818607f7b07d77184969d6c59e6321",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/omero-integration/SKILL.md",
+      "slug": "omero-integration",
+      "department": "skills/omero-integration/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0803",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/onekgpd/SKILL.md",
+      "blob": "2045502f2be029cf9da32efbb284acde3a117925",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/onekgpd/SKILL.md",
+      "slug": "onekgpd",
+      "department": "skills/onekgpd/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0804",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/ontology-term-resolution/SKILL.md",
+      "blob": "1a8604e379bac2dd15c242025ddf3c1e5816b83d",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/ontology-term-resolution/SKILL.md",
+      "slug": "ontology-term-resolution",
+      "department": "skills/ontology-term-resolution/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0805",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/open-notebook/SKILL.md",
+      "blob": "42f99386cbbcea03f54a8bb0a83e9ebbb03df8ad",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/open-notebook/SKILL.md",
+      "slug": "open-notebook",
+      "department": "skills/open-notebook/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0806",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/openpiv/SKILL.md",
+      "blob": "a90338bcef844441101889530224d1d57ec61e8d",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/openpiv/SKILL.md",
+      "slug": "openpiv",
+      "department": "skills/openpiv/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0807",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/opentrons-integration/SKILL.md",
+      "blob": "af09abc34db631ea2141942b8e2f7ca28108331e",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/opentrons-integration/SKILL.md",
+      "slug": "opentrons-integration",
+      "department": "skills/opentrons-integration/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0808",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/optimize-for-gpu/SKILL.md",
+      "blob": "e146e8190fcacc78b26a491a34a9028d0a78712b",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/optimize-for-gpu/SKILL.md",
+      "slug": "optimize-for-gpu",
+      "department": "skills/optimize-for-gpu/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0809",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/pacsomatic/SKILL.md",
+      "blob": "c028aecd746a2afa5899815f64c1549409d311af",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/pacsomatic/SKILL.md",
+      "slug": "pacsomatic",
+      "department": "skills/pacsomatic/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        },
+        {
+          "path": "skills/pacsomatic/LICENSE",
+          "blob": "ce77b3c19783faef213aac04759b539019f934f7",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0810",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/paper-lookup/SKILL.md",
+      "blob": "d0b277b07be6f2688fcc2bacee1b58c971ece2f7",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/paper-lookup/SKILL.md",
+      "slug": "paper-lookup",
+      "department": "skills/paper-lookup/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0811",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/paperclip/SKILL.md",
+      "blob": "0fec767a06a7e1a222467c855872ac7d8a6b3cbe",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/paperclip/SKILL.md",
+      "slug": "paperclip",
+      "department": "skills/paperclip/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0812",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/paperzilla/SKILL.md",
+      "blob": "027f88dd90716c309591c45ab93d1c2743950761",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/paperzilla/SKILL.md",
+      "slug": "paperzilla",
+      "department": "skills/paperzilla/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0813",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/parallel-web/SKILL.md",
+      "blob": "4148a1750c4cca56779633362e510d382ed09f68",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/parallel-web/SKILL.md",
+      "slug": "parallel-web",
+      "department": "skills/parallel-web/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0814",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/pathml/SKILL.md",
+      "blob": "b110c57d59bc9dcb89880f5d554bf8dd3b01e758",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/pathml/SKILL.md",
+      "slug": "pathml",
+      "department": "skills/pathml/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0815",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/pathogen-variant-surveillance/SKILL.md",
+      "blob": "8a1b65361705fd70f96fd3680da858c6aab2c152",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/pathogen-variant-surveillance/SKILL.md",
+      "slug": "pathogen-variant-surveillance",
+      "department": "skills/pathogen-variant-surveillance/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0816",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/pathway-enrichment/SKILL.md",
+      "blob": "c9d3479b6edb958c17ab0c77f981bb6dfb546bc7",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/pathway-enrichment/SKILL.md",
+      "slug": "pathway-enrichment",
+      "department": "skills/pathway-enrichment/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0817",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/peer-review/SKILL.md",
+      "blob": "d4f3c3e3b5c19fec2518d569ded7e37ac96a964b",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/peer-review/SKILL.md",
+      "slug": "peer-review",
+      "department": "skills/peer-review/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0818",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/pennylane/SKILL.md",
+      "blob": "75a26e2fbb3dab157069a211d8019f21487fa803",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/pennylane/SKILL.md",
+      "slug": "pennylane",
+      "department": "skills/pennylane/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0819",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/phylogenetics/SKILL.md",
+      "blob": "c09caa7c1918a8049318ed145916f1bf342e7c4d",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/phylogenetics/SKILL.md",
+      "slug": "phylogenetics",
+      "department": "skills/phylogenetics/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0820",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/pi-agent/SKILL.md",
+      "blob": "00f81fdcd9ab784ab32e9b090c3074f39adab295",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/pi-agent/SKILL.md",
+      "slug": "pi-agent",
+      "department": "skills/pi-agent/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0821",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/pkpd-modeling/SKILL.md",
+      "blob": "e38127b040b5a67187a876cbd443a3dffeec0687",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/pkpd-modeling/SKILL.md",
+      "slug": "pkpd-modeling",
+      "department": "skills/pkpd-modeling/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0822",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/polars-bio/SKILL.md",
+      "blob": "53092285989b21e2457677df5e725eea73b5b797",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/polars-bio/SKILL.md",
+      "slug": "polars-bio",
+      "department": "skills/polars-bio/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0823",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/polars/SKILL.md",
+      "blob": "b72f1b0e334d889023f5524b99379ebe0f9821f1",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/polars/SKILL.md",
+      "slug": "polars",
+      "department": "skills/polars/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0824",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/pptx-posters/SKILL.md",
+      "blob": "04a323b515537dcbcbea248b6d4c23aba36aa4f3",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/pptx-posters/SKILL.md",
+      "slug": "pptx-posters",
+      "department": "skills/pptx-posters/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0825",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/primekg/SKILL.md",
+      "blob": "f49ba0af63deca43653d1e6d3e0c4c39d965fa7c",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/primekg/SKILL.md",
+      "slug": "primekg",
+      "department": "skills/primekg/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0826",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/primer-design/SKILL.md",
+      "blob": "f5c795bd29b9918a7d17c3179075e8dab7fe3c4c",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/primer-design/SKILL.md",
+      "slug": "primer-design",
+      "department": "skills/primer-design/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0827",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/protocolsio-integration/SKILL.md",
+      "blob": "3e1ed368f3ce734e5b48ea045a7b365a9e3917c1",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/protocolsio-integration/SKILL.md",
+      "slug": "protocolsio-integration",
+      "department": "skills/protocolsio-integration/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0828",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/pufferlib/SKILL.md",
+      "blob": "b3957bf3a8236e19924f88b88a71d363b65eb8e0",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/pufferlib/SKILL.md",
+      "slug": "pufferlib",
+      "department": "skills/pufferlib/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0829",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/pybamm/SKILL.md",
+      "blob": "65a59a45863c4b44235430ee147de14b34320313",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/pybamm/SKILL.md",
+      "slug": "pybamm",
+      "department": "skills/pybamm/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0830",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/pycalphad/SKILL.md",
+      "blob": "c10c2098f3386a2a4bef08e728a2b8b8b41f2667",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/pycalphad/SKILL.md",
+      "slug": "pycalphad",
+      "department": "skills/pycalphad/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0831",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/pydeseq2/SKILL.md",
+      "blob": "d9499e1f7a2e728dc44cba00b4e3081e917fc97d",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/pydeseq2/SKILL.md",
+      "slug": "pydeseq2",
+      "department": "skills/pydeseq2/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0832",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/pydicom/SKILL.md",
+      "blob": "0838076f751c64e4669a3d5e3ab5b94847e36e58",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/pydicom/SKILL.md",
+      "slug": "pydicom",
+      "department": "skills/pydicom/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0833",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/pyhealth/SKILL.md",
+      "blob": "5b9783f1eb09158c788af90a486544e74d720739",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/pyhealth/SKILL.md",
+      "slug": "pyhealth",
+      "department": "skills/pyhealth/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0834",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/pylabrobot/SKILL.md",
+      "blob": "83647870dcf0e38f0260a5d4432818753f5b3b53",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/pylabrobot/SKILL.md",
+      "slug": "pylabrobot",
+      "department": "skills/pylabrobot/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0835",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/pymatgen/SKILL.md",
+      "blob": "1d08398cef5cab8950679deef6ea14783a36e317",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/pymatgen/SKILL.md",
+      "slug": "pymatgen",
+      "department": "skills/pymatgen/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0836",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/pymc/SKILL.md",
+      "blob": "7fe1b3f1942fe27962162ab13193aa47dbce48b9",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/pymc/SKILL.md",
+      "slug": "pymc",
+      "department": "skills/pymc/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0837",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/pymoo/SKILL.md",
+      "blob": "d9ed51c8b5f129393c43383b03ba993ec96ea2c4",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/pymoo/SKILL.md",
+      "slug": "pymoo",
+      "department": "skills/pymoo/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0838",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/pyopenms/SKILL.md",
+      "blob": "6040f5f40ae2fbe27a76c07275c89bf1d17fe7e7",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/pyopenms/SKILL.md",
+      "slug": "pyopenms",
+      "department": "skills/pyopenms/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0839",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/pysam/SKILL.md",
+      "blob": "d3f6d6e5383890c3c43d8aabcd5074fcde4de087",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/pysam/SKILL.md",
+      "slug": "pysam",
+      "department": "skills/pysam/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0840",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/pytdc/SKILL.md",
+      "blob": "702017b5bcb831349af598fb75c93450aa20bb74",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/pytdc/SKILL.md",
+      "slug": "pytdc",
+      "department": "skills/pytdc/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0841",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/pytorch-lightning/SKILL.md",
+      "blob": "c34088a4cf9d09210ee10cc4cf101bc11ae2252a",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/pytorch-lightning/SKILL.md",
+      "slug": "pytorch-lightning",
+      "department": "skills/pytorch-lightning/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0842",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/pyzotero/SKILL.md",
+      "blob": "aa3e5da33f1875505f842711d755bea27fa356d2",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/pyzotero/SKILL.md",
+      "slug": "pyzotero",
+      "department": "skills/pyzotero/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0843",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/qiime2-amplicon/SKILL.md",
+      "blob": "9b0847a056cf76f04f09c485ef244f02117f2fdb",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/qiime2-amplicon/SKILL.md",
+      "slug": "qiime2-amplicon",
+      "department": "skills/qiime2-amplicon/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0844",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/qiskit/SKILL.md",
+      "blob": "7784f0a19c9e04e5d2671a73be0d94ac7d5f8fdf",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/qiskit/SKILL.md",
+      "slug": "qiskit",
+      "department": "skills/qiskit/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0845",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/qutip/SKILL.md",
+      "blob": "ae87536eb5e90c26d1e848cfad1f2b277c454c49",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/qutip/SKILL.md",
+      "slug": "qutip",
+      "department": "skills/qutip/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0846",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/rdkit/SKILL.md",
+      "blob": "c5cd692e59278038cc633b114ca41e5dacdc7d6b",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/rdkit/SKILL.md",
+      "slug": "rdkit",
+      "department": "skills/rdkit/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0847",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/relion/SKILL.md",
+      "blob": "c1fde2308f0662dfd1e2e09c0f827ff44abeb5cd",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/relion/SKILL.md",
+      "slug": "relion",
+      "department": "skills/relion/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0848",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/relsa-severity-assessment/SKILL.md",
+      "blob": "57e864f610026ece40bc6867e841e1beb1c664d2",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/relsa-severity-assessment/SKILL.md",
+      "slug": "relsa-severity-assessment",
+      "department": "skills/relsa-severity-assessment/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0849",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/research-grants/SKILL.md",
+      "blob": "2c936ee59af1bf40481e073574e93636d857ba70",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/research-grants/SKILL.md",
+      "slug": "research-grants",
+      "department": "skills/research-grants/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0850",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/research-lookup/SKILL.md",
+      "blob": "a337950e3425001a2edc93a531fc420d62b65db7",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/research-lookup/SKILL.md",
+      "slug": "research-lookup",
+      "department": "skills/research-lookup/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0851",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/rowan/SKILL.md",
+      "blob": "b4e30e57a1a5f22f4ea9ec2b90751afcf522207b",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/rowan/SKILL.md",
+      "slug": "rowan",
+      "department": "skills/rowan/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0852",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/scanpy/SKILL.md",
+      "blob": "8c071306c10ebaf6b23da5d4fbacdaa597e5c8a8",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/scanpy/SKILL.md",
+      "slug": "scanpy",
+      "department": "skills/scanpy/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0853",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/scholar-evaluation/SKILL.md",
+      "blob": "900bc621e6165f7ec27ba29095774fa464c4d368",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/scholar-evaluation/SKILL.md",
+      "slug": "scholar-evaluation",
+      "department": "skills/scholar-evaluation/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0854",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/scientific-brainstorming/SKILL.md",
+      "blob": "487a1a0e31c6bf270b3e80818798bab9b4ebc0b9",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/scientific-brainstorming/SKILL.md",
+      "slug": "scientific-brainstorming",
+      "department": "skills/scientific-brainstorming/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0855",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/scientific-critical-thinking/SKILL.md",
+      "blob": "2a2fc151b5b13e4e11ece7410f21a14d5b25e30d",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/scientific-critical-thinking/SKILL.md",
+      "slug": "scientific-critical-thinking",
+      "department": "skills/scientific-critical-thinking/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0856",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/scientific-schematics/SKILL.md",
+      "blob": "5f2ff1b3f73818b05c649438e71f50961d01f2eb",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/scientific-schematics/SKILL.md",
+      "slug": "scientific-schematics",
+      "department": "skills/scientific-schematics/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0857",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/scientific-slides/SKILL.md",
+      "blob": "54587177e2de11324f23f5985ff9d152fb998e03",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/scientific-slides/SKILL.md",
+      "slug": "scientific-slides",
+      "department": "skills/scientific-slides/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0858",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/scientific-visualization/SKILL.md",
+      "blob": "44ea38c24fb5015535254bfd9b5ae9a856195408",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/scientific-visualization/SKILL.md",
+      "slug": "scientific-visualization",
+      "department": "skills/scientific-visualization/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0859",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/scientific-writing/SKILL.md",
+      "blob": "446993fcd4716ae54ab74bc2a91e3bc5af5235c7",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/scientific-writing/SKILL.md",
+      "slug": "scientific-writing",
+      "department": "skills/scientific-writing/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0860",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/scikit-bio/SKILL.md",
+      "blob": "31046cbe62ba3a7210f1abdd8880acb27d6b34bb",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/scikit-bio/SKILL.md",
+      "slug": "scikit-bio",
+      "department": "skills/scikit-bio/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0861",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/scikit-learn/SKILL.md",
+      "blob": "9e26cff8bd282c523b645719c817c1415e0ddb3f",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/scikit-learn/SKILL.md",
+      "slug": "scikit-learn",
+      "department": "skills/scikit-learn/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0862",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/scikit-survival/SKILL.md",
+      "blob": "e736ab76c0188ee3f24814ab10d209d1aa7d5f1e",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/scikit-survival/SKILL.md",
+      "slug": "scikit-survival",
+      "department": "skills/scikit-survival/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0863",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/scvelo/SKILL.md",
+      "blob": "c9c905d10529ff69fb547a0302c00cb16453e140",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/scvelo/SKILL.md",
+      "slug": "scvelo",
+      "department": "skills/scvelo/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0864",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/scvi-tools/SKILL.md",
+      "blob": "9866ed884a40f643a8f2813d8b072520789aba64",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/scvi-tools/SKILL.md",
+      "slug": "scvi-tools",
+      "department": "skills/scvi-tools/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0865",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/seaborn/SKILL.md",
+      "blob": "89aafe0b2b051e017f7340b76c57e37b1d39de0a",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/seaborn/SKILL.md",
+      "slug": "seaborn",
+      "department": "skills/seaborn/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0866",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/shap/SKILL.md",
+      "blob": "b04b316bc8871705dbbaef72f5f3f88c2972df1f",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/shap/SKILL.md",
+      "slug": "shap",
+      "department": "skills/shap/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0867",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/simpy/SKILL.md",
+      "blob": "951601caa5bc475d2e3eadc3f2c11e2eaf59ed0c",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/simpy/SKILL.md",
+      "slug": "simpy",
+      "department": "skills/simpy/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0868",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/stable-baselines3/SKILL.md",
+      "blob": "51a6e672466b1bc7837f361a065bf9e0e6d7dc2b",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/stable-baselines3/SKILL.md",
+      "slug": "stable-baselines3",
+      "department": "skills/stable-baselines3/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0869",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/statistical-analysis/SKILL.md",
+      "blob": "4ea7453a12e63f0dbc31d7a47ed41fe3ff4c4c1a",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/statistical-analysis/SKILL.md",
+      "slug": "statistical-analysis",
+      "department": "skills/statistical-analysis/SKILL.md",
+      "exact_master_name_matches": [
+        "AI-372"
+      ],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0870",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/statistical-power/SKILL.md",
+      "blob": "012cc67f7794ac280ad39383add39afda7ac719a",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/statistical-power/SKILL.md",
+      "slug": "statistical-power",
+      "department": "skills/statistical-power/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0871",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/statsmodels/SKILL.md",
+      "blob": "0af65089389b2602e857d503c7874154c6c9de4c",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/statsmodels/SKILL.md",
+      "slug": "statsmodels",
+      "department": "skills/statsmodels/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0872",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/sympy/SKILL.md",
+      "blob": "6eb0e837c3cf88c0b1a8107cfba3cbd18557d9e6",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/sympy/SKILL.md",
+      "slug": "sympy",
+      "department": "skills/sympy/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0873",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/tamarind/SKILL.md",
+      "blob": "86aa865aaa2aaec784a6fcf92f1ceb9c185e7b45",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/tamarind/SKILL.md",
+      "slug": "tamarind",
+      "department": "skills/tamarind/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0874",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/tellurium/SKILL.md",
+      "blob": "833a8d96d580c5c354ba270a96c260383d185c41",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/tellurium/SKILL.md",
+      "slug": "tellurium",
+      "department": "skills/tellurium/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0875",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/tiledbvcf/SKILL.md",
+      "blob": "3900052a467fdb7d0a06aa48641f6f5422cf636e",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/tiledbvcf/SKILL.md",
+      "slug": "tiledbvcf",
+      "department": "skills/tiledbvcf/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0876",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/timesfm-forecasting/SKILL.md",
+      "blob": "dd484e3f3d9096fedf927995fe5f62e87d04da31",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/timesfm-forecasting/SKILL.md",
+      "slug": "timesfm-forecasting",
+      "department": "skills/timesfm-forecasting/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0877",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/torch-geometric/SKILL.md",
+      "blob": "49a32f3936ad133d4dd76dcd98f2eb43dec70204",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/torch-geometric/SKILL.md",
+      "slug": "torch-geometric",
+      "department": "skills/torch-geometric/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0878",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/torchdrug/SKILL.md",
+      "blob": "46a50e09ea4a835ac8d3c32aea6faf24bcbc08cd",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/torchdrug/SKILL.md",
+      "slug": "torchdrug",
+      "department": "skills/torchdrug/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0879",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/transformers/SKILL.md",
+      "blob": "96348190164b67fbe2f565d48f2bb5942deb587a",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/transformers/SKILL.md",
+      "slug": "transformers",
+      "department": "skills/transformers/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0880",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/treatment-plans/SKILL.md",
+      "blob": "2ebb9995e3702ffca7cc92bbfbf016bdd0386d08",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/treatment-plans/SKILL.md",
+      "slug": "treatment-plans",
+      "department": "skills/treatment-plans/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0881",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/umap-learn/SKILL.md",
+      "blob": "1c93bb08bf860d2eb891143942ae1c36c6f8d5e8",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/umap-learn/SKILL.md",
+      "slug": "umap-learn",
+      "department": "skills/umap-learn/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0882",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/uncertainty-and-units/SKILL.md",
+      "blob": "28bcc333961e29f41681a7b7afdd01f402d54646",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/uncertainty-and-units/SKILL.md",
+      "slug": "uncertainty-and-units",
+      "department": "skills/uncertainty-and-units/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0883",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/usfiscaldata/SKILL.md",
+      "blob": "a92c6cd02dc7e4bba3a57cea0653fb9c828d70da",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/usfiscaldata/SKILL.md",
+      "slug": "usfiscaldata",
+      "department": "skills/usfiscaldata/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0884",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/vaex/SKILL.md",
+      "blob": "58cccd31b9a162b204528a711f92efa3a5c4b796",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/vaex/SKILL.md",
+      "slug": "vaex",
+      "department": "skills/vaex/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0885",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/venue-templates/SKILL.md",
+      "blob": "74e9d03ff7d3cc4029cbafadf9ab93a27cb66712",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/venue-templates/SKILL.md",
+      "slug": "venue-templates",
+      "department": "skills/venue-templates/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0886",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/waypoint-bio/SKILL.md",
+      "blob": "6aa6a18feea3097049fbd00c30b09968f9f1b821",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/waypoint-bio/SKILL.md",
+      "slug": "waypoint-bio",
+      "department": "skills/waypoint-bio/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0887",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/what-if-oracle/SKILL.md",
+      "blob": "dc6b38f8dd501155017f5d23099bdc0513fe5ab9",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/what-if-oracle/SKILL.md",
+      "slug": "what-if-oracle",
+      "department": "skills/what-if-oracle/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0888",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "commit": "4c84072e38c381581b8217a314211d24cc20a4d3",
+      "path": "skills/zarr-python/SKILL.md",
+      "blob": "780de6f9a4284409d68d91b548dace2815c8dd1c",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/zarr-python/SKILL.md",
+      "slug": "zarr-python",
+      "department": "skills/zarr-python/SKILL.md",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE.md",
+          "blob": "eb246475fd5a66b9bb56176f3a718984632dd98d",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    }
+  ]
+}

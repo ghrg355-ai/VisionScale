@@ -1,0 +1,1995 @@
+{
+  "schema_version": 1,
+  "repository": "anthropics/claude-plugins-official",
+  "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+  "raw_skill_file_count": 62,
+  "package_count": 60,
+  "license_paths": [
+    {
+      "path": "LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "external_plugins/discord/LICENSE",
+      "blob": "0e00894bde3cb6eea4095a909d5f4a8a4f30c2c4"
+    },
+    {
+      "path": "external_plugins/fakechat/LICENSE",
+      "blob": "0e00894bde3cb6eea4095a909d5f4a8a4f30c2c4"
+    },
+    {
+      "path": "external_plugins/imessage/LICENSE",
+      "blob": "0e00894bde3cb6eea4095a909d5f4a8a4f30c2c4"
+    },
+    {
+      "path": "external_plugins/telegram/LICENSE",
+      "blob": "0e00894bde3cb6eea4095a909d5f4a8a4f30c2c4"
+    },
+    {
+      "path": "plugins/agent-sdk-dev/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/champion-kit/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/clangd-lsp/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/claude-code-setup/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/claude-for-manufacturing/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/claude-md-management/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/claude-security/LICENSE",
+      "blob": "76ab7e0acb6ce7ba636abfe57041762a2540e3af"
+    },
+    {
+      "path": "plugins/claude-security/NOTICE.md",
+      "blob": "4c2cea7c45f80a54d010d2e97406ffd36b49df70"
+    },
+    {
+      "path": "plugins/code-modernization/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/code-review/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/code-simplifier/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/commit-commands/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/csharp-lsp/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/cwc-makers/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/example-plugin/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/explanatory-output-style/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/feature-dev/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/frontend-design/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/frontend-design/skills/frontend-design/LICENSE.txt",
+      "blob": "f433b1a53f5b830a205fd2df78e2b34974656c7b"
+    },
+    {
+      "path": "plugins/gopls-lsp/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/hookify/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/jdtls-lsp/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/kotlin-lsp/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/learning-output-style/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/lua-lsp/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/math-olympiad/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/math-proof/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/mcp-server-dev/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/mcp-tunnels/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/php-lsp/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/playground/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/plugin-dev/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/pr-review-toolkit/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/project-artifact/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/pyright-lsp/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/ralph-loop/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/receipts/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/ruby-lsp/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/rust-analyzer-lsp/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/security-guidance/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/session-report/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/skill-creator/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/skill-creator/skills/skill-creator/LICENSE.txt",
+      "blob": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835"
+    },
+    {
+      "path": "plugins/swift-lsp/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "plugins/theme-examples/LICENSE",
+      "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+    },
+    {
+      "path": "plugins/typescript-lsp/LICENSE",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    }
+  ],
+  "entries": [
+    {
+      "candidate_id": "PKG-0889",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "external_plugins/discord/skills/access/SKILL.md",
+      "blob": "389065df51031eda1fe94e9050fb6985889a1f9b",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/external_plugins/discord/skills/access/SKILL.md",
+      "slug": "access",
+      "department": "external_plugins/discord",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "external_plugins/discord/LICENSE",
+          "blob": "0e00894bde3cb6eea4095a909d5f4a8a4f30c2c4",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0890",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "external_plugins/discord/skills/configure/SKILL.md",
+      "blob": "a1e15f8b927ca7385a06ebf6eacacbd4e4acd527",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/external_plugins/discord/skills/configure/SKILL.md",
+      "slug": "configure",
+      "department": "external_plugins/discord",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "external_plugins/discord/LICENSE",
+          "blob": "0e00894bde3cb6eea4095a909d5f4a8a4f30c2c4",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0891",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "external_plugins/imessage/skills/access/SKILL.md",
+      "blob": "c197d80a0277bf3600fce43d963cefb060786115",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/external_plugins/imessage/skills/access/SKILL.md",
+      "slug": "access",
+      "department": "external_plugins/imessage",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "external_plugins/imessage/LICENSE",
+          "blob": "0e00894bde3cb6eea4095a909d5f4a8a4f30c2c4",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0892",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "external_plugins/imessage/skills/configure/SKILL.md",
+      "blob": "fa6fec9df8f0e8b77c9a3a0c97cc0b73f889dcdd",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/external_plugins/imessage/skills/configure/SKILL.md",
+      "slug": "configure",
+      "department": "external_plugins/imessage",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "external_plugins/imessage/LICENSE",
+          "blob": "0e00894bde3cb6eea4095a909d5f4a8a4f30c2c4",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0893",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "external_plugins/telegram/skills/access/SKILL.md",
+      "blob": "b104f963ffec80575419af07474abb9fb58a8626",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/external_plugins/telegram/skills/access/SKILL.md",
+      "slug": "access",
+      "department": "external_plugins/telegram",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "external_plugins/telegram/LICENSE",
+          "blob": "0e00894bde3cb6eea4095a909d5f4a8a4f30c2c4",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0894",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "external_plugins/telegram/skills/configure/SKILL.md",
+      "blob": "16cf133109844d61a5c13e5f18a1757248e6b95e",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/external_plugins/telegram/skills/configure/SKILL.md",
+      "slug": "configure",
+      "department": "external_plugins/telegram",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "external_plugins/telegram/LICENSE",
+          "blob": "0e00894bde3cb6eea4095a909d5f4a8a4f30c2c4",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0895",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/champion-kit/skills/climb/SKILL.md",
+      "blob": "7da72718c8fe90f0b29cb63f999e362f90c125f3",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/champion-kit/skills/climb/SKILL.md",
+      "slug": "climb",
+      "department": "plugins/champion-kit",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/champion-kit/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0896",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/champion-kit/skills/faq/SKILL.md",
+      "blob": "cb97c61ccb5645c8dde65f7557b8ce71faa6b45c",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/champion-kit/skills/faq/SKILL.md",
+      "slug": "faq",
+      "department": "plugins/champion-kit",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/champion-kit/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0897",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/champion-kit/skills/hackathon/SKILL.md",
+      "blob": "24b50f8480bfa12310323c5a513755789501449f",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/champion-kit/skills/hackathon/SKILL.md",
+      "slug": "hackathon",
+      "department": "plugins/champion-kit",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/champion-kit/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0898",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/champion-kit/skills/maturity/SKILL.md",
+      "blob": "62e392e36eba52c6d61d8356c88f86101cae65db",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/champion-kit/skills/maturity/SKILL.md",
+      "slug": "maturity",
+      "department": "plugins/champion-kit",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/champion-kit/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0899",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/champion-kit/skills/office-hours/SKILL.md",
+      "blob": "81206dd7dc610433e21bf628e0756ec07e246fd7",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/champion-kit/skills/office-hours/SKILL.md",
+      "slug": "office-hours",
+      "department": "plugins/champion-kit",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/champion-kit/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0900",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/champion-kit/skills/patterns/SKILL.md",
+      "blob": "61f48833e63d7bc9d12dee5990fdfc539726fc07",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/champion-kit/skills/patterns/SKILL.md",
+      "slug": "patterns",
+      "department": "plugins/champion-kit",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/champion-kit/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0901",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/champion-kit/skills/routines/SKILL.md",
+      "blob": "67a3d05627c190bf2167a48376acda21fa0da1ca",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/champion-kit/skills/routines/SKILL.md",
+      "slug": "routines",
+      "department": "plugins/champion-kit",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/champion-kit/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0902",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/claude-code-setup/skills/claude-automation-recommender/SKILL.md",
+      "blob": "07712a231e19c498391dd819417136c89e142b81",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/claude-code-setup/skills/claude-automation-recommender/SKILL.md",
+      "slug": "claude-automation-recommender",
+      "department": "plugins/claude-code-setup",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/claude-code-setup/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "selected_sections_reviewed",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "L05",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0903",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/claude-for-manufacturing/skills/breakdown-diagnosis/SKILL.md",
+      "blob": "fe90e4ae7498fde0598a8b2da0407ff291b30c67",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/claude-for-manufacturing/skills/breakdown-diagnosis/SKILL.md",
+      "slug": "breakdown-diagnosis",
+      "department": "plugins/claude-for-manufacturing",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/claude-for-manufacturing/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0904",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/claude-for-manufacturing/skills/breakdown-to-next-report/SKILL.md",
+      "blob": "f681021bca407d5b427cb8ae1e60260700a0eb29",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/claude-for-manufacturing/skills/breakdown-to-next-report/SKILL.md",
+      "slug": "breakdown-to-next-report",
+      "department": "plugins/claude-for-manufacturing",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/claude-for-manufacturing/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0905",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/claude-for-manufacturing/skills/custom-connector/SKILL.md",
+      "blob": "8b541dbca1d91a505d4846bdc1a6f833cb0f3491",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/claude-for-manufacturing/skills/custom-connector/SKILL.md",
+      "slug": "custom-connector",
+      "department": "plugins/claude-for-manufacturing",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/claude-for-manufacturing/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0906",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/claude-for-manufacturing/skills/customer-inquiry-intake/SKILL.md",
+      "blob": "c5bccce8dbd08a11fa1c88a439fb428ad115c3e2",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/claude-for-manufacturing/skills/customer-inquiry-intake/SKILL.md",
+      "slug": "customer-inquiry-intake",
+      "department": "plugins/claude-for-manufacturing",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/claude-for-manufacturing/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0907",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/claude-for-manufacturing/skills/daily-production-report/SKILL.md",
+      "blob": "11d20dfae9b99a6fe5f237fd262c43042a8c39d6",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/claude-for-manufacturing/skills/daily-production-report/SKILL.md",
+      "slug": "daily-production-report",
+      "department": "plugins/claude-for-manufacturing",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/claude-for-manufacturing/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "selected_sections_reviewed",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "L05",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0908",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/claude-for-manufacturing/skills/data-consolidate/SKILL.md",
+      "blob": "f3e5622f94a8ffdba57e2f4c2be7587a07ec6b05",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/claude-for-manufacturing/skills/data-consolidate/SKILL.md",
+      "slug": "data-consolidate",
+      "department": "plugins/claude-for-manufacturing",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/claude-for-manufacturing/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0909",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/claude-for-manufacturing/skills/design-space-explore/SKILL.md",
+      "blob": "e0231ce3dacd787ae0bcbdf83b8c276e6f2fbb5d",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/claude-for-manufacturing/skills/design-space-explore/SKILL.md",
+      "slug": "design-space-explore",
+      "department": "plugins/claude-for-manufacturing",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/claude-for-manufacturing/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0910",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/claude-for-manufacturing/skills/inspection-to-capa/SKILL.md",
+      "blob": "4f9af8767324df4de9cb4e44d399889bd669f227",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/claude-for-manufacturing/skills/inspection-to-capa/SKILL.md",
+      "slug": "inspection-to-capa",
+      "department": "plugins/claude-for-manufacturing",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/claude-for-manufacturing/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0911",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/claude-for-manufacturing/skills/morning-plant-pulse/SKILL.md",
+      "blob": "b1109ab19901f7f5dc5a0028076de649cab0cb24",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/claude-for-manufacturing/skills/morning-plant-pulse/SKILL.md",
+      "slug": "morning-plant-pulse",
+      "department": "plugins/claude-for-manufacturing",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/claude-for-manufacturing/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0912",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/claude-for-manufacturing/skills/ncr-writeup/SKILL.md",
+      "blob": "f0e03c3d94561525f0226736aadb8ef566b6592f",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/claude-for-manufacturing/skills/ncr-writeup/SKILL.md",
+      "slug": "ncr-writeup",
+      "department": "plugins/claude-for-manufacturing",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/claude-for-manufacturing/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0913",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/claude-for-manufacturing/skills/onboarding/SKILL.md",
+      "blob": "fe381c1dc767972d00078044c06a5393800a9e0d",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/claude-for-manufacturing/skills/onboarding/SKILL.md",
+      "slug": "onboarding",
+      "department": "plugins/claude-for-manufacturing",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/claude-for-manufacturing/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0914",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/claude-for-manufacturing/skills/quote-build/SKILL.md",
+      "blob": "206cd622036b72f7b30111a071e2e633d9db776a",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/claude-for-manufacturing/skills/quote-build/SKILL.md",
+      "slug": "quote-build",
+      "department": "plugins/claude-for-manufacturing",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/claude-for-manufacturing/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0915",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/claude-for-manufacturing/skills/rfq-to-quote/SKILL.md",
+      "blob": "d9f9a7513d71f51e8dbd06f18307a987b31b327e",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/claude-for-manufacturing/skills/rfq-to-quote/SKILL.md",
+      "slug": "rfq-to-quote",
+      "department": "plugins/claude-for-manufacturing",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/claude-for-manufacturing/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0916",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/claude-for-manufacturing/skills/root-cause-capa/SKILL.md",
+      "blob": "d78bd42e6155c1250f6ee38615e962679d6e65b1",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/claude-for-manufacturing/skills/root-cause-capa/SKILL.md",
+      "slug": "root-cause-capa",
+      "department": "plugins/claude-for-manufacturing",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/claude-for-manufacturing/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0917",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/claude-for-manufacturing/skills/supplier-escape-to-alternate-source/SKILL.md",
+      "blob": "51ec7362ccc77c94295b2c6556b3bce1305f0533",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/claude-for-manufacturing/skills/supplier-escape-to-alternate-source/SKILL.md",
+      "slug": "supplier-escape-to-alternate-source",
+      "department": "plugins/claude-for-manufacturing",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/claude-for-manufacturing/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0918",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/claude-for-manufacturing/skills/supplier-quote-request/SKILL.md",
+      "blob": "361671bc7f97f5f85f9be98ccd47d802e2ceb77d",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/claude-for-manufacturing/skills/supplier-quote-request/SKILL.md",
+      "slug": "supplier-quote-request",
+      "department": "plugins/claude-for-manufacturing",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/claude-for-manufacturing/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0919",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/claude-for-manufacturing/skills/trade-study-report/SKILL.md",
+      "blob": "4b490d9f56d30bfceced0bd4bde2e7f6c8cfee3f",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/claude-for-manufacturing/skills/trade-study-report/SKILL.md",
+      "slug": "trade-study-report",
+      "department": "plugins/claude-for-manufacturing",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/claude-for-manufacturing/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0920",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/claude-md-management/skills/claude-md-improver/SKILL.md",
+      "blob": "744444e4df385e9b9160e23fba02321062dfba9a",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/claude-md-management/skills/claude-md-improver/SKILL.md",
+      "slug": "claude-md-improver",
+      "department": "plugins/claude-md-management",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/claude-md-management/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0921",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/claude-security/skills/attack-surface-analysis/SKILL.md",
+      "blob": "738e1ba76a9f4b08dda123019e8e915754084233",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/claude-security/skills/attack-surface-analysis/SKILL.md",
+      "slug": "attack-surface-analysis",
+      "department": "plugins/claude-security",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/claude-security/LICENSE",
+          "blob": "76ab7e0acb6ce7ba636abfe57041762a2540e3af",
+          "reviewed_text": false
+        },
+        {
+          "path": "plugins/claude-security/NOTICE.md",
+          "blob": "4c2cea7c45f80a54d010d2e97406ffd36b49df70",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0922",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/claude-security/skills/ci-review/SKILL.md",
+      "blob": "aa4f249c1c7f62f8c21f98741a780081c902081f",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/claude-security/skills/ci-review/SKILL.md",
+      "slug": "ci-review",
+      "department": "plugins/claude-security",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/claude-security/LICENSE",
+          "blob": "76ab7e0acb6ce7ba636abfe57041762a2540e3af",
+          "reviewed_text": false
+        },
+        {
+          "path": "plugins/claude-security/NOTICE.md",
+          "blob": "4c2cea7c45f80a54d010d2e97406ffd36b49df70",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0923",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/claude-security/skills/claude-security/SKILL.md",
+      "blob": "7e98b77895e7e381e63d971bb530708b2b324c6c",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/claude-security/skills/claude-security/SKILL.md",
+      "slug": "claude-security",
+      "department": "plugins/claude-security",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/claude-security/LICENSE",
+          "blob": "76ab7e0acb6ce7ba636abfe57041762a2540e3af",
+          "reviewed_text": false
+        },
+        {
+          "path": "plugins/claude-security/NOTICE.md",
+          "blob": "4c2cea7c45f80a54d010d2e97406ffd36b49df70",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0924",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/claude-security/skills/hosted/SKILL.md",
+      "blob": "0fc8c089cd496a469fba8f0171d05fd5ec8c0965",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/claude-security/skills/hosted/SKILL.md",
+      "slug": "hosted",
+      "department": "plugins/claude-security",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/claude-security/LICENSE",
+          "blob": "76ab7e0acb6ce7ba636abfe57041762a2540e3af",
+          "reviewed_text": false
+        },
+        {
+          "path": "plugins/claude-security/NOTICE.md",
+          "blob": "4c2cea7c45f80a54d010d2e97406ffd36b49df70",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0925",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/claude-security/skills/install-cli/SKILL.md",
+      "blob": "f3402cacd28c811c7ba004c7d374a09812dc4add",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/claude-security/skills/install-cli/SKILL.md",
+      "slug": "install-cli",
+      "department": "plugins/claude-security",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/claude-security/LICENSE",
+          "blob": "76ab7e0acb6ce7ba636abfe57041762a2540e3af",
+          "reviewed_text": false
+        },
+        {
+          "path": "plugins/claude-security/NOTICE.md",
+          "blob": "4c2cea7c45f80a54d010d2e97406ffd36b49df70",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0926",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/claude-security/skills/threat-model/SKILL.md",
+      "blob": "dcde6ce9e98f8d0787915f151cfdfdd58262a835",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/claude-security/skills/threat-model/SKILL.md",
+      "slug": "threat-model",
+      "department": "plugins/claude-security",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/claude-security/LICENSE",
+          "blob": "76ab7e0acb6ce7ba636abfe57041762a2540e3af",
+          "reviewed_text": false
+        },
+        {
+          "path": "plugins/claude-security/NOTICE.md",
+          "blob": "4c2cea7c45f80a54d010d2e97406ffd36b49df70",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0927",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/cwc-makers/skills/cardputer-buddy/SKILL.md",
+      "blob": "932033cb5bc61a89d1421633d494ac04e87a8e57",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/cwc-makers/skills/cardputer-buddy/SKILL.md",
+      "slug": "cardputer-buddy",
+      "department": "plugins/cwc-makers",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/cwc-makers/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0928",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/cwc-makers/skills/m5-onboard/SKILL.md",
+      "blob": "ae4517ff17f1543804764d1340e00f1ab471791b",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/cwc-makers/skills/m5-onboard/SKILL.md",
+      "slug": "m5-onboard",
+      "department": "plugins/cwc-makers",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/cwc-makers/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0929",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/frontend-design/skills/frontend-design/SKILL.md",
+      "blob": "a5333457c414d20d625f307df945842c0952ecc3",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/frontend-design/skills/frontend-design/SKILL.md",
+      "slug": "frontend-design",
+      "department": "plugins/frontend-design",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/frontend-design/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": false
+        },
+        {
+          "path": "plugins/frontend-design/skills/frontend-design/LICENSE.txt",
+          "blob": "f433b1a53f5b830a205fd2df78e2b34974656c7b",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0930",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/hookify/skills/writing-rules/SKILL.md",
+      "blob": "58f9e6d1b4f37f52f936372ba0c65ab627fcf4e0",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/hookify/skills/writing-rules/SKILL.md",
+      "slug": "writing-rules",
+      "department": "plugins/hookify",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/hookify/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0931",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/math-olympiad/skills/math-olympiad/SKILL.md",
+      "blob": "94a064d7902d9d5282e7e75228ed2b3934cac30f",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/math-olympiad/skills/math-olympiad/SKILL.md",
+      "slug": "math-olympiad",
+      "department": "plugins/math-olympiad",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/math-olympiad/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0932",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/math-proof/skills/siege/SKILL.md",
+      "blob": "a705c8eca5dcd13218c304dc8b2bdf2edb804aaa",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/math-proof/skills/siege/SKILL.md",
+      "slug": "siege",
+      "department": "plugins/math-proof",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/math-proof/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0933",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/math-proof/skills/solo/SKILL.md",
+      "blob": "baf2dc488e7d993bff4ae4be9d3a3ff0f08d172a",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/math-proof/skills/solo/SKILL.md",
+      "slug": "solo",
+      "department": "plugins/math-proof",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/math-proof/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0934",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/mcp-server-dev/skills/build-mcp-app/SKILL.md",
+      "blob": "c400abdb126d392a2fbbf11539fa1bebf5b0146a",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/mcp-server-dev/skills/build-mcp-app/SKILL.md",
+      "slug": "build-mcp-app",
+      "department": "plugins/mcp-server-dev",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/mcp-server-dev/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0935",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/mcp-server-dev/skills/build-mcp-server/SKILL.md",
+      "blob": "5ab19c3ae3ee57d11f4cdd0a550f942207dc6a5c",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/mcp-server-dev/skills/build-mcp-server/SKILL.md",
+      "slug": "build-mcp-server",
+      "department": "plugins/mcp-server-dev",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/mcp-server-dev/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0936",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/mcp-server-dev/skills/build-mcpb/SKILL.md",
+      "blob": "772097ddbbd78e8faaad2ff57dc7faa64c7a5ea3",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/mcp-server-dev/skills/build-mcpb/SKILL.md",
+      "slug": "build-mcpb",
+      "department": "plugins/mcp-server-dev",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/mcp-server-dev/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0937",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/playground/skills/playground/SKILL.md",
+      "blob": "e8b2da023f4bfb25907fb7a48e8234bbd0e1cb7d",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/playground/skills/playground/SKILL.md",
+      "slug": "playground",
+      "department": "plugins/playground",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/playground/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0938",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/plugin-dev/skills/agent-development/SKILL.md",
+      "blob": "f4ea78d89bcee2febcce2285d9d41b3d17df3656",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/plugin-dev/skills/agent-development/SKILL.md",
+      "slug": "agent-development",
+      "department": "plugins/plugin-dev",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/plugin-dev/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0939",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/plugin-dev/skills/command-development/SKILL.md",
+      "blob": "4c82f7e8472706bcde5a0605d6e04f6c05bf4704",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/plugin-dev/skills/command-development/SKILL.md",
+      "slug": "command-development",
+      "department": "plugins/plugin-dev",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/plugin-dev/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0940",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/plugin-dev/skills/hook-development/SKILL.md",
+      "blob": "6317441bfe3fcb60ea0d611e3826c2c4147d65f0",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/plugin-dev/skills/hook-development/SKILL.md",
+      "slug": "hook-development",
+      "department": "plugins/plugin-dev",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/plugin-dev/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0941",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/plugin-dev/skills/mcp-integration/SKILL.md",
+      "blob": "1a77a654b1bf43f5955a895434d92f049cbd8758",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/plugin-dev/skills/mcp-integration/SKILL.md",
+      "slug": "mcp-integration",
+      "department": "plugins/plugin-dev",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/plugin-dev/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0942",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/plugin-dev/skills/plugin-settings/SKILL.md",
+      "blob": "3ab48bca0137d06557ef16d8b8448ab7de84f26f",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/plugin-dev/skills/plugin-settings/SKILL.md",
+      "slug": "plugin-settings",
+      "department": "plugins/plugin-dev",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/plugin-dev/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0943",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/plugin-dev/skills/plugin-structure/SKILL.md",
+      "blob": "6bcae94a524429d1fbdc37fb08f2bb7d58630d7c",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/plugin-dev/skills/plugin-structure/SKILL.md",
+      "slug": "plugin-structure",
+      "department": "plugins/plugin-dev",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/plugin-dev/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0944",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/plugin-dev/skills/skill-development/SKILL.md",
+      "blob": "1cb3bd90b29d0469d25c5df9ad72741ac1e2c4cd",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/plugin-dev/skills/skill-development/SKILL.md",
+      "slug": "skill-development",
+      "department": "plugins/plugin-dev",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/plugin-dev/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0945",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/project-artifact/skills/project-artifact/SKILL.md",
+      "blob": "44772ed78a5b30236284a6935d96131e2ed25759",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/project-artifact/skills/project-artifact/SKILL.md",
+      "slug": "project-artifact",
+      "department": "plugins/project-artifact",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/project-artifact/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0946",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/receipts/skills/receipts/SKILL.md",
+      "blob": "93342c8a693646042ef80fb0e343ed557e2482e1",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/receipts/skills/receipts/SKILL.md",
+      "slug": "receipts",
+      "department": "plugins/receipts",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/receipts/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0947",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/session-report/skills/session-report/SKILL.md",
+      "blob": "c3eea47947ca093c858a86d4619e43175730892d",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/session-report/skills/session-report/SKILL.md",
+      "slug": "session-report",
+      "department": "plugins/session-report",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/session-report/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0948",
+      "repository": "anthropics/claude-plugins-official",
+      "commit": "e599fbcef8b361848e833ec5e3f5de10f450dac7",
+      "path": "plugins/skill-creator/skills/skill-creator/SKILL.md",
+      "blob": "65b3a402dbd09b8e83f9d637c6b553875189085c",
+      "url": "https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/skill-creator/skills/skill-creator/SKILL.md",
+      "slug": "skill-creator",
+      "department": "plugins/skill-creator",
+      "exact_master_name_matches": [],
+      "exact_expansion_name_matches": [],
+      "ancestor_license_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": true
+        },
+        {
+          "path": "plugins/skill-creator/LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "reviewed_text": false
+        },
+        {
+          "path": "plugins/skill-creator/skills/skill-creator/LICENSE.txt",
+          "blob": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835",
+          "reviewed_text": false
+        }
+      ],
+      "content_review": "pending",
+      "licence_review": "package clearance pending",
+      "proficiency_classification": "pending",
+      "semantic_overlap_review": "pending",
+      "installation_approved": false
+    }
+  ]
+}
