@@ -26,3 +26,7 @@ Select a personality and an **Everyday skill** in the single chat page. These ei
 - **Next everyday candidates:** translation and language practice, document summarization, accessibility checks, spreadsheet imports and charts, and guided basic computer maintenance. Prefer existing private APIs and separately approve any new dependency, network tool or destructive operation.
 
 Requirements used: [master scope](MASTER_PROJECT_REQUIREMENTS.md), [teaching](TEACHING_EDUCATION_INTELLIGENCE.md), [voice](ADVANCED_ASSISTANT_VOICE.md), [professional skill roadmap](PROFESSIONAL_AGENT_SKILLS.md), [scope and verification checklist](PROJECT_COMPLETION_CHECKLIST.md), and [root catalogue](../SKILL.md).
+
+## Learn a reusable workflow from completed chat work
+
+From a completed reply, choose **Prepare reusable skill**. Review the proposed text, remove one-off or private details, and record what worked. The draft itself grants no capability. The signed-in Admin reviews and approves the exact steps separately. Both AIs can then select them in Everyday skill as advisory text only. Revocation stops outstanding jobs using those steps and removes the skill from selection without deleting conversations. This is reusable guidance, not model retraining or an external skill installation.

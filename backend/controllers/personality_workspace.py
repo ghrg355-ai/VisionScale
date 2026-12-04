@@ -2,7 +2,7 @@
 from contextlib import closing
 import re
 from flask import jsonify, request, g
-from private_ai.personalities import workspace as w, collaboration as collab, upgrade_drafts as upgrades, upgrade_development as development
+from private_ai.personalities import workspace as w, collaboration as collab, upgrade_drafts as upgrades, upgrade_development as development, reusable_skills as reusable
 from private_ai.personalities.common_chat import active, cancel_active
 from private_ai.memory import shared_retention as shared
 
@@ -116,6 +116,38 @@ def install(app,db,admin,selected_model):
                     return jsonify(error="Draft unavailable"),404
                 plan=development.decide(con,cid,account,did,pid,d["digest"],d["decision"])
                 return jsonify(plan=plan,execution_queued=False)
+        except ValueError as exc:
+            return jsonify(error=str(exc)),400
+
+    @app.route("/api/ai/reusable-skills",methods=["GET","POST"])
+    @admin
+    def reusable_skill_records():
+        account=g.identity[0]
+        if request.method=="GET":
+            with closing(db()) as con:
+                return jsonify(skills=reusable.records(con,account))
+        d=request.get_json(silent=True)
+        if not isinstance(d,dict) or set(d)!={"cid","source","name","steps","worked"}:
+            return jsonify(error="Invalid reusable skill draft"),400
+        try:
+            with closing(db()) as con, con:
+                con.execute("BEGIN IMMEDIATE")
+                draft=reusable.create(con,account,**d)
+                return (jsonify(skill=draft),201) if draft else (jsonify(error="Completed chat response unavailable"),404)
+        except ValueError as exc:
+            return jsonify(error=str(exc)),400
+
+    @app.post("/api/ai/reusable-skills/<key>/decision")
+    @admin
+    def reusable_skill_decision(key):
+        d=request.get_json(silent=True)
+        if not isinstance(d,dict) or set(d)!={"digest","decision","confirm"} or d["confirm"] is not True or d["decision"] not in ("approve","revoke"):
+            return jsonify(error="Explicit skill decision required"),400
+        try:
+            with closing(db()) as con, con:
+                con.execute("BEGIN IMMEDIATE")
+                item=reusable.decide(con,g.identity[0],key,d["digest"],d["decision"])
+                return jsonify(skill=item) if item else (jsonify(error="Skill unavailable"),404)
         except ValueError as exc:
             return jsonify(error=str(exc)),400
 

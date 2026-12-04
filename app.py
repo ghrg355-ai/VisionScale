@@ -1198,10 +1198,11 @@ def chat():
 def process_chat(prompt,cid,model_response=None,job_scope=None):
     from private_ai.personalities.common_chat import active as personality_active, target as job_target, scoped_notes
     from backend.repositories.queue_authority import processing_allowed
-    from private_ai.personalities import collaboration as collab, everyday_skills as everyday
+    from private_ai.personalities import collaboration as collab, everyday_skills as everyday, reusable_skills as reusable
     personality=None
     peer=None
     guided=None
+    recipe=None
     account=job_scope[0] if job_scope else (g.identity[0] if has_request_context() and getattr(g,"identity",None) else None)
     with closing(db()) as con:
         con.execute("BEGIN")  # consistent context and authorization snapshot
@@ -1214,6 +1215,10 @@ def process_chat(prompt,cid,model_response=None,job_scope=None):
             personality=job_target(con,account,job_scope[1])
             peer=collab.peer(con,job_scope[1])
             guided=everyday.for_job(con,job_scope[1])
+            if guided and guided.startswith("recipe-"):
+                recipe=reusable.read(con,account,guided)
+                if not recipe or recipe["status"]!="approved":
+                    return jsonify(error="Reusable skill approval withdrawn"),409
             if peer and not collab.enabled(con,cid):
                 return jsonify(error='AI collaboration is off'),409
         if personality is not None and not personality_active(con,account):
@@ -1233,7 +1238,7 @@ def process_chat(prompt,cid,model_response=None,job_scope=None):
         memory_on=con.execute("SELECT enabled FROM memory_config WHERE id=1").fetchone()[0]
         # Named chats are private to their chosen profile while peer collaboration is off.
         joined=bool(personality and cid and collab.enabled(con,cid))
-        instruction=collab.instruction(peer) if peer else everyday.instruction(guided,prompt) if guided else prompt
+        instruction=collab.instruction(peer) if peer else reusable.instruction(recipe,prompt) if recipe else everyday.instruction(guided,prompt) if guided else prompt
         context=load_context(con,cid,account=account,visible_to=None if joined else personality or 'legacy',
                              joined=joined,query=instruction if not peer else peer[1]) if memory_on else []
         durable=retrieve(con,cid,prompt) if memory_on else []

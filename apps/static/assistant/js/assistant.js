@@ -8,7 +8,7 @@ let syncing=false;setInterval(async()=>{if(busy||syncing||!cid||document.hidden)
 try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.startsWith('vision-pending:')){try{const v=JSON.parse(localStorage.getItem(k));if(!v||typeof v.client_id!=='string'||'prompt' in v)localStorage.removeItem(k)}catch(e){localStorage.removeItem(k)}}}}catch(e){}
 
 function exportLink(d){const link=document.createElement('a');link.href='/api/generated-documents/'+encodeURIComponent(d.id)+'/download';link.download=d.filename;link.textContent='Download '+d.filename;return link}
-function renderExchange(m){if(!m.peer_sender)bubble(m.prompt,true,m.created_at,'Admin → '+personalityLabel(m.personality));bubble(m.response,false,m.created_at,m.peer_sender?personalityLabel(m.personality)+' → '+personalityLabel(m.peer_sender):personalityLabel(m.personality));const bar=document.createElement('div');bar.className='exchange-actions';const exportConversation=cid;for(const action of m.peer_sender?['branch','versions']:['edit','regenerate','branch','versions']){const b=document.createElement('button');b.textContent=action==='edit'?'Edit in branch':action;b.onclick=async()=>{if(busy||!cid)return;const source=cid;try{if(action==='versions'){const d=await api('/api/conversations/'+source+'/versions');window.alert(d.versions.map(v=>v.action+' · '+v.conversation_id).join('\n')||'No versions');return}const data={action,request_id:m.request_id};if(action==='edit'){data.prompt=window.prompt('Edit prompt',m.prompt);if(!data.prompt)return}if(!window.confirm('Create a separate conversation? Original history is preserved.'))return;busy=true;const d=await api('/api/conversations/'+source+'/fork','POST',data);await list();busy=false;await openChat(d.id);q('#status').textContent=d.job?'Generation queued; background worker required':'Branch created'}catch(e){fail(e)}finally{busy=false}};bar.append(b)}if(collabEnabled&&!m.peer_sender&&m.status==='ok'&&['male','female'].includes(m.personality)){const review=document.createElement('button');review.textContent='Ask other AI to review';review.onclick=async()=>{const id=cid;if(!id||!collabEnabled)return;try{await api('/api/conversations/'+id+'/collaboration/review','POST',{request_id:m.request_id});if(cid===id)q('#status').textContent='Peer review queued'}catch(e){fail(e)}};bar.append(review)}if(collabEnabled&&m.peer_sender&&m.status==='ok'){const draft=document.createElement('button');draft.type='button';draft.textContent='Prepare update draft';draft.onclick=()=>showUpgradeForm(m);bar.append(draft)}const exportButton=document.createElement('button');exportButton.textContent='Generate document';exportButton.onclick=async()=>{if(busy||!cid)return;const conversation=cid,format=window.prompt('Format: pdf, docx, xlsx, pptx, txt, csv, json','pdf');if(!['pdf','docx','xlsx','pptx','txt','csv','json'].includes(format))return;const title=window.prompt('Document title','AI Report');if(!title)return;const structured=window.confirm('Use local AI to restructure this response? Cancel selects plain export.');if(!window.confirm('Authorize private document generation?'))return;busy=true;try{const d=await api('/api/generated-documents','POST',{conversation_id:conversation,request_id:m.request_id,format,title,confirmed:true,structured});if(cid!==conversation)return;recentExports.set(d.id,{conversation,request:m.request_id,id:d.id,filename:d.filename});if(recentExports.size>200)recentExports.delete(recentExports.keys().next().value);bar.append(exportLink(d));q('#status').textContent='Generated '+d.filename}catch(e){fail(e)}finally{busy=false}};bar.append(exportButton);for(const d of recentExports.values())if(d.conversation===exportConversation&&d.request===m.request_id)bar.append(exportLink(d));q('#messages').append(bar)}
+function renderExchange(m){if(!m.peer_sender)bubble(m.prompt,true,m.created_at,'Admin → '+personalityLabel(m.personality));bubble(m.response,false,m.created_at,m.peer_sender?personalityLabel(m.personality)+' → '+personalityLabel(m.peer_sender):personalityLabel(m.personality));const bar=document.createElement('div');bar.className='exchange-actions';const exportConversation=cid;for(const action of m.peer_sender?['branch','versions']:['edit','regenerate','branch','versions']){const b=document.createElement('button');b.textContent=action==='edit'?'Edit in branch':action;b.onclick=async()=>{if(busy||!cid)return;const source=cid;try{if(action==='versions'){const d=await api('/api/conversations/'+source+'/versions');window.alert(d.versions.map(v=>v.action+' · '+v.conversation_id).join('\n')||'No versions');return}const data={action,request_id:m.request_id};if(action==='edit'){data.prompt=window.prompt('Edit prompt',m.prompt);if(!data.prompt)return}if(!window.confirm('Create a separate conversation? Original history is preserved.'))return;busy=true;const d=await api('/api/conversations/'+source+'/fork','POST',data);await list();busy=false;await openChat(d.id);q('#status').textContent=d.job?'Generation queued; background worker required':'Branch created'}catch(e){fail(e)}finally{busy=false}};bar.append(b)}if(collabEnabled&&!m.peer_sender&&m.status==='ok'&&['male','female'].includes(m.personality)){const review=document.createElement('button');review.textContent='Ask other AI to review';review.onclick=async()=>{const id=cid;if(!id||!collabEnabled)return;try{await api('/api/conversations/'+id+'/collaboration/review','POST',{request_id:m.request_id});if(cid===id)q('#status').textContent='Peer review queued'}catch(e){fail(e)}};bar.append(review)}if(collabEnabled&&m.peer_sender&&m.status==='ok'){const draft=document.createElement('button');draft.type='button';draft.textContent='Prepare update draft';draft.onclick=()=>showUpgradeForm(m);bar.append(draft)}if(m.status==='ok'&&['male','female'].includes(m.personality)){const learn=document.createElement('button');learn.type='button';learn.textContent='Prepare reusable skill';learn.onclick=()=>prepareReusableSkill(m).catch(fail);bar.append(learn)}const exportButton=document.createElement('button');exportButton.textContent='Generate document';exportButton.onclick=async()=>{if(busy||!cid)return;const conversation=cid,format=window.prompt('Format: pdf, docx, xlsx, pptx, txt, csv, json','pdf');if(!['pdf','docx','xlsx','pptx','txt','csv','json'].includes(format))return;const title=window.prompt('Document title','AI Report');if(!title)return;const structured=window.confirm('Use local AI to restructure this response? Cancel selects plain export.');if(!window.confirm('Authorize private document generation?'))return;busy=true;try{const d=await api('/api/generated-documents','POST',{conversation_id:conversation,request_id:m.request_id,format,title,confirmed:true,structured});if(cid!==conversation)return;recentExports.set(d.id,{conversation,request:m.request_id,id:d.id,filename:d.filename});if(recentExports.size>200)recentExports.delete(recentExports.keys().next().value);bar.append(exportLink(d));q('#status').textContent='Generated '+d.filename}catch(e){fail(e)}finally{busy=false}};bar.append(exportButton);for(const d of recentExports.values())if(d.conversation===exportConversation&&d.request===m.request_id)bar.append(exportLink(d));q('#messages').append(bar)}
 
 q('#library').onclick=async()=>{if(busy)return;try{const state=window.prompt('Library state: active, archived, trash','active');if(!state)return;const term=window.prompt('Search title, folder, tags or messages','');if(term===null)return;const d=await api('/api/conversation-library?state='+encodeURIComponent(state)+'&q='+encodeURIComponent(term));q('#chats').replaceChildren();for(const c of d.conversations){const b=document.createElement('button');b.textContent=(c.folder?c.folder+' / ':'')+c.title+' '+c.tags.join(', ');b.onclick=()=>openChat(c.id).catch(fail);q('#chats').append(b)}}catch(e){fail(e)}};
 q('#organize').onclick=async()=>{if(busy||!cid)return;try{const folder=window.prompt('Folder name','');if(folder===null)return;const tags=window.prompt('Tags separated by commas','');if(tags===null)return;await api('/api/conversations/'+cid+'/organization','PATCH',{folder,tags:tags.split(',').map(t=>t.trim()).filter(Boolean)});await list()}catch(e){fail(e)}};
@@ -223,10 +223,17 @@ window.visionCameraBridge=Object.freeze({
     hint.textContent=!chooser.disabled&&item?item.hint+' · Advisory text only.':'';
   }
   chooser.addEventListener('change',update);mode.addEventListener('change',update);
-  api('/api/ai/everyday-skills').then(({skills:items})=>{
-    for(const item of items){skills.set(item.id,item);const option=document.createElement('option');option.value=item.id;option.textContent=item.name;chooser.append(option)}
-    update();
-  }).catch(()=>{hint.textContent='Skill list unavailable. General chat still works.'});
+  async function refresh(){
+    try{
+      const {skills:items}=await api('/api/ai/everyday-skills');
+      const selected=chooser.value;
+      chooser.replaceChildren(new Option('General chat',''));skills.clear();
+      for(const item of items){skills.set(item.id,item);chooser.add(new Option(item.name,item.id))}
+      chooser.value=skills.has(selected)?selected:'';update();
+    }catch{hint.textContent='Skill list unavailable. General chat still works.'}
+  }
+  window.visionEverydaySkillsRefresh=refresh;
+  refresh();
 })();
 
 window.visionEvidenceChat=Object.freeze({
@@ -241,3 +248,37 @@ window.visionEvidenceChat=Object.freeze({
   return 'Evidence draft ready. Select an AI and review before sending.';
  }
 });
+
+async function prepareReusableSkill(message){
+ const chat=cid;
+ if(!chat||busy)return;
+ const name=window.prompt('Name for these reusable steps');if(name===null)return;
+ const steps=window.prompt('Review and edit the steps to keep. Remove private or one-off details.',message.response.slice(0,1600));if(steps===null)return;
+ const worked=window.prompt('What worked or how did you check the result?');if(worked===null||cid!==chat)return;
+ await api('/api/ai/reusable-skills','POST',{cid:chat,source:message.request_id,name,steps,worked});
+ q('#reusable-skills').open=true;await refreshReusableSkills();q('#status').textContent='Reusable skill saved as a draft. Not approved.';
+}
+async function refreshReusableSkills(){
+ const {skills}=await api('/api/ai/reusable-skills');
+ const list=q('#reusable-skill-records');list.replaceChildren();
+ for(const recipe of skills){
+  const row=document.createElement('li'),detail=document.createElement('details'),head=document.createElement('summary');
+  head.textContent=recipe.name+' · '+recipe.status;detail.append(head);
+  for(const [label,value] of [['From',personalityLabel(recipe.profile)],['Steps',recipe.steps],['What worked',recipe.worked]]){
+   const field=document.createElement('p');field.textContent=label+': '+value;detail.append(field);
+  }
+  if(recipe.status==='draft'||recipe.status==='approved'){
+   const approve=recipe.status==='draft',control=document.createElement('button');
+   control.type='button';control.textContent=approve?'Approve reusable steps':'Revoke reusable skill';
+   control.onclick=async()=>{
+    if(!window.confirm(approve?'Approve these exact steps for either AI to use as text guidance only?':'Stop this skill and withdraw approval? Saved chat history stays.'))return;
+    try{await api('/api/ai/reusable-skills/'+recipe.id+'/decision','POST',{digest:recipe.digest,decision:approve?'approve':'revoke',confirm:true});
+       await Promise.all([refreshReusableSkills(),window.visionEverydaySkillsRefresh()]);q('#status').textContent=approve?'Approved for both AIs.':'Reusable skill approval revoked.';
+    }catch(error){fail(error)}
+   };
+   detail.append(control);
+  }
+  row.append(detail);list.append(row);
+ }
+}
+q('#reusable-skills').addEventListener('toggle',()=>{if(q('#reusable-skills').open)refreshReusableSkills().catch(fail)});

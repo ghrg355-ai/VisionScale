@@ -4,6 +4,8 @@ import json
 def schema(con):
     from private_ai.personalities.everyday_skills import schema as everyday_schema
     everyday_schema(con)
+    from private_ai.personalities.reusable_skills import schema as reusable_schema
+    reusable_schema(con)
     from private_ai.personalities.upgrade_drafts import schema as upgrade_schema
     upgrade_schema(con)
     if "peer_sender" not in {row[1] for row in con.execute("PRAGMA table_info(communications)")}:

@@ -9,13 +9,16 @@ from flask import request, jsonify, g, Response, stream_with_context
 from backend.repositories.message_repository import enqueue, read
 from private_ai.communication.conversational_intelligence import interpret
 from private_ai.personalities.common_chat import active
-from private_ai.personalities import everyday_skills as everyday
+from private_ai.personalities import everyday_skills as everyday, reusable_skills as reusable
 
 def install(app,db,admin,process_chat):
     @app.get("/api/ai/everyday-skills")
     @admin
     def list_everyday_skills():
-        return jsonify(skills=everyday.visible())
+        with closing(db()) as con:
+            approved=[dict(id=x["id"],name=x["name"],hint="Admin-approved reusable steps · advisory only")
+                      for x in reusable.records(con,g.identity[0]) if x["status"]=="approved"]
+            return jsonify(skills=everyday.visible()+approved)
 
     @app.post("/api/messaging/jobs")
     @admin
@@ -28,7 +31,7 @@ def install(app,db,admin,process_chat):
         personality=d.get("personality")
         if "personality" in d and personality not in ("male","female"): return jsonify(error="Invalid personality"),400
         skill=d.get("everyday_skill")
-        if "everyday_skill" in d and (not isinstance(skill,str) or skill not in everyday.SKILLS or personality is None):
+        if "everyday_skill" in d and (not isinstance(skill,str) or not(skill in everyday.SKILLS or re.fullmatch("recipe-[a-f0-9]{32}",skill)) or personality is None):
             return jsonify(error="Invalid everyday skill or recipient"),400
         if not skill and interpret(prompt)["confirmation_required"]: return jsonify(error="Use assistant confirmation workflow"),409
         with closing(db()) as con, con:
@@ -36,6 +39,10 @@ def install(app,db,admin,process_chat):
             if not con.execute("SELECT 1 FROM conversations WHERE id=? AND archived=0",(cid,)).fetchone(): return jsonify(error="Conversation unavailable"),404
             if con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0]: return jsonify(error="AI paused"),503
             if personality is not None and not active(con,g.identity[0]): return jsonify(error="Conversation assistance disabled"),503
+            if skill and skill.startswith("recipe-"):
+                claim=reusable.read(con,g.identity[0],skill)
+                if not claim or claim["status"]!="approved":
+                    return jsonify(error="Reusable skill is not approved"),403
             prior=con.execute("SELECT id FROM messaging_jobs WHERE account_id=? AND client_id=?",(g.identity[0],client)).fetchone()
             if prior and everyday.for_job(con,prior[0])!=skill:
                 return jsonify(error="Client ID conflict"),409
