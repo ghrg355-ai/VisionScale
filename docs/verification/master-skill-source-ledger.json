@@ -2,8 +2,8 @@
   "schema_version": 1,
   "catalogue_blob": "e72bb99e429995b164131c7f086b4717b7faa804",
   "total_urls": 323,
-  "pinned_root_license_reviews": 20,
-  "covered_skill_rows": 183,
+  "pinned_root_license_reviews": 25,
+  "covered_skill_rows": 224,
   "entries": [
     {
       "candidate_url": "https://arxiv.org/",
@@ -692,7 +692,15 @@
     },
     {
       "candidate_url": "https://github.com/fastapi/fastapi",
-      "status": "pending",
+      "upstream": "https://github.com/fastapi/fastapi",
+      "commit": "8e36534d99c08c75ee1cbaa76c2e902235bfe402",
+      "license_path": "LICENSE",
+      "license_blob": "3e92463e6bd522a2a21e5f0a80d8089d6c4be20d",
+      "license_finding": "MIT",
+      "license_url": "https://github.com/fastapi/fastapi/blob/8e36534d99c08c75ee1cbaa76c2e902235bfe402/LICENSE",
+      "status": "root_code_license_reviewed_only",
+      "model_and_data_review": "pending",
+      "dependency_review": "pending",
       "installation_approved": false
     },
     {
@@ -1010,7 +1018,15 @@
     },
     {
       "candidate_url": "https://github.com/microsoft/playwright",
-      "status": "pending",
+      "upstream": "https://github.com/microsoft/playwright",
+      "commit": "2b9f878491699cbf85272fa8a36959174c2b4911",
+      "license_path": "LICENSE",
+      "license_blob": "df112373eb2e23e459bf93ec412be1764dc5a38b",
+      "license_finding": "Apache-2.0",
+      "license_url": "https://github.com/microsoft/playwright/blob/2b9f878491699cbf85272fa8a36959174c2b4911/LICENSE",
+      "status": "root_code_license_reviewed_only",
+      "model_and_data_review": "pending",
+      "dependency_review": "pending",
       "installation_approved": false
     },
     {
@@ -1058,7 +1074,15 @@
     },
     {
       "candidate_url": "https://github.com/moodle/moodle",
-      "status": "pending",
+      "upstream": "https://github.com/moodle/moodle",
+      "commit": "5e563793027f2dc1cc76cc4f238cff9838b483ab",
+      "license_path": "COPYING.txt",
+      "license_blob": "94a9ed024d3859793618152ea559a168bbcbb5e2",
+      "license_finding": "GPL-3.0 text; file-specific version and distribution obligations pending",
+      "license_url": "https://github.com/moodle/moodle/blob/5e563793027f2dc1cc76cc4f238cff9838b483ab/COPYING.txt",
+      "status": "root_code_license_reviewed_only",
+      "model_and_data_review": "pending",
+      "dependency_review": "pending",
       "installation_approved": false
     },
     {
@@ -1314,7 +1338,15 @@
     },
     {
       "candidate_url": "https://github.com/python-openxml/python-docx",
-      "status": "pending",
+      "upstream": "https://github.com/python-openxml/python-docx",
+      "commit": "e45454602b53e8e572b179ccf1c91093ec9f4ed7",
+      "license_path": "LICENSE",
+      "license_blob": "67ebe716ec4b2d64d6146b5e7cecd77ac7af9b79",
+      "license_finding": "MIT",
+      "license_url": "https://github.com/python-openxml/python-docx/blob/e45454602b53e8e572b179ccf1c91093ec9f4ed7/LICENSE",
+      "status": "root_code_license_reviewed_only",
+      "model_and_data_review": "pending",
+      "dependency_review": "pending",
       "installation_approved": false
     },
     {
@@ -1473,7 +1505,15 @@
     },
     {
       "candidate_url": "https://github.com/sqlalchemy/sqlalchemy",
-      "status": "pending",
+      "upstream": "https://github.com/sqlalchemy/sqlalchemy",
+      "commit": "3aeaa68b50c695ea57644758df5c99f8ca027dd9",
+      "license_path": "LICENSE",
+      "license_blob": "903d67495fc6c2017713c754cf16b8f179122ed2",
+      "license_finding": "MIT terms",
+      "license_url": "https://github.com/sqlalchemy/sqlalchemy/blob/3aeaa68b50c695ea57644758df5c99f8ca027dd9/LICENSE",
+      "status": "root_code_license_reviewed_only",
+      "model_and_data_review": "pending",
+      "dependency_review": "pending",
       "installation_approved": false
     },
     {
