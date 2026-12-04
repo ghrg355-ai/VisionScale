@@ -2,8 +2,8 @@
   "schema_version": 1,
   "catalogue_blob": "e72bb99e429995b164131c7f086b4717b7faa804",
   "total_urls": 323,
-  "pinned_root_license_reviews": 9,
-  "covered_skill_rows": 119,
+  "pinned_root_license_reviews": 15,
+  "covered_skill_rows": 161,
   "entries": [
     {
       "candidate_url": "https://arxiv.org/",
@@ -500,7 +500,15 @@
     },
     {
       "candidate_url": "https://github.com/apache/arrow",
-      "status": "pending",
+      "upstream": "https://github.com/apache/arrow",
+      "commit": "33480b9764f2623b510219f4711b4bbcb7fab61a",
+      "license_path": "LICENSE.txt",
+      "license_blob": "c79575b97b7190984dd66830546a84db2bb40007",
+      "license_finding": "Apache-2.0",
+      "license_url": "https://github.com/apache/arrow/blob/33480b9764f2623b510219f4711b4bbcb7fab61a/LICENSE.txt",
+      "status": "root_code_license_reviewed_only",
+      "model_and_data_review": "pending",
+      "dependency_review": "pending",
       "installation_approved": false
     },
     {
@@ -585,8 +593,24 @@
     },
     {
       "candidate_url": "https://github.com/deepset-ai/haystack",
-      "status": "pending",
-      "installation_approved": false
+      "upstream": "https://github.com/deepset-ai/haystack",
+      "commit": "17f09430ee36835b70f497b6040f59b790f0c327",
+      "license_path": "LICENSE",
+      "license_blob": "6fb66d8d5fa55912ee80f4fdab94cab99140c448",
+      "license_finding": "Apache-2.0",
+      "license_url": "https://github.com/deepset-ai/haystack/blob/17f09430ee36835b70f497b6040f59b790f0c327/LICENSE",
+      "status": "root_code_license_reviewed_only",
+      "model_and_data_review": "pending",
+      "dependency_review": "pending",
+      "installation_approved": false,
+      "compatibility": {
+        "metadata_path": "pyproject.toml",
+        "metadata_blob": "b67d854c7522afab6c12d4eff251e8463c0ac386",
+        "requires_python": ">=3.11",
+        "python_3_12": "meets_declared_minimum_only",
+        "python_3_13": "meets_declared_minimum_only",
+        "dependency_resolution": "pending"
+      }
     },
     {
       "candidate_url": "https://github.com/dequelabs/axe-core",
@@ -783,8 +807,24 @@
     },
     {
       "candidate_url": "https://github.com/huggingface/smolagents",
-      "status": "pending",
-      "installation_approved": false
+      "upstream": "https://github.com/huggingface/smolagents",
+      "commit": "15c63c27cecf98128fbcba8cf490cff9604592f4",
+      "license_path": "LICENSE",
+      "license_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "license_finding": "Apache-2.0",
+      "license_url": "https://github.com/huggingface/smolagents/blob/15c63c27cecf98128fbcba8cf490cff9604592f4/LICENSE",
+      "status": "root_code_license_reviewed_only",
+      "model_and_data_review": "pending",
+      "dependency_review": "pending",
+      "installation_approved": false,
+      "compatibility": {
+        "metadata_path": "pyproject.toml",
+        "metadata_blob": "c0524b96340302509cfef49ee68c88b88b38376a",
+        "requires_python": ">=3.10",
+        "python_3_12": "meets_declared_minimum_only",
+        "python_3_13": "meets_declared_minimum_only",
+        "dependency_resolution": "pending"
+      }
     },
     {
       "candidate_url": "https://github.com/huggingface/transformers",
@@ -1039,8 +1079,24 @@
     },
     {
       "candidate_url": "https://github.com/numpy/numpy",
-      "status": "pending",
-      "installation_approved": false
+      "upstream": "https://github.com/numpy/numpy",
+      "commit": "a595280102bbf157cd583a72df75d3ac9bfc7181",
+      "license_path": "LICENSE.txt",
+      "license_blob": "25784aa10df37635b7f6a1f87781b767dabcff4d",
+      "license_finding": "BSD-3-Clause (root terms)",
+      "license_url": "https://github.com/numpy/numpy/blob/a595280102bbf157cd583a72df75d3ac9bfc7181/LICENSE.txt",
+      "status": "root_code_license_reviewed_only",
+      "model_and_data_review": "pending",
+      "dependency_review": "pending",
+      "installation_approved": false,
+      "compatibility": {
+        "metadata_path": "pyproject.toml",
+        "metadata_blob": "d832ff1325721a4d899565ae45a90883698ce441",
+        "requires_python": ">=3.13",
+        "python_3_12": "incompatible_with_declared_minimum",
+        "python_3_13": "meets_declared_minimum_only",
+        "dependency_resolution": "pending"
+      }
     },
     {
       "candidate_url": "https://github.com/obsproject/obs-studio",
@@ -1122,8 +1178,24 @@
     },
     {
       "candidate_url": "https://github.com/pandas-dev/pandas",
-      "status": "pending",
-      "installation_approved": false
+      "upstream": "https://github.com/pandas-dev/pandas",
+      "commit": "4e25e60b8bf6b16f6c871a757c8b6d55f54f8629",
+      "license_path": "LICENSE",
+      "license_blob": "bd1cc2a30c626d0bbe43ab6ec1c4744c2e2df831",
+      "license_finding": "BSD-3-Clause",
+      "license_url": "https://github.com/pandas-dev/pandas/blob/4e25e60b8bf6b16f6c871a757c8b6d55f54f8629/LICENSE",
+      "status": "root_code_license_reviewed_only",
+      "model_and_data_review": "pending",
+      "dependency_review": "pending",
+      "installation_approved": false,
+      "compatibility": {
+        "metadata_path": "pyproject.toml",
+        "metadata_blob": "83b30a11ca6a805793f06182650f22abb0dd8394",
+        "requires_python": ">=3.11",
+        "python_3_12": "meets_declared_minimum_only",
+        "python_3_13": "meets_declared_minimum_only",
+        "dependency_resolution": "pending"
+      }
     },
     {
       "candidate_url": "https://github.com/penpot/penpot",
@@ -1381,7 +1453,15 @@
     },
     {
       "candidate_url": "https://github.com/sympy/sympy",
-      "status": "pending",
+      "upstream": "https://github.com/sympy/sympy",
+      "commit": "1f573c2aaccabf924b98a59ea0e67efe2a989ace",
+      "license_path": "LICENSE",
+      "license_blob": "68911b22b5d974019fd781220a87a9e2e13c210f",
+      "license_finding": "BSD-3-Clause (root terms)",
+      "license_url": "https://github.com/sympy/sympy/blob/1f573c2aaccabf924b98a59ea0e67efe2a989ace/LICENSE",
+      "status": "root_code_license_reviewed_only",
+      "model_and_data_review": "pending",
+      "dependency_review": "pending",
       "installation_approved": false
     },
     {
