@@ -1221,7 +1221,8 @@ def process_chat(prompt,cid,model_response=None,job_scope=None):
             if route:
                 model=route[2]
         memory_on=con.execute("SELECT enabled FROM memory_config WHERE id=1").fetchone()[0]
-        context=load_context(con,cid,account=account) if memory_on else []
+        # Named chats are private to their chosen profile while peer collaboration is off.
+        context=load_context(con,cid,account=account,visible_to=personality or 'legacy') if memory_on else []
         durable=retrieve(con,cid,prompt) if memory_on else []
         if personality is not None and memory_on:
             durable=durable+[{'category':'personality_note','content':body,'scope':scope} for scope,body in scoped_notes(con,account,personality)]
