@@ -1,0 +1,4951 @@
+{
+  "schema_version": 1,
+  "baseline": "8ed82c9032bf94fca474edc2592d3cac9d4e0642",
+  "catalogue_blob": "e72bb99e429995b164131c7f086b4717b7faa804",
+  "existing_ledger_blob": "060d411c7d56a1b94636c05158a441eb55953e27",
+  "total_distinct_urls": 379,
+  "entries": [
+    {
+      "reference_id": "SR-0001",
+      "url": "https://agentskills.io/",
+      "origins": [
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0002",
+      "url": "https://agentskills.io/specification",
+      "origins": [
+        "professional roadmap"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0003",
+      "url": "https://arxiv.org/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "documentation_content_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0004",
+      "url": "https://c4model.com/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "documentation_content_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0005",
+      "url": "https://comfy.org/hub/workflows/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "documentation_content_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0006",
+      "url": "https://crates.io/",
+      "origins": [
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0007",
+      "url": "https://creativecommons.org/",
+      "origins": [
+        "existing master ledger"
+      ],
+      "existing_source_evidence": "documentation_content_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0008",
+      "url": "https://datatracker.ietf.org/doc/html/rfc4791",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "documentation_content_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0009",
+      "url": "https://dev.mysql.com/doc/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "documentation_content_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0010",
+      "url": "https://developer.mozilla.org/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "documentation_content_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0011",
+      "url": "https://developer.nvidia.com/management-library-nvml",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "documentation_content_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0012",
+      "url": "https://developers.google.com/fact-check/tools/api",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "documentation_content_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0013",
+      "url": "https://doc.rust-lang.org/book/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "documentation_content_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0014",
+      "url": "https://docs.blender.org/manual/en/latest/",
+      "origins": [
+        "existing master ledger"
+      ],
+      "existing_source_evidence": "retrieval_blocked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0015",
+      "url": "https://docs.docker.com/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "documentation_content_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0016",
+      "url": "https://docs.github.com/en/actions",
+      "origins": [
+        "existing master ledger"
+      ],
+      "existing_source_evidence": "documentation_content_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0017",
+      "url": "https://docs.github.com/en/rest",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "documentation_content_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0018",
+      "url": "https://docs.python.org/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "documentation_content_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0019",
+      "url": "https://docs.python.org/3/library/email.html",
+      "origins": [
+        "existing master ledger"
+      ],
+      "existing_source_evidence": "documentation_content_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0020",
+      "url": "https://docs.python.org/3/library/typing.html",
+      "origins": [
+        "existing master ledger"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0021",
+      "url": "https://docs.python.org/3/tutorial/",
+      "origins": [
+        "existing master ledger"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0022",
+      "url": "https://docs.pytorch.org/docs/stable/profiler.html",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0023",
+      "url": "https://duckdb.org/docs/",
+      "origins": [
+        "existing master ledger"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0024",
+      "url": "https://en.cppreference.com/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0025",
+      "url": "https://exiftool.org/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: ExifTool"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0026",
+      "url": "https://ffmpeg.org/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0027",
+      "url": "https://fountain.io/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0028",
+      "url": "https://gazebosim.org/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0029",
+      "url": "https://gdeltproject.org/data.html",
+      "origins": [
+        "proposed skill: World news discovery and multilingual monitoring",
+        "proposed skill: News source corroboration and date validation",
+        "proposed skill: News topic and event trend reporting"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": "official public research source located",
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0030",
+      "url": "https://git-scm.com/doc",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0031",
+      "url": "https://github.com/",
+      "origins": [
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0032",
+      "url": "https://github.com/aboutcode-org/scancode-toolkit",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "proposed skill: Skill source inventory and deduplication"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0033",
+      "url": "https://github.com/AcademySoftwareFoundation/OpenColorIO",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0034",
+      "url": "https://github.com/AcademySoftwareFoundation/openexr",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0035",
+      "url": "https://github.com/AcademySoftwareFoundation/OpenTimelineIO",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: OpenTimelineIO",
+        "proposed skill: Script-to-timeline composition"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0036",
+      "url": "https://github.com/ACE-Music/ACE-Step",
+      "origins": [
+        "uploaded technology name: ACE-Step"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0037",
+      "url": "https://github.com/ace-step/ACE-Step",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0038",
+      "url": "https://github.com/ace-step/ACE-Step-1.5",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0039",
+      "url": "https://github.com/Acly/krita-ai-diffusion",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0040",
+      "url": "https://github.com/adbar/trafilatura",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "proposed skill: News source corroboration and date validation"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0041",
+      "url": "https://github.com/advimman/lama",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: LaMa"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0042",
+      "url": "https://github.com/aframevr/aframe",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0043",
+      "url": "https://github.com/agentskills/agentskills",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "proposed skill: Approved GitHub skill discovery"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0044",
+      "url": "https://github.com/agronholm/apscheduler",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0045",
+      "url": "https://github.com/AI4Bharat",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0046",
+      "url": "https://github.com/AI4Bharat/IndicTrans2",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "proposed skill: Bengali real-time conversational tutoring",
+        "proposed skill: Indian-language pronunciation practice"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0047",
+      "url": "https://github.com/Aider-AI/aider",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0048",
+      "url": "https://github.com/alphacep/vosk-api",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0049",
+      "url": "https://github.com/anchore/syft",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "proposed skill: Skill source inventory and deduplication"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0050",
+      "url": "https://github.com/ansible/ansible",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0051",
+      "url": "https://github.com/anthropics/claude-plugins-official",
+      "origins": [
+        "professional roadmap"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0052",
+      "url": "https://github.com/anthropics/knowledge-work-plugins",
+      "origins": [
+        "professional roadmap"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0053",
+      "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business",
+      "origins": [
+        "professional roadmap"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0054",
+      "url": "https://github.com/anthropics/skills",
+      "origins": [
+        "professional roadmap",
+        "proposed skill: Approved GitHub skill discovery"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0055",
+      "url": "https://github.com/apache/airflow",
+      "origins": [
+        "existing master ledger"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0056",
+      "url": "https://github.com/apache/arrow",
+      "origins": [
+        "existing master ledger"
+      ],
+      "existing_source_evidence": "pinned_upstream_content_previously_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0057",
+      "url": "https://github.com/apache/superset",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "proposed skill: Revenue and expense reporting",
+        "proposed skill: News topic and event trend reporting"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0058",
+      "url": "https://github.com/aquasecurity/trivy",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0059",
+      "url": "https://github.com/AR-js-org/AR.js",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0060",
+      "url": "https://github.com/astral-sh/ruff",
+      "origins": [
+        "existing master ledger"
+      ],
+      "existing_source_evidence": "pinned_upstream_content_previously_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0061",
+      "url": "https://github.com/audacity/audacity",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0062",
+      "url": "https://github.com/BerriAI/litellm",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0063",
+      "url": "https://github.com/bigbluebutton/bigbluebutton",
+      "origins": [
+        "proposed skill: Live virtual classroom",
+        "proposed skill: Live teacher lesson orchestration",
+        "proposed skill: Interactive classroom whiteboard",
+        "proposed skill: Classroom question queue and moderated interaction"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": "public; v4.0.x-develop",
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0064",
+      "url": "https://github.com/black-forest-labs/flux",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0065",
+      "url": "https://github.com/blender/blender",
+      "origins": [
+        "uploaded technology name: Blender"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0066",
+      "url": "https://github.com/bmaltais/kohya_ss",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0067",
+      "url": "https://github.com/Breakthrough/PySceneDetect",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0068",
+      "url": "https://github.com/browser-use/browser-use",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0069",
+      "url": "https://github.com/caiyuanhao1998/Retinexformer",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0070",
+      "url": "https://github.com/camelot-dev/camelot",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0071",
+      "url": "https://github.com/celery/celery",
+      "origins": [
+        "uploaded technology name: Celery",
+        "proposed skill: Main PC task dispatch and worker scheduling",
+        "proposed skill: Distributed job retry and checkpoint recovery",
+        "proposed skill: Distributed course rendering and recovery"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": "public; main",
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0072",
+      "url": "https://github.com/chaofengc/IQA-PyTorch",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0073",
+      "url": "https://github.com/Cisco-Talos/clamav",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0074",
+      "url": "https://github.com/citation-style-language/styles",
+      "origins": [
+        "existing master ledger"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0075",
+      "url": "https://github.com/colmap/colmap",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0076",
+      "url": "https://github.com/colour-science/colour",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0077",
+      "url": "https://github.com/Comfy-Org/ComfyUI",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: ComfyUI"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0078",
+      "url": "https://github.com/confident-ai/deepeval",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0079",
+      "url": "https://github.com/contentauth/c2pa-rs",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: C2PA",
+        "proposed skill: Consent-aware character continuity checks",
+        "proposed skill: Rights-aware media production export"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0080",
+      "url": "https://github.com/dask/distributed",
+      "origins": [
+        "proposed skill: Distributed job retry and checkpoint recovery"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0081",
+      "url": "https://github.com/dbt-labs/dbt-core",
+      "origins": [
+        "existing master ledger"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0082",
+      "url": "https://github.com/debpalash/VoiceStudio",
+      "origins": [
+        "uploaded technology name: VoiceStudio",
+        "proposed skill: Voice sample quality assessment"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": "public; main; canonical name returned for debpalash/voicestudio",
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0083",
+      "url": "https://github.com/deepinsight/insightface",
+      "origins": [
+        "uploaded technology name: InsightFace"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": "public; master; model/data terms require separate review",
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0084",
+      "url": "https://github.com/deepset-ai/haystack",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "pinned_upstream_content_previously_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0085",
+      "url": "https://github.com/DepthAnything/Depth-Anything-V2",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: Depth Anything V2"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0086",
+      "url": "https://github.com/dequelabs/axe-core",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0087",
+      "url": "https://github.com/directus/directus",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0088",
+      "url": "https://github.com/django/django",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0089",
+      "url": "https://github.com/docling-project/docling",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0090",
+      "url": "https://github.com/dscripka/openWakeWord",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0091",
+      "url": "https://github.com/eclipse-mosquitto/mosquitto",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0092",
+      "url": "https://github.com/EleutherAI/lm-evaluation-harness",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0093",
+      "url": "https://github.com/emscripten-core/emscripten",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0094",
+      "url": "https://github.com/excalidraw/excalidraw",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "proposed skill: Interactive classroom whiteboard"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0095",
+      "url": "https://github.com/Exiv2/exiv2",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0096",
+      "url": "https://github.com/explodinggradients/ragas",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0097",
+      "url": "https://github.com/facebook/react",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0098",
+      "url": "https://github.com/facebookresearch/audiocraft",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: AudioCraft"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0099",
+      "url": "https://github.com/facebookresearch/demucs",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: Demucs"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0100",
+      "url": "https://github.com/facebookresearch/sam2",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: SAM 2"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0101",
+      "url": "https://github.com/facefusion/facefusion",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: FaceFusion"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0102",
+      "url": "https://github.com/fastapi/fastapi",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "pinned_upstream_content_previously_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0103",
+      "url": "https://github.com/FFmpeg/FFmpeg",
+      "origins": [
+        "uploaded technology name: FFmpeg",
+        "proposed skill: Rights-aware media production export"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0104",
+      "url": "https://github.com/file/file",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0105",
+      "url": "https://github.com/FluidSynth/fluidsynth",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0106",
+      "url": "https://github.com/flutter/flutter",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0107",
+      "url": "https://github.com/frappe/erpnext",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "proposed skill: Lawful business opportunity research",
+        "proposed skill: Service pricing and cost estimation",
+        "proposed skill: Contract and invoice workflow",
+        "proposed skill: Revenue and expense reporting"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0108",
+      "url": "https://github.com/FreeCAD/FreeCAD",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0109",
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0110",
+      "url": "https://github.com/giampaolo/psutil",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "proposed skill: Worker health checks and capability reporting"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0111",
+      "url": "https://github.com/gitleaks/gitleaks",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0112",
+      "url": "https://github.com/godotengine/godot",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0113",
+      "url": "https://github.com/google-ai-edge/mediapipe",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: MediaPipe"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0114",
+      "url": "https://github.com/google-deepmind/mujoco",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0115",
+      "url": "https://github.com/google/diff-match-patch",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0116",
+      "url": "https://github.com/google/nsjail",
+      "origins": [
+        "proposed skill: Programming exercise sandbox"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0117",
+      "url": "https://github.com/google/or-tools",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0118",
+      "url": "https://github.com/GoogleChrome/lighthouse",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0119",
+      "url": "https://github.com/grafana/k6",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0120",
+      "url": "https://github.com/GrapesJS/grapesjs",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0121",
+      "url": "https://github.com/graphdeco-inria/gaussian-splatting",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0122",
+      "url": "https://github.com/great-expectations/great_expectations",
+      "origins": [
+        "existing master ledger"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0123",
+      "url": "https://github.com/guoyww/AnimateDiff",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0124",
+      "url": "https://github.com/h5p/h5p-php-library",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0125",
+      "url": "https://github.com/HandBrake/HandBrake",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0126",
+      "url": "https://github.com/haotian-liu/LLaVA",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0127",
+      "url": "https://github.com/home-assistant/core",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0128",
+      "url": "https://github.com/huggingface/agents-course",
+      "origins": [
+        "existing master ledger"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0129",
+      "url": "https://github.com/huggingface/datasets",
+      "origins": [
+        "existing master ledger"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0130",
+      "url": "https://github.com/huggingface/diffusers",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: Diffusers"
+      ],
+      "existing_source_evidence": "pinned_upstream_content_previously_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0131",
+      "url": "https://github.com/huggingface/peft",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "pinned_upstream_content_previously_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0132",
+      "url": "https://github.com/huggingface/smolagents",
+      "origins": [
+        "existing master ledger"
+      ],
+      "existing_source_evidence": "pinned_upstream_content_previously_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0133",
+      "url": "https://github.com/huggingface/transformers",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: Transformers"
+      ],
+      "existing_source_evidence": "pinned_upstream_content_previously_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0134",
+      "url": "https://github.com/huggingface/trl",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0135",
+      "url": "https://github.com/hustvl/ViTMatte",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0136",
+      "url": "https://github.com/HypothesisWorks/hypothesis",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "proposed skill: Programming exercise feedback and test rubric"
+      ],
+      "existing_source_evidence": "pinned_upstream_content_previously_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0137",
+      "url": "https://github.com/hzwer/ECCV2022-RIFE",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: RIFE"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0138",
+      "url": "https://github.com/IfcOpenShell/IfcOpenShell",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0139",
+      "url": "https://github.com/ifzhang/ByteTrack",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: ByteTrack"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0140",
+      "url": "https://github.com/ImageMagick/ImageMagick",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0141",
+      "url": "https://github.com/iterative/dvc",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0142",
+      "url": "https://github.com/jgm/pandoc",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "proposed skill: Contract and invoice workflow",
+        "proposed skill: Legal research and legislative version comparison"
+      ],
+      "existing_source_evidence": "pinned_upstream_content_previously_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0143",
+      "url": "https://github.com/jitsi/jitsi-meet",
+      "origins": [
+        "proposed skill: Live virtual classroom",
+        "proposed skill: Live meeting screen sharing",
+        "proposed skill: Team task allocation and meeting coordination"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": "public; master",
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0144",
+      "url": "https://github.com/juanfont/headscale",
+      "origins": [
+        "proposed skill: Multi-PC worker enrollment and revocation"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0145",
+      "url": "https://github.com/jupyter/jupyterlab",
+      "origins": [
+        "proposed skill: Interactive programming-language lessons",
+        "proposed skill: Programming exercise sandbox"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0146",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills",
+      "origins": [
+        "professional roadmap"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0147",
+      "url": "https://github.com/keycloak/keycloak",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0148",
+      "url": "https://github.com/KlingAIResearch/LivePortrait",
+      "origins": [
+        "uploaded technology name: LivePortrait",
+        "proposed skill: Consent-aware character continuity checks"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0149",
+      "url": "https://github.com/kovidgoyal/calibre",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0150",
+      "url": "https://github.com/kurtmckee/feedparser",
+      "origins": [
+        "proposed skill: World news discovery and multilingual monitoring"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0151",
+      "url": "https://github.com/KwaiVGI/LivePortrait",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0152",
+      "url": "https://github.com/langchain-ai/langgraph",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: LangGraph"
+      ],
+      "existing_source_evidence": "pinned_upstream_content_previously_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0153",
+      "url": "https://github.com/laravel/laravel",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0154",
+      "url": "https://github.com/learningequality/kolibri",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0155",
+      "url": "https://github.com/librosa/librosa",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "proposed skill: Voice sample quality assessment"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0156",
+      "url": "https://github.com/libvips/libvips",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: libvips"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0157",
+      "url": "https://github.com/Lightricks/LTX-Video",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: LTX-Video"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0158",
+      "url": "https://github.com/livekit/agents",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "proposed skill: Bengali real-time conversational tutoring"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0159",
+      "url": "https://github.com/livekit/livekit",
+      "origins": [
+        "proposed skill: Live meeting screen sharing"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0160",
+      "url": "https://github.com/lllyasviel/ControlNet",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0161",
+      "url": "https://github.com/log2timeline/plaso",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0162",
+      "url": "https://github.com/lukas-blecher/LaTeX-OCR",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0163",
+      "url": "https://github.com/magenta/magenta",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0164",
+      "url": "https://github.com/ManimCommunity/manim",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: Manim"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0165",
+      "url": "https://github.com/marp-team/marp-cli",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0166",
+      "url": "https://github.com/matomo-org/matomo",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0167",
+      "url": "https://github.com/matplotlib/matplotlib",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0168",
+      "url": "https://github.com/MatthiasValvekens/pyHanko",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0169",
+      "url": "https://github.com/MediaArea/MediaInfoLib",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0170",
+      "url": "https://github.com/megvii-research/NAFNet",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0171",
+      "url": "https://github.com/mem0ai/mem0",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0172",
+      "url": "https://github.com/mementum/backtrader",
+      "origins": [
+        "proposed skill: Paper-trading and backtesting evaluation"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0173",
+      "url": "https://github.com/mendableai/firecrawl",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0174",
+      "url": "https://github.com/microsoft/autogen",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0175",
+      "url": "https://github.com/microsoft/graphrag",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0176",
+      "url": "https://github.com/microsoft/markitdown",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0177",
+      "url": "https://github.com/microsoft/monaco-editor",
+      "origins": [
+        "proposed skill: Interactive programming-language lessons"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0178",
+      "url": "https://github.com/microsoft/onnxruntime",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: ONNX Runtime"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0179",
+      "url": "https://github.com/microsoft/playwright",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "pinned_upstream_content_previously_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0180",
+      "url": "https://github.com/microsoft/presidio",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0181",
+      "url": "https://github.com/microsoft/skills",
+      "origins": [
+        "professional roadmap"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0182",
+      "url": "https://github.com/microsoft/TypeScript",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0183",
+      "url": "https://github.com/MicrosoftDocs/Agent-Skills",
+      "origins": [
+        "professional roadmap"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0184",
+      "url": "https://github.com/mifi/lossless-cut",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0185",
+      "url": "https://github.com/mixxxdj/mixxx",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0186",
+      "url": "https://github.com/mjs/imapclient",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0187",
+      "url": "https://github.com/mkdocs/mkdocs",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0188",
+      "url": "https://github.com/mlflow/mlflow",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "pinned_upstream_content_previously_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0189",
+      "url": "https://github.com/mm2/Little-CMS",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0190",
+      "url": "https://github.com/moodle/moodle",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "proposed skill: Live teacher lesson orchestration",
+        "proposed skill: Classroom question queue and moderated interaction"
+      ],
+      "existing_source_evidence": "pinned_upstream_content_previously_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0191",
+      "url": "https://github.com/mozilla/mozjpeg",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0192",
+      "url": "https://github.com/mozilla/pdf.js",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: PDF.js"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0193",
+      "url": "https://github.com/mrdoob/three.js",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: Three.js"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0194",
+      "url": "https://github.com/MTG/essentia",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0195",
+      "url": "https://github.com/musescore/MuseScore",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0196",
+      "url": "https://github.com/myshell-ai/OpenVoice",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: OpenVoice"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0197",
+      "url": "https://github.com/n8n-io/n8n",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0198",
+      "url": "https://github.com/nerfstudio-project/nerfstudio",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0199",
+      "url": "https://github.com/neuralchen/SimSwap",
+      "origins": [
+        "uploaded technology name: SimSwap"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": "public; main; research only until rights review",
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0200",
+      "url": "https://github.com/node-red/node-red",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0201",
+      "url": "https://github.com/numpy/numpy",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "pinned_upstream_content_previously_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0202",
+      "url": "https://github.com/NVIDIA/garak",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0203",
+      "url": "https://github.com/obra/superpowers",
+      "origins": [
+        "professional roadmap"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0204",
+      "url": "https://github.com/obsproject/obs-studio",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0205",
+      "url": "https://github.com/ocrmypdf/OCRmyPDF",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0206",
+      "url": "https://github.com/OISF/suricata",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0207",
+      "url": "https://github.com/ollama/ollama",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: Ollama"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0208",
+      "url": "https://github.com/open-mmlab/mmpose",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0209",
+      "url": "https://github.com/open-policy-agent/opa",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "pinned_upstream_content_previously_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0210",
+      "url": "https://github.com/open-telemetry/opentelemetry-collector",
+      "origins": [
+        "existing master ledger",
+        "proposed skill: Worker result integrity and audit trail"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0211",
+      "url": "https://github.com/openai/whisper",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: Whisper",
+        "proposed skill: Live lesson captions and accessibility",
+        "proposed skill: Indian-language pronunciation practice"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0212",
+      "url": "https://github.com/OpenBB-finance/OpenBB",
+      "origins": [
+        "proposed skill: Historical market data research"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": "public; develop; canonical repository returned as openbq-org/OpenBB; verify ownership before adoption",
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0213",
+      "url": "https://github.com/openbq-org/OpenBB",
+      "origins": [
+        "canonical name returned by repository metadata; ownership review pending"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0214",
+      "url": "https://github.com/opencv/opencv",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: OpenCV"
+      ],
+      "existing_source_evidence": "pinned_upstream_content_previously_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0215",
+      "url": "https://github.com/openedx/edx-platform",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0216",
+      "url": "https://github.com/OpenHands/OpenHands",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0217",
+      "url": "https://github.com/OpenLineage/OpenLineage",
+      "origins": [
+        "existing master ledger"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0218",
+      "url": "https://github.com/opensearch-project/OpenSearch",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0219",
+      "url": "https://github.com/openssl/openssl",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0220",
+      "url": "https://github.com/OpenTalker/SadTalker",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0221",
+      "url": "https://github.com/opentofu/opentofu",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0222",
+      "url": "https://github.com/opentoonz/opentoonz",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0223",
+      "url": "https://github.com/openvinotoolkit/openvino",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0224",
+      "url": "https://github.com/OSGeo/gdal",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0225",
+      "url": "https://github.com/OWASP/ASVS",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0226",
+      "url": "https://github.com/PaddlePaddle/PaddleOCR",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: PaddleOCR"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0227",
+      "url": "https://github.com/pandas-dev/pandas",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "proposed skill: Service pricing and cost estimation",
+        "proposed skill: Stock market foundations and risk education",
+        "proposed skill: Portfolio risk and drawdown analysis"
+      ],
+      "existing_source_evidence": "pinned_upstream_content_previously_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0228",
+      "url": "https://github.com/penpot/penpot",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0229",
+      "url": "https://github.com/pgbackrest/pgbackrest",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0230",
+      "url": "https://github.com/piddnad/DDColor",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: DDColor"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0231",
+      "url": "https://github.com/pikepdf/pikepdf",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: pikepdf"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0232",
+      "url": "https://github.com/pipecat-ai/pipecat",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0233",
+      "url": "https://github.com/PixarAnimationStudios/OpenUSD",
+      "origins": [
+        "existing master ledger"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0234",
+      "url": "https://github.com/plotly/plotly.py",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0235",
+      "url": "https://github.com/polakowo/vectorbt",
+      "origins": [
+        "proposed skill: Portfolio risk and drawdown analysis",
+        "proposed skill: Paper-trading and backtesting evaluation"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": "public; master",
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0236",
+      "url": "https://github.com/princeton-vl/RAFT",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: RAFT"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0237",
+      "url": "https://github.com/prometheus/prometheus",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "proposed skill: Worker health checks and capability reporting"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0238",
+      "url": "https://github.com/prusa3d/PrusaSlicer",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0239",
+      "url": "https://github.com/pyannote/pyannote-audio",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0240",
+      "url": "https://github.com/pyca/cryptography",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0241",
+      "url": "https://github.com/pydantic/pydantic",
+      "origins": [
+        "existing master ledger"
+      ],
+      "existing_source_evidence": "pinned_upstream_content_previously_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0242",
+      "url": "https://github.com/pydantic/pydantic-ai",
+      "origins": [
+        "existing master ledger"
+      ],
+      "existing_source_evidence": "pinned_upstream_content_previously_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0243",
+      "url": "https://github.com/pydata/xarray",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0244",
+      "url": "https://github.com/pytest-dev/pytest",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "proposed skill: Programming exercise feedback and test rubric"
+      ],
+      "existing_source_evidence": "pinned_upstream_content_previously_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0245",
+      "url": "https://github.com/python-openxml/python-docx",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "pinned_upstream_content_previously_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0246",
+      "url": "https://github.com/python-pillow/Pillow",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: Pillow"
+      ],
+      "existing_source_evidence": "pinned_upstream_content_previously_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0247",
+      "url": "https://github.com/pytorch/pytorch",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: PyTorch"
+      ],
+      "existing_source_evidence": "pinned_upstream_content_previously_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0248",
+      "url": "https://github.com/qdrant/qdrant",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "pinned_upstream_content_previously_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0249",
+      "url": "https://github.com/qgis/QGIS",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0250",
+      "url": "https://github.com/QwenLM/Qwen3-TTS",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0251",
+      "url": "https://github.com/ray-project/ray",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "proposed skill: Multi-PC worker enrollment and revocation",
+        "proposed skill: Main PC task dispatch and worker scheduling"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0252",
+      "url": "https://github.com/rclone/rclone",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0253",
+      "url": "https://github.com/ReFirmLabs/binwalk",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0254",
+      "url": "https://github.com/remotion-dev/remotion",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: Remotion",
+        "proposed skill: Distributed course rendering and recovery"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0255",
+      "url": "https://github.com/renpy/renpy",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0256",
+      "url": "https://github.com/resemble-ai/chatterbox",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0257",
+      "url": "https://github.com/restic/restic",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0258",
+      "url": "https://github.com/Rikorose/DeepFilterNet",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0259",
+      "url": "https://github.com/ros2/ros2",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0260",
+      "url": "https://github.com/RVC-Boss/GPT-SoVITS",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: GPT-SoVITS"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0261",
+      "url": "https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0262",
+      "url": "https://github.com/salesagility/SuiteCRM",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0263",
+      "url": "https://github.com/scanny/python-pptx",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0264",
+      "url": "https://github.com/scikit-learn/scikit-learn",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0265",
+      "url": "https://github.com/scipy/scipy",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0266",
+      "url": "https://github.com/sczhou/CodeFormer",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: CodeFormer"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0267",
+      "url": "https://github.com/sczhou/ProPainter",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0268",
+      "url": "https://github.com/searxng/searxng",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0269",
+      "url": "https://github.com/semgrep/semgrep",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0270",
+      "url": "https://github.com/shssoichiro/oxipng",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0271",
+      "url": "https://github.com/sigstore/cosign",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "proposed skill: Worker result integrity and audit trail"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0272",
+      "url": "https://github.com/sleuthkit/autopsy",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0273",
+      "url": "https://github.com/sleuthkit/sleuthkit",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0274",
+      "url": "https://github.com/snakers4/silero-vad",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0275",
+      "url": "https://github.com/spotify/basic-pitch",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0276",
+      "url": "https://github.com/sqlalchemy/alembic",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0277",
+      "url": "https://github.com/sqlalchemy/sqlalchemy",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "pinned_upstream_content_previously_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0278",
+      "url": "https://github.com/Stability-AI/stable-audio-tools",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: Stable Audio Tools"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0279",
+      "url": "https://github.com/statsmodels/statsmodels",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0280",
+      "url": "https://github.com/storybookjs/storybook",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0281",
+      "url": "https://github.com/SubtitleEdit/subtitleedit",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0282",
+      "url": "https://github.com/SWE-agent/SWE-agent",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0283",
+      "url": "https://github.com/SWivid/F5-TTS",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: F5-TTS"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0284",
+      "url": "https://github.com/swz30/Restormer",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: Restormer"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0285",
+      "url": "https://github.com/sympy/sympy",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "pinned_upstream_content_previously_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0286",
+      "url": "https://github.com/SYSTRAN/faster-whisper",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "proposed skill: Live lesson captions and accessibility"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0287",
+      "url": "https://github.com/tailwindlabs/tailwindcss",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0288",
+      "url": "https://github.com/tauri-apps/tauri",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0289",
+      "url": "https://github.com/tencent-ailab/IP-Adapter",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0290",
+      "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0291",
+      "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0292",
+      "url": "https://github.com/Tencent-Hunyuan/HunyuanVideo",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0293",
+      "url": "https://github.com/TencentARC/GFPGAN",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: GFPGAN"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0294",
+      "url": "https://github.com/tesseract-ocr/tesseract",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: Tesseract"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0295",
+      "url": "https://github.com/TMElyralab/MuseTalk",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: MuseTalk"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0296",
+      "url": "https://github.com/tox-dev/pipdeptree",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0297",
+      "url": "https://github.com/tree-sitter/tree-sitter",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0298",
+      "url": "https://github.com/twbs/bootstrap",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0299",
+      "url": "https://github.com/typst/typst",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "pinned_upstream_content_previously_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0300",
+      "url": "https://github.com/UKPLab/sentence-transformers",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "pinned_upstream_content_previously_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0301",
+      "url": "https://github.com/unicode-org/icu",
+      "origins": [
+        "existing master ledger",
+        "proposed skill: Local-language technical glossary development"
+      ],
+      "existing_source_evidence": "pinned_upstream_content_previously_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0302",
+      "url": "https://github.com/ValveSoftware/steam-audio",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0303",
+      "url": "https://github.com/vercel-labs/agent-skills",
+      "origins": [
+        "professional roadmap"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0304",
+      "url": "https://github.com/vikunja/vikunja",
+      "origins": [
+        "proposed skill: Team task allocation and meeting coordination"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0305",
+      "url": "https://github.com/vllm-project/vllm",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0306",
+      "url": "https://github.com/volatilityfoundation/volatility3",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0307",
+      "url": "https://github.com/Wan-Video/Wan2.2",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: Wan",
+        "proposed skill: Alternative video model research"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0308",
+      "url": "https://github.com/wazuh/wazuh",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0309",
+      "url": "https://github.com/WeblateOrg/weblate",
+      "origins": [
+        "existing master ledger",
+        "proposed skill: Local-language technical glossary development"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0310",
+      "url": "https://github.com/WerWolv/ImHex",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0311",
+      "url": "https://github.com/xinntao/Real-ESRGAN",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: Real-ESRGAN"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0312",
+      "url": "https://github.com/zai-org/CogVideo",
+      "origins": [
+        "uploaded technology name: CogVideo",
+        "proposed skill: Alternative video model research"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": "upstream README retrieved through public research; older guessed ZhipuAI/CogVideo returned 404",
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0313",
+      "url": "https://github.com/zaproxy/zaproxy",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0314",
+      "url": "https://github.com/ZhengPeng7/BiRefNet",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "uploaded technology name: BiRefNet"
+      ],
+      "existing_source_evidence": "repository_metadata_retrieved",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0315",
+      "url": "https://github.com/zotero/zotero",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0316",
+      "url": "https://github.com/Zulko/moviepy",
+      "origins": [
+        "uploaded technology name: MoviePy",
+        "proposed skill: Script-to-timeline composition"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": "public; master",
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0317",
+      "url": "https://go.dev/doc/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0318",
+      "url": "https://help.tallysolutions.com/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0319",
+      "url": "https://huggingface.co/datasets",
+      "origins": [
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0320",
+      "url": "https://huggingface.co/learn",
+      "origins": [
+        "existing master ledger"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0321",
+      "url": "https://huggingface.co/models",
+      "origins": [
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0322",
+      "url": "https://huggingface.co/papers",
+      "origins": [
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0323",
+      "url": "https://huggingface.co/Qwen",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0324",
+      "url": "https://indiacode.gov.in/",
+      "origins": [
+        "proposed skill: Legal research and legislative version comparison",
+        "proposed skill: Official regulation citation and verification"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": "official public research source located",
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0325",
+      "url": "https://inkscape.org/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0326",
+      "url": "https://investor.sebi.gov.in/",
+      "origins": [
+        "proposed skill: Stock market foundations and risk education"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": "official public research source located",
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0327",
+      "url": "https://kdenlive.org/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0328",
+      "url": "https://kotlinlang.org/docs/home.html",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0329",
+      "url": "https://krita.org/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0330",
+      "url": "https://modelcontextprotocol.io/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0331",
+      "url": "https://nginx.org/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0332",
+      "url": "https://ngspice.sourceforge.io/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0333",
+      "url": "https://ollama.com/",
+      "origins": [
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0334",
+      "url": "https://openalex.org/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0335",
+      "url": "https://openfoam.org/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0336",
+      "url": "https://openjdk.org/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0337",
+      "url": "https://openpyxl.readthedocs.io/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0338",
+      "url": "https://openreview.net/",
+      "origins": [
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0339",
+      "url": "https://opensource.org/",
+      "origins": [
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0340",
+      "url": "https://owasp.org/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0341",
+      "url": "https://packagist.org/",
+      "origins": [
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0342",
+      "url": "https://phet.colorado.edu/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0343",
+      "url": "https://pypi.org/",
+      "origins": [
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0344",
+      "url": "https://razorpay.com/docs/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0345",
+      "url": "https://skills.sh/",
+      "origins": [
+        "professional roadmap"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0346",
+      "url": "https://spdx.org/",
+      "origins": [
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0347",
+      "url": "https://sqlite.org/docs.html",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0348",
+      "url": "https://vikunja.io/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0349",
+      "url": "https://www.blender.org/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0350",
+      "url": "https://www.cast.org/",
+      "origins": [
+        "existing master ledger"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0351",
+      "url": "https://www.cgsecurity.org/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0352",
+      "url": "https://www.ghostscript.com/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0353",
+      "url": "https://www.gnucash.org/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0354",
+      "url": "https://www.gst.gov.in/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills",
+        "proposed skill: Lawful business opportunity research"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0355",
+      "url": "https://www.incometax.gov.in/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0356",
+      "url": "https://www.khanacademy.org/",
+      "origins": [
+        "existing master ledger"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0357",
+      "url": "https://www.khronos.org/gltf/",
+      "origins": [
+        "existing master ledger"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0358",
+      "url": "https://www.kicad.org/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0359",
+      "url": "https://www.nist.gov/",
+      "origins": [
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0360",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "origins": [
+        "existing master ledger"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0361",
+      "url": "https://www.nist.gov/privacy-framework",
+      "origins": [
+        "existing master ledger"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0362",
+      "url": "https://www.npmjs.com/",
+      "origins": [
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0363",
+      "url": "https://www.nseindia.com/",
+      "origins": [
+        "proposed skill: Historical market data research",
+        "proposed skill: Market data timestamp and usage-rights validation"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0364",
+      "url": "https://www.php.net/docs.php",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0365",
+      "url": "https://www.plainlanguage.gov/",
+      "origins": [
+        "existing master ledger"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0366",
+      "url": "https://www.postgresql.org/docs/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0367",
+      "url": "https://www.rbi.org.in/",
+      "origins": [
+        "existing master ledger"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0368",
+      "url": "https://www.reportlab.com/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0369",
+      "url": "https://www.sebi.gov.in/",
+      "origins": [
+        "proposed skill: Official regulation citation and verification",
+        "proposed skill: Market data timestamp and usage-rights validation"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0370",
+      "url": "https://www.semanticscholar.org/",
+      "origins": [
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0371",
+      "url": "https://www.swift.org/documentation/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0372",
+      "url": "https://www.w3.org/",
+      "origins": [
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": null,
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0373",
+      "url": "https://www.w3.org/TR/epub-33/",
+      "origins": [
+        "existing master ledger"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0374",
+      "url": "https://www.w3.org/TR/prov-overview/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0375",
+      "url": "https://www.w3.org/TR/webgpu/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0376",
+      "url": "https://www.w3.org/WAI/",
+      "origins": [
+        "existing master ledger"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0377",
+      "url": "https://www.w3.org/WAI/standards-guidelines/wcag/",
+      "origins": [
+        "existing master ledger"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0378",
+      "url": "https://www.wireshark.org/",
+      "origins": [
+        "existing master ledger",
+        "uploaded original skills"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    },
+    {
+      "reference_id": "SR-0379",
+      "url": "https://www.zotero.org/",
+      "origins": [
+        "existing master ledger"
+      ],
+      "existing_source_evidence": "not_yet_checked",
+      "new_observation": null,
+      "status": "candidate_reference_only",
+      "licence_and_compatibility": "use existing ledger evidence where present; further review required",
+      "installation_approved": false
+    }
+  ]
+}
