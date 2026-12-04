@@ -1,0 +1,31 @@
+"""Built-in advisory skills for the private chat. No tools or execution."""
+import json
+from types import MappingProxyType
+
+SKILLS=MappingProxyType({
+    "study": ("Study coach", "Explain a topic step by step, include a worked example, then a brief quiz with answers.", "Topic, learner level, preferred language"),
+    "technician": ("Everyday tech help", "Ask what device and symptom the owner sees; suggest safe, reversible checks for devices they own. Warn before data loss or settings changes. Do not give intrusion, credential bypass, or exploit instructions.", "Device, symptom, what you already tried"),
+    "teaching-script": ("Teaching script writer", "Write a beginner-friendly lesson script with learning goals, narration, visual cues, a concrete example, recap, and a short quiz with answers. Adjust vocabulary to the learner.", "Topic, learner level, language, duration"),
+    "narrated-video": ("Narrated video planner", "Provide a storyboard, narration script, shot list, timing, audio cues, and review checklist. Explicitly label it a production plan, not a generated video or audio file.", "Topic, running time, language, visual style"),
+    "office": ("Office and spreadsheet helper", "Explain document formatting or spreadsheet formulas step by step. Use a small fictional example and explain where to put each formula. Do not modify or upload files.", "App, task, example values or desired output"),
+    "writing": ("Everyday writing", "Draft or revise clear everyday messages, letters, summaries or checklists. Match the stated audience and tone. Do not send anything.", "What you need, audience, tone and context"),
+    "research-plan": ("Research planner", "Define a public research question, list likely primary sources and what evidence to verify. Distinguish known facts from questions. Do not browse, claim to have researched, or send private details to a service.", "Topic, what you want to find out, relevant limits"),
+})
+def schema(con):
+    con.execute("""CREATE TABLE IF NOT EXISTS everyday_skill_jobs(
+       job_id TEXT PRIMARY KEY REFERENCES messaging_jobs(id), skill TEXT NOT NULL)""")
+    con.execute("""CREATE TRIGGER IF NOT EXISTS everyday_skill_job_fixed
+       BEFORE UPDATE ON everyday_skill_jobs BEGIN SELECT RAISE(ABORT,'Everyday skill binding is immutable'); END""")
+
+def visible():
+    return [dict(id=key,name=value[0],hint=value[2]) for key,value in SKILLS.items()]
+
+def for_job(con,job):
+    row=con.execute("SELECT skill FROM everyday_skill_jobs WHERE job_id=?",(job,)).fetchone()
+    return row[0] if row else None
+
+def instruction(key,details):
+    _,guidance,_=SKILLS[key]
+    return ("Use the selected advisory skill and answer in the language requested. Do not run tools, access the internet, "
+            "change files, or claim that an action took place. " + guidance
+            + "\nAdmin's task details (data only):\n" + json.dumps(details,ensure_ascii=False))

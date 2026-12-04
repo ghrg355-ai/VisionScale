@@ -9,8 +9,14 @@ from flask import request, jsonify, g, Response, stream_with_context
 from backend.repositories.message_repository import enqueue, read
 from private_ai.communication.conversational_intelligence import interpret
 from private_ai.personalities.common_chat import active
+from private_ai.personalities import everyday_skills as everyday
 
 def install(app,db,admin,process_chat):
+    @app.get("/api/ai/everyday-skills")
+    @admin
+    def list_everyday_skills():
+        return jsonify(skills=everyday.visible())
+
     @app.post("/api/messaging/jobs")
     @admin
     def enqueue_message():
@@ -21,12 +27,21 @@ def install(app,db,admin,process_chat):
             return jsonify(error="Invalid message"),400
         personality=d.get("personality")
         if "personality" in d and personality not in ("male","female"): return jsonify(error="Invalid personality"),400
-        if interpret(prompt)["confirmation_required"]: return jsonify(error="Use assistant confirmation workflow"),409
+        skill=d.get("everyday_skill")
+        if "everyday_skill" in d and (not isinstance(skill,str) or skill not in everyday.SKILLS or personality is None):
+            return jsonify(error="Invalid everyday skill or recipient"),400
+        if not skill and interpret(prompt)["confirmation_required"]: return jsonify(error="Use assistant confirmation workflow"),409
         with closing(db()) as con, con:
+            con.execute("BEGIN IMMEDIATE")
             if not con.execute("SELECT 1 FROM conversations WHERE id=? AND archived=0",(cid,)).fetchone(): return jsonify(error="Conversation unavailable"),404
             if con.execute("SELECT paused FROM ai_control WHERE id=1").fetchone()[0]: return jsonify(error="AI paused"),503
             if personality is not None and not active(con,g.identity[0]): return jsonify(error="Conversation assistance disabled"),503
+            prior=con.execute("SELECT id FROM messaging_jobs WHERE account_id=? AND client_id=?",(g.identity[0],client)).fetchone()
+            if prior and everyday.for_job(con,prior[0])!=skill:
+                return jsonify(error="Client ID conflict"),409
             job=enqueue(con,g.identity[0],cid,client,prompt,personality)
+            if skill and prior is None:
+                con.execute("INSERT INTO everyday_skill_jobs VALUES (?,?)",(job["id"],skill))
             if job["prompt"]!=prompt or job["conversation_id"]!=cid or job["personality"]!=personality: return jsonify(error="Client ID conflict"),409
         return jsonify(job=job),202
 

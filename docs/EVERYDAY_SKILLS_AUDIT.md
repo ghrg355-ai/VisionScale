@@ -1,0 +1,27 @@
+# Everyday skills: audit and integration
+
+Audit of private main at `2b263c0c4944fd3b79333f8878fc3832cd55f48e`: **152 Markdown files read**. The counts below describe product capabilities, not the target catalogue count. Dependencies and evidence in historical research notes are not proof of current runtime support.
+
+## Connected to private chat
+
+Select a personality and an **Everyday skill** in the single chat page. These seven choices use the existing local model and Communication department. They are advisory text only: selecting a skill does not use a tool, start network research, alter a file, create a media file, or grant approval. Both personalities have equal access under ordinary admin and model settings.
+
+| Skill | Typical task |
+| --- | --- |
+| Study coach | A beginner explanation, example, and short quiz |
+| Everyday tech help | Safe, reversible troubleshooting on an owned device |
+| Teaching script writer | A learner-specific lesson with narration, visual cues, and assessment |
+| Narrated video planner | Storyboard, timing, narration, and production checklist; no actual rendering |
+| Office and spreadsheet helper | Explain document formatting or an Excel formula with an example |
+| Everyday writing | Draft a message, letter, summary, or checklist; no sending |
+| Research planner | Prepare a public question and a source/evidence plan; no browsing |
+
+## Existing routes and remaining work
+
+- **Internet research:** use the existing Research controls or research-only approval on an update draft; both are separate from advisory planning. Verify the real provider on a local installation.
+- **Documents and photos:** attachment and export workflows have scoped verification; full OCR and visual interpretation are different features. Inspect their own evidence before claiming support.
+- **Voice:** on-device dictation and local playback are initial browser features, not audio rendering.
+- **Narrated video generation:** first produce one short private fixture using a vetted local narration engine, approved visuals, a renderer, and an audio/video sync check. No video or audio generator was added by this advisory skill release.
+- **Next everyday candidates:** translation and language practice, document summarization, accessibility checks, spreadsheet imports and charts, and guided basic computer maintenance. Prefer existing private APIs and separately approve any new dependency, network tool or destructive operation.
+
+Requirements used: [master scope](MASTER_PROJECT_REQUIREMENTS.md), [teaching](TEACHING_EDUCATION_INTELLIGENCE.md), [voice](ADVANCED_ASSISTANT_VOICE.md), [professional skill roadmap](PROFESSIONAL_AGENT_SKILLS.md), [scope and verification checklist](PROJECT_COMPLETION_CHECKLIST.md), and [root catalogue](../SKILL.md).
