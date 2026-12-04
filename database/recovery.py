@@ -10,7 +10,7 @@ def _verify_skill_schema(con):
         return
     required={10:"research_skill_proposals",11:"research_skill_test_runs",
               12:"research_skill_reviews",13:"research_skill_installations",
-              15:"research_skill_policies",16:"research_skill_policy_history"}
+              15:"research_skill_policies",16:"research_skill_policy_history",17:"master_skill_learning"}
     for (version,) in con.execute("SELECT version FROM schema_migrations"):
         if version in required and required[version] not in tables:
             raise ValueError("Missing migrated skill table: "+required[version])

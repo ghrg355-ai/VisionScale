@@ -1,0 +1,11 @@
+# Master skill audit — batch 04
+
+Baseline: 42c71dd230eac75646b12513560dcbca9f162f6e. Date: 2026-12-04. Preserved concurrent communication documentation changes.
+
+SA-02/03: five further pinned root licence documents reviewed: pytest, Hypothesis, PyTorch, PEFT and MLflow. Source ledger now 20/323 exact candidate URLs; 183 skill rows reference reviewed URLs. Root notices only; model/data rights, bundled code, dependency resolution and installation approval remain pending. SA-04 unchanged; no new external dependencies installed.
+
+SA-10: add migration 017 and an internal SQLite competency-history service. Separate owner/personality/skill scope for Male and Female AI, UTC learning-day records, admin-reported study/pass/fail outcomes, digest reference uniqueness across both profiles, bounded histories. Active singleton admin required; no AI can obtain authority from the record. The supplied owner must originate from a trusted authenticated caller; no HTTP route added. Digest references are not independently verified evidence. No mastery or completed learning claim; no automatic assessment, curriculum UI, or execution-gateway integration. Study-day count means distinct days with recorded activity. The chosen evidence reuse restriction requires a distinct digest for each reported event. No actual learner records inserted in production. Recovery checks now reject missing migration-017 table; existing migration tests updated for version 17, not weakened.
+
+SA-11: local isolated Python pytest run: 18 passed in 0.06s. Real new SQL schema applied directly to a synthetic SQLite auth fixture. Exact locally tested blobs: module 4fcd3c6171da4f678f5bfba43c1eff3fb6352ee3, migration db5cb63972af14a109fe001ad4f6433016b536db, tests f5a119a5a1edd4b8bf0bf0726f658d11af404927. Post-upload hashes and CI require verification. Full migration chain, HTTP, production, actual assessments, model and browser tests not run here. Prior CI failed before recorded steps.
+
+SA-05 remains four mapped candidates/partial implementations; 996 unmapped. SA-06/07 partial, SA-08/09 pending. No additional executable skill claimed. SA-12 pending. Next: full migration upgrade and recovery regression, bind assessments to verified evidence and authenticated admin routes, continue source audits and implementation.

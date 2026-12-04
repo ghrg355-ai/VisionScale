@@ -2,8 +2,8 @@
   "schema_version": 1,
   "catalogue_blob": "e72bb99e429995b164131c7f086b4717b7faa804",
   "total_urls": 323,
-  "pinned_root_license_reviews": 15,
-  "covered_skill_rows": 161,
+  "pinned_root_license_reviews": 20,
+  "covered_skill_rows": 183,
   "entries": [
     {
       "candidate_url": "https://arxiv.org/",
@@ -237,7 +237,15 @@
     },
     {
       "candidate_url": "https://github.com/HypothesisWorks/hypothesis",
-      "status": "pending",
+      "upstream": "https://github.com/HypothesisWorks/hypothesis",
+      "commit": "9563f0f2fea9c418ea6e20e0c226e5391445fb05",
+      "license_path": "LICENSE.txt",
+      "license_blob": "a37c2bca372e6c2c58fba6ddb50122d0d4536793",
+      "license_finding": "MPL-2.0 (exceptions noted upstream)",
+      "license_url": "https://github.com/HypothesisWorks/hypothesis/blob/9563f0f2fea9c418ea6e20e0c226e5391445fb05/LICENSE.txt",
+      "status": "root_code_license_reviewed_only",
+      "model_and_data_review": "pending",
+      "dependency_review": "pending",
       "installation_approved": false
     },
     {
@@ -802,7 +810,15 @@
     },
     {
       "candidate_url": "https://github.com/huggingface/peft",
-      "status": "pending",
+      "upstream": "https://github.com/huggingface/peft",
+      "commit": "26d926a3353b6cea05be12a2ff457d352c5bc3b2",
+      "license_path": "LICENSE",
+      "license_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "license_finding": "Apache-2.0",
+      "license_url": "https://github.com/huggingface/peft/blob/26d926a3353b6cea05be12a2ff457d352c5bc3b2/LICENSE",
+      "status": "root_code_license_reviewed_only",
+      "model_and_data_review": "pending",
+      "dependency_review": "pending",
       "installation_approved": false
     },
     {
@@ -1024,7 +1040,15 @@
     },
     {
       "candidate_url": "https://github.com/mlflow/mlflow",
-      "status": "pending",
+      "upstream": "https://github.com/mlflow/mlflow",
+      "commit": "c8bca22aacd3b00addca891de696d81bd22556ef",
+      "license_path": "LICENSE.txt",
+      "license_blob": "db7cb10b5e330d56b40370bc178974ccabe71458",
+      "license_finding": "Apache-2.0",
+      "license_url": "https://github.com/mlflow/mlflow/blob/c8bca22aacd3b00addca891de696d81bd22556ef/LICENSE.txt",
+      "status": "root_code_license_reviewed_only",
+      "model_and_data_review": "pending",
+      "dependency_review": "pending",
       "installation_approved": false
     },
     {
@@ -1277,7 +1301,15 @@
     },
     {
       "candidate_url": "https://github.com/pytest-dev/pytest",
-      "status": "pending",
+      "upstream": "https://github.com/pytest-dev/pytest",
+      "commit": "f0b067d1921ab1fcb96aa484aa9ce0574e1fe8c0",
+      "license_path": "LICENSE",
+      "license_blob": "c3f1657fce94589bd1ec7cead810639047f3d359",
+      "license_finding": "MIT",
+      "license_url": "https://github.com/pytest-dev/pytest/blob/f0b067d1921ab1fcb96aa484aa9ce0574e1fe8c0/LICENSE",
+      "status": "root_code_license_reviewed_only",
+      "model_and_data_review": "pending",
+      "dependency_review": "pending",
       "installation_approved": false
     },
     {
@@ -1300,7 +1332,15 @@
     },
     {
       "candidate_url": "https://github.com/pytorch/pytorch",
-      "status": "pending",
+      "upstream": "https://github.com/pytorch/pytorch",
+      "commit": "522c39c14a531670d2443a0898c788a9edec9339",
+      "license_path": "LICENSE",
+      "license_blob": "c23172f7aff0254e4f0f163fb2e6e355cbaec5f4",
+      "license_finding": "BSD-3-Clause style root terms; bundled notices pending",
+      "license_url": "https://github.com/pytorch/pytorch/blob/522c39c14a531670d2443a0898c788a9edec9339/LICENSE",
+      "status": "root_code_license_reviewed_only",
+      "model_and_data_review": "pending",
+      "dependency_review": "pending",
       "installation_approved": false
     },
     {

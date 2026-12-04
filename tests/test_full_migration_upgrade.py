@@ -40,7 +40,7 @@ def test_real_migrations(tmp_path,upgrade):
         else:
             migrate(con,ROOT)
         migrate(con,ROOT)
-        assert con.execute("SELECT version FROM schema_migrations ORDER BY version").fetchall()==[(i,) for i in range(1,17)]
+        assert con.execute("SELECT version FROM schema_migrations ORDER BY version").fetchall()==[(i,) for i in range(1,18)]
         assert con.execute("SELECT role,content FROM conversation_message_details ORDER BY role").fetchall()==[("assistant","Answer"),("user","Question")]
         if upgrade:
             assert con.execute("SELECT owner_account_id FROM conversation_metadata WHERE conversation_id='old'").fetchone()==(1,)
@@ -57,7 +57,7 @@ def test_real_migrations(tmp_path,upgrade):
 
 @pytest.mark.parametrize("table",[
     "research_skill_proposals","research_skill_test_runs","research_skill_reviews",
-    "research_skill_installations","research_skill_policies","research_skill_policy_history",
+    "research_skill_installations","research_skill_policies","research_skill_policy_history","master_skill_learning",
 ])
 def test_backup_rejects_missing_migrated_skill_table(tmp_path,table):
     from database.recovery import copy_database
@@ -84,6 +84,6 @@ def test_migrated_skill_schema_backup(tmp_path):
         migrate(con,ROOT)
     copy_database(source,destination)
     with closing(sqlite3.connect(destination)) as con:
-        assert con.execute("SELECT max(version) FROM schema_migrations").fetchone()==(16,)
+        assert con.execute("SELECT max(version) FROM schema_migrations").fetchone()==(17,)
         assert con.execute("PRAGMA integrity_check").fetchone()==("ok",)
         assert con.execute("PRAGMA foreign_key_check").fetchall()==[]

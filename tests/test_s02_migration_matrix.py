@@ -11,12 +11,12 @@ from database.migration_manager import migrate
 ROOT = Path(__file__).resolve().parents[1] / 'database/migrations'
 
 
-@pytest.mark.parametrize('boundary', range(17))
+@pytest.mark.parametrize('boundary', range(18))
 def test_upgrade_from_every_boundary(tmp_path, boundary):
     root = tmp_path / 'migrations'
     root.mkdir()
     files = sorted(ROOT.glob('*.sql'))
-    assert len(files) == 16
+    assert len(files) == 17
     with closing(sqlite3.connect(tmp_path / 'legacy.db')) as con:
         con.execute('PRAGMA foreign_keys=ON')
         con.executescript('''
@@ -44,7 +44,7 @@ def test_upgrade_from_every_boundary(tmp_path, boundary):
         migrate(con, root)
         migrate(con, ROOT)
         after = con.execute('SELECT version,name,checksum FROM schema_migrations ORDER BY version').fetchall()
-        assert len(after) == 16
+        assert len(after) == 17
         assert after[:boundary] == before
         assert con.execute('SELECT role,content FROM conversation_message_details ORDER BY role').fetchall() == [('assistant','Answer'),('user','Question')]
         if boundary >= 1:

@@ -76,7 +76,7 @@ def test_file_pipeline():
             assert legacy_client.post(url+"/authorize-analysis",headers=h,json={"confirm_reviewed_text":True}).status_code==409
         with closing(db()) as con:
             assert con.execute("PRAGMA foreign_key_check").fetchall()==[]
-            assert con.execute("SELECT COUNT(*) FROM schema_migrations").fetchone()[0]==16
+            assert con.execute("SELECT COUNT(*) FROM schema_migrations").fetchone()[0]==17
         copy_database(Path(tmp)/"source.db",Path(tmp)/"backup.db")
         copy_database(Path(tmp)/"backup.db",Path(tmp)/"restored.db",restore=True)
         with closing(sqlite3.connect(tmp+"/restored.db")) as con:
