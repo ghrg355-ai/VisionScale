@@ -6,6 +6,7 @@ COPY requirements.txt requirements-deploy.txt ./
 RUN pip install --no-cache-dir -r requirements.txt -r requirements-deploy.txt && groupadd -g 10001 vision && useradd -u 10001 -g vision -M vision && mkdir /data && chown vision:vision /data
 RUN chown -R vision:vision /var/lib/clamav && sed -i '/^DatabaseOwner /d; /^UpdateLogFile /d' /etc/clamav/freshclam.conf
 COPY *.py ./
+COPY SKILL.md ./
 COPY apps ./apps
 COPY backend ./backend
 COPY database ./database
