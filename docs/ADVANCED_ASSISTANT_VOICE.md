@@ -1,8 +1,14 @@
 # Advanced assistant and voice specification
-Status: requirements only; S03/S04 acceptance remains open. No voice engine or external integration is claimed implemented by this document.
+Status: the shared chat has original profile avatars and an initial browser-local voice interface. S03/S04 acceptance, physical microphone/playback checks, and the full S05 voice engine remain open.
 
 ## Interface
 One common conversation timeline, recipient selector Male/Female, text and microphone composer, optional expandable voice console with waveform and explicit listening/thinking/speaking/interrupted/error states. Transcript and reply belong to the same message/job. All exchanged Male/Female AI collaboration messages and Admin messages are saved in the common three-participant timeline. Research requests, findings, approval decisions and outcomes appear there too. See [common communication workflow](COMMON_COMMUNICATION_WORKFLOW.md). Controls: start, stop, mute, interrupt, playback, language, voice and speed. Keyboard and screen-reader support, reduced motion, responsive layout, light/dark. Task and approval cards show exact action and status. Never simulate a successful action.
+
+## Initial on-device voice controls
+
+Select either avatar to address that AI in the single chat. The Voice panel stays off until called. On a supported secure browser with an installed speech pack, **Start microphone** dictates one short editable draft; it never sends the message. **Listen locally** reads the first 1,600 characters of an AI reply using a device voice for the selected language. There is no remote voice fallback, no automatic voice-pack installation, and no audio-upload endpoint. English, Bengali, and Hindi options depend on device packages; the text composer is always available. Stop cancels listening or playback, and voice stops on navigation or when the tab becomes hidden. The microphone policy remains restricted to the authenticated chat page.
+
+Physical speech quality, distinct profile voices, streaming audio, wake words and hands-free conversation are not part of this initial implementation.
 
 ## Local architecture
 Microphone capture (browser permission and secure context) -> bounded audio transport -> voice activity detection -> local ASR -> editable transcript -> existing authenticated conversation queue with immutable recipient -> local model -> sentence-buffered TTS -> cancellable audio playback. Interruption cancels playback and requests generation cancellation; late chunks fenced by session/job identity. No independent chat endpoint or bypass of approvals.

@@ -21,5 +21,5 @@
  el("refresh").addEventListener("click",handle(refresh));
  el("choice").addEventListener("change",handle(async()=>{const p=el("choice").value;if(p)await api("/selection","PUT",{personality:p})}));
  el("note-save").addEventListener("click",handle(async()=>{const data={scope:el("note-scope").value,body:el("note-body").value};if(editing===null)await api("/notes","POST",data);else await api("/notes/"+editing,"PATCH",data);editing=null;el("note-body").value="";el("note-save").textContent="Save note";await refresh()}));
- handle(async()=>{const d=await api();if(!el("choice").value)el("choice").value=d.selected||"";await refresh()})();
+ handle(async()=>{const d=await api();if(!el("choice").value)el("choice").value=d.selected||"";el("choice").dispatchEvent(new Event("vision-recipient-ready"));await refresh()})();
 })();
