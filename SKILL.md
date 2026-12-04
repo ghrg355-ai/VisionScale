@@ -19,6 +19,8 @@ Use this `SKILL.md` as the single reference for skills and their sources. The ex
 - [Original numbered skill and source crosswalk](#original-numbered-skill-and-source-crosswalk)
 - [Detailed uploaded requirements](#detailed-uploaded-requirements)
 - [Professional skill families](#professional-skill-families)
+- [Package instructions already inspected](#package-instructions-already-inspected)
+- [Additional researched workflow names](#additional-researched-workflow-names)
 - [Source register and evidence](#source-register-and-evidence)
 
 ## Operating rules
@@ -1311,12 +1313,12 @@ Inspect current implementation and requirements before adding new code. Add focu
 
 The following are implemented as advisory chat modes, tested with a simulated model. They are not external installations. See [current scope and verification](docs/EVERYDAY_SKILLS_AUDIT.md) and the [VisionScale implementation](private_ai/personalities/everyday_skills.py).
 
-- Study coach
-- Everyday tech help
-- Teaching script writer
-- Narrated video planner (script and storyboard, not rendering)
-- Office and spreadsheet helper
-- Everyday writing
+- Study coach · explains a subject and gives practice questions.
+- Everyday tech help · suggests safe, reversible checks without touching the device.
+- Teaching script writer · turns a topic into a lesson, narration and visual cues.
+- Narrated video planner · writes a storyboard and timing, without rendering media.
+- Office and spreadsheet helper · explains document steps and formulas with examples.
+- Everyday writing · drafts or revises text without sending it.
 - Research planner (no live browsing in this mode)
 
 [Hermes Agent](https://github.com/NousResearch/hermes-agent) is a candidate reference for reusable skill learning, not an installed component. [VisionScale's evaluation plan](docs/AI_AGENTS_PLUGINS_SKILLS_RESEARCH.md) records the approval boundary.
@@ -2530,433 +2532,297 @@ Every item below is a discovered candidate, not an accepted VisionScale skill. F
 
 ## Original numbered skill and source crosswalk
 
-These references repeat or clarify the corresponding internal IDs. If an uploaded name differed, both names are retained.
+The exact skill names already appear under the same IDs in the main catalogue. This compact crosswalk retains the original candidate references for all 425 IDs. Differences in naming are recorded separately.
 
-- AI-001 Natural language understanding · [SR-0133](#sr-0133)
-- AI-002 Logical reasoning · [SR-0207](#sr-0207)
-- AI-003 Mathematical reasoning · [SR-0285](#sr-0285)
-- AI-004 Problem-solving intelligence · [SR-0152](#sr-0152)
-- AI-005 Decision-making assistance · [SR-0174](#sr-0174)
-- AI-006 Task planning · [SR-0152](#sr-0152)
-- AI-007 Multilingual understanding · [SR-0133](#sr-0133)
-- AI-008 Conversational intelligence · [SR-0333](#sr-0333)
-- AI-009 Long-term memory · [SR-0171](#sr-0171)
-- AI-010 Short-term memory · [SR-0152](#sr-0152)
-- AI-011 Semantic knowledge retrieval · [SR-0248](#sr-0248)
-- AI-012 Knowledge graph intelligence · [SR-0175](#sr-0175)
-- AI-013 Multi-agent collaboration · [SR-0174](#sr-0174)
-- AI-014 Model selection and routing · [SR-0062](#sr-0062)
-- AI-015 AI response evaluation · [SR-0078](#sr-0078)
-- AI-016 Knowledge contradiction detection · [SR-0096](#sr-0096)
-- AI-017 Confidence and uncertainty evaluation · [SR-0092](#sr-0092)
-- AI-018 Controlled self-learning · [SR-0131](#sr-0131)
-- AI-019 Custom model training · [SR-0134](#sr-0134)
-- AI-020 Dynamic skill discovery · [SR-0043](#sr-0043)
-- AI-021 Internet research · [SR-0268](#sr-0268)
-- AI-022 Website content extraction · [SR-0040](#sr-0040)
-- AI-023 GitHub repository research · [SR-0017](#sr-0017)
-- AI-024 Scientific paper research · [SR-0003](#sr-0003)
-- AI-025 Academic knowledge research · [SR-0334](#sr-0334)
-- AI-026 Multiple-source comparison · [SR-0084](#sr-0084)
-- AI-027 Research citation management · [SR-0315](#sr-0315)
-- AI-028 Fact-checking assistance · [SR-0012](#sr-0012)
-- AI-029 Automated documentation research · [SR-0173](#sr-0173)
-- AI-030 Knowledge classification · [SR-0300](#sr-0300)
-- AI-031 Research scheduling · [SR-0044](#sr-0044)
-- AI-032 Knowledge version management · [SR-0141](#sr-0141)
-- AI-033 Research evidence tracking · [SR-0374](#sr-0374)
-- AI-034 Technology trend analysis · [SR-0334](#sr-0334)
-- AI-035 Research experiment management · [SR-0188](#sr-0188)
-- AI-036 Text-to-image generation · [SR-0130](#sr-0130)
-- AI-037 Image-to-image generation · [SR-0077](#sr-0077)
-- AI-038 Sketch-to-image generation · [SR-0160](#sr-0160)
-- AI-039 Photorealistic image generation · [SR-0064](#sr-0064)
-- AI-040 Reference-based generation · [SR-0289](#sr-0289)
-- AI-041 Image inpainting · [SR-0041](#sr-0041)
-- AI-042 Image outpainting · [SR-0130](#sr-0130)
-- AI-043 Character consistency · [SR-0289](#sr-0289)
-- AI-044 Product image generation · [SR-0077](#sr-0077)
-- AI-045 Architecture visualisation · [SR-0349](#sr-0349)
-- AI-046 Pose-controlled generation · [SR-0160](#sr-0160)
-- AI-047 Depth-controlled generation · [SR-0085](#sr-0085)
-- AI-048 Artistic style transfer · [SR-0039](#sr-0039)
-- AI-049 Image prompt engineering · [SR-0077](#sr-0077)
-- AI-050 Custom LoRA training · [SR-0066](#sr-0066)
-- AI-051 Logo and vector design · [SR-0325](#sr-0325)
-- AI-052 Poster and banner design · [SR-0329](#sr-0329)
-- AI-053 Editable graphic design · [SR-0228](#sr-0228)
-- AI-054 Product mockup generation · [SR-0349](#sr-0349)
-- AI-055 Image workflow automation · [SR-0005](#sr-0005)
-- AI-056 Image resizing and cropping · [SR-0246](#sr-0246)
-- AI-057 Image rotation and transformation · [SR-0214](#sr-0214)
-- AI-058 AI image upscaling · [SR-0311](#sr-0311)
-- AI-059 Image downscaling · [SR-0156](#sr-0156)
-- AI-060 Image sharpening · [SR-0214](#sr-0214)
-- AI-061 Noise reduction · [SR-0284](#sr-0284)
-- AI-062 Image deblurring · [SR-0170](#sr-0170)
-- AI-063 Old photograph restoration · [SR-0284](#sr-0284)
-- AI-064 Damaged photograph reconstruction · [SR-0041](#sr-0041)
-- AI-065 Facial restoration · [SR-0266](#sr-0266)
-- AI-066 Facial enhancement · [SR-0293](#sr-0293)
-- AI-067 Black-and-white colourisation · [SR-0230](#sr-0230)
-- AI-068 Low-light enhancement · [SR-0069](#sr-0069)
-- AI-069 Background removal · [SR-0314](#sr-0314)
-- AI-070 Same-colour background separation · [SR-0100](#sr-0100)
-- AI-071 Hair and transparent object matting · [SR-0135](#sr-0135)
-- AI-072 Object removal · [SR-0041](#sr-0041)
-- AI-073 Automatic object segmentation · [SR-0100](#sr-0100)
-- AI-074 Authorised visible watermark removal · [SR-0214](#sr-0214)
-- AI-075 Generative zoom-out · [SR-0130](#sr-0130)
-- AI-076 Image compression · [SR-0140](#sr-0140)
-- AI-077 Target file size optimisation · [SR-0191](#sr-0191)
-- AI-078 PNG lossless optimisation · [SR-0270](#sr-0270)
-- AI-079 Large-image processing · [SR-0156](#sr-0156)
-- AI-080 Image quality assessment · [SR-0072](#sr-0072)
-- AI-081 Automatic colour correction · [SR-0214](#sr-0214)
-- AI-082 Colour palette extraction · [SR-0264](#sr-0264)
-- AI-083 Colour profile management · [SR-0189](#sr-0189)
-- AI-084 Master colour profile creation · [SR-0076](#sr-0076)
-- AI-085 Reference colour matching · [SR-0076](#sr-0076)
-- AI-086 Colour difference measurement · [SR-0076](#sr-0076)
-- AI-087 Professional colour grading · [SR-0033](#sr-0033)
-- AI-088 Project-wide colour consistency
-- AI-089 Print colour management · [SR-0189](#sr-0189)
-- AI-090 HDR colour processing · [SR-0034](#sr-0034)
-- AI-091 Text-to-video generation · [SR-0307](#sr-0307)
-- AI-092 Image-to-video generation · [SR-0157](#sr-0157)
-- AI-093 Multiple images-to-video · [SR-0077](#sr-0077)
-- AI-094 First and last frame generation · [SR-0307](#sr-0307)
-- AI-095 Motion-controlled video · [SR-0123](#sr-0123)
-- AI-096 Cinematic video generation · [SR-0292](#sr-0292)
-- AI-097 Video extension · [SR-0077](#sr-0077)
-- AI-098 Video-to-video transformation · [SR-0130](#sr-0130)
-- AI-099 Camera path animation · [SR-0349](#sr-0349)
-- AI-100 Video cutting and joining · [SR-0026](#sr-0026)
-- AI-101 Lossless video editing · [SR-0184](#sr-0184)
-- AI-102 Professional timeline editing · [SR-0327](#sr-0327)
-- AI-103 Video upscaling · [SR-0311](#sr-0311)
-- AI-104 Frame interpolation · [SR-0137](#sr-0137)
-- AI-105 Motion analysis · [SR-0236](#sr-0236)
-- AI-106 Video object removal · [SR-0267](#sr-0267)
-- AI-107 Video background removal · [SR-0100](#sr-0100)
-- AI-108 Video stabilisation · [SR-0214](#sr-0214)
-- AI-109 Video colour correction · [SR-0026](#sr-0026)
-- AI-110 Video compression · [SR-0125](#sr-0125)
-- AI-111 Subtitle generation · [SR-0211](#sr-0211)
-- AI-112 Subtitle editing · [SR-0281](#sr-0281)
-- AI-113 Automatic scene detection · [SR-0067](#sr-0067)
-- AI-114 Video timeline interchange · [SR-0035](#sr-0035)
-- AI-115 Programmatic video creation · [SR-0254](#sr-0254)
-- AI-116 Single-person picture face swap · [SR-0101](#sr-0101)
-- AI-117 Multiple-person picture face swap
-- AI-118 Single-person video face swap · [SR-0101](#sr-0101)
-- AI-119 Multiple-person video face swap
-- AI-120 Facial landmark detection · [SR-0113](#sr-0113)
-- AI-121 Project-specific person tracking · [SR-0139](#sr-0139)
-- AI-122 Facial expression animation · [SR-0151](#sr-0151)
-- AI-123 Talking photograph generation · [SR-0220](#sr-0220)
-- AI-124 Lip synchronisation · [SR-0295](#sr-0295)
-- AI-125 Digital avatar creation · [SR-0349](#sr-0349)
-- AI-126 Human pose estimation · [SR-0208](#sr-0208)
-- AI-127 Character motion transfer · [SR-0113](#sr-0113)
-- AI-128 Hand and gesture tracking · [SR-0113](#sr-0113)
-- AI-129 Virtual presenter generation
-- AI-130 Face and voice production integration
-- AI-131 Instant voice cloning · [SR-0196](#sr-0196)
-- AI-132 Professional voice cloning · [SR-0260](#sr-0260)
-- AI-133 Text-to-speech · [SR-0283](#sr-0283)
-- AI-134 Expressive voice synthesis · [SR-0250](#sr-0250)
-- AI-135 Speech-to-text · [SR-0211](#sr-0211)
-- AI-136 Fast speech recognition · [SR-0286](#sr-0286)
-- AI-137 Voice activity detection · [SR-0274](#sr-0274)
-- AI-138 Voice conversion · [SR-0261](#sr-0261)
-- AI-139 Speaker separation · [SR-0239](#sr-0239)
-- AI-140 Emotional voice generation · [SR-0256](#sr-0256)
-- AI-141 Bengali speech intelligence · [SR-0045](#sr-0045)
-- AI-142 Indian-language translation · [SR-0046](#sr-0046)
-- AI-143 Streaming voice communication · [SR-0158](#sr-0158)
-- AI-144 Real-time voice conversation · [SR-0232](#sr-0232)
-- AI-145 Voice interruption management
-- AI-146 Wake-word recognition · [SR-0090](#sr-0090)
-- AI-147 Offline voice commands · [SR-0048](#sr-0048)
-- AI-148 Long-duration script narration
-- AI-149 Multilingual dubbing
-- AI-150 Male/Female Private AI voice personalities
-- AI-151 Text-to-music generation · [SR-0037](#sr-0037)
-- AI-152 Original song generation · [SR-0038](#sr-0038)
-- AI-153 Instrumental music generation · [SR-0098](#sr-0098)
-- AI-154 Cinematic soundtrack generation
-- AI-155 Sound effects generation · [SR-0278](#sr-0278)
-- AI-156 Background music generation
-- AI-157 Lyrics writing
-- AI-158 Vocal and instrumental separation · [SR-0099](#sr-0099)
-- AI-159 Audio noise removal · [SR-0258](#sr-0258)
-- AI-160 Audio analysis · [SR-0155](#sr-0155)
-- AI-161 Audio editing and mastering · [SR-0061](#sr-0061)
-- AI-162 Automatic audio mixing · [SR-0026](#sr-0026)
-- AI-163 Music transcription · [SR-0275](#sr-0275)
-- AI-164 MIDI music generation · [SR-0163](#sr-0163)
-- AI-165 Digital musical instruments · [SR-0105](#sr-0105)
-- AI-166 DJ remix workspace · [SR-0185](#sr-0185)
-- AI-167 Beat and tempo detection · [SR-0194](#sr-0194)
-- AI-168 Music notation generation · [SR-0195](#sr-0195)
-- AI-169 Spatial audio processing · [SR-0302](#sr-0302)
-- AI-170 Audio loudness management · [SR-0026](#sr-0026)
-- AI-171 Image-to-3D model generation · [SR-0290](#sr-0290)
-- AI-172 Text-to-3D generation
-- AI-173 3D texture generation · [SR-0291](#sr-0291)
-- AI-174 3D character modelling · [SR-0349](#sr-0349)
-- AI-175 3D object modelling
-- AI-176 3D character rigging
-- AI-177 Motion capture processing · [SR-0113](#sr-0113)
-- AI-178 2D cartoon animation · [SR-0222](#sr-0222)
-- AI-179 3D cartoon animation
-- AI-180 Mathematical animation · [SR-0164](#sr-0164)
-- AI-181 Browser-based 3D rendering · [SR-0193](#sr-0193)
-- AI-182 Physics-based simulation · [SR-0114](#sr-0114)
-- AI-183 Game environment creation · [SR-0112](#sr-0112)
-- AI-184 Augmented reality · [SR-0059](#sr-0059)
-- AI-185 Virtual reality experience design · [SR-0042](#sr-0042)
-- AI-186 3D reconstruction from photographs · [SR-0075](#sr-0075)
-- AI-187 Neural scene reconstruction · [SR-0198](#sr-0198)
-- AI-188 3D Gaussian splatting · [SR-0121](#sr-0121)
-- AI-189 CAD model creation · [SR-0108](#sr-0108)
-- AI-190 3D printing preparation · [SR-0238](#sr-0238)
-- AI-191 Creative story writing
-- AI-192 Screenplay writing · [SR-0027](#sr-0027)
-- AI-193 Storyboard generation
-- AI-194 Script analysis
-- AI-195 Character personality creation
-- AI-196 Character consistency management
-- AI-197 Movie direction intelligence
-- AI-198 Cinematography intelligence
-- AI-199 Automated short-film production
-- AI-200 Full-length movie assembly
-- AI-201 Web series production
-- AI-202 Cartoon series production
-- AI-203 Documentary production
-- AI-204 Advertisement production
-- AI-205 Podcast production
-- AI-206 Audiobook production
-- AI-207 Automatic video translation
-- AI-208 Story continuity verification
-- AI-209 Automatic highlight selection
-- AI-210 Interactive story production · [SR-0255](#sr-0255)
-- AI-211 Children-friendly teaching · [SR-0154](#sr-0154)
-- AI-212 Teenage student teaching
-- AI-213 Adult education · [SR-0190](#sr-0190)
-- AI-214 All-age teaching intelligence
-- AI-215 Course planning
-- AI-216 Lesson planning
-- AI-217 Question generation
-- AI-218 Examination preparation · [SR-0124](#sr-0124)
-- AI-219 Mathematical explanation
-- AI-220 Scientific visualisation · [SR-0265](#sr-0265)
-- AI-221 Virtual whiteboard · [SR-0094](#sr-0094)
-- AI-222 Screen recording · [SR-0204](#sr-0204)
-- AI-223 Practical computer demonstrations · [SR-0179](#sr-0179)
-- AI-224 Illustrated textbook production · [SR-0299](#sr-0299)
-- AI-225 Educational presentation creation · [SR-0165](#sr-0165)
-- AI-226 Adaptive teaching
-- AI-227 Personal learning assessment · [SR-0215](#sr-0215)
-- AI-228 Day-wise learning progress
-- AI-229 Virtual science laboratory · [SR-0342](#sr-0342)
-- AI-230 Interactive educational simulation
-- AI-231 PDF reading and analysis · [SR-0192](#sr-0192)
-- AI-232 PDF creation · [SR-0368](#sr-0368)
-- AI-233 PDF editing and merging · [SR-0231](#sr-0231)
-- AI-234 PDF compression · [SR-0352](#sr-0352)
-- AI-235 Word document creation · [SR-0245](#sr-0245)
-- AI-236 Excel spreadsheet creation · [SR-0337](#sr-0337)
-- AI-237 PowerPoint generation · [SR-0263](#sr-0263)
-- AI-238 Document scanning
-- AI-239 Bengali, Hindi and English OCR · [SR-0294](#sr-0294)
-- AI-240 Advanced document OCR · [SR-0226](#sr-0226)
-- AI-241 Document structure analysis · [SR-0089](#sr-0089)
-- AI-242 Document-to-Markdown conversion · [SR-0176](#sr-0176)
-- AI-243 Document format conversion · [SR-0142](#sr-0142)
-- AI-244 Table extraction · [SR-0070](#sr-0070)
-- AI-245 Invoice data extraction
-- AI-246 Searchable PDF creation · [SR-0205](#sr-0205)
-- AI-247 Scientific formula recognition · [SR-0162](#sr-0162)
-- AI-248 Digital book publishing · [SR-0149](#sr-0149)
-- AI-249 Document comparison · [SR-0115](#sr-0115)
-- AI-250 Digital document signing · [SR-0168](#sr-0168)
-- AI-251 Metadata finding and extraction · [SR-0025](#sr-0025)
-- AI-252 Metadata editing
-- AI-253 Metadata generation
-- AI-254 Metadata removal
-- AI-255 Metadata comparison and validation · [SR-0095](#sr-0095)
-- AI-256 Video metadata analysis · [SR-0169](#sr-0169)
-- AI-257 File signature analysis · [SR-0104](#sr-0104)
-- AI-258 Hexadecimal inspection · [SR-0310](#sr-0310)
-- AI-259 File hash verification · [SR-0219](#sr-0219)
-- AI-260 Digital evidence management · [SR-0272](#sr-0272)
-- AI-261 Filesystem forensic analysis · [SR-0273](#sr-0273)
-- AI-262 Memory forensic analysis · [SR-0306](#sr-0306)
-- AI-263 Supported damaged file recovery · [SR-0351](#sr-0351)
-- AI-264 CCTV footage analysis
-- AI-265 Image manipulation analysis
-- AI-266 Video manipulation analysis
-- AI-267 Embedded file analysis · [SR-0253](#sr-0253)
-- AI-268 Forensic timeline analysis · [SR-0161](#sr-0161)
-- AI-269 Content provenance verification · [SR-0079](#sr-0079)
-- AI-270 Chain-of-custody management
-- AI-271 Python programming · [SR-0018](#sr-0018)
-- AI-272 HTML programming · [SR-0010](#sr-0010)
-- AI-273 CSS programming
-- AI-274 JavaScript programming
-- AI-275 TypeScript programming · [SR-0182](#sr-0182)
-- AI-276 PHP programming · [SR-0364](#sr-0364)
-- AI-277 SQL programming · [SR-0366](#sr-0366)
-- AI-278 C programming · [SR-0024](#sr-0024)
-- AI-279 C++ programming
-- AI-280 Java programming · [SR-0336](#sr-0336)
-- AI-281 Rust programming · [SR-0013](#sr-0013)
-- AI-282 Go programming · [SR-0317](#sr-0317)
-- AI-283 Kotlin programming · [SR-0328](#sr-0328)
-- AI-284 Swift programming · [SR-0371](#sr-0371)
-- AI-285 AI-assisted software development · [SR-0216](#sr-0216)
-- AI-286 Source-code editing · [SR-0047](#sr-0047)
-- AI-287 Automatic bug-fixing assistance · [SR-0282](#sr-0282)
-- AI-288 Code syntax analysis · [SR-0297](#sr-0297)
-- AI-289 API development · [SR-0102](#sr-0102)
-- AI-290 Database integration · [SR-0277](#sr-0277)
-- AI-291 Mobile application development · [SR-0106](#sr-0106)
-- AI-292 Desktop application development · [SR-0288](#sr-0288)
-- AI-293 Software architecture analysis · [SR-0004](#sr-0004)
-- AI-294 Software documentation · [SR-0187](#sr-0187)
-- AI-295 GitHub version management · [SR-0030](#sr-0030)
-- AI-296 Frontend development · [SR-0097](#sr-0097)
-- AI-297 Backend development · [SR-0088](#sr-0088)
-- AI-298 PHP web development · [SR-0153](#sr-0153)
-- AI-299 Responsive website design · [SR-0298](#sr-0298)
-- AI-300 Modern UI design · [SR-0287](#sr-0287)
-- AI-301 Web component management · [SR-0280](#sr-0280)
-- AI-302 UI/UX design
-- AI-303 Browser automation
-- AI-304 Website screenshot analysis
-- AI-305 Website performance testing · [SR-0118](#sr-0118)
-- AI-306 Website accessibility testing · [SR-0086](#sr-0086)
-- AI-307 Website content management · [SR-0087](#sr-0087)
-- AI-308 Website analytics · [SR-0166](#sr-0166)
-- AI-309 Visual website builder · [SR-0120](#sr-0120)
-- AI-310 Browser-based task execution · [SR-0068](#sr-0068)
-- AI-311 PostgreSQL database management
-- AI-312 MySQL database management · [SR-0009](#sr-0009)
-- AI-313 SQLite database management · [SR-0347](#sr-0347)
-- AI-314 Database migration · [SR-0276](#sr-0276)
-- AI-315 Database optimisation
-- AI-316 Database backup · [SR-0229](#sr-0229)
-- AI-317 Server deployment · [SR-0015](#sr-0015)
-- AI-318 Server configuration · [SR-0050](#sr-0050)
-- AI-319 Infrastructure management · [SR-0221](#sr-0221)
-- AI-320 Web server management · [SR-0331](#sr-0331)
-- AI-321 Hardware monitoring · [SR-0110](#sr-0110)
-- AI-322 GPU resource management · [SR-0011](#sr-0011)
-- AI-323 CPU optimisation · [SR-0178](#sr-0178)
-- AI-324 NPU and AI accelerator integration · [SR-0223](#sr-0223)
-- AI-325 Browser GPU processing · [SR-0375](#sr-0375)
-- AI-326 WebAssembly processing · [SR-0093](#sr-0093)
-- AI-327 Distributed processing · [SR-0251](#sr-0251)
-- AI-328 Storage monitoring · [SR-0237](#sr-0237)
-- AI-329 File and server backup · [SR-0257](#sr-0257)
-- AI-330 Infrastructure migration · [SR-0252](#sr-0252)
-- AI-331 Application security verification · [SR-0225](#sr-0225)
-- AI-332 Defensive source-code security review · [SR-0269](#sr-0269)
-- AI-333 Dependency vulnerability scanning · [SR-0058](#sr-0058)
-- AI-334 Authorised website security testing · [SR-0313](#sr-0313)
-- AI-335 Malware file detection · [SR-0073](#sr-0073)
-- AI-336 Threat monitoring · [SR-0308](#sr-0308)
-- AI-337 Network security monitoring · [SR-0206](#sr-0206)
-- AI-338 Network traffic analysis · [SR-0378](#sr-0378)
-- AI-339 Secret detection · [SR-0111](#sr-0111)
-- AI-340 Encryption management · [SR-0240](#sr-0240)
-- AI-341 Secure permission management · [SR-0209](#sr-0209)
-- AI-342 Identity management · [SR-0147](#sr-0147)
-- AI-343 AI prompt injection evaluation · [SR-0202](#sr-0202)
-- AI-344 Sensitive information redaction · [SR-0180](#sr-0180)
-- AI-345 Software supply-chain verification · [SR-0271](#sr-0271)
-- AI-346 Software component inventory · [SR-0049](#sr-0049)
-- AI-347 Incident management
-- AI-348 Security log analysis · [SR-0218](#sr-0218)
-- AI-349 AI access auditing
-- AI-350 Synthetic media privacy verification
-- AI-351 Basic accounting · [SR-0353](#sr-0353)
-- AI-352 Double-entry accounting · [SR-0107](#sr-0107)
-- AI-353 TallyPrime knowledge · [SR-0318](#sr-0318)
-- AI-354 GST knowledge · [SR-0354](#sr-0354)
-- AI-355 Indian income tax knowledge · [SR-0355](#sr-0355)
-- AI-356 Invoice management
-- AI-357 Bank reconciliation
-- AI-358 Profit and loss analysis
-- AI-359 Balance sheet preparation
-- AI-360 Budget management
-- AI-361 Financial data analysis · [SR-0227](#sr-0227)
-- AI-362 Financial forecasting · [SR-0279](#sr-0279)
-- AI-363 Business planning
-- AI-364 Inventory management
-- AI-365 Procurement management
-- AI-366 Customer relationship management · [SR-0262](#sr-0262)
-- AI-367 Payment integration · [SR-0344](#sr-0344)
-- AI-368 Treasury management
-- AI-369 Business data visualisation · [SR-0057](#sr-0057)
-- AI-370 Financial report generation
-- AI-371 Advanced mathematical computation
-- AI-372 Statistical analysis
-- AI-373 Scientific computing · [SR-0201](#sr-0201)
-- AI-374 Machine learning
-- AI-375 Deep learning · [SR-0247](#sr-0247)
-- AI-376 Scientific experiment simulation
-- AI-377 Electronic circuit simulation · [SR-0332](#sr-0332)
-- AI-378 PCB design · [SR-0358](#sr-0358)
-- AI-379 Robotics programming · [SR-0259](#sr-0259)
-- AI-380 Robotics simulation · [SR-0028](#sr-0028)
-- AI-381 Mechanical design
-- AI-382 Building information modelling · [SR-0138](#sr-0138)
-- AI-383 Geographic information systems · [SR-0249](#sr-0249)
-- AI-384 Satellite image analysis · [SR-0224](#sr-0224)
-- AI-385 Weather and climate data analysis · [SR-0243](#sr-0243)
-- AI-386 Scientific data visualisation · [SR-0167](#sr-0167)
-- AI-387 Interactive data dashboards · [SR-0234](#sr-0234)
-- AI-388 Digital twin simulation
-- AI-389 Mathematical optimisation · [SR-0117](#sr-0117)
-- AI-390 Engineering simulation · [SR-0335](#sr-0335)
-- AI-391 Personal task management · [SR-0348](#sr-0348)
-- AI-392 Calendar management · [SR-0008](#sr-0008)
-- AI-393 Email drafting
-- AI-394 Email organisation · [SR-0186](#sr-0186)
-- AI-395 Meeting transcription
-- AI-396 Meeting summaries
-- AI-397 Workflow automation · [SR-0200](#sr-0200)
-- AI-398 Business process automation · [SR-0197](#sr-0197)
-- AI-399 Personal file organisation
-- AI-400 Local computer assistance
-- AI-401 Screen understanding · [SR-0323](#sr-0323)
-- AI-402 Multimodal visual conversation · [SR-0126](#sr-0126)
-- AI-403 Smart home integration · [SR-0127](#sr-0127)
-- AI-404 Internet of Things management · [SR-0091](#sr-0091)
-- AI-405 Custom administrator commands
-- AI-406 Automatic skill research
-- AI-407 Skill dependency analysis · [SR-0296](#sr-0296)
-- AI-408 Software licence analysis · [SR-0032](#sr-0032)
-- AI-409 AI model benchmarking
-- AI-410 Model quantisation · [SR-0109](#sr-0109)
-- AI-411 High-performance model inference · [SR-0305](#sr-0305)
-- AI-412 Model fine-tuning
-- AI-413 Training experiment tracking
-- AI-414 AI workflow evaluation
-- AI-415 Automated functional testing · [SR-0244](#sr-0244)
-- AI-416 Automated browser testing
-- AI-417 Property-based testing · [SR-0136](#sr-0136)
-- AI-418 Software load testing · [SR-0119](#sr-0119)
-- AI-419 Automated regression testing
-- AI-420 AI model performance profiling · [SR-0022](#sr-0022)
-- AI-421 Independent AI supervisor
-- AI-422 Controlled software updates
-- AI-423 AI capability expansion
-- AI-424 Automatic rollback and recovery
-- AI-425 Controlled AI self-improvement
+- [SR-0133](#sr-0133): AI-001, AI-007
+- [SR-0207](#sr-0207): AI-002
+- [SR-0285](#sr-0285): AI-003
+- [SR-0152](#sr-0152): AI-004, AI-006, AI-010
+- [SR-0174](#sr-0174): AI-005, AI-013
+- [SR-0333](#sr-0333): AI-008
+- [SR-0171](#sr-0171): AI-009
+- [SR-0248](#sr-0248): AI-011
+- [SR-0175](#sr-0175): AI-012
+- [SR-0062](#sr-0062): AI-014
+- [SR-0078](#sr-0078): AI-015
+- [SR-0096](#sr-0096): AI-016
+- [SR-0092](#sr-0092): AI-017
+- [SR-0131](#sr-0131): AI-018
+- [SR-0134](#sr-0134): AI-019
+- [SR-0043](#sr-0043): AI-020
+- [SR-0268](#sr-0268): AI-021
+- [SR-0040](#sr-0040): AI-022
+- [SR-0017](#sr-0017): AI-023
+- [SR-0003](#sr-0003): AI-024
+- [SR-0334](#sr-0334): AI-025, AI-034
+- [SR-0084](#sr-0084): AI-026
+- [SR-0315](#sr-0315): AI-027
+- [SR-0012](#sr-0012): AI-028
+- [SR-0173](#sr-0173): AI-029
+- [SR-0300](#sr-0300): AI-030
+- [SR-0044](#sr-0044): AI-031
+- [SR-0141](#sr-0141): AI-032
+- [SR-0374](#sr-0374): AI-033
+- [SR-0188](#sr-0188): AI-035
+- [SR-0130](#sr-0130): AI-036, AI-042, AI-075, AI-098
+- [SR-0077](#sr-0077): AI-037, AI-044, AI-049, AI-093, AI-097
+- [SR-0160](#sr-0160): AI-038, AI-046
+- [SR-0064](#sr-0064): AI-039
+- [SR-0289](#sr-0289): AI-040, AI-043
+- [SR-0041](#sr-0041): AI-041, AI-064, AI-072
+- [SR-0349](#sr-0349): AI-045, AI-054, AI-099, AI-125, AI-174
+- [SR-0085](#sr-0085): AI-047
+- [SR-0039](#sr-0039): AI-048
+- [SR-0066](#sr-0066): AI-050
+- [SR-0325](#sr-0325): AI-051
+- [SR-0329](#sr-0329): AI-052
+- [SR-0228](#sr-0228): AI-053
+- [SR-0005](#sr-0005): AI-055
+- [SR-0246](#sr-0246): AI-056
+- [SR-0214](#sr-0214): AI-057, AI-060, AI-074, AI-081, AI-108
+- [SR-0311](#sr-0311): AI-058, AI-103
+- [SR-0156](#sr-0156): AI-059, AI-079
+- [SR-0284](#sr-0284): AI-061, AI-063
+- [SR-0170](#sr-0170): AI-062
+- [SR-0266](#sr-0266): AI-065
+- [SR-0293](#sr-0293): AI-066
+- [SR-0230](#sr-0230): AI-067
+- [SR-0069](#sr-0069): AI-068
+- [SR-0314](#sr-0314): AI-069
+- [SR-0100](#sr-0100): AI-070, AI-073, AI-107
+- [SR-0135](#sr-0135): AI-071
+- [SR-0140](#sr-0140): AI-076
+- [SR-0191](#sr-0191): AI-077
+- [SR-0270](#sr-0270): AI-078
+- [SR-0072](#sr-0072): AI-080
+- [SR-0264](#sr-0264): AI-082
+- [SR-0189](#sr-0189): AI-083, AI-089
+- [SR-0076](#sr-0076): AI-084, AI-085, AI-086
+- [SR-0033](#sr-0033): AI-087
+- No source reference: AI-088, AI-117, AI-119, AI-129, AI-130, AI-145, AI-148, AI-149, AI-150, AI-154, AI-156, AI-157, AI-172, AI-175, AI-176, AI-179, AI-191, AI-193, AI-194, AI-195, AI-196, AI-197, AI-198, AI-199, AI-200, AI-201, AI-202, AI-203, AI-204, AI-205, AI-206, AI-207, AI-208, AI-209, AI-212, AI-214, AI-215, AI-216, AI-217, AI-219, AI-226, AI-228, AI-230, AI-238, AI-245, AI-252, AI-253, AI-254, AI-264, AI-265, AI-266, AI-270, AI-273, AI-274, AI-279, AI-302, AI-303, AI-304, AI-311, AI-315, AI-347, AI-349, AI-350, AI-356, AI-357, AI-358, AI-359, AI-360, AI-363, AI-364, AI-365, AI-368, AI-370, AI-371, AI-372, AI-374, AI-376, AI-381, AI-388, AI-393, AI-395, AI-396, AI-399, AI-400, AI-405, AI-406, AI-409, AI-412, AI-413, AI-414, AI-416, AI-419, AI-421, AI-422, AI-423, AI-424, AI-425
+- [SR-0034](#sr-0034): AI-090
+- [SR-0307](#sr-0307): AI-091, AI-094
+- [SR-0157](#sr-0157): AI-092
+- [SR-0123](#sr-0123): AI-095
+- [SR-0292](#sr-0292): AI-096
+- [SR-0026](#sr-0026): AI-100, AI-109, AI-162, AI-170
+- [SR-0184](#sr-0184): AI-101
+- [SR-0327](#sr-0327): AI-102
+- [SR-0137](#sr-0137): AI-104
+- [SR-0236](#sr-0236): AI-105
+- [SR-0267](#sr-0267): AI-106
+- [SR-0125](#sr-0125): AI-110
+- [SR-0211](#sr-0211): AI-111, AI-135
+- [SR-0281](#sr-0281): AI-112
+- [SR-0067](#sr-0067): AI-113
+- [SR-0035](#sr-0035): AI-114
+- [SR-0254](#sr-0254): AI-115
+- [SR-0101](#sr-0101): AI-116, AI-118
+- [SR-0113](#sr-0113): AI-120, AI-127, AI-128, AI-177
+- [SR-0139](#sr-0139): AI-121
+- [SR-0151](#sr-0151): AI-122
+- [SR-0220](#sr-0220): AI-123
+- [SR-0295](#sr-0295): AI-124
+- [SR-0208](#sr-0208): AI-126
+- [SR-0196](#sr-0196): AI-131
+- [SR-0260](#sr-0260): AI-132
+- [SR-0283](#sr-0283): AI-133
+- [SR-0250](#sr-0250): AI-134
+- [SR-0286](#sr-0286): AI-136
+- [SR-0274](#sr-0274): AI-137
+- [SR-0261](#sr-0261): AI-138
+- [SR-0239](#sr-0239): AI-139
+- [SR-0256](#sr-0256): AI-140
+- [SR-0045](#sr-0045): AI-141
+- [SR-0046](#sr-0046): AI-142
+- [SR-0158](#sr-0158): AI-143
+- [SR-0232](#sr-0232): AI-144
+- [SR-0090](#sr-0090): AI-146
+- [SR-0048](#sr-0048): AI-147
+- [SR-0037](#sr-0037): AI-151
+- [SR-0038](#sr-0038): AI-152
+- [SR-0098](#sr-0098): AI-153
+- [SR-0278](#sr-0278): AI-155
+- [SR-0099](#sr-0099): AI-158
+- [SR-0258](#sr-0258): AI-159
+- [SR-0155](#sr-0155): AI-160
+- [SR-0061](#sr-0061): AI-161
+- [SR-0275](#sr-0275): AI-163
+- [SR-0163](#sr-0163): AI-164
+- [SR-0105](#sr-0105): AI-165
+- [SR-0185](#sr-0185): AI-166
+- [SR-0194](#sr-0194): AI-167
+- [SR-0195](#sr-0195): AI-168
+- [SR-0302](#sr-0302): AI-169
+- [SR-0290](#sr-0290): AI-171
+- [SR-0291](#sr-0291): AI-173
+- [SR-0222](#sr-0222): AI-178
+- [SR-0164](#sr-0164): AI-180
+- [SR-0193](#sr-0193): AI-181
+- [SR-0114](#sr-0114): AI-182
+- [SR-0112](#sr-0112): AI-183
+- [SR-0059](#sr-0059): AI-184
+- [SR-0042](#sr-0042): AI-185
+- [SR-0075](#sr-0075): AI-186
+- [SR-0198](#sr-0198): AI-187
+- [SR-0121](#sr-0121): AI-188
+- [SR-0108](#sr-0108): AI-189
+- [SR-0238](#sr-0238): AI-190
+- [SR-0027](#sr-0027): AI-192
+- [SR-0255](#sr-0255): AI-210
+- [SR-0154](#sr-0154): AI-211
+- [SR-0190](#sr-0190): AI-213
+- [SR-0124](#sr-0124): AI-218
+- [SR-0265](#sr-0265): AI-220
+- [SR-0094](#sr-0094): AI-221
+- [SR-0204](#sr-0204): AI-222
+- [SR-0179](#sr-0179): AI-223
+- [SR-0299](#sr-0299): AI-224
+- [SR-0165](#sr-0165): AI-225
+- [SR-0215](#sr-0215): AI-227
+- [SR-0342](#sr-0342): AI-229
+- [SR-0192](#sr-0192): AI-231
+- [SR-0368](#sr-0368): AI-232
+- [SR-0231](#sr-0231): AI-233
+- [SR-0352](#sr-0352): AI-234
+- [SR-0245](#sr-0245): AI-235
+- [SR-0337](#sr-0337): AI-236
+- [SR-0263](#sr-0263): AI-237
+- [SR-0294](#sr-0294): AI-239
+- [SR-0226](#sr-0226): AI-240
+- [SR-0089](#sr-0089): AI-241
+- [SR-0176](#sr-0176): AI-242
+- [SR-0142](#sr-0142): AI-243
+- [SR-0070](#sr-0070): AI-244
+- [SR-0205](#sr-0205): AI-246
+- [SR-0162](#sr-0162): AI-247
+- [SR-0149](#sr-0149): AI-248
+- [SR-0115](#sr-0115): AI-249
+- [SR-0168](#sr-0168): AI-250
+- [SR-0025](#sr-0025): AI-251
+- [SR-0095](#sr-0095): AI-255
+- [SR-0169](#sr-0169): AI-256
+- [SR-0104](#sr-0104): AI-257
+- [SR-0310](#sr-0310): AI-258
+- [SR-0219](#sr-0219): AI-259
+- [SR-0272](#sr-0272): AI-260
+- [SR-0273](#sr-0273): AI-261
+- [SR-0306](#sr-0306): AI-262
+- [SR-0351](#sr-0351): AI-263
+- [SR-0253](#sr-0253): AI-267
+- [SR-0161](#sr-0161): AI-268
+- [SR-0079](#sr-0079): AI-269
+- [SR-0018](#sr-0018): AI-271
+- [SR-0010](#sr-0010): AI-272
+- [SR-0182](#sr-0182): AI-275
+- [SR-0364](#sr-0364): AI-276
+- [SR-0366](#sr-0366): AI-277
+- [SR-0024](#sr-0024): AI-278
+- [SR-0336](#sr-0336): AI-280
+- [SR-0013](#sr-0013): AI-281
+- [SR-0317](#sr-0317): AI-282
+- [SR-0328](#sr-0328): AI-283
+- [SR-0371](#sr-0371): AI-284
+- [SR-0216](#sr-0216): AI-285
+- [SR-0047](#sr-0047): AI-286
+- [SR-0282](#sr-0282): AI-287
+- [SR-0297](#sr-0297): AI-288
+- [SR-0102](#sr-0102): AI-289
+- [SR-0277](#sr-0277): AI-290
+- [SR-0106](#sr-0106): AI-291
+- [SR-0288](#sr-0288): AI-292
+- [SR-0004](#sr-0004): AI-293
+- [SR-0187](#sr-0187): AI-294
+- [SR-0030](#sr-0030): AI-295
+- [SR-0097](#sr-0097): AI-296
+- [SR-0088](#sr-0088): AI-297
+- [SR-0153](#sr-0153): AI-298
+- [SR-0298](#sr-0298): AI-299
+- [SR-0287](#sr-0287): AI-300
+- [SR-0280](#sr-0280): AI-301
+- [SR-0118](#sr-0118): AI-305
+- [SR-0086](#sr-0086): AI-306
+- [SR-0087](#sr-0087): AI-307
+- [SR-0166](#sr-0166): AI-308
+- [SR-0120](#sr-0120): AI-309
+- [SR-0068](#sr-0068): AI-310
+- [SR-0009](#sr-0009): AI-312
+- [SR-0347](#sr-0347): AI-313
+- [SR-0276](#sr-0276): AI-314
+- [SR-0229](#sr-0229): AI-316
+- [SR-0015](#sr-0015): AI-317
+- [SR-0050](#sr-0050): AI-318
+- [SR-0221](#sr-0221): AI-319
+- [SR-0331](#sr-0331): AI-320
+- [SR-0110](#sr-0110): AI-321
+- [SR-0011](#sr-0011): AI-322
+- [SR-0178](#sr-0178): AI-323
+- [SR-0223](#sr-0223): AI-324
+- [SR-0375](#sr-0375): AI-325
+- [SR-0093](#sr-0093): AI-326
+- [SR-0251](#sr-0251): AI-327
+- [SR-0237](#sr-0237): AI-328
+- [SR-0257](#sr-0257): AI-329
+- [SR-0252](#sr-0252): AI-330
+- [SR-0225](#sr-0225): AI-331
+- [SR-0269](#sr-0269): AI-332
+- [SR-0058](#sr-0058): AI-333
+- [SR-0313](#sr-0313): AI-334
+- [SR-0073](#sr-0073): AI-335
+- [SR-0308](#sr-0308): AI-336
+- [SR-0206](#sr-0206): AI-337
+- [SR-0378](#sr-0378): AI-338
+- [SR-0111](#sr-0111): AI-339
+- [SR-0240](#sr-0240): AI-340
+- [SR-0209](#sr-0209): AI-341
+- [SR-0147](#sr-0147): AI-342
+- [SR-0202](#sr-0202): AI-343
+- [SR-0180](#sr-0180): AI-344
+- [SR-0271](#sr-0271): AI-345
+- [SR-0049](#sr-0049): AI-346
+- [SR-0218](#sr-0218): AI-348
+- [SR-0353](#sr-0353): AI-351
+- [SR-0107](#sr-0107): AI-352
+- [SR-0318](#sr-0318): AI-353
+- [SR-0354](#sr-0354): AI-354
+- [SR-0355](#sr-0355): AI-355
+- [SR-0227](#sr-0227): AI-361
+- [SR-0279](#sr-0279): AI-362
+- [SR-0262](#sr-0262): AI-366
+- [SR-0344](#sr-0344): AI-367
+- [SR-0057](#sr-0057): AI-369
+- [SR-0201](#sr-0201): AI-373
+- [SR-0247](#sr-0247): AI-375
+- [SR-0332](#sr-0332): AI-377
+- [SR-0358](#sr-0358): AI-378
+- [SR-0259](#sr-0259): AI-379
+- [SR-0028](#sr-0028): AI-380
+- [SR-0138](#sr-0138): AI-382
+- [SR-0249](#sr-0249): AI-383
+- [SR-0224](#sr-0224): AI-384
+- [SR-0243](#sr-0243): AI-385
+- [SR-0167](#sr-0167): AI-386
+- [SR-0234](#sr-0234): AI-387
+- [SR-0117](#sr-0117): AI-389
+- [SR-0335](#sr-0335): AI-390
+- [SR-0348](#sr-0348): AI-391
+- [SR-0008](#sr-0008): AI-392
+- [SR-0186](#sr-0186): AI-394
+- [SR-0200](#sr-0200): AI-397
+- [SR-0197](#sr-0197): AI-398
+- [SR-0323](#sr-0323): AI-401
+- [SR-0126](#sr-0126): AI-402
+- [SR-0127](#sr-0127): AI-403
+- [SR-0091](#sr-0091): AI-404
+- [SR-0296](#sr-0296): AI-407
+- [SR-0032](#sr-0032): AI-408
+- [SR-0109](#sr-0109): AI-410
+- [SR-0305](#sr-0305): AI-411
+- [SR-0244](#sr-0244): AI-415
+- [SR-0136](#sr-0136): AI-417
+- [SR-0119](#sr-0119): AI-418
+- [SR-0022](#sr-0022): AI-420
+
 
 ## Detailed uploaded requirements
 
@@ -4808,386 +4674,452 @@ U-series identifiers are planning labels, not new registered runtime IDs. Dedupl
 | U25 | Create new reusable skills |
 
 
+## Package instructions already inspected
+
+These 16 summaries describe reviewed portions of the pinned package instructions, not a full dependency review or runtime test. The other upstream package rows are discovery entries unless a specific review is recorded.
+
+- [microsoft/skills / assess-observability-health](https://github.com/microsoft/skills/blob/47eb3888eb42aef074fcb617931bf6e5934e45d9/.github/plugins/azure-observability/skills/assess-observability-health/SKILL.md) · Read-only operational health assessment and ranked findings; supplied evidence can be assessed offline; live telemetry requires approved tools, optional helper Python 3.9+.
+- [microsoft/skills / azure-ai-document-intelligence-dotnet](https://github.com/microsoft/skills/blob/47eb3888eb42aef074fcb617931bf6e5934e45d9/.github/plugins/azure-sdk-dotnet/skills/azure-ai-document-intelligence-dotnet/SKILL.md) · Document extraction with Azure .NET SDK; requires Azure resource endpoint and credentials, with invoice, receipt and layout models.
+- [MicrosoftDocs/Agent-Skills / azure-architecture](https://github.com/MicrosoftDocs/Agent-Skills/blob/9b16b5c7c7716949c83fc4bbdc448e0ada7f93a3/skills/azure-architecture/SKILL.md) · Azure design patterns, reference architectures, migration and security guidance; network documentation retrieval required.
+- [MicrosoftDocs/Agent-Skills / azure-backup](https://github.com/MicrosoftDocs/Agent-Skills/blob/9b16b5c7c7716949c83fc4bbdc448e0ada7f93a3/skills/azure-backup/SKILL.md) · Azure backup/restore troubleshooting, recovery patterns, limits and protection controls; requires network documentation.
+- [K-Dense-AI/scientific-agent-skills / biopython](https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/biopython/SKILL.md) · Sequence formats, alignment and phylogenetics; declares Python 3.10+, NumPy and Biopython 1.88, optional separate executables and network access.
+- [K-Dense-AI/scientific-agent-skills / citation-management](https://github.com/K-Dense-AI/scientific-agent-skills/blob/4c84072e38c381581b8217a314211d24cc20a4d3/skills/citation-management/SKILL.md) · Bibliographic search, citation verification and BibTeX; Python 3.9+, requests and external research APIs; optional scholarly scraper.
+- [anthropics/claude-plugins-official / claude-automation-recommender](https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/claude-code-setup/skills/claude-automation-recommender/SKILL.md) · Read-only codebase analysis recommending hooks, agents, skills, plugins and MCP servers.
+- [anthropics/claude-plugins-official / daily-production-report](https://github.com/anthropics/claude-plugins-official/blob/e599fbcef8b361848e833ec5e3f5de10f450dac7/plugins/claude-for-manufacturing/skills/daily-production-report/SKILL.md) · Reports output versus plan, OEE components, downtime, costs and exceptions from consolidated data; changes are drafted, not applied.
+- [openai/skills / define-goal](https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/define-goal/SKILL.md) · Measurable outcomes, explicit evidence, scope and stop conditions before execution.
+- [openai/skills / cli-creator](https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/cli-creator/SKILL.md) · Build reusable command line tools with stable JSON contracts and authentication.
+- [huggingface/skills / huggingface-datasets](https://github.com/huggingface/skills/blob/b76dfd959d2b2efdd4ccd385df702a962b659cf2/skills/huggingface-datasets/SKILL.md) · Read dataset subsets, splits, pages, filters, parquet links and statistics.
+- [huggingface/skills / hf-cloud-python-env-setup](https://github.com/huggingface/skills/blob/b76dfd959d2b2efdd4ccd385df702a962b659cf2/skills/hf-cloud-python-env-setup/SKILL.md) · Isolate environment for cloud ML and check interpreter and SDK versions.
+- [expo/skills / expo-animation](https://github.com/expo/skills/blob/1223b9b2e3e2081f6728369472601990515d9c58/plugins/expo/skills/expo-animation/SKILL.md) · Mobile UI motion, gestures, reduced-motion and real-device performance.
+- [getsentry/skills / django-access-review](https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/django-access-review/SKILL.md) · Trace object authorization, ownership and tenant scope in authorised Django code.
+- [getsentry/skills / code-review](https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/code-review/SKILL.md) · Review regressions, performance, tests, architecture and security.
+- [trailofbits/skills / audit-context-building](https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/audit-context-building/skills/audit-context-building/SKILL.md) · Map function assumptions, guarantees and dependencies before defensive audit.
+
+## Additional researched workflow names
+
+These 40 proposed workflows are not new registered skills. The references below resolve to the source register in this file.
+
+- EXP-001 Live virtual classroom (L03) · [SR-0063](#sr-0063), [SR-0143](#sr-0143)
+- EXP-002 Live meeting screen sharing (L03) · [SR-0143](#sr-0143), [SR-0159](#sr-0159)
+- EXP-003 Live teacher lesson orchestration (L05) · [SR-0063](#sr-0063), [SR-0190](#sr-0190)
+- EXP-004 Interactive classroom whiteboard (L03) · [SR-0094](#sr-0094), [SR-0063](#sr-0063)
+- EXP-005 Classroom question queue and moderated interaction (L04) · [SR-0063](#sr-0063), [SR-0190](#sr-0190)
+- EXP-006 Live lesson captions and accessibility (L04) · [SR-0211](#sr-0211), [SR-0286](#sr-0286)
+- EXP-007 Bengali real-time conversational tutoring (L05) · [SR-0046](#sr-0046), [SR-0158](#sr-0158)
+- EXP-008 Indian-language pronunciation practice (L03) · [SR-0046](#sr-0046), [SR-0211](#sr-0211)
+- EXP-009 Local-language technical glossary development (L03) · [SR-0309](#sr-0309), [SR-0301](#sr-0301)
+- EXP-010 Interactive programming-language lessons (L04) · [SR-0145](#sr-0145), [SR-0177](#sr-0177)
+- EXP-011 Programming exercise sandbox (L05) · [SR-0145](#sr-0145), [SR-0116](#sr-0116)
+- EXP-012 Programming exercise feedback and test rubric (L05) · [SR-0244](#sr-0244), [SR-0136](#sr-0136)
+- EXP-013 Approved GitHub skill discovery (L04) · [SR-0054](#sr-0054), [SR-0043](#sr-0043)
+- EXP-014 Skill source inventory and deduplication (L05) · [SR-0032](#sr-0032), [SR-0049](#sr-0049)
+- EXP-015 Multi-PC worker enrollment and revocation (L05) · [SR-0251](#sr-0251), [SR-0144](#sr-0144)
+- EXP-016 Main PC task dispatch and worker scheduling (L05) · [SR-0251](#sr-0251), [SR-0071](#sr-0071)
+- EXP-017 Worker health checks and capability reporting (L04) · [SR-0110](#sr-0110), [SR-0237](#sr-0237)
+- EXP-018 Distributed job retry and checkpoint recovery (L05) · [SR-0071](#sr-0071), [SR-0080](#sr-0080)
+- EXP-019 Team task allocation and meeting coordination (L04) · [SR-0304](#sr-0304), [SR-0143](#sr-0143)
+- EXP-020 Worker result integrity and audit trail (L06) · [SR-0271](#sr-0271), [SR-0210](#sr-0210)
+- EXP-021 Lawful business opportunity research (L03) · [SR-0107](#sr-0107), [SR-0354](#sr-0354)
+- EXP-022 Service pricing and cost estimation (L03) · [SR-0227](#sr-0227), [SR-0107](#sr-0107)
+- EXP-023 Contract and invoice workflow (L04) · [SR-0107](#sr-0107), [SR-0142](#sr-0142)
+- EXP-024 Revenue and expense reporting (L04) · [SR-0107](#sr-0107), [SR-0057](#sr-0057)
+- EXP-025 Legal research and legislative version comparison (L05) · [SR-0324](#sr-0324), [SR-0142](#sr-0142)
+- EXP-026 Official regulation citation and verification (L05) · [SR-0324](#sr-0324), [SR-0369](#sr-0369)
+- EXP-027 Stock market foundations and risk education (L02) · [SR-0326](#sr-0326), [SR-0227](#sr-0227)
+- EXP-028 Historical market data research (L03) · [SR-0212](#sr-0212), [SR-0363](#sr-0363)
+- EXP-029 Portfolio risk and drawdown analysis (L05) · [SR-0235](#sr-0235), [SR-0227](#sr-0227)
+- EXP-030 Paper-trading and backtesting evaluation (L05) · [SR-0235](#sr-0235), [SR-0172](#sr-0172)
+- EXP-031 Market data timestamp and usage-rights validation (L05) · [SR-0369](#sr-0369), [SR-0363](#sr-0363)
+- EXP-032 World news discovery and multilingual monitoring (L03) · [SR-0029](#sr-0029), [SR-0150](#sr-0150)
+- EXP-033 News source corroboration and date validation (L05) · [SR-0029](#sr-0029), [SR-0040](#sr-0040)
+- EXP-034 News topic and event trend reporting (L04) · [SR-0029](#sr-0029), [SR-0057](#sr-0057)
+- EXP-035 Consent-aware character continuity checks (L06) · [SR-0148](#sr-0148), [SR-0079](#sr-0079)
+- EXP-036 Alternative video model research (L06) · [SR-0312](#sr-0312), [SR-0307](#sr-0307)
+- EXP-037 Script-to-timeline composition (L05) · [SR-0316](#sr-0316), [SR-0035](#sr-0035)
+- EXP-038 Voice sample quality assessment (L05) · [SR-0082](#sr-0082), [SR-0155](#sr-0155)
+- EXP-039 Distributed course rendering and recovery (L06) · [SR-0071](#sr-0071), [SR-0254](#sr-0254)
+- EXP-040 Rights-aware media production export (L06) · [SR-0079](#sr-0079), [SR-0103](#sr-0103)
+
 ## Source register and evidence
 
-Each reference links to the original source. Any evidence label describes a recorded check; it does not mean that a licence, compatibility, installation, or execution is approved. The [versioned source evidence](docs/verification/master-skill-source-ledger.json) and [combined register](docs/skills/UPLOADED_SOURCE_REGISTER.json) remain supporting records.
+Short source summaries describe what each upstream project says it does, or its proposed use in VisionScale. Unless specified in the [evidence ledger](docs/verification/master-skill-source-ledger.json), these are not independent functional, licence, compatibility, or runtime checks. A bare link means its working has not yet been described. Full provenance stays in the [combined source register](docs/skills/UPLOADED_SOURCE_REGISTER.json).
 
-- <a id="sr-0001"></a>SR-0001 · [agentskills.io](<https://agentskills.io/>)
-- <a id="sr-0002"></a>SR-0002 · [agentskills.io/specification](<https://agentskills.io/specification>)
-- <a id="sr-0003"></a>SR-0003 · [arxiv.org](<https://arxiv.org/>) · documentation content retrieved
-- <a id="sr-0004"></a>SR-0004 · [c4model.com](<https://c4model.com/>) · documentation content retrieved
-- <a id="sr-0005"></a>SR-0005 · [comfy.org/hub/workflows](<https://comfy.org/hub/workflows/>) · documentation content retrieved
-- <a id="sr-0006"></a>SR-0006 · [crates.io](<https://crates.io/>)
-- <a id="sr-0007"></a>SR-0007 · [creativecommons.org](<https://creativecommons.org/>) · documentation content retrieved
-- <a id="sr-0008"></a>SR-0008 · [datatracker.ietf.org/doc/html/rfc4791](<https://datatracker.ietf.org/doc/html/rfc4791>) · documentation content retrieved
-- <a id="sr-0009"></a>SR-0009 · [dev.mysql.com/doc](<https://dev.mysql.com/doc/>) · documentation content retrieved
-- <a id="sr-0010"></a>SR-0010 · [developer.mozilla.org](<https://developer.mozilla.org/>) · documentation content retrieved
-- <a id="sr-0011"></a>SR-0011 · [developer.nvidia.com/management-library-nvml](<https://developer.nvidia.com/management-library-nvml>) · documentation content retrieved
-- <a id="sr-0012"></a>SR-0012 · [developers.google.com/fact-check/tools/api](<https://developers.google.com/fact-check/tools/api>) · documentation content retrieved
-- <a id="sr-0013"></a>SR-0013 · [doc.rust-lang.org/book](<https://doc.rust-lang.org/book/>) · documentation content retrieved
-- <a id="sr-0014"></a>SR-0014 · [docs.blender.org/manual/en/latest](<https://docs.blender.org/manual/en/latest/>) · retrieval blocked
-- <a id="sr-0015"></a>SR-0015 · [docs.docker.com](<https://docs.docker.com/>) · documentation content retrieved
-- <a id="sr-0016"></a>SR-0016 · [docs.github.com/en/actions](<https://docs.github.com/en/actions>) · documentation content retrieved
-- <a id="sr-0017"></a>SR-0017 · [docs.github.com/en/rest](<https://docs.github.com/en/rest>) · documentation content retrieved
-- <a id="sr-0018"></a>SR-0018 · [docs.python.org](<https://docs.python.org/>) · documentation content retrieved
-- <a id="sr-0019"></a>SR-0019 · [docs.python.org/3/library/email.html](<https://docs.python.org/3/library/email.html>) · documentation content retrieved
-- <a id="sr-0020"></a>SR-0020 · [docs.python.org/3/library/typing.html](<https://docs.python.org/3/library/typing.html>) · not yet checked
-- <a id="sr-0021"></a>SR-0021 · [docs.python.org/3/tutorial](<https://docs.python.org/3/tutorial/>) · not yet checked
-- <a id="sr-0022"></a>SR-0022 · [docs.pytorch.org/docs/stable/profiler.html](<https://docs.pytorch.org/docs/stable/profiler.html>) · not yet checked
-- <a id="sr-0023"></a>SR-0023 · [duckdb.org/docs](<https://duckdb.org/docs/>) · not yet checked
-- <a id="sr-0024"></a>SR-0024 · [en.cppreference.com](<https://en.cppreference.com/>) · not yet checked
-- <a id="sr-0025"></a>SR-0025 · [exiftool.org](<https://exiftool.org/>) · not yet checked
-- <a id="sr-0026"></a>SR-0026 · [ffmpeg.org](<https://ffmpeg.org/>) · not yet checked
-- <a id="sr-0027"></a>SR-0027 · [fountain.io](<https://fountain.io/>) · not yet checked
-- <a id="sr-0028"></a>SR-0028 · [gazebosim.org](<https://gazebosim.org/>) · not yet checked
-- <a id="sr-0029"></a>SR-0029 · [gdeltproject.org/data.html](<https://gdeltproject.org/data.html>)
-- <a id="sr-0030"></a>SR-0030 · [git-scm.com/doc](<https://git-scm.com/doc>) · not yet checked
-- <a id="sr-0031"></a>SR-0031 · [github.com](<https://github.com/>)
-- <a id="sr-0032"></a>SR-0032 · [github.com/aboutcode-org/scancode-toolkit](<https://github.com/aboutcode-org/scancode-toolkit>) · repository metadata retrieved
-- <a id="sr-0033"></a>SR-0033 · [github.com/AcademySoftwareFoundation/OpenColorIO](<https://github.com/AcademySoftwareFoundation/OpenColorIO>) · repository metadata retrieved
-- <a id="sr-0034"></a>SR-0034 · [github.com/AcademySoftwareFoundation/openexr](<https://github.com/AcademySoftwareFoundation/openexr>) · repository metadata retrieved
-- <a id="sr-0035"></a>SR-0035 · [github.com/AcademySoftwareFoundation/OpenTimelineIO](<https://github.com/AcademySoftwareFoundation/OpenTimelineIO>) · repository metadata retrieved
-- <a id="sr-0036"></a>SR-0036 · [github.com/ACE-Music/ACE-Step](<https://github.com/ACE-Music/ACE-Step>)
-- <a id="sr-0037"></a>SR-0037 · [github.com/ace-step/ACE-Step](<https://github.com/ace-step/ACE-Step>) · repository metadata retrieved
-- <a id="sr-0038"></a>SR-0038 · [github.com/ace-step/ACE-Step-1.5](<https://github.com/ace-step/ACE-Step-1.5>) · repository metadata retrieved
-- <a id="sr-0039"></a>SR-0039 · [github.com/Acly/krita-ai-diffusion](<https://github.com/Acly/krita-ai-diffusion>) · repository metadata retrieved
-- <a id="sr-0040"></a>SR-0040 · [github.com/adbar/trafilatura](<https://github.com/adbar/trafilatura>) · repository metadata retrieved
-- <a id="sr-0041"></a>SR-0041 · [github.com/advimman/lama](<https://github.com/advimman/lama>) · not yet checked
-- <a id="sr-0042"></a>SR-0042 · [github.com/aframevr/aframe](<https://github.com/aframevr/aframe>) · not yet checked
-- <a id="sr-0043"></a>SR-0043 · [github.com/agentskills/agentskills](<https://github.com/agentskills/agentskills>) · not yet checked
-- <a id="sr-0044"></a>SR-0044 · [github.com/agronholm/apscheduler](<https://github.com/agronholm/apscheduler>) · not yet checked
-- <a id="sr-0045"></a>SR-0045 · [github.com/AI4Bharat](<https://github.com/AI4Bharat>) · not yet checked
-- <a id="sr-0046"></a>SR-0046 · [github.com/AI4Bharat/IndicTrans2](<https://github.com/AI4Bharat/IndicTrans2>) · repository metadata retrieved
-- <a id="sr-0047"></a>SR-0047 · [github.com/Aider-AI/aider](<https://github.com/Aider-AI/aider>) · repository metadata retrieved
-- <a id="sr-0048"></a>SR-0048 · [github.com/alphacep/vosk-api](<https://github.com/alphacep/vosk-api>) · not yet checked
-- <a id="sr-0049"></a>SR-0049 · [github.com/anchore/syft](<https://github.com/anchore/syft>) · not yet checked
-- <a id="sr-0050"></a>SR-0050 · [github.com/ansible/ansible](<https://github.com/ansible/ansible>) · not yet checked
-- <a id="sr-0051"></a>SR-0051 · [github.com/anthropics/claude-plugins-official](<https://github.com/anthropics/claude-plugins-official>)
-- <a id="sr-0052"></a>SR-0052 · [github.com/anthropics/knowledge-work-plugins](<https://github.com/anthropics/knowledge-work-plugins>)
-- <a id="sr-0053"></a>SR-0053 · [github.com/anthropics/knowledge-work-plugins/tree/main/small-business](<https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business>)
-- <a id="sr-0054"></a>SR-0054 · [github.com/anthropics/skills](<https://github.com/anthropics/skills>)
-- <a id="sr-0055"></a>SR-0055 · [github.com/apache/airflow](<https://github.com/apache/airflow>) · not yet checked
-- <a id="sr-0056"></a>SR-0056 · [github.com/apache/arrow](<https://github.com/apache/arrow>) · pinned upstream content previously retrieved
-- <a id="sr-0057"></a>SR-0057 · [github.com/apache/superset](<https://github.com/apache/superset>) · not yet checked
-- <a id="sr-0058"></a>SR-0058 · [github.com/aquasecurity/trivy](<https://github.com/aquasecurity/trivy>) · not yet checked
-- <a id="sr-0059"></a>SR-0059 · [github.com/AR-js-org/AR.js](<https://github.com/AR-js-org/AR.js>) · repository metadata retrieved
-- <a id="sr-0060"></a>SR-0060 · [github.com/astral-sh/ruff](<https://github.com/astral-sh/ruff>) · pinned upstream content previously retrieved
-- <a id="sr-0061"></a>SR-0061 · [github.com/audacity/audacity](<https://github.com/audacity/audacity>) · not yet checked
-- <a id="sr-0062"></a>SR-0062 · [github.com/BerriAI/litellm](<https://github.com/BerriAI/litellm>) · repository metadata retrieved
-- <a id="sr-0063"></a>SR-0063 · [github.com/bigbluebutton/bigbluebutton](<https://github.com/bigbluebutton/bigbluebutton>)
-- <a id="sr-0064"></a>SR-0064 · [github.com/black-forest-labs/flux](<https://github.com/black-forest-labs/flux>) · not yet checked
-- <a id="sr-0065"></a>SR-0065 · [github.com/blender/blender](<https://github.com/blender/blender>)
-- <a id="sr-0066"></a>SR-0066 · [github.com/bmaltais/kohya_ss](<https://github.com/bmaltais/kohya_ss>) · not yet checked
-- <a id="sr-0067"></a>SR-0067 · [github.com/Breakthrough/PySceneDetect](<https://github.com/Breakthrough/PySceneDetect>) · repository metadata retrieved
-- <a id="sr-0068"></a>SR-0068 · [github.com/browser-use/browser-use](<https://github.com/browser-use/browser-use>) · not yet checked
-- <a id="sr-0069"></a>SR-0069 · [github.com/caiyuanhao1998/Retinexformer](<https://github.com/caiyuanhao1998/Retinexformer>) · not yet checked
-- <a id="sr-0070"></a>SR-0070 · [github.com/camelot-dev/camelot](<https://github.com/camelot-dev/camelot>) · not yet checked
-- <a id="sr-0071"></a>SR-0071 · [github.com/celery/celery](<https://github.com/celery/celery>)
-- <a id="sr-0072"></a>SR-0072 · [github.com/chaofengc/IQA-PyTorch](<https://github.com/chaofengc/IQA-PyTorch>) · not yet checked
-- <a id="sr-0073"></a>SR-0073 · [github.com/Cisco-Talos/clamav](<https://github.com/Cisco-Talos/clamav>) · repository metadata retrieved
-- <a id="sr-0074"></a>SR-0074 · [github.com/citation-style-language/styles](<https://github.com/citation-style-language/styles>) · not yet checked
-- <a id="sr-0075"></a>SR-0075 · [github.com/colmap/colmap](<https://github.com/colmap/colmap>) · not yet checked
-- <a id="sr-0076"></a>SR-0076 · [github.com/colour-science/colour](<https://github.com/colour-science/colour>) · not yet checked
-- <a id="sr-0077"></a>SR-0077 · [github.com/Comfy-Org/ComfyUI](<https://github.com/Comfy-Org/ComfyUI>) · repository metadata retrieved
-- <a id="sr-0078"></a>SR-0078 · [github.com/confident-ai/deepeval](<https://github.com/confident-ai/deepeval>) · not yet checked
-- <a id="sr-0079"></a>SR-0079 · [github.com/contentauth/c2pa-rs](<https://github.com/contentauth/c2pa-rs>) · not yet checked
-- <a id="sr-0080"></a>SR-0080 · [github.com/dask/distributed](<https://github.com/dask/distributed>)
-- <a id="sr-0081"></a>SR-0081 · [github.com/dbt-labs/dbt-core](<https://github.com/dbt-labs/dbt-core>) · not yet checked
-- <a id="sr-0082"></a>SR-0082 · [github.com/debpalash/VoiceStudio](<https://github.com/debpalash/VoiceStudio>)
-- <a id="sr-0083"></a>SR-0083 · [github.com/deepinsight/insightface](<https://github.com/deepinsight/insightface>)
-- <a id="sr-0084"></a>SR-0084 · [github.com/deepset-ai/haystack](<https://github.com/deepset-ai/haystack>) · pinned upstream content previously retrieved
-- <a id="sr-0085"></a>SR-0085 · [github.com/DepthAnything/Depth-Anything-V2](<https://github.com/DepthAnything/Depth-Anything-V2>) · repository metadata retrieved
-- <a id="sr-0086"></a>SR-0086 · [github.com/dequelabs/axe-core](<https://github.com/dequelabs/axe-core>) · not yet checked
-- <a id="sr-0087"></a>SR-0087 · [github.com/directus/directus](<https://github.com/directus/directus>) · not yet checked
-- <a id="sr-0088"></a>SR-0088 · [github.com/django/django](<https://github.com/django/django>) · not yet checked
-- <a id="sr-0089"></a>SR-0089 · [github.com/docling-project/docling](<https://github.com/docling-project/docling>) · not yet checked
-- <a id="sr-0090"></a>SR-0090 · [github.com/dscripka/openWakeWord](<https://github.com/dscripka/openWakeWord>) · not yet checked
-- <a id="sr-0091"></a>SR-0091 · [github.com/eclipse-mosquitto/mosquitto](<https://github.com/eclipse-mosquitto/mosquitto>) · not yet checked
-- <a id="sr-0092"></a>SR-0092 · [github.com/EleutherAI/lm-evaluation-harness](<https://github.com/EleutherAI/lm-evaluation-harness>) · repository metadata retrieved
-- <a id="sr-0093"></a>SR-0093 · [github.com/emscripten-core/emscripten](<https://github.com/emscripten-core/emscripten>) · not yet checked
-- <a id="sr-0094"></a>SR-0094 · [github.com/excalidraw/excalidraw](<https://github.com/excalidraw/excalidraw>) · not yet checked
-- <a id="sr-0095"></a>SR-0095 · [github.com/Exiv2/exiv2](<https://github.com/Exiv2/exiv2>) · repository metadata retrieved
-- <a id="sr-0096"></a>SR-0096 · [github.com/explodinggradients/ragas](<https://github.com/explodinggradients/ragas>) · not yet checked
-- <a id="sr-0097"></a>SR-0097 · [github.com/facebook/react](<https://github.com/facebook/react>) · not yet checked
-- <a id="sr-0098"></a>SR-0098 · [github.com/facebookresearch/audiocraft](<https://github.com/facebookresearch/audiocraft>) · not yet checked
-- <a id="sr-0099"></a>SR-0099 · [github.com/facebookresearch/demucs](<https://github.com/facebookresearch/demucs>) · not yet checked
-- <a id="sr-0100"></a>SR-0100 · [github.com/facebookresearch/sam2](<https://github.com/facebookresearch/sam2>) · not yet checked
-- <a id="sr-0101"></a>SR-0101 · [github.com/facefusion/facefusion](<https://github.com/facefusion/facefusion>) · not yet checked
-- <a id="sr-0102"></a>SR-0102 · [github.com/fastapi/fastapi](<https://github.com/fastapi/fastapi>) · pinned upstream content previously retrieved
-- <a id="sr-0103"></a>SR-0103 · [github.com/FFmpeg/FFmpeg](<https://github.com/FFmpeg/FFmpeg>)
-- <a id="sr-0104"></a>SR-0104 · [github.com/file/file](<https://github.com/file/file>) · not yet checked
-- <a id="sr-0105"></a>SR-0105 · [github.com/FluidSynth/fluidsynth](<https://github.com/FluidSynth/fluidsynth>) · repository metadata retrieved
-- <a id="sr-0106"></a>SR-0106 · [github.com/flutter/flutter](<https://github.com/flutter/flutter>) · not yet checked
-- <a id="sr-0107"></a>SR-0107 · [github.com/frappe/erpnext](<https://github.com/frappe/erpnext>) · not yet checked
-- <a id="sr-0108"></a>SR-0108 · [github.com/FreeCAD/FreeCAD](<https://github.com/FreeCAD/FreeCAD>) · repository metadata retrieved
-- <a id="sr-0109"></a>SR-0109 · [github.com/ggml-org/llama.cpp](<https://github.com/ggml-org/llama.cpp>) · not yet checked
-- <a id="sr-0110"></a>SR-0110 · [github.com/giampaolo/psutil](<https://github.com/giampaolo/psutil>) · not yet checked
-- <a id="sr-0111"></a>SR-0111 · [github.com/gitleaks/gitleaks](<https://github.com/gitleaks/gitleaks>) · not yet checked
-- <a id="sr-0112"></a>SR-0112 · [github.com/godotengine/godot](<https://github.com/godotengine/godot>) · not yet checked
-- <a id="sr-0113"></a>SR-0113 · [github.com/google-ai-edge/mediapipe](<https://github.com/google-ai-edge/mediapipe>) · not yet checked
-- <a id="sr-0114"></a>SR-0114 · [github.com/google-deepmind/mujoco](<https://github.com/google-deepmind/mujoco>) · not yet checked
-- <a id="sr-0115"></a>SR-0115 · [github.com/google/diff-match-patch](<https://github.com/google/diff-match-patch>) · not yet checked
-- <a id="sr-0116"></a>SR-0116 · [github.com/google/nsjail](<https://github.com/google/nsjail>)
-- <a id="sr-0117"></a>SR-0117 · [github.com/google/or-tools](<https://github.com/google/or-tools>) · not yet checked
-- <a id="sr-0118"></a>SR-0118 · [github.com/GoogleChrome/lighthouse](<https://github.com/GoogleChrome/lighthouse>) · repository metadata retrieved
-- <a id="sr-0119"></a>SR-0119 · [github.com/grafana/k6](<https://github.com/grafana/k6>) · not yet checked
-- <a id="sr-0120"></a>SR-0120 · [github.com/GrapesJS/grapesjs](<https://github.com/GrapesJS/grapesjs>) · repository metadata retrieved
-- <a id="sr-0121"></a>SR-0121 · [github.com/graphdeco-inria/gaussian-splatting](<https://github.com/graphdeco-inria/gaussian-splatting>) · not yet checked
-- <a id="sr-0122"></a>SR-0122 · [github.com/great-expectations/great_expectations](<https://github.com/great-expectations/great_expectations>) · not yet checked
-- <a id="sr-0123"></a>SR-0123 · [github.com/guoyww/AnimateDiff](<https://github.com/guoyww/AnimateDiff>) · not yet checked
-- <a id="sr-0124"></a>SR-0124 · [github.com/h5p/h5p-php-library](<https://github.com/h5p/h5p-php-library>) · not yet checked
-- <a id="sr-0125"></a>SR-0125 · [github.com/HandBrake/HandBrake](<https://github.com/HandBrake/HandBrake>) · repository metadata retrieved
-- <a id="sr-0126"></a>SR-0126 · [github.com/haotian-liu/LLaVA](<https://github.com/haotian-liu/LLaVA>) · not yet checked
-- <a id="sr-0127"></a>SR-0127 · [github.com/home-assistant/core](<https://github.com/home-assistant/core>) · not yet checked
-- <a id="sr-0128"></a>SR-0128 · [github.com/huggingface/agents-course](<https://github.com/huggingface/agents-course>) · not yet checked
-- <a id="sr-0129"></a>SR-0129 · [github.com/huggingface/datasets](<https://github.com/huggingface/datasets>) · not yet checked
-- <a id="sr-0130"></a>SR-0130 · [github.com/huggingface/diffusers](<https://github.com/huggingface/diffusers>) · pinned upstream content previously retrieved
-- <a id="sr-0131"></a>SR-0131 · [github.com/huggingface/peft](<https://github.com/huggingface/peft>) · pinned upstream content previously retrieved
-- <a id="sr-0132"></a>SR-0132 · [github.com/huggingface/smolagents](<https://github.com/huggingface/smolagents>) · pinned upstream content previously retrieved
-- <a id="sr-0133"></a>SR-0133 · [github.com/huggingface/transformers](<https://github.com/huggingface/transformers>) · pinned upstream content previously retrieved
-- <a id="sr-0134"></a>SR-0134 · [github.com/huggingface/trl](<https://github.com/huggingface/trl>) · not yet checked
-- <a id="sr-0135"></a>SR-0135 · [github.com/hustvl/ViTMatte](<https://github.com/hustvl/ViTMatte>) · not yet checked
-- <a id="sr-0136"></a>SR-0136 · [github.com/HypothesisWorks/hypothesis](<https://github.com/HypothesisWorks/hypothesis>) · pinned upstream content previously retrieved
-- <a id="sr-0137"></a>SR-0137 · [github.com/hzwer/ECCV2022-RIFE](<https://github.com/hzwer/ECCV2022-RIFE>) · not yet checked
-- <a id="sr-0138"></a>SR-0138 · [github.com/IfcOpenShell/IfcOpenShell](<https://github.com/IfcOpenShell/IfcOpenShell>) · repository metadata retrieved
-- <a id="sr-0139"></a>SR-0139 · [github.com/ifzhang/ByteTrack](<https://github.com/ifzhang/ByteTrack>) · not yet checked
-- <a id="sr-0140"></a>SR-0140 · [github.com/ImageMagick/ImageMagick](<https://github.com/ImageMagick/ImageMagick>) · repository metadata retrieved
-- <a id="sr-0141"></a>SR-0141 · [github.com/iterative/dvc](<https://github.com/iterative/dvc>) · not yet checked
-- <a id="sr-0142"></a>SR-0142 · [github.com/jgm/pandoc](<https://github.com/jgm/pandoc>) · pinned upstream content previously retrieved
-- <a id="sr-0143"></a>SR-0143 · [github.com/jitsi/jitsi-meet](<https://github.com/jitsi/jitsi-meet>)
-- <a id="sr-0144"></a>SR-0144 · [github.com/juanfont/headscale](<https://github.com/juanfont/headscale>)
-- <a id="sr-0145"></a>SR-0145 · [github.com/jupyter/jupyterlab](<https://github.com/jupyter/jupyterlab>)
-- <a id="sr-0146"></a>SR-0146 · [github.com/K-Dense-AI/scientific-agent-skills](<https://github.com/K-Dense-AI/scientific-agent-skills>)
-- <a id="sr-0147"></a>SR-0147 · [github.com/keycloak/keycloak](<https://github.com/keycloak/keycloak>) · not yet checked
-- <a id="sr-0148"></a>SR-0148 · [github.com/KlingAIResearch/LivePortrait](<https://github.com/KlingAIResearch/LivePortrait>)
-- <a id="sr-0149"></a>SR-0149 · [github.com/kovidgoyal/calibre](<https://github.com/kovidgoyal/calibre>) · not yet checked
-- <a id="sr-0150"></a>SR-0150 · [github.com/kurtmckee/feedparser](<https://github.com/kurtmckee/feedparser>)
-- <a id="sr-0151"></a>SR-0151 · [github.com/KwaiVGI/LivePortrait](<https://github.com/KwaiVGI/LivePortrait>) · repository metadata retrieved
-- <a id="sr-0152"></a>SR-0152 · [github.com/langchain-ai/langgraph](<https://github.com/langchain-ai/langgraph>) · pinned upstream content previously retrieved
-- <a id="sr-0153"></a>SR-0153 · [github.com/laravel/laravel](<https://github.com/laravel/laravel>) · not yet checked
-- <a id="sr-0154"></a>SR-0154 · [github.com/learningequality/kolibri](<https://github.com/learningequality/kolibri>) · not yet checked
-- <a id="sr-0155"></a>SR-0155 · [github.com/librosa/librosa](<https://github.com/librosa/librosa>) · not yet checked
-- <a id="sr-0156"></a>SR-0156 · [github.com/libvips/libvips](<https://github.com/libvips/libvips>) · not yet checked
-- <a id="sr-0157"></a>SR-0157 · [github.com/Lightricks/LTX-Video](<https://github.com/Lightricks/LTX-Video>) · repository metadata retrieved
-- <a id="sr-0158"></a>SR-0158 · [github.com/livekit/agents](<https://github.com/livekit/agents>) · not yet checked
-- <a id="sr-0159"></a>SR-0159 · [github.com/livekit/livekit](<https://github.com/livekit/livekit>)
-- <a id="sr-0160"></a>SR-0160 · [github.com/lllyasviel/ControlNet](<https://github.com/lllyasviel/ControlNet>) · not yet checked
-- <a id="sr-0161"></a>SR-0161 · [github.com/log2timeline/plaso](<https://github.com/log2timeline/plaso>) · not yet checked
-- <a id="sr-0162"></a>SR-0162 · [github.com/lukas-blecher/LaTeX-OCR](<https://github.com/lukas-blecher/LaTeX-OCR>) · not yet checked
-- <a id="sr-0163"></a>SR-0163 · [github.com/magenta/magenta](<https://github.com/magenta/magenta>) · not yet checked
-- <a id="sr-0164"></a>SR-0164 · [github.com/ManimCommunity/manim](<https://github.com/ManimCommunity/manim>) · repository metadata retrieved
-- <a id="sr-0165"></a>SR-0165 · [github.com/marp-team/marp-cli](<https://github.com/marp-team/marp-cli>) · not yet checked
-- <a id="sr-0166"></a>SR-0166 · [github.com/matomo-org/matomo](<https://github.com/matomo-org/matomo>) · not yet checked
-- <a id="sr-0167"></a>SR-0167 · [github.com/matplotlib/matplotlib](<https://github.com/matplotlib/matplotlib>) · not yet checked
-- <a id="sr-0168"></a>SR-0168 · [github.com/MatthiasValvekens/pyHanko](<https://github.com/MatthiasValvekens/pyHanko>) · repository metadata retrieved
-- <a id="sr-0169"></a>SR-0169 · [github.com/MediaArea/MediaInfoLib](<https://github.com/MediaArea/MediaInfoLib>) · repository metadata retrieved
-- <a id="sr-0170"></a>SR-0170 · [github.com/megvii-research/NAFNet](<https://github.com/megvii-research/NAFNet>) · not yet checked
-- <a id="sr-0171"></a>SR-0171 · [github.com/mem0ai/mem0](<https://github.com/mem0ai/mem0>) · not yet checked
-- <a id="sr-0172"></a>SR-0172 · [github.com/mementum/backtrader](<https://github.com/mementum/backtrader>)
-- <a id="sr-0173"></a>SR-0173 · [github.com/mendableai/firecrawl](<https://github.com/mendableai/firecrawl>) · not yet checked
-- <a id="sr-0174"></a>SR-0174 · [github.com/microsoft/autogen](<https://github.com/microsoft/autogen>) · not yet checked
-- <a id="sr-0175"></a>SR-0175 · [github.com/microsoft/graphrag](<https://github.com/microsoft/graphrag>) · not yet checked
-- <a id="sr-0176"></a>SR-0176 · [github.com/microsoft/markitdown](<https://github.com/microsoft/markitdown>) · not yet checked
-- <a id="sr-0177"></a>SR-0177 · [github.com/microsoft/monaco-editor](<https://github.com/microsoft/monaco-editor>)
-- <a id="sr-0178"></a>SR-0178 · [github.com/microsoft/onnxruntime](<https://github.com/microsoft/onnxruntime>) · not yet checked
-- <a id="sr-0179"></a>SR-0179 · [github.com/microsoft/playwright](<https://github.com/microsoft/playwright>) · pinned upstream content previously retrieved
-- <a id="sr-0180"></a>SR-0180 · [github.com/microsoft/presidio](<https://github.com/microsoft/presidio>) · not yet checked
-- <a id="sr-0181"></a>SR-0181 · [github.com/microsoft/skills](<https://github.com/microsoft/skills>)
-- <a id="sr-0182"></a>SR-0182 · [github.com/microsoft/TypeScript](<https://github.com/microsoft/TypeScript>) · not yet checked
-- <a id="sr-0183"></a>SR-0183 · [github.com/MicrosoftDocs/Agent-Skills](<https://github.com/MicrosoftDocs/Agent-Skills>)
-- <a id="sr-0184"></a>SR-0184 · [github.com/mifi/lossless-cut](<https://github.com/mifi/lossless-cut>) · not yet checked
-- <a id="sr-0185"></a>SR-0185 · [github.com/mixxxdj/mixxx](<https://github.com/mixxxdj/mixxx>) · not yet checked
-- <a id="sr-0186"></a>SR-0186 · [github.com/mjs/imapclient](<https://github.com/mjs/imapclient>) · not yet checked
-- <a id="sr-0187"></a>SR-0187 · [github.com/mkdocs/mkdocs](<https://github.com/mkdocs/mkdocs>) · not yet checked
-- <a id="sr-0188"></a>SR-0188 · [github.com/mlflow/mlflow](<https://github.com/mlflow/mlflow>) · pinned upstream content previously retrieved
-- <a id="sr-0189"></a>SR-0189 · [github.com/mm2/Little-CMS](<https://github.com/mm2/Little-CMS>) · not yet checked
-- <a id="sr-0190"></a>SR-0190 · [github.com/moodle/moodle](<https://github.com/moodle/moodle>) · pinned upstream content previously retrieved
-- <a id="sr-0191"></a>SR-0191 · [github.com/mozilla/mozjpeg](<https://github.com/mozilla/mozjpeg>) · not yet checked
-- <a id="sr-0192"></a>SR-0192 · [github.com/mozilla/pdf.js](<https://github.com/mozilla/pdf.js>) · not yet checked
-- <a id="sr-0193"></a>SR-0193 · [github.com/mrdoob/three.js](<https://github.com/mrdoob/three.js>) · not yet checked
-- <a id="sr-0194"></a>SR-0194 · [github.com/MTG/essentia](<https://github.com/MTG/essentia>) · repository metadata retrieved
-- <a id="sr-0195"></a>SR-0195 · [github.com/musescore/MuseScore](<https://github.com/musescore/MuseScore>) · not yet checked
-- <a id="sr-0196"></a>SR-0196 · [github.com/myshell-ai/OpenVoice](<https://github.com/myshell-ai/OpenVoice>) · not yet checked
-- <a id="sr-0197"></a>SR-0197 · [github.com/n8n-io/n8n](<https://github.com/n8n-io/n8n>) · not yet checked
-- <a id="sr-0198"></a>SR-0198 · [github.com/nerfstudio-project/nerfstudio](<https://github.com/nerfstudio-project/nerfstudio>) · not yet checked
-- <a id="sr-0199"></a>SR-0199 · [github.com/neuralchen/SimSwap](<https://github.com/neuralchen/SimSwap>)
-- <a id="sr-0200"></a>SR-0200 · [github.com/node-red/node-red](<https://github.com/node-red/node-red>) · not yet checked
-- <a id="sr-0201"></a>SR-0201 · [github.com/numpy/numpy](<https://github.com/numpy/numpy>) · pinned upstream content previously retrieved
-- <a id="sr-0202"></a>SR-0202 · [github.com/NVIDIA/garak](<https://github.com/NVIDIA/garak>) · repository metadata retrieved
-- <a id="sr-0203"></a>SR-0203 · [github.com/obra/superpowers](<https://github.com/obra/superpowers>)
-- <a id="sr-0204"></a>SR-0204 · [github.com/obsproject/obs-studio](<https://github.com/obsproject/obs-studio>) · not yet checked
-- <a id="sr-0205"></a>SR-0205 · [github.com/ocrmypdf/OCRmyPDF](<https://github.com/ocrmypdf/OCRmyPDF>) · not yet checked
-- <a id="sr-0206"></a>SR-0206 · [github.com/OISF/suricata](<https://github.com/OISF/suricata>) · repository metadata retrieved
-- <a id="sr-0207"></a>SR-0207 · [github.com/ollama/ollama](<https://github.com/ollama/ollama>) · not yet checked
-- <a id="sr-0208"></a>SR-0208 · [github.com/open-mmlab/mmpose](<https://github.com/open-mmlab/mmpose>) · not yet checked
-- <a id="sr-0209"></a>SR-0209 · [github.com/open-policy-agent/opa](<https://github.com/open-policy-agent/opa>) · pinned upstream content previously retrieved
-- <a id="sr-0210"></a>SR-0210 · [github.com/open-telemetry/opentelemetry-collector](<https://github.com/open-telemetry/opentelemetry-collector>) · not yet checked
-- <a id="sr-0211"></a>SR-0211 · [github.com/openai/whisper](<https://github.com/openai/whisper>) · not yet checked
-- <a id="sr-0212"></a>SR-0212 · [github.com/OpenBB-finance/OpenBB](<https://github.com/OpenBB-finance/OpenBB>)
-- <a id="sr-0213"></a>SR-0213 · [github.com/openbq-org/OpenBB](<https://github.com/openbq-org/OpenBB>)
-- <a id="sr-0214"></a>SR-0214 · [github.com/opencv/opencv](<https://github.com/opencv/opencv>) · pinned upstream content previously retrieved
-- <a id="sr-0215"></a>SR-0215 · [github.com/openedx/edx-platform](<https://github.com/openedx/edx-platform>) · not yet checked
-- <a id="sr-0216"></a>SR-0216 · [github.com/OpenHands/OpenHands](<https://github.com/OpenHands/OpenHands>) · repository metadata retrieved
-- <a id="sr-0217"></a>SR-0217 · [github.com/OpenLineage/OpenLineage](<https://github.com/OpenLineage/OpenLineage>) · repository metadata retrieved
-- <a id="sr-0218"></a>SR-0218 · [github.com/opensearch-project/OpenSearch](<https://github.com/opensearch-project/OpenSearch>) · not yet checked
-- <a id="sr-0219"></a>SR-0219 · [github.com/openssl/openssl](<https://github.com/openssl/openssl>) · not yet checked
-- <a id="sr-0220"></a>SR-0220 · [github.com/OpenTalker/SadTalker](<https://github.com/OpenTalker/SadTalker>) · repository metadata retrieved
-- <a id="sr-0221"></a>SR-0221 · [github.com/opentofu/opentofu](<https://github.com/opentofu/opentofu>) · not yet checked
-- <a id="sr-0222"></a>SR-0222 · [github.com/opentoonz/opentoonz](<https://github.com/opentoonz/opentoonz>) · not yet checked
-- <a id="sr-0223"></a>SR-0223 · [github.com/openvinotoolkit/openvino](<https://github.com/openvinotoolkit/openvino>) · not yet checked
-- <a id="sr-0224"></a>SR-0224 · [github.com/OSGeo/gdal](<https://github.com/OSGeo/gdal>) · repository metadata retrieved
-- <a id="sr-0225"></a>SR-0225 · [github.com/OWASP/ASVS](<https://github.com/OWASP/ASVS>) · repository metadata retrieved
-- <a id="sr-0226"></a>SR-0226 · [github.com/PaddlePaddle/PaddleOCR](<https://github.com/PaddlePaddle/PaddleOCR>) · repository metadata retrieved
-- <a id="sr-0227"></a>SR-0227 · [github.com/pandas-dev/pandas](<https://github.com/pandas-dev/pandas>) · pinned upstream content previously retrieved
-- <a id="sr-0228"></a>SR-0228 · [github.com/penpot/penpot](<https://github.com/penpot/penpot>) · not yet checked
-- <a id="sr-0229"></a>SR-0229 · [github.com/pgbackrest/pgbackrest](<https://github.com/pgbackrest/pgbackrest>) · not yet checked
-- <a id="sr-0230"></a>SR-0230 · [github.com/piddnad/DDColor](<https://github.com/piddnad/DDColor>) · not yet checked
-- <a id="sr-0231"></a>SR-0231 · [github.com/pikepdf/pikepdf](<https://github.com/pikepdf/pikepdf>) · not yet checked
-- <a id="sr-0232"></a>SR-0232 · [github.com/pipecat-ai/pipecat](<https://github.com/pipecat-ai/pipecat>) · not yet checked
-- <a id="sr-0233"></a>SR-0233 · [github.com/PixarAnimationStudios/OpenUSD](<https://github.com/PixarAnimationStudios/OpenUSD>) · repository metadata retrieved
-- <a id="sr-0234"></a>SR-0234 · [github.com/plotly/plotly.py](<https://github.com/plotly/plotly.py>) · not yet checked
-- <a id="sr-0235"></a>SR-0235 · [github.com/polakowo/vectorbt](<https://github.com/polakowo/vectorbt>)
-- <a id="sr-0236"></a>SR-0236 · [github.com/princeton-vl/RAFT](<https://github.com/princeton-vl/RAFT>) · not yet checked
-- <a id="sr-0237"></a>SR-0237 · [github.com/prometheus/prometheus](<https://github.com/prometheus/prometheus>) · not yet checked
-- <a id="sr-0238"></a>SR-0238 · [github.com/prusa3d/PrusaSlicer](<https://github.com/prusa3d/PrusaSlicer>) · not yet checked
-- <a id="sr-0239"></a>SR-0239 · [github.com/pyannote/pyannote-audio](<https://github.com/pyannote/pyannote-audio>) · not yet checked
-- <a id="sr-0240"></a>SR-0240 · [github.com/pyca/cryptography](<https://github.com/pyca/cryptography>) · not yet checked
-- <a id="sr-0241"></a>SR-0241 · [github.com/pydantic/pydantic](<https://github.com/pydantic/pydantic>) · pinned upstream content previously retrieved
-- <a id="sr-0242"></a>SR-0242 · [github.com/pydantic/pydantic-ai](<https://github.com/pydantic/pydantic-ai>) · pinned upstream content previously retrieved
-- <a id="sr-0243"></a>SR-0243 · [github.com/pydata/xarray](<https://github.com/pydata/xarray>) · not yet checked
-- <a id="sr-0244"></a>SR-0244 · [github.com/pytest-dev/pytest](<https://github.com/pytest-dev/pytest>) · pinned upstream content previously retrieved
-- <a id="sr-0245"></a>SR-0245 · [github.com/python-openxml/python-docx](<https://github.com/python-openxml/python-docx>) · pinned upstream content previously retrieved
-- <a id="sr-0246"></a>SR-0246 · [github.com/python-pillow/Pillow](<https://github.com/python-pillow/Pillow>) · pinned upstream content previously retrieved
-- <a id="sr-0247"></a>SR-0247 · [github.com/pytorch/pytorch](<https://github.com/pytorch/pytorch>) · pinned upstream content previously retrieved
-- <a id="sr-0248"></a>SR-0248 · [github.com/qdrant/qdrant](<https://github.com/qdrant/qdrant>) · pinned upstream content previously retrieved
-- <a id="sr-0249"></a>SR-0249 · [github.com/qgis/QGIS](<https://github.com/qgis/QGIS>) · not yet checked
-- <a id="sr-0250"></a>SR-0250 · [github.com/QwenLM/Qwen3-TTS](<https://github.com/QwenLM/Qwen3-TTS>) · repository metadata retrieved
-- <a id="sr-0251"></a>SR-0251 · [github.com/ray-project/ray](<https://github.com/ray-project/ray>) · not yet checked
-- <a id="sr-0252"></a>SR-0252 · [github.com/rclone/rclone](<https://github.com/rclone/rclone>) · not yet checked
-- <a id="sr-0253"></a>SR-0253 · [github.com/ReFirmLabs/binwalk](<https://github.com/ReFirmLabs/binwalk>) · repository metadata retrieved
-- <a id="sr-0254"></a>SR-0254 · [github.com/remotion-dev/remotion](<https://github.com/remotion-dev/remotion>) · not yet checked
-- <a id="sr-0255"></a>SR-0255 · [github.com/renpy/renpy](<https://github.com/renpy/renpy>) · not yet checked
-- <a id="sr-0256"></a>SR-0256 · [github.com/resemble-ai/chatterbox](<https://github.com/resemble-ai/chatterbox>) · not yet checked
-- <a id="sr-0257"></a>SR-0257 · [github.com/restic/restic](<https://github.com/restic/restic>) · not yet checked
-- <a id="sr-0258"></a>SR-0258 · [github.com/Rikorose/DeepFilterNet](<https://github.com/Rikorose/DeepFilterNet>) · repository metadata retrieved
-- <a id="sr-0259"></a>SR-0259 · [github.com/ros2/ros2](<https://github.com/ros2/ros2>) · not yet checked
-- <a id="sr-0260"></a>SR-0260 · [github.com/RVC-Boss/GPT-SoVITS](<https://github.com/RVC-Boss/GPT-SoVITS>) · repository metadata retrieved
-- <a id="sr-0261"></a>SR-0261 · [github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI](<https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI>) · repository metadata retrieved
-- <a id="sr-0262"></a>SR-0262 · [github.com/salesagility/SuiteCRM](<https://github.com/salesagility/SuiteCRM>) · not yet checked
-- <a id="sr-0263"></a>SR-0263 · [github.com/scanny/python-pptx](<https://github.com/scanny/python-pptx>) · not yet checked
-- <a id="sr-0264"></a>SR-0264 · [github.com/scikit-learn/scikit-learn](<https://github.com/scikit-learn/scikit-learn>) · not yet checked
-- <a id="sr-0265"></a>SR-0265 · [github.com/scipy/scipy](<https://github.com/scipy/scipy>) · not yet checked
-- <a id="sr-0266"></a>SR-0266 · [github.com/sczhou/CodeFormer](<https://github.com/sczhou/CodeFormer>) · not yet checked
-- <a id="sr-0267"></a>SR-0267 · [github.com/sczhou/ProPainter](<https://github.com/sczhou/ProPainter>) · not yet checked
-- <a id="sr-0268"></a>SR-0268 · [github.com/searxng/searxng](<https://github.com/searxng/searxng>) · not yet checked
-- <a id="sr-0269"></a>SR-0269 · [github.com/semgrep/semgrep](<https://github.com/semgrep/semgrep>) · not yet checked
-- <a id="sr-0270"></a>SR-0270 · [github.com/shssoichiro/oxipng](<https://github.com/shssoichiro/oxipng>) · not yet checked
-- <a id="sr-0271"></a>SR-0271 · [github.com/sigstore/cosign](<https://github.com/sigstore/cosign>) · not yet checked
-- <a id="sr-0272"></a>SR-0272 · [github.com/sleuthkit/autopsy](<https://github.com/sleuthkit/autopsy>) · not yet checked
-- <a id="sr-0273"></a>SR-0273 · [github.com/sleuthkit/sleuthkit](<https://github.com/sleuthkit/sleuthkit>) · not yet checked
-- <a id="sr-0274"></a>SR-0274 · [github.com/snakers4/silero-vad](<https://github.com/snakers4/silero-vad>) · not yet checked
-- <a id="sr-0275"></a>SR-0275 · [github.com/spotify/basic-pitch](<https://github.com/spotify/basic-pitch>) · not yet checked
-- <a id="sr-0276"></a>SR-0276 · [github.com/sqlalchemy/alembic](<https://github.com/sqlalchemy/alembic>) · not yet checked
-- <a id="sr-0277"></a>SR-0277 · [github.com/sqlalchemy/sqlalchemy](<https://github.com/sqlalchemy/sqlalchemy>) · pinned upstream content previously retrieved
-- <a id="sr-0278"></a>SR-0278 · [github.com/Stability-AI/stable-audio-tools](<https://github.com/Stability-AI/stable-audio-tools>) · repository metadata retrieved
-- <a id="sr-0279"></a>SR-0279 · [github.com/statsmodels/statsmodels](<https://github.com/statsmodels/statsmodels>) · not yet checked
-- <a id="sr-0280"></a>SR-0280 · [github.com/storybookjs/storybook](<https://github.com/storybookjs/storybook>) · not yet checked
-- <a id="sr-0281"></a>SR-0281 · [github.com/SubtitleEdit/subtitleedit](<https://github.com/SubtitleEdit/subtitleedit>) · repository metadata retrieved
-- <a id="sr-0282"></a>SR-0282 · [github.com/SWE-agent/SWE-agent](<https://github.com/SWE-agent/SWE-agent>) · repository metadata retrieved
-- <a id="sr-0283"></a>SR-0283 · [github.com/SWivid/F5-TTS](<https://github.com/SWivid/F5-TTS>) · repository metadata retrieved
-- <a id="sr-0284"></a>SR-0284 · [github.com/swz30/Restormer](<https://github.com/swz30/Restormer>) · not yet checked
-- <a id="sr-0285"></a>SR-0285 · [github.com/sympy/sympy](<https://github.com/sympy/sympy>) · pinned upstream content previously retrieved
-- <a id="sr-0286"></a>SR-0286 · [github.com/SYSTRAN/faster-whisper](<https://github.com/SYSTRAN/faster-whisper>) · repository metadata retrieved
-- <a id="sr-0287"></a>SR-0287 · [github.com/tailwindlabs/tailwindcss](<https://github.com/tailwindlabs/tailwindcss>) · not yet checked
-- <a id="sr-0288"></a>SR-0288 · [github.com/tauri-apps/tauri](<https://github.com/tauri-apps/tauri>) · not yet checked
-- <a id="sr-0289"></a>SR-0289 · [github.com/tencent-ailab/IP-Adapter](<https://github.com/tencent-ailab/IP-Adapter>) · not yet checked
-- <a id="sr-0290"></a>SR-0290 · [github.com/Tencent-Hunyuan/Hunyuan3D-2](<https://github.com/Tencent-Hunyuan/Hunyuan3D-2>) · repository metadata retrieved
-- <a id="sr-0291"></a>SR-0291 · [github.com/Tencent-Hunyuan/Hunyuan3D-2.1](<https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1>) · repository metadata retrieved
-- <a id="sr-0292"></a>SR-0292 · [github.com/Tencent-Hunyuan/HunyuanVideo](<https://github.com/Tencent-Hunyuan/HunyuanVideo>) · repository metadata retrieved
-- <a id="sr-0293"></a>SR-0293 · [github.com/TencentARC/GFPGAN](<https://github.com/TencentARC/GFPGAN>) · repository metadata retrieved
-- <a id="sr-0294"></a>SR-0294 · [github.com/tesseract-ocr/tesseract](<https://github.com/tesseract-ocr/tesseract>) · not yet checked
-- <a id="sr-0295"></a>SR-0295 · [github.com/TMElyralab/MuseTalk](<https://github.com/TMElyralab/MuseTalk>) · repository metadata retrieved
-- <a id="sr-0296"></a>SR-0296 · [github.com/tox-dev/pipdeptree](<https://github.com/tox-dev/pipdeptree>) · not yet checked
-- <a id="sr-0297"></a>SR-0297 · [github.com/tree-sitter/tree-sitter](<https://github.com/tree-sitter/tree-sitter>) · not yet checked
-- <a id="sr-0298"></a>SR-0298 · [github.com/twbs/bootstrap](<https://github.com/twbs/bootstrap>) · not yet checked
-- <a id="sr-0299"></a>SR-0299 · [github.com/typst/typst](<https://github.com/typst/typst>) · pinned upstream content previously retrieved
-- <a id="sr-0300"></a>SR-0300 · [github.com/UKPLab/sentence-transformers](<https://github.com/UKPLab/sentence-transformers>) · pinned upstream content previously retrieved
-- <a id="sr-0301"></a>SR-0301 · [github.com/unicode-org/icu](<https://github.com/unicode-org/icu>) · pinned upstream content previously retrieved
-- <a id="sr-0302"></a>SR-0302 · [github.com/ValveSoftware/steam-audio](<https://github.com/ValveSoftware/steam-audio>) · repository metadata retrieved
-- <a id="sr-0303"></a>SR-0303 · [github.com/vercel-labs/agent-skills](<https://github.com/vercel-labs/agent-skills>)
-- <a id="sr-0304"></a>SR-0304 · [github.com/vikunja/vikunja](<https://github.com/vikunja/vikunja>)
-- <a id="sr-0305"></a>SR-0305 · [github.com/vllm-project/vllm](<https://github.com/vllm-project/vllm>) · not yet checked
-- <a id="sr-0306"></a>SR-0306 · [github.com/volatilityfoundation/volatility3](<https://github.com/volatilityfoundation/volatility3>) · not yet checked
-- <a id="sr-0307"></a>SR-0307 · [github.com/Wan-Video/Wan2.2](<https://github.com/Wan-Video/Wan2.2>) · repository metadata retrieved
-- <a id="sr-0308"></a>SR-0308 · [github.com/wazuh/wazuh](<https://github.com/wazuh/wazuh>) · not yet checked
-- <a id="sr-0309"></a>SR-0309 · [github.com/WeblateOrg/weblate](<https://github.com/WeblateOrg/weblate>) · repository metadata retrieved
-- <a id="sr-0310"></a>SR-0310 · [github.com/WerWolv/ImHex](<https://github.com/WerWolv/ImHex>) · repository metadata retrieved
-- <a id="sr-0311"></a>SR-0311 · [github.com/xinntao/Real-ESRGAN](<https://github.com/xinntao/Real-ESRGAN>) · not yet checked
-- <a id="sr-0312"></a>SR-0312 · [github.com/zai-org/CogVideo](<https://github.com/zai-org/CogVideo>)
-- <a id="sr-0313"></a>SR-0313 · [github.com/zaproxy/zaproxy](<https://github.com/zaproxy/zaproxy>) · not yet checked
-- <a id="sr-0314"></a>SR-0314 · [github.com/ZhengPeng7/BiRefNet](<https://github.com/ZhengPeng7/BiRefNet>) · repository metadata retrieved
-- <a id="sr-0315"></a>SR-0315 · [github.com/zotero/zotero](<https://github.com/zotero/zotero>) · not yet checked
-- <a id="sr-0316"></a>SR-0316 · [github.com/Zulko/moviepy](<https://github.com/Zulko/moviepy>)
-- <a id="sr-0317"></a>SR-0317 · [go.dev/doc](<https://go.dev/doc/>) · not yet checked
-- <a id="sr-0318"></a>SR-0318 · [help.tallysolutions.com](<https://help.tallysolutions.com/>) · not yet checked
-- <a id="sr-0319"></a>SR-0319 · [huggingface.co/datasets](<https://huggingface.co/datasets>)
-- <a id="sr-0320"></a>SR-0320 · [huggingface.co/learn](<https://huggingface.co/learn>) · not yet checked
-- <a id="sr-0321"></a>SR-0321 · [huggingface.co/models](<https://huggingface.co/models>)
-- <a id="sr-0322"></a>SR-0322 · [huggingface.co/papers](<https://huggingface.co/papers>)
-- <a id="sr-0323"></a>SR-0323 · [huggingface.co/Qwen](<https://huggingface.co/Qwen>) · not yet checked
-- <a id="sr-0324"></a>SR-0324 · [indiacode.gov.in](<https://indiacode.gov.in/>)
-- <a id="sr-0325"></a>SR-0325 · [inkscape.org](<https://inkscape.org/>) · not yet checked
-- <a id="sr-0326"></a>SR-0326 · [investor.sebi.gov.in](<https://investor.sebi.gov.in/>)
-- <a id="sr-0327"></a>SR-0327 · [kdenlive.org](<https://kdenlive.org/>) · not yet checked
-- <a id="sr-0328"></a>SR-0328 · [kotlinlang.org/docs/home.html](<https://kotlinlang.org/docs/home.html>) · not yet checked
-- <a id="sr-0329"></a>SR-0329 · [krita.org](<https://krita.org/>) · not yet checked
-- <a id="sr-0330"></a>SR-0330 · [modelcontextprotocol.io](<https://modelcontextprotocol.io/>) · not yet checked
-- <a id="sr-0331"></a>SR-0331 · [nginx.org](<https://nginx.org/>) · not yet checked
-- <a id="sr-0332"></a>SR-0332 · [ngspice.sourceforge.io](<https://ngspice.sourceforge.io/>) · not yet checked
-- <a id="sr-0333"></a>SR-0333 · [ollama.com](<https://ollama.com/>)
-- <a id="sr-0334"></a>SR-0334 · [openalex.org](<https://openalex.org/>) · not yet checked
-- <a id="sr-0335"></a>SR-0335 · [openfoam.org](<https://openfoam.org/>) · not yet checked
-- <a id="sr-0336"></a>SR-0336 · [openjdk.org](<https://openjdk.org/>) · not yet checked
-- <a id="sr-0337"></a>SR-0337 · [openpyxl.readthedocs.io](<https://openpyxl.readthedocs.io/>) · not yet checked
-- <a id="sr-0338"></a>SR-0338 · [openreview.net](<https://openreview.net/>)
-- <a id="sr-0339"></a>SR-0339 · [opensource.org](<https://opensource.org/>)
-- <a id="sr-0340"></a>SR-0340 · [owasp.org](<https://owasp.org/>) · not yet checked
-- <a id="sr-0341"></a>SR-0341 · [packagist.org](<https://packagist.org/>)
-- <a id="sr-0342"></a>SR-0342 · [phet.colorado.edu](<https://phet.colorado.edu/>) · not yet checked
-- <a id="sr-0343"></a>SR-0343 · [pypi.org](<https://pypi.org/>)
-- <a id="sr-0344"></a>SR-0344 · [razorpay.com/docs](<https://razorpay.com/docs/>) · not yet checked
-- <a id="sr-0345"></a>SR-0345 · [skills.sh](<https://skills.sh/>)
-- <a id="sr-0346"></a>SR-0346 · [spdx.org](<https://spdx.org/>)
-- <a id="sr-0347"></a>SR-0347 · [sqlite.org/docs.html](<https://sqlite.org/docs.html>) · not yet checked
-- <a id="sr-0348"></a>SR-0348 · [vikunja.io](<https://vikunja.io/>) · not yet checked
-- <a id="sr-0349"></a>SR-0349 · [www.blender.org](<https://www.blender.org/>) · not yet checked
-- <a id="sr-0350"></a>SR-0350 · [www.cast.org](<https://www.cast.org/>) · not yet checked
-- <a id="sr-0351"></a>SR-0351 · [www.cgsecurity.org](<https://www.cgsecurity.org/>) · not yet checked
-- <a id="sr-0352"></a>SR-0352 · [www.ghostscript.com](<https://www.ghostscript.com/>) · not yet checked
-- <a id="sr-0353"></a>SR-0353 · [www.gnucash.org](<https://www.gnucash.org/>) · not yet checked
-- <a id="sr-0354"></a>SR-0354 · [www.gst.gov.in](<https://www.gst.gov.in/>) · not yet checked
-- <a id="sr-0355"></a>SR-0355 · [www.incometax.gov.in](<https://www.incometax.gov.in/>) · not yet checked
-- <a id="sr-0356"></a>SR-0356 · [www.khanacademy.org](<https://www.khanacademy.org/>) · not yet checked
-- <a id="sr-0357"></a>SR-0357 · [www.khronos.org/gltf](<https://www.khronos.org/gltf/>) · not yet checked
-- <a id="sr-0358"></a>SR-0358 · [www.kicad.org](<https://www.kicad.org/>) · not yet checked
-- <a id="sr-0359"></a>SR-0359 · [www.nist.gov](<https://www.nist.gov/>)
-- <a id="sr-0360"></a>SR-0360 · [www.nist.gov/itl/ai-risk-management-framework](<https://www.nist.gov/itl/ai-risk-management-framework>) · not yet checked
-- <a id="sr-0361"></a>SR-0361 · [www.nist.gov/privacy-framework](<https://www.nist.gov/privacy-framework>) · not yet checked
-- <a id="sr-0362"></a>SR-0362 · [www.npmjs.com](<https://www.npmjs.com/>)
-- <a id="sr-0363"></a>SR-0363 · [www.nseindia.com](<https://www.nseindia.com/>)
-- <a id="sr-0364"></a>SR-0364 · [www.php.net/docs.php](<https://www.php.net/docs.php>) · not yet checked
-- <a id="sr-0365"></a>SR-0365 · [www.plainlanguage.gov](<https://www.plainlanguage.gov/>) · not yet checked
-- <a id="sr-0366"></a>SR-0366 · [www.postgresql.org/docs](<https://www.postgresql.org/docs/>) · not yet checked
-- <a id="sr-0367"></a>SR-0367 · [www.rbi.org.in](<https://www.rbi.org.in/>) · not yet checked
-- <a id="sr-0368"></a>SR-0368 · [www.reportlab.com](<https://www.reportlab.com/>) · not yet checked
-- <a id="sr-0369"></a>SR-0369 · [www.sebi.gov.in](<https://www.sebi.gov.in/>)
-- <a id="sr-0370"></a>SR-0370 · [www.semanticscholar.org](<https://www.semanticscholar.org/>)
-- <a id="sr-0371"></a>SR-0371 · [www.swift.org/documentation](<https://www.swift.org/documentation/>) · not yet checked
-- <a id="sr-0372"></a>SR-0372 · [www.w3.org](<https://www.w3.org/>)
-- <a id="sr-0373"></a>SR-0373 · [www.w3.org/TR/epub-33](<https://www.w3.org/TR/epub-33/>) · not yet checked
-- <a id="sr-0374"></a>SR-0374 · [www.w3.org/TR/prov-overview](<https://www.w3.org/TR/prov-overview/>) · not yet checked
-- <a id="sr-0375"></a>SR-0375 · [www.w3.org/TR/webgpu](<https://www.w3.org/TR/webgpu/>) · not yet checked
-- <a id="sr-0376"></a>SR-0376 · [www.w3.org/WAI](<https://www.w3.org/WAI/>) · not yet checked
-- <a id="sr-0377"></a>SR-0377 · [www.w3.org/WAI/standards-guidelines/wcag](<https://www.w3.org/WAI/standards-guidelines/wcag/>) · not yet checked
-- <a id="sr-0378"></a>SR-0378 · [www.wireshark.org](<https://www.wireshark.org/>) · not yet checked
-- <a id="sr-0379"></a>SR-0379 · [www.zotero.org](<https://www.zotero.org/>) · not yet checked
+- <a id="sr-0001"></a>SR-0001 [agentskills.io](<https://agentskills.io/>) · Working unverified
+- <a id="sr-0002"></a>SR-0002 [agentskills.io/specification](<https://agentskills.io/specification>) · Working unverified
+- <a id="sr-0003"></a>SR-0003 [arxiv.org](<https://arxiv.org/>) · Reference for arXiv e-Print archive (working unverified)
+- <a id="sr-0004"></a>SR-0004 [c4model.com](<https://c4model.com/>) · Reference for C4 model home (working unverified)
+- <a id="sr-0005"></a>SR-0005 [comfy.org/hub/workflows](<https://comfy.org/hub/workflows/>) · Reference for ComfyUI workflow hub (working unverified)
+- <a id="sr-0006"></a>SR-0006 [crates.io](<https://crates.io/>) · Working unverified
+- <a id="sr-0007"></a>SR-0007 [creativecommons.org](<https://creativecommons.org/>) · Reference for Creative Commons (working unverified)
+- <a id="sr-0008"></a>SR-0008 [datatracker.ietf.org/doc/html/rfc4791](<https://datatracker.ietf.org/doc/html/rfc4791>) · Reference for RFC 4791 — CalDAV (working unverified)
+- <a id="sr-0009"></a>SR-0009 [dev.mysql.com/doc](<https://dev.mysql.com/doc/>) · Reference for MySQL documentation (working unverified)
+- <a id="sr-0010"></a>SR-0010 [developer.mozilla.org](<https://developer.mozilla.org/>) · Reference for MDN Web Docs (working unverified)
+- <a id="sr-0011"></a>SR-0011 [developer.nvidia.com/management-library-nvml](<https://developer.nvidia.com/management-library-nvml>) · Reference for NVIDIA Management Library (working unverified)
+- <a id="sr-0012"></a>SR-0012 [developers.google.com/fact-check/tools/api](<https://developers.google.com/fact-check/tools/api>) · Reference for Fact Check Tools API (working unverified)
+- <a id="sr-0013"></a>SR-0013 [doc.rust-lang.org/book](<https://doc.rust-lang.org/book/>) · Reference for The Rust Programming Language (working unverified)
+- <a id="sr-0014"></a>SR-0014 [docs.blender.org/manual/en/latest](<https://docs.blender.org/manual/en/latest/>) · Listed for Navigate 3D scene hierarchy; working unverified
+- <a id="sr-0015"></a>SR-0015 [docs.docker.com](<https://docs.docker.com/>) · Reference for Docker Docs (working unverified)
+- <a id="sr-0016"></a>SR-0016 [docs.github.com/en/actions](<https://docs.github.com/en/actions>) · Reference for GitHub Actions documentation (working unverified)
+- <a id="sr-0017"></a>SR-0017 [docs.github.com/en/rest](<https://docs.github.com/en/rest>) · Reference for GitHub REST API documentation (working unverified)
+- <a id="sr-0018"></a>SR-0018 [docs.python.org](<https://docs.python.org/>) · Reference for Python documentation (working unverified)
+- <a id="sr-0019"></a>SR-0019 [docs.python.org/3/library/email.html](<https://docs.python.org/3/library/email.html>) · Reference for Python email package documentation (working unverified)
+- <a id="sr-0020"></a>SR-0020 [docs.python.org/3/library/typing.html](<https://docs.python.org/3/library/typing.html>) · Listed for Apply static type annotations; working unverified
+- <a id="sr-0021"></a>SR-0021 [docs.python.org/3/tutorial](<https://docs.python.org/3/tutorial/>) · Listed for Define variables and constants; working unverified
+- <a id="sr-0022"></a>SR-0022 [docs.pytorch.org/docs/stable/profiler.html](<https://docs.pytorch.org/docs/stable/profiler.html>) · Listed for AI model performance profiling; working unverified
+- <a id="sr-0023"></a>SR-0023 [duckdb.org/docs](<https://duckdb.org/docs/>) · Listed for Import CSV records; working unverified
+- <a id="sr-0024"></a>SR-0024 [en.cppreference.com](<https://en.cppreference.com/>) · Listed for C programming; working unverified
+- <a id="sr-0025"></a>SR-0025 [exiftool.org](<https://exiftool.org/>) · Listed for Metadata finding and extraction; working unverified
+- <a id="sr-0026"></a>SR-0026 [ffmpeg.org](<https://ffmpeg.org/>) · Listed for Video cutting and joining; working unverified
+- <a id="sr-0027"></a>SR-0027 [fountain.io](<https://fountain.io/>) · Listed for Screenplay writing; working unverified
+- <a id="sr-0028"></a>SR-0028 [gazebosim.org](<https://gazebosim.org/>) · Listed for Robotics simulation; working unverified
+- <a id="sr-0029"></a>SR-0029 [gdeltproject.org/data.html](<https://gdeltproject.org/data.html>) · Reference for World news discovery and multilingual monitoring (working unverified)
+- <a id="sr-0030"></a>SR-0030 [git-scm.com/doc](<https://git-scm.com/doc>) · Listed for GitHub version management; working unverified
+- <a id="sr-0031"></a>SR-0031 [github.com](<https://github.com/>) · Working unverified
+- <a id="sr-0032"></a>SR-0032 [aboutcode-org/scancode-toolkit](<https://github.com/aboutcode-org/scancode-toolkit>) · :mag: ScanCode detects licenses, copyrights, dependencies by "scanning code" ... to discover and inventory open source
+- <a id="sr-0033"></a>SR-0033 [AcademySoftwareFoundation/OpenColorIO](<https://github.com/AcademySoftwareFoundation/OpenColorIO>) · A color management framework for visual effects and animation.
+- <a id="sr-0034"></a>SR-0034 [AcademySoftwareFoundation/openexr](<https://github.com/AcademySoftwareFoundation/openexr>) · The OpenEXR project provides the specification and reference implementation of the EXR file format, the professional-grade
+- <a id="sr-0035"></a>SR-0035 [AcademySoftwareFoundation/OpenTimelineIO](<https://github.com/AcademySoftwareFoundation/OpenTimelineIO>) · Open Source API and interchange format for editorial timeline information.
+- <a id="sr-0036"></a>SR-0036 [ACE-Music/ACE-Step](<https://github.com/ACE-Music/ACE-Step>) · ACE-Step: A Step Towards Music Generation Foundation Model
+- <a id="sr-0037"></a>SR-0037 [ace-step/ace-step](<https://github.com/ace-step/ACE-Step>) · Listed for Text-to-music generation; working unverified
+- <a id="sr-0038"></a>SR-0038 [ace-step/ace-step-1.5](<https://github.com/ace-step/ACE-Step-1.5>) · Listed for Original song generation; working unverified
+- <a id="sr-0039"></a>SR-0039 [Acly/krita-ai-diffusion](<https://github.com/Acly/krita-ai-diffusion>) · Streamlined interface for generating images with AI in Krita. Inpaint and outpaint with optional text prompt,
+- <a id="sr-0040"></a>SR-0040 [adbar/trafilatura](<https://github.com/adbar/trafilatura>) · Python &amp; Command-line tool to gather text and metadata on the Web: Crawling, scraping, extraction, output
+- <a id="sr-0041"></a>SR-0041 [advimman/lama](<https://github.com/advimman/lama>) · 🦙 LaMa Image Inpainting, Resolution-robust Large Mask Inpainting with Fourier Convolutions, WACV 2022
+- <a id="sr-0042"></a>SR-0042 [aframevr/aframe](<https://github.com/aframevr/aframe>) · :a: Web framework for building virtual reality experiences.
+- <a id="sr-0043"></a>SR-0043 [agentskills/agentskills](<https://github.com/agentskills/agentskills>) · Specification and documentation for Agent Skills
+- <a id="sr-0044"></a>SR-0044 [agronholm/apscheduler](<https://github.com/agronholm/apscheduler>) · Task scheduling library for Python
+- <a id="sr-0045"></a>SR-0045 [github.com/AI4Bharat](<https://github.com/AI4Bharat>) · Listed for Bengali speech intelligence; working unverified
+- <a id="sr-0046"></a>SR-0046 [AI4Bharat/IndicTrans2](<https://github.com/AI4Bharat/IndicTrans2>) · Translation models for 22 scheduled languages of India
+- <a id="sr-0047"></a>SR-0047 [Aider-AI/aider](<https://github.com/Aider-AI/aider>) · aider is AI pair programming in your terminal
+- <a id="sr-0048"></a>SR-0048 [alphacep/vosk-api](<https://github.com/alphacep/vosk-api>) · Offline speech recognition API for Android, iOS, Raspberry Pi and servers with Python, Java, C# and
+- <a id="sr-0049"></a>SR-0049 [anchore/syft](<https://github.com/anchore/syft>) · CLI tool and library for generating a Software Bill of Materials from container images and filesystems
+- <a id="sr-0050"></a>SR-0050 [ansible/ansible](<https://github.com/ansible/ansible>) · Ansible is a radically simple IT automation platform that makes your applications and systems easier to
+- <a id="sr-0051"></a>SR-0051 [anthropics/claude-plugins-official](<https://github.com/anthropics/claude-plugins-official>) · Official, Anthropic-managed directory of high quality Claude Code Plugins.
+- <a id="sr-0052"></a>SR-0052 [anthropics/knowledge-work-plugins](<https://github.com/anthropics/knowledge-work-plugins>) · Open source repository of plugins primarily intended for knowledge workers to use in Claude Cowork
+- <a id="sr-0053"></a>SR-0053 [anthropics/knowledge-work-plugins/tree/main/small-business](<https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business>) · Open source repository of plugins primarily intended for knowledge workers to use in Claude Cowork
+- <a id="sr-0054"></a>SR-0054 [anthropics/skills](<https://github.com/anthropics/skills>) · Public repository for Agent Skills
+- <a id="sr-0055"></a>SR-0055 [apache/airflow](<https://github.com/apache/airflow>) · Apache Airflow - A platform to programmatically author, schedule, and monitor workflows
+- <a id="sr-0056"></a>SR-0056 [apache/arrow](<https://github.com/apache/arrow>) · Apache Arrow is the universal columnar format and multi-language toolbox for fast data interchange and in-memory
+- <a id="sr-0057"></a>SR-0057 [apache/superset](<https://github.com/apache/superset>) · Apache Superset is a Data Visualization and Data Exploration Platform
+- <a id="sr-0058"></a>SR-0058 [aquasecurity/trivy](<https://github.com/aquasecurity/trivy>) · Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more
+- <a id="sr-0059"></a>SR-0059 [AR-js-org/AR.js](<https://github.com/AR-js-org/AR.js>) · Image tracking, Location Based AR, Marker tracking. All on the Web.
+- <a id="sr-0060"></a>SR-0060 [astral-sh/ruff](<https://github.com/astral-sh/ruff>) · An extremely fast Python linter and code formatter, written in Rust.
+- <a id="sr-0061"></a>SR-0061 [audacity/audacity](<https://github.com/audacity/audacity>) · Audio Editor
+- <a id="sr-0062"></a>SR-0062 [BerriAI/litellm](<https://github.com/BerriAI/litellm>) · The fastest, litest AI Gateway. Rust core with Python SDK. Call 100+ LLM APIs in OpenAI
+- <a id="sr-0063"></a>SR-0063 [bigbluebutton/bigbluebutton](<https://github.com/bigbluebutton/bigbluebutton>) · A complete web conferencing system for virtual classes and more!
+- <a id="sr-0064"></a>SR-0064 [black-forest-labs/flux](<https://github.com/black-forest-labs/flux>) · Official inference repo for FLUX.1 models
+- <a id="sr-0065"></a>SR-0065 [blender/blender](<https://github.com/blender/blender>) · Official mirror of Blender
+- <a id="sr-0066"></a>SR-0066 [bmaltais/kohya_ss](<https://github.com/bmaltais/kohya_ss>) · Listed for Custom LoRA training; working unverified
+- <a id="sr-0067"></a>SR-0067 [Breakthrough/PySceneDetect](<https://github.com/Breakthrough/PySceneDetect>) · :movie_camera: Python and OpenCV-based scene cut/transition detection program &amp; library.
+- <a id="sr-0068"></a>SR-0068 [browser-use/browser-use](<https://github.com/browser-use/browser-use>) · Browser Use: open source browser agent infrastructure
+- <a id="sr-0069"></a>SR-0069 [caiyuanhao1998/Retinexformer](<https://github.com/caiyuanhao1998/Retinexformer>) · "Retinexformer: One-stage Retinex-based Transformer for Low-light Image Enhancement" (ICCV 2023 Top-10 Cited 🏆) &amp; (NTIRE 2024
+- <a id="sr-0070"></a>SR-0070 [camelot-dev/camelot](<https://github.com/camelot-dev/camelot>) · A Python library to extract tabular data from PDFs
+- <a id="sr-0071"></a>SR-0071 [celery/celery](<https://github.com/celery/celery>) · Distributed Task Queue (development branch)
+- <a id="sr-0072"></a>SR-0072 [chaofengc/IQA-PyTorch](<https://github.com/chaofengc/IQA-PyTorch>) · 🔎 🖼️ 🔥PyTorch Toolbox for Image Quality Assessment, including PSNR, SSIM, LPIPS, FID, NIQE, NRQM(Ma), MUSIQ,
+- <a id="sr-0073"></a>SR-0073 [Cisco-Talos/clamav](<https://github.com/Cisco-Talos/clamav>) · ClamAV - Documentation is here: https://docs.clamav.net
+- <a id="sr-0074"></a>SR-0074 [citation-style-language/styles](<https://github.com/citation-style-language/styles>) · Official repository for Citation Style Language (CSL) citation styles.
+- <a id="sr-0075"></a>SR-0075 [colmap/colmap](<https://github.com/colmap/colmap>) · COLMAP - Structure-from-Motion and Multi-View Stereo
+- <a id="sr-0076"></a>SR-0076 [colour-science/colour](<https://github.com/colour-science/colour>) · Colour Science for Python
+- <a id="sr-0077"></a>SR-0077 [Comfy-Org/ComfyUI](<https://github.com/Comfy-Org/ComfyUI>) · The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface. The
+- <a id="sr-0078"></a>SR-0078 [confident-ai/deepeval](<https://github.com/confident-ai/deepeval>) · The LLM Evaluation Framework
+- <a id="sr-0079"></a>SR-0079 [contentauth/c2pa-rs](<https://github.com/contentauth/c2pa-rs>) · Rust SDK for the core C2PA (Coalition for Content Provenance and Authenticity) specification
+- <a id="sr-0080"></a>SR-0080 [dask/distributed](<https://github.com/dask/distributed>) · A distributed task scheduler for Dask
+- <a id="sr-0081"></a>SR-0081 [dbt-labs/dbt-core](<https://github.com/dbt-labs/dbt-core>) · Listed for Model analytical dimensions; working unverified
+- <a id="sr-0082"></a>SR-0082 [debpalash/VoiceStudio](<https://github.com/debpalash/VoiceStudio>) · Provides a local toolkit for speech synthesis, transcription, voice design and dubbing.
+- <a id="sr-0083"></a>SR-0083 [deepinsight/insightface](<https://github.com/deepinsight/insightface>) · State-of-the-art 2D and 3D Face Analysis Project
+- <a id="sr-0084"></a>SR-0084 [deepset-ai/haystack](<https://github.com/deepset-ai/haystack>) · Open-source AI orchestration framework for building context-engineered, production-ready LLM applications. Design modular pipelines and agent workflows
+- <a id="sr-0085"></a>SR-0085 [DepthAnything/Depth-Anything-V2](<https://github.com/DepthAnything/Depth-Anything-V2>) · \[NeurIPS 2024\] Depth Anything V2. A More Capable Foundation Model for Monocular Depth Estimation
+- <a id="sr-0086"></a>SR-0086 [dequelabs/axe-core](<https://github.com/dequelabs/axe-core>) · Accessibility engine for automated Web UI testing
+- <a id="sr-0087"></a>SR-0087 [directus/directus](<https://github.com/directus/directus>) · The flexible backend for all your projects 🐰 Turn your DB into a headless CMS, admin
+- <a id="sr-0088"></a>SR-0088 [django/django](<https://github.com/django/django>) · The Web framework for perfectionists with deadlines.
+- <a id="sr-0089"></a>SR-0089 [docling-project/docling](<https://github.com/docling-project/docling>) · Converts documents to structured text and preserves layout information.
+- <a id="sr-0090"></a>SR-0090 [dscripka/openWakeWord](<https://github.com/dscripka/openWakeWord>) · An open-source audio wake word (or phrase) detection framework with a focus on performance and simplicity.
+- <a id="sr-0091"></a>SR-0091 [eclipse-mosquitto/mosquitto](<https://github.com/eclipse-mosquitto/mosquitto>) · Eclipse Mosquitto - An open source MQTT broker
+- <a id="sr-0092"></a>SR-0092 [EleutherAI/lm-evaluation-harness](<https://github.com/EleutherAI/lm-evaluation-harness>) · A framework for few-shot evaluation of language models.
+- <a id="sr-0093"></a>SR-0093 [emscripten-core/emscripten](<https://github.com/emscripten-core/emscripten>) · Emscripten: An LLVM-to-WebAssembly Compiler
+- <a id="sr-0094"></a>SR-0094 [excalidraw/excalidraw](<https://github.com/excalidraw/excalidraw>) · Virtual whiteboard for sketching hand-drawn like diagrams
+- <a id="sr-0095"></a>SR-0095 [Exiv2/exiv2](<https://github.com/Exiv2/exiv2>) · Image metadata library and tools
+- <a id="sr-0096"></a>SR-0096 [explodinggradients/ragas](<https://github.com/explodinggradients/ragas>) · Listed for Knowledge contradiction detection; working unverified
+- <a id="sr-0097"></a>SR-0097 [facebook/react](<https://github.com/facebook/react>) · Listed for Frontend development; working unverified
+- <a id="sr-0098"></a>SR-0098 [facebookresearch/audiocraft](<https://github.com/facebookresearch/audiocraft>) · Audiocraft is a library for audio processing and generation with deep learning. It features the state-of-the-art
+- <a id="sr-0099"></a>SR-0099 [facebookresearch/demucs](<https://github.com/facebookresearch/demucs>) · Code for the paper Hybrid Spectrogram and Waveform Source Separation · Archived
+- <a id="sr-0100"></a>SR-0100 [facebookresearch/sam2](<https://github.com/facebookresearch/sam2>) · The repository provides code for running inference with the Meta Segment Anything Model 2 (SAM 2),
+- <a id="sr-0101"></a>SR-0101 [facefusion/facefusion](<https://github.com/facefusion/facefusion>) · Industry leading face manipulation platform
+- <a id="sr-0102"></a>SR-0102 [fastapi/fastapi](<https://github.com/fastapi/fastapi>) · FastAPI framework, high performance, easy to learn, fast to code, ready for production
+- <a id="sr-0103"></a>SR-0103 [FFmpeg/FFmpeg](<https://github.com/FFmpeg/FFmpeg>) · Encodes, converts, joins and analyzes video and audio.
+- <a id="sr-0104"></a>SR-0104 [file/file](<https://github.com/file/file>) · Read-only mirror of file CVS repository, updated every half hour. NOTE: do not make pull requests
+- <a id="sr-0105"></a>SR-0105 [FluidSynth/fluidsynth](<https://github.com/FluidSynth/fluidsynth>) · Software synthesizer based on the SoundFont 2 specifications
+- <a id="sr-0106"></a>SR-0106 [flutter/flutter](<https://github.com/flutter/flutter>) · Flutter makes it easy and fast to build beautiful apps for mobile and beyond
+- <a id="sr-0107"></a>SR-0107 [frappe/erpnext](<https://github.com/frappe/erpnext>) · Free and Open Source Enterprise Resource Planning (ERP)
+- <a id="sr-0108"></a>SR-0108 [FreeCAD/FreeCAD](<https://github.com/FreeCAD/FreeCAD>) · Official source code of FreeCAD, a free and opensource multiplatform 3D parametric modeler.
+- <a id="sr-0109"></a>SR-0109 [ggml-org/llama.cpp](<https://github.com/ggml-org/llama.cpp>) · LLM inference in C/C++
+- <a id="sr-0110"></a>SR-0110 [giampaolo/psutil](<https://github.com/giampaolo/psutil>) · Cross-platform lib for process and system monitoring in Python
+- <a id="sr-0111"></a>SR-0111 [gitleaks/gitleaks](<https://github.com/gitleaks/gitleaks>) · Find secrets with Gitleaks 🔑
+- <a id="sr-0112"></a>SR-0112 [godotengine/godot](<https://github.com/godotengine/godot>) · Godot Engine – Multi-platform 2D and 3D game engine
+- <a id="sr-0113"></a>SR-0113 [google-ai-edge/mediapipe](<https://github.com/google-ai-edge/mediapipe>) · Cross-platform, customizable ML solutions for live and streaming media.
+- <a id="sr-0114"></a>SR-0114 [google-deepmind/mujoco](<https://github.com/google-deepmind/mujoco>) · Multi-Joint dynamics with Contact. A general purpose physics simulator.
+- <a id="sr-0115"></a>SR-0115 [google/diff-match-patch](<https://github.com/google/diff-match-patch>) · Diff Match Patch is a high-performance library in multiple languages that manipulates plain text. · Archived
+- <a id="sr-0116"></a>SR-0116 [google/nsjail](<https://github.com/google/nsjail>) · Isolates processes with Linux namespaces and resource restrictions.
+- <a id="sr-0117"></a>SR-0117 [google/or-tools](<https://github.com/google/or-tools>) · Google's Operations Research tools:
+- <a id="sr-0118"></a>SR-0118 [GoogleChrome/lighthouse](<https://github.com/GoogleChrome/lighthouse>) · Automated auditing, performance metrics, and best practices for the web.
+- <a id="sr-0119"></a>SR-0119 [grafana/k6](<https://github.com/grafana/k6>) · A modern load testing tool, using Go and JavaScript
+- <a id="sr-0120"></a>SR-0120 [GrapesJS/grapesjs](<https://github.com/GrapesJS/grapesjs>) · Free and Open source Web Builder Framework. Next generation tool for building templates without coding
+- <a id="sr-0121"></a>SR-0121 [graphdeco-inria/gaussian-splatting](<https://github.com/graphdeco-inria/gaussian-splatting>) · Original reference implementation of "3D Gaussian Splatting for Real-Time Radiance Field Rendering"
+- <a id="sr-0122"></a>SR-0122 [great-expectations/great_expectations](<https://github.com/great-expectations/great_expectations>) · Listed for Define data quality constraints; working unverified
+- <a id="sr-0123"></a>SR-0123 [guoyww/AnimateDiff](<https://github.com/guoyww/AnimateDiff>) · Official implementation of AnimateDiff.
+- <a id="sr-0124"></a>SR-0124 [h5p/h5p-php-library](<https://github.com/h5p/h5p-php-library>) · Listed for Examination preparation; working unverified
+- <a id="sr-0125"></a>SR-0125 [HandBrake/HandBrake](<https://github.com/HandBrake/HandBrake>) · HandBrake's development repository
+- <a id="sr-0126"></a>SR-0126 [haotian-liu/LLaVA](<https://github.com/haotian-liu/LLaVA>) · \[NeurIPS'23 Oral\] Visual Instruction Tuning (LLaVA) built towards GPT-4V level capabilities and beyond.
+- <a id="sr-0127"></a>SR-0127 [home-assistant/core](<https://github.com/home-assistant/core>) · :house_with_garden: Open source home automation that puts local control and privacy first.
+- <a id="sr-0128"></a>SR-0128 [huggingface/agents-course](<https://github.com/huggingface/agents-course>) · This repository contains the Hugging Face Agents Course.
+- <a id="sr-0129"></a>SR-0129 [huggingface/datasets](<https://github.com/huggingface/datasets>) · 🤗 The largest hub of ready-to-use datasets for AI models with fast, easy-to-use and efficient data
+- <a id="sr-0130"></a>SR-0130 [huggingface/diffusers](<https://github.com/huggingface/diffusers>) · 🤗 Diffusers: State-of-the-art diffusion models for image, video, and audio generation in PyTorch.
+- <a id="sr-0131"></a>SR-0131 [huggingface/peft](<https://github.com/huggingface/peft>) · 🤗 PEFT: State-of-the-art Parameter-Efficient Fine-Tuning.
+- <a id="sr-0132"></a>SR-0132 [huggingface/smolagents](<https://github.com/huggingface/smolagents>) · 🤗 smolagents: a barebones library for agents that think in code.
+- <a id="sr-0133"></a>SR-0133 [huggingface/transformers](<https://github.com/huggingface/transformers>) · Loads pretrained models for language, vision and audio tasks.
+- <a id="sr-0134"></a>SR-0134 [huggingface/trl](<https://github.com/huggingface/trl>) · Train transformer language models with reinforcement learning.
+- <a id="sr-0135"></a>SR-0135 [hustvl/ViTMatte](<https://github.com/hustvl/ViTMatte>) · \[Information Fusion (Vol.103, Mar. '24)\] Boosting Image Matting with Pretrained Plain Vision Transformers
+- <a id="sr-0136"></a>SR-0136 [HypothesisWorks/hypothesis](<https://github.com/HypothesisWorks/hypothesis>) · The property-based testing library for Python
+- <a id="sr-0137"></a>SR-0137 [hzwer/ECCV2022-RIFE](<https://github.com/hzwer/ECCV2022-RIFE>) · ECCV2022 - Real-Time Intermediate Flow Estimation for Video Frame Interpolation
+- <a id="sr-0138"></a>SR-0138 [IfcOpenShell/IfcOpenShell](<https://github.com/IfcOpenShell/IfcOpenShell>) · Open source IFC library and geometry engine
+- <a id="sr-0139"></a>SR-0139 [ifzhang/bytetrack](<https://github.com/ifzhang/ByteTrack>) · Listed for Project-specific person tracking; working unverified
+- <a id="sr-0140"></a>SR-0140 [ImageMagick/ImageMagick](<https://github.com/ImageMagick/ImageMagick>) · ImageMagick is a free, open-source software suite for creating, editing, converting, and displaying images. It supports
+- <a id="sr-0141"></a>SR-0141 [iterative/dvc](<https://github.com/iterative/dvc>) · Listed for Knowledge version management; working unverified
+- <a id="sr-0142"></a>SR-0142 [jgm/pandoc](<https://github.com/jgm/pandoc>) · Universal markup converter
+- <a id="sr-0143"></a>SR-0143 [jitsi/jitsi-meet](<https://github.com/jitsi/jitsi-meet>) · Jitsi Meet - Secure, Simple and Scalable Video Conferences that you use as a standalone app
+- <a id="sr-0144"></a>SR-0144 [juanfont/headscale](<https://github.com/juanfont/headscale>) · An open source, self-hosted implementation of the Tailscale control server
+- <a id="sr-0145"></a>SR-0145 [jupyter/jupyterlab](<https://github.com/jupyter/jupyterlab>) · Reference for Interactive programming-language lessons (working unverified)
+- <a id="sr-0146"></a>SR-0146 [K-Dense-AI/scientific-agent-skills](<https://github.com/K-Dense-AI/scientific-agent-skills>) · Turn any AI agent into an AI Scientist. The #1 Agent Skills library for science, used
+- <a id="sr-0147"></a>SR-0147 [keycloak/keycloak](<https://github.com/keycloak/keycloak>) · Open Source Identity and Access Management For Modern Applications and Services
+- <a id="sr-0148"></a>SR-0148 [KlingAIResearch/LivePortrait](<https://github.com/KlingAIResearch/LivePortrait>) · Bring portraits to life!
+- <a id="sr-0149"></a>SR-0149 [kovidgoyal/calibre](<https://github.com/kovidgoyal/calibre>) · The official source code repository for the calibre ebook manager
+- <a id="sr-0150"></a>SR-0150 [kurtmckee/feedparser](<https://github.com/kurtmckee/feedparser>) · Parse feeds in Python
+- <a id="sr-0151"></a>SR-0151 [kwaivgi/liveportrait](<https://github.com/KwaiVGI/LivePortrait>) · Listed for Facial expression animation; working unverified
+- <a id="sr-0152"></a>SR-0152 [langchain-ai/langgraph](<https://github.com/langchain-ai/langgraph>) · Build resilient agents.
+- <a id="sr-0153"></a>SR-0153 [laravel/laravel](<https://github.com/laravel/laravel>) · Laravel is a web application framework with expressive, elegant syntax. We’ve already laid the foundation for
+- <a id="sr-0154"></a>SR-0154 [learningequality/kolibri](<https://github.com/learningequality/kolibri>) · Kolibri Learning Platform: the offline app for universal education
+- <a id="sr-0155"></a>SR-0155 [librosa/librosa](<https://github.com/librosa/librosa>) · Python library for audio and music analysis
+- <a id="sr-0156"></a>SR-0156 [libvips/libvips](<https://github.com/libvips/libvips>) · A fast image processing library with low memory needs.
+- <a id="sr-0157"></a>SR-0157 [Lightricks/LTX-Video](<https://github.com/Lightricks/LTX-Video>) · Official repository for LTX-Video
+- <a id="sr-0158"></a>SR-0158 [livekit/agents](<https://github.com/livekit/agents>) · A framework for building realtime voice AI agents 🤖🎙️📹
+- <a id="sr-0159"></a>SR-0159 [livekit/livekit](<https://github.com/livekit/livekit>) · End-to-end realtime stack for connecting humans and AI
+- <a id="sr-0160"></a>SR-0160 [lllyasviel/ControlNet](<https://github.com/lllyasviel/ControlNet>) · Let us control diffusion models!
+- <a id="sr-0161"></a>SR-0161 [log2timeline/plaso](<https://github.com/log2timeline/plaso>) · Super timeline all the things
+- <a id="sr-0162"></a>SR-0162 [lukas-blecher/LaTeX-OCR](<https://github.com/lukas-blecher/LaTeX-OCR>) · pix2tex: Using a ViT to convert images of equations into LaTeX code.
+- <a id="sr-0163"></a>SR-0163 [magenta/magenta](<https://github.com/magenta/magenta>) · Magenta: Music and Art Generation with Machine Intelligence · Archived
+- <a id="sr-0164"></a>SR-0164 [ManimCommunity/manim](<https://github.com/ManimCommunity/manim>) · A community-maintained Python framework for creating mathematical animations.
+- <a id="sr-0165"></a>SR-0165 [marp-team/marp-cli](<https://github.com/marp-team/marp-cli>) · A CLI interface for Marp and Marpit based converters
+- <a id="sr-0166"></a>SR-0166 [matomo-org/matomo](<https://github.com/matomo-org/matomo>) · Empowering People Ethically 🚀 — Matomo is hiring! Join us → https://matomo.org/jobs Matomo is the leading
+- <a id="sr-0167"></a>SR-0167 [matplotlib/matplotlib](<https://github.com/matplotlib/matplotlib>) · matplotlib: plotting with Python
+- <a id="sr-0168"></a>SR-0168 [MatthiasValvekens/pyHanko](<https://github.com/MatthiasValvekens/pyHanko>) · pyHanko: sign and stamp PDF files
+- <a id="sr-0169"></a>SR-0169 [MediaArea/MediaInfoLib](<https://github.com/MediaArea/MediaInfoLib>) · Convenient unified display of the most relevant technical and tag data for video and audio files.
+- <a id="sr-0170"></a>SR-0170 [megvii-research/NAFNet](<https://github.com/megvii-research/NAFNet>) · The state-of-the-art image restoration model without nonlinear activation functions.
+- <a id="sr-0171"></a>SR-0171 [mem0ai/mem0](<https://github.com/mem0ai/mem0>) · The Memory Layer for AI Agents - Drop-in memory infrastructure for AI agents and apps. Context
+- <a id="sr-0172"></a>SR-0172 [mementum/backtrader](<https://github.com/mementum/backtrader>) · Python Backtesting library for trading strategies
+- <a id="sr-0173"></a>SR-0173 [mendableai/firecrawl](<https://github.com/mendableai/firecrawl>) · Listed for Automated documentation research; working unverified
+- <a id="sr-0174"></a>SR-0174 [microsoft/autogen](<https://github.com/microsoft/autogen>) · A programming framework for agentic AI · Archived
+- <a id="sr-0175"></a>SR-0175 [microsoft/graphrag](<https://github.com/microsoft/graphrag>) · A modular graph-based Retrieval-Augmented Generation (RAG) system
+- <a id="sr-0176"></a>SR-0176 [microsoft/markitdown](<https://github.com/microsoft/markitdown>) · Python tool for converting files and office documents to Markdown.
+- <a id="sr-0177"></a>SR-0177 [microsoft/monaco-editor](<https://github.com/microsoft/monaco-editor>) · A browser based code editor
+- <a id="sr-0178"></a>SR-0178 [microsoft/onnxruntime](<https://github.com/microsoft/onnxruntime>) · Listed for CPU optimisation; working unverified
+- <a id="sr-0179"></a>SR-0179 [microsoft/playwright](<https://github.com/microsoft/playwright>) · Playwright is a framework for Web Testing and Automation. It allows testing Chromium, Firefox and WebKit
+- <a id="sr-0180"></a>SR-0180 [microsoft/presidio](<https://github.com/microsoft/presidio>) · Listed for Sensitive information redaction; working unverified
+- <a id="sr-0181"></a>SR-0181 [microsoft/skills](<https://github.com/microsoft/skills>) · Skills, MCP servers, Custom Agents, Agents.md for SDKs to ground Coding Agents
+- <a id="sr-0182"></a>SR-0182 [microsoft/TypeScript](<https://github.com/microsoft/TypeScript>) · TypeScript is a superset of JavaScript that compiles to clean JavaScript output.
+- <a id="sr-0183"></a>SR-0183 [MicrosoftDocs/Agent-Skills](<https://github.com/MicrosoftDocs/Agent-Skills>) · Curated Agent Skills for Microsoft &amp; Azure – giving AI coding assistants structured, real-time expertise from
+- <a id="sr-0184"></a>SR-0184 [mifi/lossless-cut](<https://github.com/mifi/lossless-cut>) · The swiss army knife of lossless video/audio editing
+- <a id="sr-0185"></a>SR-0185 [mixxxdj/mixxx](<https://github.com/mixxxdj/mixxx>) · Mixxx is Free DJ software that gives you everything you need to perform live mixes.
+- <a id="sr-0186"></a>SR-0186 [mjs/imapclient](<https://github.com/mjs/imapclient>) · An easy-to-use, Pythonic and complete IMAP client library
+- <a id="sr-0187"></a>SR-0187 [mkdocs/mkdocs](<https://github.com/mkdocs/mkdocs>) · Project documentation with Markdown.
+- <a id="sr-0188"></a>SR-0188 [mlflow/mlflow](<https://github.com/mlflow/mlflow>) · The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of
+- <a id="sr-0189"></a>SR-0189 [mm2/Little-CMS](<https://github.com/mm2/Little-CMS>) · A free, open source, CMM engine. It provides fast transforms between ICC profiles.
+- <a id="sr-0190"></a>SR-0190 [moodle/moodle](<https://github.com/moodle/moodle>) · Moodle - the world's open source learning platform
+- <a id="sr-0191"></a>SR-0191 [mozilla/mozjpeg](<https://github.com/mozilla/mozjpeg>) · Improved JPEG encoder.
+- <a id="sr-0192"></a>SR-0192 [mozilla/pdf.js](<https://github.com/mozilla/pdf.js>) · PDF Reader in JavaScript
+- <a id="sr-0193"></a>SR-0193 [mrdoob/three.js](<https://github.com/mrdoob/three.js>) · JavaScript 3D Library.
+- <a id="sr-0194"></a>SR-0194 [MTG/essentia](<https://github.com/MTG/essentia>) · C++ library for audio and music analysis, description and synthesis, including Python bindings
+- <a id="sr-0195"></a>SR-0195 [musescore/MuseScore](<https://github.com/musescore/MuseScore>) · MuseScore is an open source and free music notation software. For support, contribution, bug reports, visit
+- <a id="sr-0196"></a>SR-0196 [myshell-ai/OpenVoice](<https://github.com/myshell-ai/OpenVoice>) · Instant voice cloning by MIT and MyShell. Audio foundation model.
+- <a id="sr-0197"></a>SR-0197 [n8n-io/n8n](<https://github.com/n8n-io/n8n>) · Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or
+- <a id="sr-0198"></a>SR-0198 [nerfstudio-project/nerfstudio](<https://github.com/nerfstudio-project/nerfstudio>) · A collaboration friendly studio for NeRFs
+- <a id="sr-0199"></a>SR-0199 [neuralchen/SimSwap](<https://github.com/neuralchen/SimSwap>) · An arbitrary face-swapping framework on images and videos with one single trained model!
+- <a id="sr-0200"></a>SR-0200 [node-red/node-red](<https://github.com/node-red/node-red>) · Low-code programming for event-driven applications
+- <a id="sr-0201"></a>SR-0201 [numpy/numpy](<https://github.com/numpy/numpy>) · The fundamental package for scientific computing with Python.
+- <a id="sr-0202"></a>SR-0202 [NVIDIA/garak](<https://github.com/NVIDIA/garak>) · the LLM vulnerability scanner
+- <a id="sr-0203"></a>SR-0203 [obra/superpowers](<https://github.com/obra/superpowers>) · An agentic skills framework &amp; software development methodology that works.
+- <a id="sr-0204"></a>SR-0204 [obsproject/obs-studio](<https://github.com/obsproject/obs-studio>) · OBS Studio - Free and open source software for live streaming and screen recording
+- <a id="sr-0205"></a>SR-0205 [ocrmypdf/OCRmyPDF](<https://github.com/ocrmypdf/OCRmyPDF>) · OCRmyPDF adds an OCR text layer to scanned PDF files, allowing them to be searched
+- <a id="sr-0206"></a>SR-0206 [OISF/suricata](<https://github.com/OISF/suricata>) · Suricata is a network Intrusion Detection System, Intrusion Prevention System and Network Security Monitoring engine developed
+- <a id="sr-0207"></a>SR-0207 [ollama/ollama](<https://github.com/ollama/ollama>) · Runs local language models and serves their inference API.
+- <a id="sr-0208"></a>SR-0208 [open-mmlab/mmpose](<https://github.com/open-mmlab/mmpose>) · OpenMMLab Pose Estimation Toolbox and Benchmark.
+- <a id="sr-0209"></a>SR-0209 [open-policy-agent/opa](<https://github.com/open-policy-agent/opa>) · Open Policy Agent (OPA) is an open source, general-purpose policy engine.
+- <a id="sr-0210"></a>SR-0210 [open-telemetry/opentelemetry-collector](<https://github.com/open-telemetry/opentelemetry-collector>) · OpenTelemetry Collector
+- <a id="sr-0211"></a>SR-0211 [openai/whisper](<https://github.com/openai/whisper>) · Transcribes and translates speech audio.
+- <a id="sr-0212"></a>SR-0212 [openbb-finance/openbb](<https://github.com/OpenBB-finance/OpenBB>) · Reference for Historical market data research (working unverified)
+- <a id="sr-0213"></a>SR-0213 [openbq-org/OpenBB](<https://github.com/openbq-org/OpenBB>) · Open Data Platform for analysts, quants and AI agents.
+- <a id="sr-0214"></a>SR-0214 [opencv/opencv](<https://github.com/opencv/opencv>) · Open Source Computer Vision Library
+- <a id="sr-0215"></a>SR-0215 [openedx/edx-platform](<https://github.com/openedx/edx-platform>) · Listed for Personal learning assessment; working unverified
+- <a id="sr-0216"></a>SR-0216 [OpenHands/OpenHands](<https://github.com/OpenHands/OpenHands>) · 🙌 OpenHands: AI-Driven Development
+- <a id="sr-0217"></a>SR-0217 [OpenLineage/OpenLineage](<https://github.com/OpenLineage/OpenLineage>) · An Open Standard for lineage metadata collection
+- <a id="sr-0218"></a>SR-0218 [opensearch-project/OpenSearch](<https://github.com/opensearch-project/OpenSearch>) · 🔎 Open source distributed and RESTful search engine.
+- <a id="sr-0219"></a>SR-0219 [openssl/openssl](<https://github.com/openssl/openssl>) · General purpose TLS and crypto library
+- <a id="sr-0220"></a>SR-0220 [OpenTalker/SadTalker](<https://github.com/OpenTalker/SadTalker>) · \[CVPR 2023\] SadTalker：Learning Realistic 3D Motion Coefficients for Stylized Audio-Driven Single Image Talking Face Animation
+- <a id="sr-0221"></a>SR-0221 [opentofu/opentofu](<https://github.com/opentofu/opentofu>) · OpenTofu lets you declaratively manage your cloud infrastructure.
+- <a id="sr-0222"></a>SR-0222 [opentoonz/opentoonz](<https://github.com/opentoonz/opentoonz>) · OpenToonz - An open-source full-featured 2D animation creation software
+- <a id="sr-0223"></a>SR-0223 [openvinotoolkit/openvino](<https://github.com/openvinotoolkit/openvino>) · OpenVINO™ is an open source toolkit for optimizing and deploying AI inference
+- <a id="sr-0224"></a>SR-0224 [OSGeo/gdal](<https://github.com/OSGeo/gdal>) · GDAL is an open source MIT licensed translator library for raster and vector geospatial data formats.
+- <a id="sr-0225"></a>SR-0225 [OWASP/ASVS](<https://github.com/OWASP/ASVS>) · Application Security Verification Standard
+- <a id="sr-0226"></a>SR-0226 [PaddlePaddle/PaddleOCR](<https://github.com/PaddlePaddle/PaddleOCR>) · Detects and recognizes text in images and documents.
+- <a id="sr-0227"></a>SR-0227 [pandas-dev/pandas](<https://github.com/pandas-dev/pandas>) · Reads, transforms and analyzes labelled tabular data.
+- <a id="sr-0228"></a>SR-0228 [penpot/penpot](<https://github.com/penpot/penpot>) · Penpot: The open-source design platform for Product teams that need scalable collaboration.
+- <a id="sr-0229"></a>SR-0229 [pgbackrest/pgbackrest](<https://github.com/pgbackrest/pgbackrest>) · Reliable PostgreSQL Backup &amp; Restore
+- <a id="sr-0230"></a>SR-0230 [piddnad/DDColor](<https://github.com/piddnad/DDColor>) · \[ICCV 2023\] DDColor: Towards Photo-Realistic Image Colorization via Dual Decoders
+- <a id="sr-0231"></a>SR-0231 [pikepdf/pikepdf](<https://github.com/pikepdf/pikepdf>) · A Python library for reading and writing PDF, powered by QPDF
+- <a id="sr-0232"></a>SR-0232 [pipecat-ai/pipecat](<https://github.com/pipecat-ai/pipecat>) · Open Source framework for voice agents, multimodal apps, and realtime AI. Maintained by Daily and the
+- <a id="sr-0233"></a>SR-0233 [PixarAnimationStudios/OpenUSD](<https://github.com/PixarAnimationStudios/OpenUSD>) · Universal Scene Description
+- <a id="sr-0234"></a>SR-0234 [plotly/plotly.py](<https://github.com/plotly/plotly.py>) · The interactive graphing library for Python :sparkles:
+- <a id="sr-0235"></a>SR-0235 [polakowo/vectorbt](<https://github.com/polakowo/vectorbt>) · The research engine that gives you an unfair advantage. Run thousands of trading ideas before others
+- <a id="sr-0236"></a>SR-0236 [princeton-vl/RAFT](<https://github.com/princeton-vl/RAFT>) · Listed for Motion analysis; working unverified
+- <a id="sr-0237"></a>SR-0237 [prometheus/prometheus](<https://github.com/prometheus/prometheus>) · The Prometheus monitoring system and time series database.
+- <a id="sr-0238"></a>SR-0238 [prusa3d/PrusaSlicer](<https://github.com/prusa3d/PrusaSlicer>) · G-code generator for 3D printers (RepRap, Makerbot, Ultimaker etc.)
+- <a id="sr-0239"></a>SR-0239 [pyannote/pyannote-audio](<https://github.com/pyannote/pyannote-audio>) · Neural building blocks for speaker diarization: speech activity detection, speaker change detection, overlapped speech detection, speaker
+- <a id="sr-0240"></a>SR-0240 [pyca/cryptography](<https://github.com/pyca/cryptography>) · cryptography is a package designed to expose cryptographic primitives and recipes to Python developers.
+- <a id="sr-0241"></a>SR-0241 [pydantic/pydantic](<https://github.com/pydantic/pydantic>) · Data validation using Python type hints
+- <a id="sr-0242"></a>SR-0242 [pydantic/pydantic-ai](<https://github.com/pydantic/pydantic-ai>) · How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end
+- <a id="sr-0243"></a>SR-0243 [pydata/xarray](<https://github.com/pydata/xarray>) · N-D labeled arrays and datasets in Python
+- <a id="sr-0244"></a>SR-0244 [pytest-dev/pytest](<https://github.com/pytest-dev/pytest>) · The pytest framework makes it easy to write small tests, yet scales to support complex functional
+- <a id="sr-0245"></a>SR-0245 [python-openxml/python-docx](<https://github.com/python-openxml/python-docx>) · Create and modify Word documents with Python
+- <a id="sr-0246"></a>SR-0246 [python-pillow/Pillow](<https://github.com/python-pillow/Pillow>) · Python Imaging Library (fork)
+- <a id="sr-0247"></a>SR-0247 [pytorch/pytorch](<https://github.com/pytorch/pytorch>) · Tensors and Dynamic neural networks in Python with strong GPU acceleration
+- <a id="sr-0248"></a>SR-0248 [qdrant/qdrant](<https://github.com/qdrant/qdrant>) · Qdrant - High-performance, massive-scale Vector Database and Vector Search Engine for the next generation of AI.
+- <a id="sr-0249"></a>SR-0249 [qgis/QGIS](<https://github.com/qgis/QGIS>) · QGIS is a free, open source, cross platform (lin/win/mac) geographical information system (GIS)
+- <a id="sr-0250"></a>SR-0250 [QwenLM/Qwen3-TTS](<https://github.com/QwenLM/Qwen3-TTS>) · Qwen3-TTS is an open-source series of TTS models developed by the Qwen team at Alibaba Cloud,
+- <a id="sr-0251"></a>SR-0251 [ray-project/ray](<https://github.com/ray-project/ray>) · Ray is an AI compute engine. Ray consists of a core distributed runtime and a set
+- <a id="sr-0252"></a>SR-0252 [rclone/rclone](<https://github.com/rclone/rclone>) · "rsync for cloud storage" - Google Drive, S3, Dropbox, Backblaze B2, One Drive, Swift, Hubic, Wasabi,
+- <a id="sr-0253"></a>SR-0253 [ReFirmLabs/binwalk](<https://github.com/ReFirmLabs/binwalk>) · Firmware Analysis Tool
+- <a id="sr-0254"></a>SR-0254 [remotion-dev/remotion](<https://github.com/remotion-dev/remotion>) · 🎥 Make videos programmatically with React
+- <a id="sr-0255"></a>SR-0255 [renpy/renpy](<https://github.com/renpy/renpy>) · The Ren'Py Visual Novel Engine
+- <a id="sr-0256"></a>SR-0256 [resemble-ai/chatterbox](<https://github.com/resemble-ai/chatterbox>) · SoTA open-source TTS
+- <a id="sr-0257"></a>SR-0257 [restic/restic](<https://github.com/restic/restic>) · Fast, secure, efficient backup program
+- <a id="sr-0258"></a>SR-0258 [Rikorose/DeepFilterNet](<https://github.com/Rikorose/DeepFilterNet>) · Noise supression using deep filtering
+- <a id="sr-0259"></a>SR-0259 [ros2/ros2](<https://github.com/ros2/ros2>) · The Robot Operating System, is a meta operating system for robots.
+- <a id="sr-0260"></a>SR-0260 [RVC-Boss/GPT-SoVITS](<https://github.com/RVC-Boss/GPT-SoVITS>) · 1 min voice data can also be used to train a good TTS model! (few shot
+- <a id="sr-0261"></a>SR-0261 [RVC-Project/Retrieval-based-Voice-Conversion-WebUI](<https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI>) · Easily train a good VC model with voice data &lt;= 10 mins!
+- <a id="sr-0262"></a>SR-0262 [salesagility/suitecrm](<https://github.com/salesagility/SuiteCRM>) · Listed for Customer relationship management; working unverified
+- <a id="sr-0263"></a>SR-0263 [scanny/python-pptx](<https://github.com/scanny/python-pptx>) · Create Open XML PowerPoint documents in Python
+- <a id="sr-0264"></a>SR-0264 [scikit-learn/scikit-learn](<https://github.com/scikit-learn/scikit-learn>) · scikit-learn: machine learning in Python
+- <a id="sr-0265"></a>SR-0265 [scipy/scipy](<https://github.com/scipy/scipy>) · SciPy library main repository
+- <a id="sr-0266"></a>SR-0266 [sczhou/CodeFormer](<https://github.com/sczhou/CodeFormer>) · \[NeurIPS 2022\] Towards Robust Blind Face Restoration with Codebook Lookup Transformer
+- <a id="sr-0267"></a>SR-0267 [sczhou/ProPainter](<https://github.com/sczhou/ProPainter>) · \[ICCV 2023\] ProPainter: Improving Propagation and Transformer for Video Inpainting
+- <a id="sr-0268"></a>SR-0268 [searxng/searxng](<https://github.com/searxng/searxng>) · SearXNG is a free internet metasearch engine which aggregates results from various search services and databases.
+- <a id="sr-0269"></a>SR-0269 [semgrep/semgrep](<https://github.com/semgrep/semgrep>) · Lightweight static analysis for many languages. Find bug variants with patterns that look like source code.
+- <a id="sr-0270"></a>SR-0270 [shssoichiro/oxipng](<https://github.com/shssoichiro/oxipng>) · Listed for PNG lossless optimisation; working unverified
+- <a id="sr-0271"></a>SR-0271 [sigstore/cosign](<https://github.com/sigstore/cosign>) · Code signing and transparency for containers and binaries
+- <a id="sr-0272"></a>SR-0272 [sleuthkit/autopsy](<https://github.com/sleuthkit/autopsy>) · Autopsy® is a digital forensics platform and graphical interface to The Sleuth Kit® and other digital
+- <a id="sr-0273"></a>SR-0273 [sleuthkit/sleuthkit](<https://github.com/sleuthkit/sleuthkit>) · The Sleuth Kit® (TSK) is a library and collection of command line digital forensics tools that
+- <a id="sr-0274"></a>SR-0274 [snakers4/silero-vad](<https://github.com/snakers4/silero-vad>) · Silero VAD: pre-trained enterprise-grade Voice Activity Detector
+- <a id="sr-0275"></a>SR-0275 [spotify/basic-pitch](<https://github.com/spotify/basic-pitch>) · A lightweight yet powerful audio-to-MIDI converter with pitch bend detection
+- <a id="sr-0276"></a>SR-0276 [sqlalchemy/alembic](<https://github.com/sqlalchemy/alembic>) · A database migrations tool for SQLAlchemy.
+- <a id="sr-0277"></a>SR-0277 [sqlalchemy/sqlalchemy](<https://github.com/sqlalchemy/sqlalchemy>) · The Database Toolkit for Python
+- <a id="sr-0278"></a>SR-0278 [Stability-AI/stable-audio-tools](<https://github.com/Stability-AI/stable-audio-tools>) · Generative models for conditional audio generation
+- <a id="sr-0279"></a>SR-0279 [statsmodels/statsmodels](<https://github.com/statsmodels/statsmodels>) · Statsmodels: statistical modeling and econometrics in Python
+- <a id="sr-0280"></a>SR-0280 [storybookjs/storybook](<https://github.com/storybookjs/storybook>) · Storybook is the industry standard workshop for building, documenting, and testing UI components in isolation
+- <a id="sr-0281"></a>SR-0281 [SubtitleEdit/subtitleedit](<https://github.com/SubtitleEdit/subtitleedit>) · the subtitle editor :)
+- <a id="sr-0282"></a>SR-0282 [SWE-agent/SWE-agent](<https://github.com/SWE-agent/SWE-agent>) · SWE-agent takes a GitHub issue and tries to automatically fix it, using your LM of choice.
+- <a id="sr-0283"></a>SR-0283 [SWivid/F5-TTS](<https://github.com/SWivid/F5-TTS>) · Official code for "F5-TTS: A Fairytaler that Fakes Fluent and Faithful Speech with Flow Matching"
+- <a id="sr-0284"></a>SR-0284 [swz30/Restormer](<https://github.com/swz30/Restormer>) · \[CVPR 2022--Oral\] Restormer: Efficient Transformer for High-Resolution Image Restoration. SOTA for motion deblurring, image deraining, denoising
+- <a id="sr-0285"></a>SR-0285 [sympy/sympy](<https://github.com/sympy/sympy>) · Evaluates and simplifies mathematical expressions symbolically.
+- <a id="sr-0286"></a>SR-0286 [SYSTRAN/faster-whisper](<https://github.com/SYSTRAN/faster-whisper>) · Runs Whisper transcription through CTranslate2.
+- <a id="sr-0287"></a>SR-0287 [tailwindlabs/tailwindcss](<https://github.com/tailwindlabs/tailwindcss>) · A utility-first CSS framework for rapid UI development.
+- <a id="sr-0288"></a>SR-0288 [tauri-apps/tauri](<https://github.com/tauri-apps/tauri>) · Build smaller, faster, and more secure desktop and mobile applications with a web frontend.
+- <a id="sr-0289"></a>SR-0289 [tencent-ailab/IP-Adapter](<https://github.com/tencent-ailab/IP-Adapter>) · The image prompt adapter is designed to enable a pretrained text-to-image diffusion model to generate images
+- <a id="sr-0290"></a>SR-0290 [Tencent-Hunyuan/Hunyuan3D-2](<https://github.com/Tencent-Hunyuan/Hunyuan3D-2>) · High-Resolution 3D Assets Generation with Large Scale Hunyuan3D Diffusion Models.
+- <a id="sr-0291"></a>SR-0291 [Tencent-Hunyuan/Hunyuan3D-2.1](<https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1>) · From Images to High-Fidelity 3D Assets with Production-Ready PBR Material
+- <a id="sr-0292"></a>SR-0292 [Tencent-Hunyuan/HunyuanVideo](<https://github.com/Tencent-Hunyuan/HunyuanVideo>) · HunyuanVideo: A Systematic Framework For Large Video Generation Model
+- <a id="sr-0293"></a>SR-0293 [TencentARC/GFPGAN](<https://github.com/TencentARC/GFPGAN>) · GFPGAN aims at developing Practical Algorithms for Real-world Face Restoration.
+- <a id="sr-0294"></a>SR-0294 [tesseract-ocr/tesseract](<https://github.com/tesseract-ocr/tesseract>) · Tesseract Open Source OCR Engine (main repository)
+- <a id="sr-0295"></a>SR-0295 [TMElyralab/MuseTalk](<https://github.com/TMElyralab/MuseTalk>) · MuseTalk: Real-Time High Quality Lip Synchorization with Latent Space Inpainting
+- <a id="sr-0296"></a>SR-0296 [tox-dev/pipdeptree](<https://github.com/tox-dev/pipdeptree>) · A command line utility to display dependency tree of the installed Python packages
+- <a id="sr-0297"></a>SR-0297 [tree-sitter/tree-sitter](<https://github.com/tree-sitter/tree-sitter>) · An incremental parsing system for programming tools
+- <a id="sr-0298"></a>SR-0298 [twbs/bootstrap](<https://github.com/twbs/bootstrap>) · The most popular HTML, CSS, and JavaScript framework for developing responsive, mobile first projects on the
+- <a id="sr-0299"></a>SR-0299 [typst/typst](<https://github.com/typst/typst>) · A markup-based typesetting system that is powerful and easy to learn.
+- <a id="sr-0300"></a>SR-0300 [ukplab/sentence-transformers](<https://github.com/UKPLab/sentence-transformers>) · Listed for Knowledge classification; working unverified
+- <a id="sr-0301"></a>SR-0301 [unicode-org/icu](<https://github.com/unicode-org/icu>) · The home of the ICU project source code.
+- <a id="sr-0302"></a>SR-0302 [ValveSoftware/steam-audio](<https://github.com/ValveSoftware/steam-audio>) · Steam Audio
+- <a id="sr-0303"></a>SR-0303 [vercel-labs/agent-skills](<https://github.com/vercel-labs/agent-skills>) · Vercel's official collection of agent skills
+- <a id="sr-0304"></a>SR-0304 [vikunja/vikunja](<https://github.com/vikunja/vikunja>) · Reference for Team task allocation and meeting coordination (working unverified)
+- <a id="sr-0305"></a>SR-0305 [vllm-project/vllm](<https://github.com/vllm-project/vllm>) · A high-throughput and memory-efficient inference and serving engine for LLMs
+- <a id="sr-0306"></a>SR-0306 [volatilityfoundation/volatility3](<https://github.com/volatilityfoundation/volatility3>) · Volatility 3.0 development
+- <a id="sr-0307"></a>SR-0307 [Wan-Video/Wan2.2](<https://github.com/Wan-Video/Wan2.2>) · Wan: Open and Advanced Large-Scale Video Generative Models
+- <a id="sr-0308"></a>SR-0308 [wazuh/wazuh](<https://github.com/wazuh/wazuh>) · Wazuh - The Open Source Security Platform. Unified XDR and SIEM protection for endpoints and cloud
+- <a id="sr-0309"></a>SR-0309 [WeblateOrg/weblate](<https://github.com/WeblateOrg/weblate>) · Web based localization tool with tight version control integration.
+- <a id="sr-0310"></a>SR-0310 [WerWolv/ImHex](<https://github.com/WerWolv/ImHex>) · 🔍 A Hex Editor for Reverse Engineers, Programmers and people who value their retinas when working
+- <a id="sr-0311"></a>SR-0311 [xinntao/Real-ESRGAN](<https://github.com/xinntao/Real-ESRGAN>) · Real-ESRGAN aims at developing Practical Algorithms for General Image/Video Restoration.
+- <a id="sr-0312"></a>SR-0312 [zai-org/CogVideo](<https://github.com/zai-org/CogVideo>) · text and image to video generation: CogVideoX (2024) and CogVideo (ICLR 2023)
+- <a id="sr-0313"></a>SR-0313 [zaproxy/zaproxy](<https://github.com/zaproxy/zaproxy>) · The ZAP by Checkmarx Core project
+- <a id="sr-0314"></a>SR-0314 [ZhengPeng7/BiRefNet](<https://github.com/ZhengPeng7/BiRefNet>) · \[CAAI AIR'24\] Bilateral Reference for High-Resolution Dichotomous Image Segmentation
+- <a id="sr-0315"></a>SR-0315 [zotero/zotero](<https://github.com/zotero/zotero>) · Zotero is a free, easy-to-use tool to help you collect, organize, annotate, cite, and share your
+- <a id="sr-0316"></a>SR-0316 [Zulko/moviepy](<https://github.com/Zulko/moviepy>) · Video editing with Python
+- <a id="sr-0317"></a>SR-0317 [go.dev/doc](<https://go.dev/doc/>) · Listed for Go programming; working unverified
+- <a id="sr-0318"></a>SR-0318 [help.tallysolutions.com](<https://help.tallysolutions.com/>) · Listed for TallyPrime knowledge; working unverified
+- <a id="sr-0319"></a>SR-0319 [huggingface.co/datasets](<https://huggingface.co/datasets>) · Working unverified
+- <a id="sr-0320"></a>SR-0320 [huggingface.co/learn](<https://huggingface.co/learn>) · Listed for Read model cards; working unverified
+- <a id="sr-0321"></a>SR-0321 [huggingface.co/models](<https://huggingface.co/models>) · Working unverified
+- <a id="sr-0322"></a>SR-0322 [huggingface.co/papers](<https://huggingface.co/papers>) · Working unverified
+- <a id="sr-0323"></a>SR-0323 [huggingface.co/Qwen](<https://huggingface.co/Qwen>) · Listed for Screen understanding; working unverified
+- <a id="sr-0324"></a>SR-0324 [indiacode.gov.in](<https://indiacode.gov.in/>) · Reference for Legal research and legislative version comparison (working unverified)
+- <a id="sr-0325"></a>SR-0325 [inkscape.org](<https://inkscape.org/>) · Listed for Logo and vector design; working unverified
+- <a id="sr-0326"></a>SR-0326 [investor.sebi.gov.in](<https://investor.sebi.gov.in/>) · Reference for Stock market foundations and risk education (working unverified)
+- <a id="sr-0327"></a>SR-0327 [kdenlive.org](<https://kdenlive.org/>) · Listed for Professional timeline editing; working unverified
+- <a id="sr-0328"></a>SR-0328 [kotlinlang.org/docs/home.html](<https://kotlinlang.org/docs/home.html>) · Listed for Kotlin programming; working unverified
+- <a id="sr-0329"></a>SR-0329 [krita.org](<https://krita.org/>) · Listed for Poster and banner design; working unverified
+- <a id="sr-0330"></a>SR-0330 [modelcontextprotocol.io](<https://modelcontextprotocol.io/>) · Listed for Validate skill package manifests; working unverified
+- <a id="sr-0331"></a>SR-0331 [nginx.org](<https://nginx.org/>) · Listed for Web server management; working unverified
+- <a id="sr-0332"></a>SR-0332 [ngspice.sourceforge.io](<https://ngspice.sourceforge.io/>) · Listed for Electronic circuit simulation; working unverified
+- <a id="sr-0333"></a>SR-0333 [ollama.com](<https://ollama.com/>) · Working unverified
+- <a id="sr-0334"></a>SR-0334 [openalex.org](<https://openalex.org/>) · Listed for Academic knowledge research; working unverified
+- <a id="sr-0335"></a>SR-0335 [openfoam.org](<https://openfoam.org/>) · Listed for Engineering simulation; working unverified
+- <a id="sr-0336"></a>SR-0336 [openjdk.org](<https://openjdk.org/>) · Listed for Java programming; working unverified
+- <a id="sr-0337"></a>SR-0337 [openpyxl.readthedocs.io](<https://openpyxl.readthedocs.io/>) · Listed for Excel spreadsheet creation; working unverified
+- <a id="sr-0338"></a>SR-0338 [openreview.net](<https://openreview.net/>) · Working unverified
+- <a id="sr-0339"></a>SR-0339 [opensource.org](<https://opensource.org/>) · Working unverified
+- <a id="sr-0340"></a>SR-0340 [owasp.org](<https://owasp.org/>) · Listed for Identify sensitive data classes; working unverified
+- <a id="sr-0341"></a>SR-0341 [packagist.org](<https://packagist.org/>) · Working unverified
+- <a id="sr-0342"></a>SR-0342 [phet.colorado.edu](<https://phet.colorado.edu/>) · Listed for Virtual science laboratory; working unverified
+- <a id="sr-0343"></a>SR-0343 [pypi.org](<https://pypi.org/>) · Working unverified
+- <a id="sr-0344"></a>SR-0344 [razorpay.com/docs](<https://razorpay.com/docs/>) · Listed for Payment integration; working unverified
+- <a id="sr-0345"></a>SR-0345 [skills.sh](<https://skills.sh/>) · Working unverified
+- <a id="sr-0346"></a>SR-0346 [spdx.org](<https://spdx.org/>) · Working unverified
+- <a id="sr-0347"></a>SR-0347 [sqlite.org/docs.html](<https://sqlite.org/docs.html>) · Listed for SQLite database management; working unverified
+- <a id="sr-0348"></a>SR-0348 [vikunja.io](<https://vikunja.io/>) · Listed for Personal task management; working unverified
+- <a id="sr-0349"></a>SR-0349 [www.blender.org](<https://www.blender.org/>) · Listed for Architecture visualisation; working unverified
+- <a id="sr-0350"></a>SR-0350 [www.cast.org](<https://www.cast.org/>) · Listed for Explain concepts using simple examples; working unverified
+- <a id="sr-0351"></a>SR-0351 [www.cgsecurity.org](<https://www.cgsecurity.org/>) · Listed for Supported damaged file recovery; working unverified
+- <a id="sr-0352"></a>SR-0352 [www.ghostscript.com](<https://www.ghostscript.com/>) · Listed for PDF compression; working unverified
+- <a id="sr-0353"></a>SR-0353 [www.gnucash.org](<https://www.gnucash.org/>) · Listed for Basic accounting; working unverified
+- <a id="sr-0354"></a>SR-0354 [www.gst.gov.in](<https://www.gst.gov.in/>) · Reference for Lawful business opportunity research (working unverified)
+- <a id="sr-0355"></a>SR-0355 [www.incometax.gov.in](<https://www.incometax.gov.in/>) · Listed for Indian income tax knowledge; working unverified
+- <a id="sr-0356"></a>SR-0356 [www.khanacademy.org](<https://www.khanacademy.org/>) · Listed for Explain concepts using simple examples; working unverified
+- <a id="sr-0357"></a>SR-0357 [www.khronos.org/gltf](<https://www.khronos.org/gltf/>) · Listed for Import scene interchange assets; working unverified
+- <a id="sr-0358"></a>SR-0358 [www.kicad.org](<https://www.kicad.org/>) · Listed for PCB design; working unverified
+- <a id="sr-0359"></a>SR-0359 [www.nist.gov](<https://www.nist.gov/>) · Working unverified
+- <a id="sr-0360"></a>SR-0360 [www.nist.gov/itl/ai-risk-management-framework](<https://www.nist.gov/itl/ai-risk-management-framework>) · Listed for Verify release provenance signatures; working unverified
+- <a id="sr-0361"></a>SR-0361 [www.nist.gov/privacy-framework](<https://www.nist.gov/privacy-framework>) · Listed for Validate consent expiry; working unverified
+- <a id="sr-0362"></a>SR-0362 [www.npmjs.com](<https://www.npmjs.com/>) · Working unverified
+- <a id="sr-0363"></a>SR-0363 [www.nseindia.com](<https://www.nseindia.com/>) · Reference for Historical market data research (working unverified)
+- <a id="sr-0364"></a>SR-0364 [www.php.net/docs.php](<https://www.php.net/docs.php>) · Listed for PHP programming; working unverified
+- <a id="sr-0365"></a>SR-0365 [www.plainlanguage.gov](<https://www.plainlanguage.gov/>) · Listed for Write clear summaries; working unverified
+- <a id="sr-0366"></a>SR-0366 [www.postgresql.org/docs](<https://www.postgresql.org/docs/>) · Listed for SQL programming; working unverified
+- <a id="sr-0367"></a>SR-0367 [www.rbi.org.in](<https://www.rbi.org.in/>) · Listed for Evaluate accounting control completeness; working unverified
+- <a id="sr-0368"></a>SR-0368 [www.reportlab.com](<https://www.reportlab.com/>) · Listed for PDF creation; working unverified
+- <a id="sr-0369"></a>SR-0369 [www.sebi.gov.in](<https://www.sebi.gov.in/>) · Reference for Official regulation citation and verification (working unverified)
+- <a id="sr-0370"></a>SR-0370 [www.semanticscholar.org](<https://www.semanticscholar.org/>) · Working unverified
+- <a id="sr-0371"></a>SR-0371 [www.swift.org/documentation](<https://www.swift.org/documentation/>) · Listed for Swift programming; working unverified
+- <a id="sr-0372"></a>SR-0372 [www.w3.org](<https://www.w3.org/>) · Working unverified
+- <a id="sr-0373"></a>SR-0373 [www.w3.org/TR/epub-33](<https://www.w3.org/TR/epub-33/>) · Listed for Create electronic book metadata; working unverified
+- <a id="sr-0374"></a>SR-0374 [www.w3.org/TR/prov-overview](<https://www.w3.org/TR/prov-overview/>) · Listed for Research evidence tracking; working unverified
+- <a id="sr-0375"></a>SR-0375 [www.w3.org/TR/webgpu](<https://www.w3.org/TR/webgpu/>) · Listed for Browser GPU processing; working unverified
+- <a id="sr-0376"></a>SR-0376 [www.w3.org/WAI](<https://www.w3.org/WAI/>) · Listed for Audit accessible document structure; working unverified
+- <a id="sr-0377"></a>SR-0377 [www.w3.org/WAI/standards-guidelines/wcag](<https://www.w3.org/WAI/standards-guidelines/wcag/>) · Listed for Write accessible alternative text; working unverified
+- <a id="sr-0378"></a>SR-0378 [www.wireshark.org](<https://www.wireshark.org/>) · Listed for Network traffic analysis; working unverified
+- <a id="sr-0379"></a>SR-0379 [www.zotero.org](<https://www.zotero.org/>) · Listed for Manage citation styles; working unverified
