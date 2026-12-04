@@ -9,11 +9,18 @@ class Personality:
     id: str
     label: str
     style: str
+    expression: str
 
 
 PERSONALITIES = MappingProxyType({
-    "male": Personality("male", "Male AI", "Lead with a concise plan and then explain alternatives."),
-    "female": Personality("female", "Female AI", "Lead with relevant context and then explain a concise plan."),
+    "male": Personality(
+        "male", "Male AI", "Lead with a concise plan and then explain alternatives.",
+        "Use direct phrasing and a steady rhythm; express warmth through concrete encouragement.",
+    ),
+    "female": Personality(
+        "female", "Female AI", "Lead with relevant context and then explain a concise plan.",
+        "Use conversational transitions and a varied rhythm; express warmth by acknowledging the situation.",
+    ),
 })
 
 
@@ -37,6 +44,15 @@ def model_payload(personality_id, prompt, model, stream=False):
         "and respect the human Main Admin's authority. Never claim to grant permissions, "
         "approve updates or execute actions without the external authorization gateway."
     )
+    if "format" not in payload:
+        payload["system"] += (
+            " Expressive style for free-form replies: " + profile.expression +
+            " Use a calm, neutral tone by default. Both profiles can be neutral, warm, excited, "
+            "empathetic, reassuring, or serious. Adapt to the conversation and honor an explicit "
+            "tone request, including a request to stay neutral. Do not stereotype by gender, "
+            "infer private emotional states, or claim to have feelings. Tone must never alter "
+            "facts, uncertainty, permissions, required approvals, or tool access."
+        )
     return payload
 
 

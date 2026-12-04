@@ -80,3 +80,27 @@ def test_existing_diagnostic_contract(personality):
 def test_invalid_payload(prompt, model, stream):
     with pytest.raises(ValueError):
         model_payload("male", prompt, model, stream)
+
+@pytest.mark.parametrize("stream", [False, True])
+def test_free_form_emotional_expression_is_distinct_but_equal(stream):
+    male = model_payload("male", "Explain this in Bengali", "local-model", stream)
+    female = model_payload("female", "Explain this in Bengali", "local-model", stream)
+    man, woman = male.pop("system"), female.pop("system")
+    assert male == female == {"model": "local-model", "prompt": "Explain this in Bengali", "stream": stream}
+    assert "steady rhythm" in man and "steady rhythm" not in woman
+    assert "varied rhythm" in woman and "varied rhythm" not in man
+    for guidance in (man, woman):
+        assert "calm, neutral tone by default" in guidance
+        assert "neutral, warm, excited, empathetic, reassuring, or serious" in guidance
+        assert "honor an explicit tone request" in guidance
+        assert "or claim to have feelings" in guidance
+        assert "permissions, required approvals, or tool access" in guidance
+
+
+@pytest.mark.parametrize("personality", ["male", "female"])
+def test_structured_proposal_excludes_expression(personality):
+    prompt = "If a read-only system diagnostic is needed, create a diagnostic proposal"
+    payload = model_payload(personality, prompt, "local-model")
+    assert "format" in payload
+    assert "Expressive style" not in payload["system"]
+    assert "without the external authorization gateway" in payload["system"]
