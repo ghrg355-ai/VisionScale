@@ -26,3 +26,15 @@ These are upstream moving-branch checks, not version-pinned reviews or legal cle
 ## Next
 
 Complete pinned-source audits in batches and map each master ID to existing runtime capability or a new approved implementation. Do not automatically map similar names or change legacy IDs. Record test execution, deployment and individual approval before marking an item complete.
+
+
+## Executed verification evidence
+
+Implementation commit: 501edc79bdafa1bee5fadbdc0706eba0b79c56c4.
+
+- Re-fetched the actual SKILL.md and structurally checked all 1,000 sequential IDs, 1,000 case-insensitively distinct names, 45 nonempty sequential departments, level/source field structure; zero reported structural problems. This used a separate JavaScript structural check, not the repository Python test suite.
+- Local Python execution of master_skill_catalog.py: exact Git blob SHA c0e6dda74030779a9bf38fe810ca20bd71c5ebea matched committed source. Nine isolated checks passed with a synthetic 1,000-entry, 45-department fixture: valid catalogue, five invalid variants (duplicate ID, invalid ID, invalid level, department sequence, duplicate name), summary, mutation isolation, missing-file handling. Actual repository Python integration tests and deployed HTTP verification not executed locally.
+- GitHub Actions runs [47331630066](https://github.com/ghrg355-ai/VisionScale/actions/runs/47331630066), [47331630079](https://github.com/ghrg355-ai/VisionScale/actions/runs/47331630079), and [47331630093](https://github.com/ghrg355-ai/VisionScale/actions/runs/47331630093): all 10 jobs failed, with zero recorded steps and no runner name. Cause not established. No CI test success or formal acceptance claimed.
+- NFC scope test added to repository; full runner integration test execution remains pending. The source catalogue remains inert. No individual skill has been newly accepted as fully operational by this batch.
+
+Status: initial code-licence review partial; master catalogue read-only integration implemented with isolated parser checks passed; full regression, live integration, per-skill audits and per-skill implementation acceptance pending.
