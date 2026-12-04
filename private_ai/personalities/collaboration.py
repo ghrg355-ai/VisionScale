@@ -2,6 +2,8 @@
 import json
 
 def schema(con):
+    from private_ai.personalities.upgrade_drafts import schema as upgrade_schema
+    upgrade_schema(con)
     if "peer_sender" not in {row[1] for row in con.execute("PRAGMA table_info(communications)")}:
         con.execute("ALTER TABLE communications ADD COLUMN peer_sender TEXT CHECK(peer_sender IN ('male','female'))")
     con.execute("""CREATE TABLE IF NOT EXISTS conversation_collaboration (
@@ -16,10 +18,10 @@ def enabled(con,cid):
     row = con.execute("SELECT enabled FROM conversation_collaboration WHERE conversation_id=?", (cid,)).fetchone()
     return bool(row and row[0])
 
-def owned(con,cid,account):
+def owned(con,cid,account,*,archive_ok=False):
     return con.execute("""SELECT 1 FROM conversations c JOIN conversation_metadata m
         ON m.conversation_id=c.id WHERE c.id=? AND m.owner_account_id=? AND
-        c.archived=0 AND m.deleted_at IS NULL""", (cid,account)).fetchone() is not None
+        (c.archived=0 OR ?) AND m.deleted_at IS NULL""", (cid,account,int(archive_ok))).fetchone() is not None
 
 def set_enabled(con,cid,account,value):
     if not con.in_transaction or not owned(con,cid,account):

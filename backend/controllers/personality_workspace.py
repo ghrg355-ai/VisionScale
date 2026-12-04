@@ -2,7 +2,7 @@
 from contextlib import closing
 import re
 from flask import jsonify, request, g
-from private_ai.personalities import workspace as w, collaboration as collab
+from private_ai.personalities import workspace as w, collaboration as collab, upgrade_drafts as upgrades
 from private_ai.personalities.common_chat import active, cancel_active
 from private_ai.memory import shared_retention as shared
 
@@ -40,6 +40,30 @@ def install(app,db,admin,selected_model):
             if job["status"] in ("cancelled","failed","uncertain"):
                 return jsonify(error="Review is no longer active. Choose a new reply."),409
             return jsonify(job=job),202
+
+    @app.route("/api/conversations/<cid>/upgrade-drafts",methods=["GET","POST"])
+    @admin
+    def upgrade_drafts(cid):
+        account=g.identity[0]
+        with closing(db()) as con, con:
+            con.execute("BEGIN IMMEDIATE" if request.method=="POST" else "BEGIN")
+            if not collab.owned(con,cid,account,archive_ok=request.method=="GET"):
+                return jsonify(error="Conversation unavailable"),404
+            if request.method=="GET":
+                return jsonify(drafts=upgrades.list_drafts(con,cid,account))
+            d=request.get_json(silent=True)
+            if not isinstance(d,dict) or set(d)!={"request_id","target","limits"}:
+                return jsonify(error="Invalid draft"),400
+            source,target,limits=d["request_id"],d["target"],d["limits"]
+            if not isinstance(source,str) or not re.fullmatch("[a-f0-9]{32}",source) or not isinstance(target,str) or target not in upgrades.TARGETS or not isinstance(limits,str) or len(limits.strip())>2000:
+                return jsonify(error="Invalid draft"),400
+            if not collab.enabled(con,cid):
+                return jsonify(error="Turn on AI collaboration to record a new draft"),409
+            try:
+                draft=upgrades.record(con,cid,account,source,target,limits.strip())
+            except ValueError as exc:
+                return jsonify(error=str(exc)),400
+            return (jsonify(draft=draft),201) if draft else (jsonify(error="Peer review unavailable"),404)
 
     @app.get("/api/ai/personality-workspace")
     @admin

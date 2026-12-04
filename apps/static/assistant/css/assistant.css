@@ -79,3 +79,7 @@ body.light .ai-avatar-card{background:#172535;color:#edf5ff}
 .local-voice p{font-size:.85rem;margin:.5rem 0 0}
 .local-voice-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
 .bubble button+button{margin-inline-start:6px}
+
+#ai-upgrade-drafts{margin:8px 12px;padding:10px 12px;border:1px solid #40505a;border-radius:10px}
+#ai-upgrade-form[hidden],#ai-upgrade-drafts[hidden]{display:none}
+#ai-upgrade-list{padding-inline-start:1.2rem;overflow-wrap:anywhere}

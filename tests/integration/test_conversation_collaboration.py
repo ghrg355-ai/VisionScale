@@ -52,6 +52,7 @@ def test_scoped_collaboration_and_revocation(tmp_path,monkeypatch):
     assert c.post(setting+"/review",json={"request_id":last},headers=H).status_code==409
     assert c.put(setting,json={"enabled":True},headers=H).status_code==200
     assert c.post(setting+"/review",json={"request_id":other_rid},headers=H).status_code==404
+    assert c.put(f"/api/conversations/{other}/collaboration",json={"enabled":True},headers=H).status_code==200
     send("female","Recall the Orchid record")
     assert "EARLY-MARKER" in calls[-1][1] and "OTHER-CHAT-MARKER" not in calls[-1][1]
     assert "BRAVO-NOTE" in calls[-1][1] and "COMMON-NOTE" in calls[-1][1] and "ALPHA-NOTE" not in calls[-1][1]
@@ -66,6 +67,22 @@ def test_scoped_collaboration_and_revocation(tmp_path,monkeypatch):
         record=next(x for x in c.get(f"/api/conversations/{cid}/messages").get_json()["messages"] if x["request_id"]==job["request_id"])
         assert (record["peer_sender"],record["personality"])==(sender,target)
         assert c.post(setting+"/review",json={"request_id":job["request_id"]},headers=H).status_code==404
+        drafts=f"/api/conversations/{cid}/upgrade-drafts"
+        body={"request_id":job["request_id"],"target":sender,"limits":"Private test only"}
+        jobs_before=len(c.get("/api/messaging/jobs?conversation_id="+cid).get_json()["jobs"])
+        assert app.test_client().post(drafts,json=body,headers=H).status_code in (401,403)
+        assert c.post(drafts,json={**body,"target":target},headers=H).status_code==400
+        assert c.post(f"/api/conversations/{other}/upgrade-drafts",json=body,headers=H).status_code==404
+        saved=c.post(drafts,json=body,headers=H)
+        assert saved.status_code==201
+        saved=saved.get_json()["draft"]
+        assert (saved["status"],saved["proposer"],saved["reviewer"],saved["implementer"])==("draft",sender,target,target)
+        assert c.post(drafts,json=body,headers=H).get_json()["draft"]["id"]==saved["id"]
+        revised=c.post(drafts,json={**body,"limits":"Different limits"},headers=H).get_json()["draft"]
+        assert revised["digest"]!=saved["digest"]
+        shared=c.post(drafts,json={**body,"target":"admin_dashboard"},headers=H).get_json()["draft"]
+        assert (shared["proposer"],shared["reviewer"],shared["implementer"])==(sender,target,sender)
+        assert len(c.get("/api/messaging/jobs?conversation_id="+cid).get_json()["jobs"])==jobs_before
     queued_source=send("male","Queue a review")
     queued=c.post(setting+"/review",json={"request_id":queued_source},headers=H).get_json()["job"]["id"]
     assert c.put(setting,json={"enabled":False},headers=H).get_json()["cancelled_jobs"]==1
@@ -83,5 +100,7 @@ def test_scoped_collaboration_and_revocation(tmp_path,monkeypatch):
     data=c.get(f"/api/conversations/{cid}/messages").get_json()
     assert not data["collaboration_enabled"] and len(data["messages"])==count
     assert any(x["request_id"]==old for x in data["messages"])
+    assert len(c.get(drafts).get_json()["drafts"])==6
+    assert c.post(drafts,json=body,headers=H).status_code==409
     send("female","Orchid again")
     assert "EARLY-MARKER" not in calls[-1][1] and "Review the peer response." not in calls[-1][1]
