@@ -1,13 +1,13 @@
 ---
 name: visionscale-master-skills
-description: Master registry of 425 proposed AI skills and candidate sources for private VisionScale development, research, implementation and evaluation.
+description: Master registry of 1,000 proposed AI skills and candidate sources for private VisionScale development, research, implementation and evaluation.
 ---
 
 # VisionScale Pro — Master AI Skill Registry
 
-Registry version: 1.0.0  
+Registry version: 2.0.0  
 Date: 2026-12-04  
-Scope: 425 catalogue entries, 22 departments. Documentation only.  
+Scope: 1,000 catalogue entries, 45 departments. Documentation only.  
 Status: Proposed catalogue; installation, implementation, licences, model compatibility and acceptance are NOT established by this file. Existing verified implementation records remain authoritative. IDs in this document are catalogue identifiers, not replacements for existing runtime capability IDs.
 
 ## Operating rules
@@ -564,6 +564,720 @@ Record for every skill: permanent ID, name, department, source URLs, source vers
 | AI-423 | AI capability expansion | [agentskills/agentskills](https://github.com/agentskills/agentskills) |
 | AI-424 | Automatic rollback and recovery | Custom VisionScale implementation (not an external source) |
 | AI-425 | Controlled AI self-improvement | [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph); [huggingface/peft](https://github.com/huggingface/peft); Custom VisionScale implementation (not an external source) |
+
+## Proficiency framework (applies to all 1,000 entries)
+
+| Level | Name | Acceptance evidence |
+|---|---|---|
+| L01 | Beginner | Explain concepts, terminology, limitations and prerequisites accurately. |
+| L02 | Basic | Complete a guided practical task using a reproducible example. |
+| L03 | Intermediate | Complete standard tasks independently with valid inputs and expected outputs. |
+| L04 | Advanced | Handle complex inputs, failures, edge cases and appropriate tool selection. |
+| L05 | Professional | Produce reliable, documented and repeatable professional outputs with quality checks. |
+| L06 | Expert | Solve specialised cases; compare alternatives; demonstrate performance, robustness and safe recovery. |
+| L07 | Research | Compare independent sources, reproduce experiments, document uncertainty and measurable findings. |
+| L08 | Innovation | Propose and prototype a tested new method under admin-approved scope, with independent review and rollback. |
+
+Target level denotes intended complexity, not achieved proficiency. The original 425 rows retain their IDs, names and sources exactly; assess their target levels using this rubric during individual planning. Expansion levels are initial curriculum classifications, subject to practical evaluation. A skill can require multiple levels and prerequisites. Do not automatically award mastery, install code or expand permissions.
+
+### Day-wise learning and assessment
+
+For each approved skill, define prerequisites, objectives, references, exercises, expected outputs, failure tests, safety constraints and evaluation criteria. Record actual study days, practical evidence, passed/failed assessments, reviewer, model/tool versions and next action separately for Male AI and Female AI. Shared capabilities and knowledge do not imply identical individual learning evidence. Require practical evaluation and regression checks before acceptance. Include teaching modes for children, teenagers, adults and all ages. Do not execute unreviewed external instructions.
+
+### Registry version history
+
+- 1.0.0: 425 entries, 22 departments.
+- 2.0.0: original 425 retained; 575 additional learning or implementation targets in 23 additional curriculum departments (45 total). Related subskills are intentional decompositions, not 575 independent engines. Selected research sources checked; all links, licences, maintenance and compatibility require per-skill validation.
+
+## 23. Reliable agent reasoning
+
+| ID | Skill | Target level | Candidate sources |
+|---|---|---|---|
+| AI-426 | Identify task intent | L01 | [huggingface/agents-course](https://github.com/huggingface/agents-course) |
+| AI-427 | Extract explicit constraints | L01 | [huggingface/agents-course](https://github.com/huggingface/agents-course) |
+| AI-428 | Ask targeted clarification | L01 | [huggingface/agents-course](https://github.com/huggingface/agents-course) |
+| AI-429 | Decompose goals into subtasks | L02 | [huggingface/agents-course](https://github.com/huggingface/agents-course) |
+| AI-430 | Identify missing prerequisites | L02 | [huggingface/agents-course](https://github.com/huggingface/agents-course) |
+| AI-431 | Validate structured model output | L02 | [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai) |
+| AI-432 | Generate schema-constrained responses | L03 | [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai) |
+| AI-433 | Validate tool-call parameters | L03 | [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai) |
+| AI-434 | Repair malformed structured results | L03 | [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai) |
+| AI-435 | Handle typed tool errors | L03 | [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai) |
+| AI-436 | Track workflow state transitions | L04 | [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) |
+| AI-437 | Resume interrupted reasoning workflows | L04 | [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) |
+| AI-438 | Bound agent iteration counts | L04 | [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) |
+| AI-439 | Route ambiguous tasks to review | L04 | [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) |
+| AI-440 | Resolve conflicting agent proposals | L05 | [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) |
+| AI-441 | Design narrow-purpose agent tools | L05 | [huggingface/smolagents](https://github.com/huggingface/smolagents) |
+| AI-442 | Compare tool-assisted solutions | L05 | [huggingface/smolagents](https://github.com/huggingface/smolagents) |
+| AI-443 | Estimate task resource requirements | L05 | [huggingface/smolagents](https://github.com/huggingface/smolagents) |
+| AI-444 | Handle tool timeouts | L06 | [huggingface/smolagents](https://github.com/huggingface/smolagents) |
+| AI-445 | Evaluate multi-step tool trajectories | L06 | [huggingface/smolagents](https://github.com/huggingface/smolagents) |
+| AI-446 | Detect reasoning regressions | L06 | [confident-ai/deepeval](https://github.com/confident-ai/deepeval); [EleutherAI/lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness) |
+| AI-447 | Calibrate abstention thresholds | L06 | [confident-ai/deepeval](https://github.com/confident-ai/deepeval); [EleutherAI/lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness) |
+| AI-448 | Evaluate instruction adherence across languages | L07 | [confident-ai/deepeval](https://github.com/confident-ai/deepeval); [EleutherAI/lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness) |
+| AI-449 | Research agent failure patterns | L07 | [confident-ai/deepeval](https://github.com/confident-ai/deepeval); [EleutherAI/lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness) |
+| AI-450 | Prototype measurable reasoning improvements | L08 | [confident-ai/deepeval](https://github.com/confident-ai/deepeval); [EleutherAI/lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness) |
+
+## 24. Knowledge engineering and memory
+
+| ID | Skill | Target level | Candidate sources |
+|---|---|---|---|
+| AI-451 | Split text into coherent passages | L01 | [UKPLab/sentence-transformers](https://github.com/UKPLab/sentence-transformers) |
+| AI-452 | Attach document titles to chunks | L01 | [UKPLab/sentence-transformers](https://github.com/UKPLab/sentence-transformers) |
+| AI-453 | Create searchable text embeddings | L01 | [UKPLab/sentence-transformers](https://github.com/UKPLab/sentence-transformers) |
+| AI-454 | Measure semantic similarity | L02 | [UKPLab/sentence-transformers](https://github.com/UKPLab/sentence-transformers) |
+| AI-455 | Detect duplicate knowledge passages | L02 | [UKPLab/sentence-transformers](https://github.com/UKPLab/sentence-transformers) |
+| AI-456 | Filter retrieval by ownership | L02 | [qdrant/qdrant](https://github.com/qdrant/qdrant) |
+| AI-457 | Manage vector index collections | L03 | [qdrant/qdrant](https://github.com/qdrant/qdrant) |
+| AI-458 | Implement hybrid keyword-vector retrieval | L03 | [qdrant/qdrant](https://github.com/qdrant/qdrant) |
+| AI-459 | Apply metadata-based retrieval constraints | L03 | [qdrant/qdrant](https://github.com/qdrant/qdrant) |
+| AI-460 | Tune top-k retrieval | L03 | [qdrant/qdrant](https://github.com/qdrant/qdrant) |
+| AI-461 | Rerank retrieved evidence | L04 | [deepset-ai/haystack](https://github.com/deepset-ai/haystack) |
+| AI-462 | Construct citation-grounded answers | L04 | [deepset-ai/haystack](https://github.com/deepset-ai/haystack) |
+| AI-463 | Track evidence coverage | L04 | [deepset-ai/haystack](https://github.com/deepset-ai/haystack) |
+| AI-464 | Handle unanswerable knowledge queries | L04 | [deepset-ai/haystack](https://github.com/deepset-ai/haystack) |
+| AI-465 | Evaluate retrieval under noisy inputs | L05 | [deepset-ai/haystack](https://github.com/deepset-ai/haystack) |
+| AI-466 | Extract entity relationships | L05 | [microsoft/graphrag](https://github.com/microsoft/graphrag) |
+| AI-467 | Build topic communities | L05 | [microsoft/graphrag](https://github.com/microsoft/graphrag) |
+| AI-468 | Trace cross-document relationships | L05 | [microsoft/graphrag](https://github.com/microsoft/graphrag) |
+| AI-469 | Detect contradictory knowledge versions | L06 | [microsoft/graphrag](https://github.com/microsoft/graphrag) |
+| AI-470 | Maintain temporally scoped knowledge | L06 | [microsoft/graphrag](https://github.com/microsoft/graphrag) |
+| AI-471 | Test personal-memory isolation | L06 | [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph); [www.w3.org/TR/prov-overview/](https://www.w3.org/TR/prov-overview/) |
+| AI-472 | Test shared-memory permissions | L06 | [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph); [www.w3.org/TR/prov-overview/](https://www.w3.org/TR/prov-overview/) |
+| AI-473 | Audit memory expiration and deletion | L07 | [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph); [www.w3.org/TR/prov-overview/](https://www.w3.org/TR/prov-overview/) |
+| AI-474 | Research retrieval poisoning resistance | L07 | [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph); [www.w3.org/TR/prov-overview/](https://www.w3.org/TR/prov-overview/) |
+| AI-475 | Prototype provenance-aware memory consolidation | L08 | [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph); [www.w3.org/TR/prov-overview/](https://www.w3.org/TR/prov-overview/) |
+
+## 25. Language and accessible communication
+
+| ID | Skill | Target level | Candidate sources |
+|---|---|---|---|
+| AI-476 | Identify input language | L01 | [AI4Bharat/IndicTrans2](https://github.com/AI4Bharat/IndicTrans2) |
+| AI-477 | Translate simple Bengali prose | L01 | [AI4Bharat/IndicTrans2](https://github.com/AI4Bharat/IndicTrans2) |
+| AI-478 | Translate Hindi prose | L01 | [AI4Bharat/IndicTrans2](https://github.com/AI4Bharat/IndicTrans2) |
+| AI-479 | Translate multilingual user instructions | L02 | [AI4Bharat/IndicTrans2](https://github.com/AI4Bharat/IndicTrans2) |
+| AI-480 | Preserve technical English terms | L02 | [AI4Bharat/IndicTrans2](https://github.com/AI4Bharat/IndicTrans2) |
+| AI-481 | Normalise Unicode text | L02 | [unicode-org/icu](https://github.com/unicode-org/icu) |
+| AI-482 | Segment Bengali words | L03 | [unicode-org/icu](https://github.com/unicode-org/icu) |
+| AI-483 | Handle mixed-script strings | L03 | [unicode-org/icu](https://github.com/unicode-org/icu) |
+| AI-484 | Format locale-specific numbers | L03 | [unicode-org/icu](https://github.com/unicode-org/icu) |
+| AI-485 | Apply bidirectional text rendering | L03 | [unicode-org/icu](https://github.com/unicode-org/icu) |
+| AI-486 | Manage translation keys | L04 | [WeblateOrg/weblate](https://github.com/WeblateOrg/weblate) |
+| AI-487 | Maintain terminology glossaries | L04 | [WeblateOrg/weblate](https://github.com/WeblateOrg/weblate) |
+| AI-488 | Track translation revisions | L04 | [WeblateOrg/weblate](https://github.com/WeblateOrg/weblate) |
+| AI-489 | Validate untranslated strings | L04 | [WeblateOrg/weblate](https://github.com/WeblateOrg/weblate) |
+| AI-490 | Review localisation coverage | L05 | [WeblateOrg/weblate](https://github.com/WeblateOrg/weblate) |
+| AI-491 | Write accessible alternative text | L05 | [www.w3.org/WAI/standards-guidelines/wcag/](https://www.w3.org/WAI/standards-guidelines/wcag/); [dequelabs/axe-core](https://github.com/dequelabs/axe-core) |
+| AI-492 | Adapt explanations for reading ability | L05 | [www.w3.org/WAI/standards-guidelines/wcag/](https://www.w3.org/WAI/standards-guidelines/wcag/); [dequelabs/axe-core](https://github.com/dequelabs/axe-core) |
+| AI-493 | Audit keyboard-only navigation | L05 | [www.w3.org/WAI/standards-guidelines/wcag/](https://www.w3.org/WAI/standards-guidelines/wcag/); [dequelabs/axe-core](https://github.com/dequelabs/axe-core) |
+| AI-494 | Evaluate screen-reader labels | L06 | [www.w3.org/WAI/standards-guidelines/wcag/](https://www.w3.org/WAI/standards-guidelines/wcag/); [dequelabs/axe-core](https://github.com/dequelabs/axe-core) |
+| AI-495 | Verify multilingual accessible interfaces | L06 | [www.w3.org/WAI/standards-guidelines/wcag/](https://www.w3.org/WAI/standards-guidelines/wcag/); [dequelabs/axe-core](https://github.com/dequelabs/axe-core) |
+| AI-496 | Evaluate translation semantic fidelity | L06 | [huggingface/transformers](https://github.com/huggingface/transformers); [AI4Bharat/IndicTrans2](https://github.com/AI4Bharat/IndicTrans2) |
+| AI-497 | Measure terminology consistency | L06 | [huggingface/transformers](https://github.com/huggingface/transformers); [AI4Bharat/IndicTrans2](https://github.com/AI4Bharat/IndicTrans2) |
+| AI-498 | Evaluate Bengali code-switching | L07 | [huggingface/transformers](https://github.com/huggingface/transformers); [AI4Bharat/IndicTrans2](https://github.com/AI4Bharat/IndicTrans2) |
+| AI-499 | Research low-resource translation | L07 | [huggingface/transformers](https://github.com/huggingface/transformers); [AI4Bharat/IndicTrans2](https://github.com/AI4Bharat/IndicTrans2) |
+| AI-500 | Prototype reviewed domain-specific language adaptation | L08 | [huggingface/transformers](https://github.com/huggingface/transformers); [AI4Bharat/IndicTrans2](https://github.com/AI4Bharat/IndicTrans2) |
+
+## 26. Writing and publishing
+
+| ID | Skill | Target level | Candidate sources |
+|---|---|---|---|
+| AI-501 | Write clear summaries | L01 | [www.plainlanguage.gov/](https://www.plainlanguage.gov/); [jgm/pandoc](https://github.com/jgm/pandoc) |
+| AI-502 | Compose structured letters | L01 | [www.plainlanguage.gov/](https://www.plainlanguage.gov/); [jgm/pandoc](https://github.com/jgm/pandoc) |
+| AI-503 | Create meeting agendas | L01 | [www.plainlanguage.gov/](https://www.plainlanguage.gov/); [jgm/pandoc](https://github.com/jgm/pandoc) |
+| AI-504 | Draft formal notices | L02 | [www.plainlanguage.gov/](https://www.plainlanguage.gov/); [jgm/pandoc](https://github.com/jgm/pandoc) |
+| AI-505 | Convert outlines into documents | L02 | [www.plainlanguage.gov/](https://www.plainlanguage.gov/); [jgm/pandoc](https://github.com/jgm/pandoc) |
+| AI-506 | Design heading hierarchies | L02 | [typst/typst](https://github.com/typst/typst) |
+| AI-507 | Create reference bibliographies | L03 | [typst/typst](https://github.com/typst/typst) |
+| AI-508 | Generate cross-referenced sections | L03 | [typst/typst](https://github.com/typst/typst) |
+| AI-509 | Lay out multipage reports | L03 | [typst/typst](https://github.com/typst/typst) |
+| AI-510 | Produce consistent document templates | L03 | [typst/typst](https://github.com/typst/typst) |
+| AI-511 | Create electronic book metadata | L04 | [www.w3.org/TR/epub-33/](https://www.w3.org/TR/epub-33/); [kovidgoyal/calibre](https://github.com/kovidgoyal/calibre) |
+| AI-512 | Organise navigable chapters | L04 | [www.w3.org/TR/epub-33/](https://www.w3.org/TR/epub-33/); [kovidgoyal/calibre](https://github.com/kovidgoyal/calibre) |
+| AI-513 | Validate ebook manifests | L04 | [www.w3.org/TR/epub-33/](https://www.w3.org/TR/epub-33/); [kovidgoyal/calibre](https://github.com/kovidgoyal/calibre) |
+| AI-514 | Prepare accessible ebook content | L04 | [www.w3.org/TR/epub-33/](https://www.w3.org/TR/epub-33/); [kovidgoyal/calibre](https://github.com/kovidgoyal/calibre) |
+| AI-515 | Test ebook rendering across readers | L05 | [www.w3.org/TR/epub-33/](https://www.w3.org/TR/epub-33/); [kovidgoyal/calibre](https://github.com/kovidgoyal/calibre) |
+| AI-516 | Manage citation styles | L05 | [www.zotero.org/](https://www.zotero.org/); [citation-style-language/styles](https://github.com/citation-style-language/styles) |
+| AI-517 | Check reference completeness | L05 | [www.zotero.org/](https://www.zotero.org/); [citation-style-language/styles](https://github.com/citation-style-language/styles) |
+| AI-518 | Track quotation attribution | L05 | [www.zotero.org/](https://www.zotero.org/); [citation-style-language/styles](https://github.com/citation-style-language/styles) |
+| AI-519 | Prepare literature-review matrices | L06 | [www.zotero.org/](https://www.zotero.org/); [citation-style-language/styles](https://github.com/citation-style-language/styles) |
+| AI-520 | Maintain editorial revision records | L06 | [www.zotero.org/](https://www.zotero.org/); [citation-style-language/styles](https://github.com/citation-style-language/styles) |
+| AI-521 | Verify document structure after conversion | L06 | [jgm/pandoc](https://github.com/jgm/pandoc); [typst/typst](https://github.com/typst/typst) |
+| AI-522 | Compare long-document revisions | L06 | [jgm/pandoc](https://github.com/jgm/pandoc); [typst/typst](https://github.com/typst/typst) |
+| AI-523 | Audit print-ready typography | L07 | [jgm/pandoc](https://github.com/jgm/pandoc); [typst/typst](https://github.com/typst/typst) |
+| AI-524 | Research multilingual publication workflows | L07 | [jgm/pandoc](https://github.com/jgm/pandoc); [typst/typst](https://github.com/typst/typst) |
+| AI-525 | Prototype reusable publication quality gates | L08 | [jgm/pandoc](https://github.com/jgm/pandoc); [typst/typst](https://github.com/typst/typst) |
+
+## 27. Deterministic image editing
+
+| ID | Skill | Target level | Candidate sources |
+|---|---|---|---|
+| AI-526 | Inspect image dimensions | L01 | [python-pillow/Pillow](https://github.com/python-pillow/Pillow) |
+| AI-527 | Read colour modes | L01 | [python-pillow/Pillow](https://github.com/python-pillow/Pillow) |
+| AI-528 | Calculate aspect-ratio crops | L01 | [python-pillow/Pillow](https://github.com/python-pillow/Pillow) |
+| AI-529 | Convert colour channels | L02 | [python-pillow/Pillow](https://github.com/python-pillow/Pillow) |
+| AI-530 | Create transparent canvas | L02 | [python-pillow/Pillow](https://github.com/python-pillow/Pillow) |
+| AI-531 | Apply affine transforms | L02 | [opencv/opencv](https://github.com/opencv/opencv) |
+| AI-532 | Correct lens distortion | L03 | [opencv/opencv](https://github.com/opencv/opencv) |
+| AI-533 | Rectify quadrilateral regions | L03 | [opencv/opencv](https://github.com/opencv/opencv) |
+| AI-534 | Detect object boundaries | L03 | [opencv/opencv](https://github.com/opencv/opencv) |
+| AI-535 | Build region-of-interest masks | L03 | [opencv/opencv](https://github.com/opencv/opencv) |
+| AI-536 | Compose image layers | L04 | [ImageMagick/ImageMagick](https://github.com/ImageMagick/ImageMagick) |
+| AI-537 | Render text overlays | L04 | [ImageMagick/ImageMagick](https://github.com/ImageMagick/ImageMagick) |
+| AI-538 | Apply gradients | L04 | [ImageMagick/ImageMagick](https://github.com/ImageMagick/ImageMagick) |
+| AI-539 | Generate contact sheets | L04 | [ImageMagick/ImageMagick](https://github.com/ImageMagick/ImageMagick) |
+| AI-540 | Create deterministic image effects | L05 | [ImageMagick/ImageMagick](https://github.com/ImageMagick/ImageMagick) |
+| AI-541 | Process large tiled images | L05 | [libvips/libvips](https://github.com/libvips/libvips) |
+| AI-542 | Stream image decoding | L05 | [libvips/libvips](https://github.com/libvips/libvips) |
+| AI-543 | Handle high-bit-depth images | L05 | [libvips/libvips](https://github.com/libvips/libvips) |
+| AI-544 | Preserve orientation during conversion | L06 | [libvips/libvips](https://github.com/libvips/libvips) |
+| AI-545 | Build memory-bounded image pipelines | L06 | [libvips/libvips](https://github.com/libvips/libvips) |
+| AI-546 | Verify unchanged protected pixels | L06 | [python-pillow/Pillow](https://github.com/python-pillow/Pillow); [opencv/opencv](https://github.com/opencv/opencv) |
+| AI-547 | Evaluate edge fidelity after transforms | L06 | [python-pillow/Pillow](https://github.com/python-pillow/Pillow); [opencv/opencv](https://github.com/opencv/opencv) |
+| AI-548 | Test malformed image decoding | L07 | [python-pillow/Pillow](https://github.com/python-pillow/Pillow); [opencv/opencv](https://github.com/opencv/opencv) |
+| AI-549 | Research image processing trade-offs | L07 | [python-pillow/Pillow](https://github.com/python-pillow/Pillow); [opencv/opencv](https://github.com/opencv/opencv) |
+| AI-550 | Prototype hardware-adaptive image recipes | L08 | [python-pillow/Pillow](https://github.com/python-pillow/Pillow); [opencv/opencv](https://github.com/opencv/opencv) |
+
+## 28. Generative image control
+
+| ID | Skill | Target level | Candidate sources |
+|---|---|---|---|
+| AI-551 | Select prompt subject | L01 | [huggingface/diffusers](https://github.com/huggingface/diffusers) |
+| AI-552 | Describe image composition | L01 | [huggingface/diffusers](https://github.com/huggingface/diffusers) |
+| AI-553 | Specify lighting intent | L01 | [huggingface/diffusers](https://github.com/huggingface/diffusers) |
+| AI-554 | Choose image generation dimensions | L02 | [huggingface/diffusers](https://github.com/huggingface/diffusers) |
+| AI-555 | Record generation seeds | L02 | [huggingface/diffusers](https://github.com/huggingface/diffusers) |
+| AI-556 | Configure generation workflow inputs | L02 | [Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI) |
+| AI-557 | Validate node compatibility | L03 | [Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI) |
+| AI-558 | Manage latent workflow assets | L03 | [Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI) |
+| AI-559 | Generate reproducible candidate variants | L03 | [Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI) |
+| AI-560 | Queue approved image workflows | L03 | [Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI) |
+| AI-561 | Prepare edge-conditioned references | L04 | [lllyasviel/ControlNet](https://github.com/lllyasviel/ControlNet); [tencent-ailab/IP-Adapter](https://github.com/tencent-ailab/IP-Adapter) |
+| AI-562 | Prepare depth-conditioned references | L04 | [lllyasviel/ControlNet](https://github.com/lllyasviel/ControlNet); [tencent-ailab/IP-Adapter](https://github.com/tencent-ailab/IP-Adapter) |
+| AI-563 | Prepare line-art conditioning | L04 | [lllyasviel/ControlNet](https://github.com/lllyasviel/ControlNet); [tencent-ailab/IP-Adapter](https://github.com/tencent-ailab/IP-Adapter) |
+| AI-564 | Tune reference influence | L04 | [lllyasviel/ControlNet](https://github.com/lllyasviel/ControlNet); [tencent-ailab/IP-Adapter](https://github.com/tencent-ailab/IP-Adapter) |
+| AI-565 | Evaluate composition adherence | L05 | [lllyasviel/ControlNet](https://github.com/lllyasviel/ControlNet); [tencent-ailab/IP-Adapter](https://github.com/tencent-ailab/IP-Adapter) |
+| AI-566 | Manage model adapters | L05 | [huggingface/diffusers](https://github.com/huggingface/diffusers); [huggingface/peft](https://github.com/huggingface/peft) |
+| AI-567 | Compare inference schedulers | L05 | [huggingface/diffusers](https://github.com/huggingface/diffusers); [huggingface/peft](https://github.com/huggingface/peft) |
+| AI-568 | Validate model-specific guidance settings | L05 | [huggingface/diffusers](https://github.com/huggingface/diffusers); [huggingface/peft](https://github.com/huggingface/peft) |
+| AI-569 | Evaluate fine-tuned visual concepts | L06 | [huggingface/diffusers](https://github.com/huggingface/diffusers); [huggingface/peft](https://github.com/huggingface/peft) |
+| AI-570 | Track dataset usage rights | L06 | [huggingface/diffusers](https://github.com/huggingface/diffusers); [huggingface/peft](https://github.com/huggingface/peft) |
+| AI-571 | Score prompt-to-image alignment | L06 | [chaofengc/IQA-PyTorch](https://github.com/chaofengc/IQA-PyTorch); [huggingface/diffusers](https://github.com/huggingface/diffusers) |
+| AI-572 | Evaluate reference consistency across seeds | L06 | [chaofengc/IQA-PyTorch](https://github.com/chaofengc/IQA-PyTorch); [huggingface/diffusers](https://github.com/huggingface/diffusers) |
+| AI-573 | Audit protected region fidelity | L07 | [chaofengc/IQA-PyTorch](https://github.com/chaofengc/IQA-PyTorch); [huggingface/diffusers](https://github.com/huggingface/diffusers) |
+| AI-574 | Research generative artefact mitigation | L07 | [chaofengc/IQA-PyTorch](https://github.com/chaofengc/IQA-PyTorch); [huggingface/diffusers](https://github.com/huggingface/diffusers) |
+| AI-575 | Prototype evaluated image revision workflows | L08 | [chaofengc/IQA-PyTorch](https://github.com/chaofengc/IQA-PyTorch); [huggingface/diffusers](https://github.com/huggingface/diffusers) |
+
+## 29. Restoration, print and colour
+
+| ID | Skill | Target level | Candidate sources |
+|---|---|---|---|
+| AI-576 | Detect faded areas | L01 | [opencv/opencv](https://github.com/opencv/opencv) |
+| AI-577 | Identify scratches for review | L01 | [opencv/opencv](https://github.com/opencv/opencv) |
+| AI-578 | Estimate uneven illumination | L01 | [opencv/opencv](https://github.com/opencv/opencv) |
+| AI-579 | Detect clipped highlights | L02 | [opencv/opencv](https://github.com/opencv/opencv) |
+| AI-580 | Measure local contrast | L02 | [opencv/opencv](https://github.com/opencv/opencv) |
+| AI-581 | Compare denoising strengths | L02 | [swz30/Restormer](https://github.com/swz30/Restormer); [megvii-research/NAFNet](https://github.com/megvii-research/NAFNet) |
+| AI-582 | Estimate blur severity | L03 | [swz30/Restormer](https://github.com/swz30/Restormer); [megvii-research/NAFNet](https://github.com/megvii-research/NAFNet) |
+| AI-583 | Restore supported low-quality regions | L03 | [swz30/Restormer](https://github.com/swz30/Restormer); [megvii-research/NAFNet](https://github.com/megvii-research/NAFNet) |
+| AI-584 | Validate texture preservation | L03 | [swz30/Restormer](https://github.com/swz30/Restormer); [megvii-research/NAFNet](https://github.com/megvii-research/NAFNet) |
+| AI-585 | Compare restoration candidates | L03 | [swz30/Restormer](https://github.com/swz30/Restormer); [megvii-research/NAFNet](https://github.com/megvii-research/NAFNet) |
+| AI-586 | Convert between colour spaces | L04 | [colour-science/colour](https://github.com/colour-science/colour); [mm2/Little-CMS](https://github.com/mm2/Little-CMS) |
+| AI-587 | Validate ICC profile compatibility | L04 | [colour-science/colour](https://github.com/colour-science/colour); [mm2/Little-CMS](https://github.com/mm2/Little-CMS) |
+| AI-588 | Calculate CIEDE2000 differences | L04 | [colour-science/colour](https://github.com/colour-science/colour); [mm2/Little-CMS](https://github.com/mm2/Little-CMS) |
+| AI-589 | Generate soft-proof previews | L04 | [colour-science/colour](https://github.com/colour-science/colour); [mm2/Little-CMS](https://github.com/mm2/Little-CMS) |
+| AI-590 | Detect out-of-gamut colours | L05 | [colour-science/colour](https://github.com/colour-science/colour); [mm2/Little-CMS](https://github.com/mm2/Little-CMS) |
+| AI-591 | Calculate physical print dimensions | L05 | [www.ghostscript.com/](https://www.ghostscript.com/); [typst/typst](https://github.com/typst/typst) |
+| AI-592 | Prepare bleed-safe artwork | L05 | [www.ghostscript.com/](https://www.ghostscript.com/); [typst/typst](https://github.com/typst/typst) |
+| AI-593 | Check raster effective PPI | L05 | [www.ghostscript.com/](https://www.ghostscript.com/); [typst/typst](https://github.com/typst/typst) |
+| AI-594 | Validate embedded fonts | L06 | [www.ghostscript.com/](https://www.ghostscript.com/); [typst/typst](https://github.com/typst/typst) |
+| AI-595 | Generate print layout proof | L06 | [www.ghostscript.com/](https://www.ghostscript.com/); [typst/typst](https://github.com/typst/typst) |
+| AI-596 | Evaluate restoration hallucination risk | L06 | [chaofengc/IQA-PyTorch](https://github.com/chaofengc/IQA-PyTorch); [opencv/opencv](https://github.com/opencv/opencv) |
+| AI-597 | Verify scientific image integrity | L06 | [chaofengc/IQA-PyTorch](https://github.com/chaofengc/IQA-PyTorch); [opencv/opencv](https://github.com/opencv/opencv) |
+| AI-598 | Compare compression with text preservation | L07 | [chaofengc/IQA-PyTorch](https://github.com/chaofengc/IQA-PyTorch); [opencv/opencv](https://github.com/opencv/opencv) |
+| AI-599 | Research perceptual restoration metrics | L07 | [chaofengc/IQA-PyTorch](https://github.com/chaofengc/IQA-PyTorch); [opencv/opencv](https://github.com/opencv/opencv) |
+| AI-600 | Prototype quality-constrained target-size optimisation | L08 | [chaofengc/IQA-PyTorch](https://github.com/chaofengc/IQA-PyTorch); [opencv/opencv](https://github.com/opencv/opencv) |
+
+## 30. Video and temporal workflows
+
+| ID | Skill | Target level | Candidate sources |
+|---|---|---|---|
+| AI-601 | Inspect container streams | L01 | [ffmpeg.org/](https://ffmpeg.org/) |
+| AI-602 | Calculate clip duration | L01 | [ffmpeg.org/](https://ffmpeg.org/) |
+| AI-603 | Extract representative thumbnails | L01 | [ffmpeg.org/](https://ffmpeg.org/) |
+| AI-604 | Select compatible video codecs | L02 | [ffmpeg.org/](https://ffmpeg.org/) |
+| AI-605 | Remux without re-encoding | L02 | [ffmpeg.org/](https://ffmpeg.org/) |
+| AI-606 | Detect scene boundaries for review | L02 | [ffmpeg.org/](https://ffmpeg.org/); [Breakthrough/PySceneDetect](https://github.com/Breakthrough/PySceneDetect) |
+| AI-607 | Generate clip proxies | L03 | [ffmpeg.org/](https://ffmpeg.org/); [Breakthrough/PySceneDetect](https://github.com/Breakthrough/PySceneDetect) |
+| AI-608 | Trim using frame timestamps | L03 | [ffmpeg.org/](https://ffmpeg.org/); [Breakthrough/PySceneDetect](https://github.com/Breakthrough/PySceneDetect) |
+| AI-609 | Create chapter markers | L03 | [ffmpeg.org/](https://ffmpeg.org/); [Breakthrough/PySceneDetect](https://github.com/Breakthrough/PySceneDetect) |
+| AI-610 | Normalise variable frame-rate footage | L03 | [ffmpeg.org/](https://ffmpeg.org/); [Breakthrough/PySceneDetect](https://github.com/Breakthrough/PySceneDetect) |
+| AI-611 | Build non-destructive edit timelines | L04 | [AcademySoftwareFoundation/OpenTimelineIO](https://github.com/AcademySoftwareFoundation/OpenTimelineIO) |
+| AI-612 | Validate timeline references | L04 | [AcademySoftwareFoundation/OpenTimelineIO](https://github.com/AcademySoftwareFoundation/OpenTimelineIO) |
+| AI-613 | Manage transition handles | L04 | [AcademySoftwareFoundation/OpenTimelineIO](https://github.com/AcademySoftwareFoundation/OpenTimelineIO) |
+| AI-614 | Conform edit lists | L04 | [AcademySoftwareFoundation/OpenTimelineIO](https://github.com/AcademySoftwareFoundation/OpenTimelineIO) |
+| AI-615 | Track source media timecodes | L05 | [AcademySoftwareFoundation/OpenTimelineIO](https://github.com/AcademySoftwareFoundation/OpenTimelineIO) |
+| AI-616 | Measure interframe motion | L05 | [opencv/opencv](https://github.com/opencv/opencv); [princeton-vl/RAFT](https://github.com/princeton-vl/RAFT) |
+| AI-617 | Detect scene-level brightness flicker | L05 | [opencv/opencv](https://github.com/opencv/opencv); [princeton-vl/RAFT](https://github.com/princeton-vl/RAFT) |
+| AI-618 | Compare frame alignment | L05 | [opencv/opencv](https://github.com/opencv/opencv); [princeton-vl/RAFT](https://github.com/princeton-vl/RAFT) |
+| AI-619 | Evaluate occlusion-aware motion estimates | L06 | [opencv/opencv](https://github.com/opencv/opencv); [princeton-vl/RAFT](https://github.com/princeton-vl/RAFT) |
+| AI-620 | Check temporal segmentation stability | L06 | [opencv/opencv](https://github.com/opencv/opencv); [princeton-vl/RAFT](https://github.com/princeton-vl/RAFT) |
+| AI-621 | Validate generated clip continuity | L06 | [Wan-Video/Wan2.2](https://github.com/Wan-Video/Wan2.2); [Lightricks/LTX-Video](https://github.com/Lightricks/LTX-Video); [ffmpeg.org/](https://ffmpeg.org/) |
+| AI-622 | Test long-render checkpoint recovery | L06 | [Wan-Video/Wan2.2](https://github.com/Wan-Video/Wan2.2); [Lightricks/LTX-Video](https://github.com/Lightricks/LTX-Video); [ffmpeg.org/](https://ffmpeg.org/) |
+| AI-623 | Evaluate interpolated frame artefacts | L07 | [Wan-Video/Wan2.2](https://github.com/Wan-Video/Wan2.2); [Lightricks/LTX-Video](https://github.com/Lightricks/LTX-Video); [ffmpeg.org/](https://ffmpeg.org/) |
+| AI-624 | Research long-duration temporal coherence | L07 | [Wan-Video/Wan2.2](https://github.com/Wan-Video/Wan2.2); [Lightricks/LTX-Video](https://github.com/Lightricks/LTX-Video); [ffmpeg.org/](https://ffmpeg.org/) |
+| AI-625 | Prototype scene-wise regeneration with continuity constraints | L08 | [Wan-Video/Wan2.2](https://github.com/Wan-Video/Wan2.2); [Lightricks/LTX-Video](https://github.com/Lightricks/LTX-Video); [ffmpeg.org/](https://ffmpeg.org/) |
+
+## 31. Audio and speech quality
+
+| ID | Skill | Target level | Candidate sources |
+|---|---|---|---|
+| AI-626 | Inspect sample rate | L01 | [librosa/librosa](https://github.com/librosa/librosa); [ffmpeg.org/](https://ffmpeg.org/) |
+| AI-627 | Measure audio duration | L01 | [librosa/librosa](https://github.com/librosa/librosa); [ffmpeg.org/](https://ffmpeg.org/) |
+| AI-628 | Detect silence regions | L01 | [librosa/librosa](https://github.com/librosa/librosa); [ffmpeg.org/](https://ffmpeg.org/) |
+| AI-629 | Convert mono and stereo layouts | L02 | [librosa/librosa](https://github.com/librosa/librosa); [ffmpeg.org/](https://ffmpeg.org/) |
+| AI-630 | Measure peak amplitude | L02 | [librosa/librosa](https://github.com/librosa/librosa); [ffmpeg.org/](https://ffmpeg.org/) |
+| AI-631 | Detect speech segments | L02 | [Rikorose/DeepFilterNet](https://github.com/Rikorose/DeepFilterNet); [snakers4/silero-vad](https://github.com/snakers4/silero-vad) |
+| AI-632 | Compare noise reduction settings | L03 | [Rikorose/DeepFilterNet](https://github.com/Rikorose/DeepFilterNet); [snakers4/silero-vad](https://github.com/snakers4/silero-vad) |
+| AI-633 | Reduce stationary background noise | L03 | [Rikorose/DeepFilterNet](https://github.com/Rikorose/DeepFilterNet); [snakers4/silero-vad](https://github.com/snakers4/silero-vad) |
+| AI-634 | Create silence-trimmed speech samples | L03 | [Rikorose/DeepFilterNet](https://github.com/Rikorose/DeepFilterNet); [snakers4/silero-vad](https://github.com/snakers4/silero-vad) |
+| AI-635 | Check clipped speech | L03 | [Rikorose/DeepFilterNet](https://github.com/Rikorose/DeepFilterNet); [snakers4/silero-vad](https://github.com/snakers4/silero-vad) |
+| AI-636 | Apply fades and crossfades | L04 | [ffmpeg.org/](https://ffmpeg.org/); [audacity/audacity](https://github.com/audacity/audacity) |
+| AI-637 | Automate gain envelopes | L04 | [ffmpeg.org/](https://ffmpeg.org/); [audacity/audacity](https://github.com/audacity/audacity) |
+| AI-638 | Align independent audio tracks | L04 | [ffmpeg.org/](https://ffmpeg.org/); [audacity/audacity](https://github.com/audacity/audacity) |
+| AI-639 | Normalise to target loudness | L04 | [ffmpeg.org/](https://ffmpeg.org/); [audacity/audacity](https://github.com/audacity/audacity) |
+| AI-640 | Export isolated audio stems | L05 | [ffmpeg.org/](https://ffmpeg.org/); [audacity/audacity](https://github.com/audacity/audacity) |
+| AI-641 | Generate word timestamps | L05 | [openai/whisper](https://github.com/openai/whisper); [SYSTRAN/faster-whisper](https://github.com/SYSTRAN/faster-whisper) |
+| AI-642 | Align transcript with audio | L05 | [openai/whisper](https://github.com/openai/whisper); [SYSTRAN/faster-whisper](https://github.com/SYSTRAN/faster-whisper) |
+| AI-643 | Identify omitted narration sentences | L05 | [openai/whisper](https://github.com/openai/whisper); [SYSTRAN/faster-whisper](https://github.com/SYSTRAN/faster-whisper) |
+| AI-644 | Evaluate transcription confidence | L06 | [openai/whisper](https://github.com/openai/whisper); [SYSTRAN/faster-whisper](https://github.com/SYSTRAN/faster-whisper) |
+| AI-645 | Review mixed-language transcription | L06 | [openai/whisper](https://github.com/openai/whisper); [SYSTRAN/faster-whisper](https://github.com/SYSTRAN/faster-whisper) |
+| AI-646 | Evaluate speaker-consented narration similarity | L06 | [SWivid/F5-TTS](https://github.com/SWivid/F5-TTS); [myshell-ai/OpenVoice](https://github.com/myshell-ai/OpenVoice); [github.com/AI4Bharat](https://github.com/AI4Bharat) |
+| AI-647 | Test pronunciation dictionaries | L06 | [SWivid/F5-TTS](https://github.com/SWivid/F5-TTS); [myshell-ai/OpenVoice](https://github.com/myshell-ai/OpenVoice); [github.com/AI4Bharat](https://github.com/AI4Bharat) |
+| AI-648 | Evaluate long narration consistency | L07 | [SWivid/F5-TTS](https://github.com/SWivid/F5-TTS); [myshell-ai/OpenVoice](https://github.com/myshell-ai/OpenVoice); [github.com/AI4Bharat](https://github.com/AI4Bharat) |
+| AI-649 | Research Bengali speech synthesis quality | L07 | [SWivid/F5-TTS](https://github.com/SWivid/F5-TTS); [myshell-ai/OpenVoice](https://github.com/myshell-ai/OpenVoice); [github.com/AI4Bharat](https://github.com/AI4Bharat) |
+| AI-650 | Prototype approved voice quality feedback loops | L08 | [SWivid/F5-TTS](https://github.com/SWivid/F5-TTS); [myshell-ai/OpenVoice](https://github.com/myshell-ai/OpenVoice); [github.com/AI4Bharat](https://github.com/AI4Bharat) |
+
+## 32. Music composition and sound
+
+| ID | Skill | Target level | Candidate sources |
+|---|---|---|---|
+| AI-651 | Identify musical tempo | L01 | [MTG/essentia](https://github.com/MTG/essentia); [librosa/librosa](https://github.com/librosa/librosa) |
+| AI-652 | Detect basic beat positions | L01 | [MTG/essentia](https://github.com/MTG/essentia); [librosa/librosa](https://github.com/librosa/librosa) |
+| AI-653 | Estimate key signatures | L01 | [MTG/essentia](https://github.com/MTG/essentia); [librosa/librosa](https://github.com/librosa/librosa) |
+| AI-654 | Segment rhythmic phrases | L02 | [MTG/essentia](https://github.com/MTG/essentia); [librosa/librosa](https://github.com/librosa/librosa) |
+| AI-655 | Measure track dynamics | L02 | [MTG/essentia](https://github.com/MTG/essentia); [librosa/librosa](https://github.com/librosa/librosa) |
+| AI-656 | Read basic notation | L02 | [musescore/MuseScore](https://github.com/musescore/MuseScore); [FluidSynth/fluidsynth](https://github.com/FluidSynth/fluidsynth) |
+| AI-657 | Render MIDI notes | L03 | [musescore/MuseScore](https://github.com/musescore/MuseScore); [FluidSynth/fluidsynth](https://github.com/FluidSynth/fluidsynth) |
+| AI-658 | Build simple chord arrangements | L03 | [musescore/MuseScore](https://github.com/musescore/MuseScore); [FluidSynth/fluidsynth](https://github.com/FluidSynth/fluidsynth) |
+| AI-659 | Manage instrument patches | L03 | [musescore/MuseScore](https://github.com/musescore/MuseScore); [FluidSynth/fluidsynth](https://github.com/FluidSynth/fluidsynth) |
+| AI-660 | Export score previews | L03 | [musescore/MuseScore](https://github.com/musescore/MuseScore); [FluidSynth/fluidsynth](https://github.com/FluidSynth/fluidsynth) |
+| AI-661 | Generate original rhythmic motifs | L04 | [ace-step/ACE-Step](https://github.com/ace-step/ACE-Step); [facebookresearch/audiocraft](https://github.com/facebookresearch/audiocraft) |
+| AI-662 | Create original scene music prompts | L04 | [ace-step/ACE-Step](https://github.com/ace-step/ACE-Step); [facebookresearch/audiocraft](https://github.com/facebookresearch/audiocraft) |
+| AI-663 | Produce instrumental cue variants | L04 | [ace-step/ACE-Step](https://github.com/ace-step/ACE-Step); [facebookresearch/audiocraft](https://github.com/facebookresearch/audiocraft) |
+| AI-664 | Arrange thematic reprises | L04 | [ace-step/ACE-Step](https://github.com/ace-step/ACE-Step); [facebookresearch/audiocraft](https://github.com/facebookresearch/audiocraft) |
+| AI-665 | Generate music with specified mood | L05 | [ace-step/ACE-Step](https://github.com/ace-step/ACE-Step); [facebookresearch/audiocraft](https://github.com/facebookresearch/audiocraft) |
+| AI-666 | Align music cues to edit points | L05 | [ffmpeg.org/](https://ffmpeg.org/); [audacity/audacity](https://github.com/audacity/audacity) |
+| AI-667 | Create seamless authorised loops | L05 | [ffmpeg.org/](https://ffmpeg.org/); [audacity/audacity](https://github.com/audacity/audacity) |
+| AI-668 | Balance dialogue against score | L05 | [ffmpeg.org/](https://ffmpeg.org/); [audacity/audacity](https://github.com/audacity/audacity) |
+| AI-669 | Manage ambience continuity | L06 | [ffmpeg.org/](https://ffmpeg.org/); [audacity/audacity](https://github.com/audacity/audacity) |
+| AI-670 | Export music cue sheets | L06 | [ffmpeg.org/](https://ffmpeg.org/); [audacity/audacity](https://github.com/audacity/audacity) |
+| AI-671 | Evaluate music prompt adherence | L06 | [ace-step/ACE-Step](https://github.com/ace-step/ACE-Step); [MTG/essentia](https://github.com/MTG/essentia); [creativecommons.org/](https://creativecommons.org/) |
+| AI-672 | Audit sample and soundtrack rights | L06 | [ace-step/ACE-Step](https://github.com/ace-step/ACE-Step); [MTG/essentia](https://github.com/MTG/essentia); [creativecommons.org/](https://creativecommons.org/) |
+| AI-673 | Detect audio discontinuities | L07 | [ace-step/ACE-Step](https://github.com/ace-step/ACE-Step); [MTG/essentia](https://github.com/MTG/essentia); [creativecommons.org/](https://creativecommons.org/) |
+| AI-674 | Research controllable original composition | L07 | [ace-step/ACE-Step](https://github.com/ace-step/ACE-Step); [MTG/essentia](https://github.com/MTG/essentia); [creativecommons.org/](https://creativecommons.org/) |
+| AI-675 | Prototype rights-aware soundtrack assembly | L08 | [ace-step/ACE-Step](https://github.com/ace-step/ACE-Step); [MTG/essentia](https://github.com/MTG/essentia); [creativecommons.org/](https://creativecommons.org/) |
+
+## 33. 3D graphics and scene interchange
+
+| ID | Skill | Target level | Candidate sources |
+|---|---|---|---|
+| AI-676 | Navigate 3D scene hierarchy | L01 | [docs.blender.org/manual/en/latest/](https://docs.blender.org/manual/en/latest/) |
+| AI-677 | Transform scene objects | L01 | [docs.blender.org/manual/en/latest/](https://docs.blender.org/manual/en/latest/) |
+| AI-678 | Assign basic materials | L01 | [docs.blender.org/manual/en/latest/](https://docs.blender.org/manual/en/latest/) |
+| AI-679 | Place virtual lights | L02 | [docs.blender.org/manual/en/latest/](https://docs.blender.org/manual/en/latest/) |
+| AI-680 | Set render camera framing | L02 | [docs.blender.org/manual/en/latest/](https://docs.blender.org/manual/en/latest/) |
+| AI-681 | Edit mesh topology | L02 | [docs.blender.org/manual/en/latest/](https://docs.blender.org/manual/en/latest/) |
+| AI-682 | Create UV layouts | L03 | [docs.blender.org/manual/en/latest/](https://docs.blender.org/manual/en/latest/) |
+| AI-683 | Bake surface textures | L03 | [docs.blender.org/manual/en/latest/](https://docs.blender.org/manual/en/latest/) |
+| AI-684 | Configure keyframe interpolation | L03 | [docs.blender.org/manual/en/latest/](https://docs.blender.org/manual/en/latest/) |
+| AI-685 | Manage skeletal animation constraints | L03 | [docs.blender.org/manual/en/latest/](https://docs.blender.org/manual/en/latest/) |
+| AI-686 | Import scene interchange assets | L04 | [PixarAnimationStudios/OpenUSD](https://github.com/PixarAnimationStudios/OpenUSD); [www.khronos.org/gltf/](https://www.khronos.org/gltf/) |
+| AI-687 | Export glTF scenes | L04 | [PixarAnimationStudios/OpenUSD](https://github.com/PixarAnimationStudios/OpenUSD); [www.khronos.org/gltf/](https://www.khronos.org/gltf/) |
+| AI-688 | Validate material references | L04 | [PixarAnimationStudios/OpenUSD](https://github.com/PixarAnimationStudios/OpenUSD); [www.khronos.org/gltf/](https://www.khronos.org/gltf/) |
+| AI-689 | Manage layered scene descriptions | L04 | [PixarAnimationStudios/OpenUSD](https://github.com/PixarAnimationStudios/OpenUSD); [www.khronos.org/gltf/](https://www.khronos.org/gltf/) |
+| AI-690 | Build reusable scene variants | L05 | [PixarAnimationStudios/OpenUSD](https://github.com/PixarAnimationStudios/OpenUSD); [www.khronos.org/gltf/](https://www.khronos.org/gltf/) |
+| AI-691 | Render interactive scene previews | L05 | [mrdoob/three.js](https://github.com/mrdoob/three.js); [godotengine/godot](https://github.com/godotengine/godot) |
+| AI-692 | Optimise mesh complexity | L05 | [mrdoob/three.js](https://github.com/mrdoob/three.js); [godotengine/godot](https://github.com/godotengine/godot) |
+| AI-693 | Implement collision shapes | L05 | [mrdoob/three.js](https://github.com/mrdoob/three.js); [godotengine/godot](https://github.com/godotengine/godot) |
+| AI-694 | Manage animation state machines | L06 | [mrdoob/three.js](https://github.com/mrdoob/three.js); [godotengine/godot](https://github.com/godotengine/godot) |
+| AI-695 | Profile real-time rendering | L06 | [mrdoob/three.js](https://github.com/mrdoob/three.js); [godotengine/godot](https://github.com/godotengine/godot) |
+| AI-696 | Validate reconstructed scene scale | L06 | [colmap/colmap](https://github.com/colmap/colmap); [nerfstudio-project/nerfstudio](https://github.com/nerfstudio-project/nerfstudio); [PixarAnimationStudios/OpenUSD](https://github.com/PixarAnimationStudios/OpenUSD) |
+| AI-697 | Audit multi-view consistency | L06 | [colmap/colmap](https://github.com/colmap/colmap); [nerfstudio-project/nerfstudio](https://github.com/nerfstudio-project/nerfstudio); [PixarAnimationStudios/OpenUSD](https://github.com/PixarAnimationStudios/OpenUSD) |
+| AI-698 | Evaluate geometry and texture fidelity | L07 | [colmap/colmap](https://github.com/colmap/colmap); [nerfstudio-project/nerfstudio](https://github.com/nerfstudio-project/nerfstudio); [PixarAnimationStudios/OpenUSD](https://github.com/PixarAnimationStudios/OpenUSD) |
+| AI-699 | Research scene reconstruction uncertainty | L07 | [colmap/colmap](https://github.com/colmap/colmap); [nerfstudio-project/nerfstudio](https://github.com/nerfstudio-project/nerfstudio); [PixarAnimationStudios/OpenUSD](https://github.com/PixarAnimationStudios/OpenUSD) |
+| AI-700 | Prototype editable reconstruction-to-render workflows | L08 | [colmap/colmap](https://github.com/colmap/colmap); [nerfstudio-project/nerfstudio](https://github.com/nerfstudio-project/nerfstudio); [PixarAnimationStudios/OpenUSD](https://github.com/PixarAnimationStudios/OpenUSD) |
+
+## 34. Digital humans and consent
+
+| ID | Skill | Target level | Candidate sources |
+|---|---|---|---|
+| AI-701 | Inspect portrait framing | L01 | [google-ai-edge/mediapipe](https://github.com/google-ai-edge/mediapipe) |
+| AI-702 | Locate face landmarks | L01 | [google-ai-edge/mediapipe](https://github.com/google-ai-edge/mediapipe) |
+| AI-703 | Measure head orientation | L01 | [google-ai-edge/mediapipe](https://github.com/google-ai-edge/mediapipe) |
+| AI-704 | Check visibility of facial regions | L02 | [google-ai-edge/mediapipe](https://github.com/google-ai-edge/mediapipe) |
+| AI-705 | Detect hand landmarks | L02 | [google-ai-edge/mediapipe](https://github.com/google-ai-edge/mediapipe) |
+| AI-706 | Prepare consented reference portraits | L02 | [KwaiVGI/LivePortrait](https://github.com/KwaiVGI/LivePortrait); [google-ai-edge/mediapipe](https://github.com/google-ai-edge/mediapipe) |
+| AI-707 | Validate authorised character mappings | L03 | [KwaiVGI/LivePortrait](https://github.com/KwaiVGI/LivePortrait); [google-ai-edge/mediapipe](https://github.com/google-ai-edge/mediapipe) |
+| AI-708 | Preview facial motion | L03 | [KwaiVGI/LivePortrait](https://github.com/KwaiVGI/LivePortrait); [google-ai-edge/mediapipe](https://github.com/google-ai-edge/mediapipe) |
+| AI-709 | Review expression transfer quality | L03 | [KwaiVGI/LivePortrait](https://github.com/KwaiVGI/LivePortrait); [google-ai-edge/mediapipe](https://github.com/google-ai-edge/mediapipe) |
+| AI-710 | Create fictional avatar reference sheets | L03 | [KwaiVGI/LivePortrait](https://github.com/KwaiVGI/LivePortrait); [google-ai-edge/mediapipe](https://github.com/google-ai-edge/mediapipe) |
+| AI-711 | Align dialogue timestamps to animation | L04 | [TMElyralab/MuseTalk](https://github.com/TMElyralab/MuseTalk); [ffmpeg.org/](https://ffmpeg.org/) |
+| AI-712 | Review mouth-motion consistency | L04 | [TMElyralab/MuseTalk](https://github.com/TMElyralab/MuseTalk); [ffmpeg.org/](https://ffmpeg.org/) |
+| AI-713 | Detect lip-sync timing errors | L04 | [TMElyralab/MuseTalk](https://github.com/TMElyralab/MuseTalk); [ffmpeg.org/](https://ffmpeg.org/) |
+| AI-714 | Check audio continuity at scene boundaries | L04 | [TMElyralab/MuseTalk](https://github.com/TMElyralab/MuseTalk); [ffmpeg.org/](https://ffmpeg.org/) |
+| AI-715 | Render approved presenter segments | L05 | [TMElyralab/MuseTalk](https://github.com/TMElyralab/MuseTalk); [ffmpeg.org/](https://ffmpeg.org/) |
+| AI-716 | Track character costume changes | L05 | [www.blender.org/](https://www.blender.org/); [AcademySoftwareFoundation/OpenTimelineIO](https://github.com/AcademySoftwareFoundation/OpenTimelineIO) |
+| AI-717 | Maintain fictional character scene IDs | L05 | [www.blender.org/](https://www.blender.org/); [AcademySoftwareFoundation/OpenTimelineIO](https://github.com/AcademySoftwareFoundation/OpenTimelineIO) |
+| AI-718 | Manage approved expression presets | L05 | [www.blender.org/](https://www.blender.org/); [AcademySoftwareFoundation/OpenTimelineIO](https://github.com/AcademySoftwareFoundation/OpenTimelineIO) |
+| AI-719 | Review continuity across episodes | L06 | [www.blender.org/](https://www.blender.org/); [AcademySoftwareFoundation/OpenTimelineIO](https://github.com/AcademySoftwareFoundation/OpenTimelineIO) |
+| AI-720 | Regenerate selected authorised character shots | L06 | [www.blender.org/](https://www.blender.org/); [AcademySoftwareFoundation/OpenTimelineIO](https://github.com/AcademySoftwareFoundation/OpenTimelineIO) |
+| AI-721 | Validate consent expiry | L06 | [contentauth/c2pa-rs](https://github.com/contentauth/c2pa-rs); [www.nist.gov/privacy-framework](https://www.nist.gov/privacy-framework) |
+| AI-722 | Audit biometric reference minimisation | L06 | [contentauth/c2pa-rs](https://github.com/contentauth/c2pa-rs); [www.nist.gov/privacy-framework](https://www.nist.gov/privacy-framework) |
+| AI-723 | Test refusal of revoked profile use | L07 | [contentauth/c2pa-rs](https://github.com/contentauth/c2pa-rs); [www.nist.gov/privacy-framework](https://www.nist.gov/privacy-framework) |
+| AI-724 | Research synthetic-media disclosure reliability | L07 | [contentauth/c2pa-rs](https://github.com/contentauth/c2pa-rs); [www.nist.gov/privacy-framework](https://www.nist.gov/privacy-framework) |
+| AI-725 | Prototype consent-aware character production gates | L08 | [contentauth/c2pa-rs](https://github.com/contentauth/c2pa-rs); [www.nist.gov/privacy-framework](https://www.nist.gov/privacy-framework) |
+
+## 35. Film and long-form orchestration
+
+| ID | Skill | Target level | Candidate sources |
+|---|---|---|---|
+| AI-726 | Import screenplay headings | L01 | [fountain.io/](https://fountain.io/); [jgm/pandoc](https://github.com/jgm/pandoc) |
+| AI-727 | Separate narration from dialogue | L01 | [fountain.io/](https://fountain.io/); [jgm/pandoc](https://github.com/jgm/pandoc) |
+| AI-728 | Identify scene descriptions | L01 | [fountain.io/](https://fountain.io/); [jgm/pandoc](https://github.com/jgm/pandoc) |
+| AI-729 | Outline episode structure | L02 | [fountain.io/](https://fountain.io/); [jgm/pandoc](https://github.com/jgm/pandoc) |
+| AI-730 | Estimate spoken script length | L02 | [fountain.io/](https://fountain.io/); [jgm/pandoc](https://github.com/jgm/pandoc) |
+| AI-731 | Build shot lists | L02 | [Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI); [AcademySoftwareFoundation/OpenTimelineIO](https://github.com/AcademySoftwareFoundation/OpenTimelineIO) |
+| AI-732 | Maintain scene reference manifests | L03 | [Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI); [AcademySoftwareFoundation/OpenTimelineIO](https://github.com/AcademySoftwareFoundation/OpenTimelineIO) |
+| AI-733 | Assign narration segments | L03 | [Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI); [AcademySoftwareFoundation/OpenTimelineIO](https://github.com/AcademySoftwareFoundation/OpenTimelineIO) |
+| AI-734 | Assemble rough cuts | L03 | [Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI); [AcademySoftwareFoundation/OpenTimelineIO](https://github.com/AcademySoftwareFoundation/OpenTimelineIO) |
+| AI-735 | Track missing production assets | L03 | [Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI); [AcademySoftwareFoundation/OpenTimelineIO](https://github.com/AcademySoftwareFoundation/OpenTimelineIO) |
+| AI-736 | Render title sequences | L04 | [remotion-dev/remotion](https://github.com/remotion-dev/remotion); [ffmpeg.org/](https://ffmpeg.org/) |
+| AI-737 | Generate lower-third captions | L04 | [remotion-dev/remotion](https://github.com/remotion-dev/remotion); [ffmpeg.org/](https://ffmpeg.org/) |
+| AI-738 | Create reusable motion graphics | L04 | [remotion-dev/remotion](https://github.com/remotion-dev/remotion); [ffmpeg.org/](https://ffmpeg.org/) |
+| AI-739 | Assemble scene transitions | L04 | [remotion-dev/remotion](https://github.com/remotion-dev/remotion); [ffmpeg.org/](https://ffmpeg.org/) |
+| AI-740 | Synchronise chapter markers | L05 | [remotion-dev/remotion](https://github.com/remotion-dev/remotion); [ffmpeg.org/](https://ffmpeg.org/) |
+| AI-741 | Construct dependency-aware production graphs | L05 | [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph); [AcademySoftwareFoundation/OpenTimelineIO](https://github.com/AcademySoftwareFoundation/OpenTimelineIO) |
+| AI-742 | Budget rendering resources by scene | L05 | [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph); [AcademySoftwareFoundation/OpenTimelineIO](https://github.com/AcademySoftwareFoundation/OpenTimelineIO) |
+| AI-743 | Resume partially rendered episodes | L05 | [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph); [AcademySoftwareFoundation/OpenTimelineIO](https://github.com/AcademySoftwareFoundation/OpenTimelineIO) |
+| AI-744 | Validate shot-to-script coverage | L06 | [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph); [AcademySoftwareFoundation/OpenTimelineIO](https://github.com/AcademySoftwareFoundation/OpenTimelineIO) |
+| AI-745 | Manage scene revision dependencies | L06 | [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph); [AcademySoftwareFoundation/OpenTimelineIO](https://github.com/AcademySoftwareFoundation/OpenTimelineIO) |
+| AI-746 | Audit final output against approved script | L06 | [ffmpeg.org/](https://ffmpeg.org/); [confident-ai/deepeval](https://github.com/confident-ai/deepeval); [contentauth/c2pa-rs](https://github.com/contentauth/c2pa-rs) |
+| AI-747 | Validate multi-track export completeness | L06 | [ffmpeg.org/](https://ffmpeg.org/); [confident-ai/deepeval](https://github.com/confident-ai/deepeval); [contentauth/c2pa-rs](https://github.com/contentauth/c2pa-rs) |
+| AI-748 | Measure series continuity errors | L07 | [ffmpeg.org/](https://ffmpeg.org/); [confident-ai/deepeval](https://github.com/confident-ai/deepeval); [contentauth/c2pa-rs](https://github.com/contentauth/c2pa-rs) |
+| AI-749 | Research long-form production evaluation | L07 | [ffmpeg.org/](https://ffmpeg.org/); [confident-ai/deepeval](https://github.com/confident-ai/deepeval); [contentauth/c2pa-rs](https://github.com/contentauth/c2pa-rs) |
+| AI-750 | Prototype approval-gated full-course rendering | L08 | [ffmpeg.org/](https://ffmpeg.org/); [confident-ai/deepeval](https://github.com/confident-ai/deepeval); [contentauth/c2pa-rs](https://github.com/contentauth/c2pa-rs) |
+
+## 36. Teaching and assessment
+
+| ID | Skill | Target level | Candidate sources |
+|---|---|---|---|
+| AI-751 | Explain concepts using simple examples | L01 | [www.cast.org/](https://www.cast.org/); [www.khanacademy.org/](https://www.khanacademy.org/) |
+| AI-752 | Identify prerequisite knowledge | L01 | [www.cast.org/](https://www.cast.org/); [www.khanacademy.org/](https://www.khanacademy.org/) |
+| AI-753 | Create age-appropriate explanations | L01 | [www.cast.org/](https://www.cast.org/); [www.khanacademy.org/](https://www.khanacademy.org/) |
+| AI-754 | Define lesson objectives | L02 | [www.cast.org/](https://www.cast.org/); [www.khanacademy.org/](https://www.khanacademy.org/) |
+| AI-755 | Generate concept vocabulary | L02 | [www.cast.org/](https://www.cast.org/); [www.khanacademy.org/](https://www.khanacademy.org/) |
+| AI-756 | Design practice exercises | L02 | [moodle/moodle](https://github.com/moodle/moodle); [learningequality/kolibri](https://github.com/learningequality/kolibri) |
+| AI-757 | Organise learning modules | L03 | [moodle/moodle](https://github.com/moodle/moodle); [learningequality/kolibri](https://github.com/learningequality/kolibri) |
+| AI-758 | Create answer explanations | L03 | [moodle/moodle](https://github.com/moodle/moodle); [learningequality/kolibri](https://github.com/learningequality/kolibri) |
+| AI-759 | Assign revision activities | L03 | [moodle/moodle](https://github.com/moodle/moodle); [learningequality/kolibri](https://github.com/learningequality/kolibri) |
+| AI-760 | Record lesson completion | L03 | [moodle/moodle](https://github.com/moodle/moodle); [learningequality/kolibri](https://github.com/learningequality/kolibri) |
+| AI-761 | Create formative assessments | L04 | [h5p/h5p-php-library](https://github.com/h5p/h5p-php-library); [openedx/edx-platform](https://github.com/openedx/edx-platform) |
+| AI-762 | Design branching exercises | L04 | [h5p/h5p-php-library](https://github.com/h5p/h5p-php-library); [openedx/edx-platform](https://github.com/openedx/edx-platform) |
+| AI-763 | Build question banks | L04 | [h5p/h5p-php-library](https://github.com/h5p/h5p-php-library); [openedx/edx-platform](https://github.com/openedx/edx-platform) |
+| AI-764 | Generate feedback rubrics | L04 | [h5p/h5p-php-library](https://github.com/h5p/h5p-php-library); [openedx/edx-platform](https://github.com/openedx/edx-platform) |
+| AI-765 | Analyse common learner errors | L05 | [h5p/h5p-php-library](https://github.com/h5p/h5p-php-library); [openedx/edx-platform](https://github.com/openedx/edx-platform) |
+| AI-766 | Create concept animations | L05 | [ManimCommunity/manim](https://github.com/ManimCommunity/manim); [excalidraw/excalidraw](https://github.com/excalidraw/excalidraw); [obsproject/obs-studio](https://github.com/obsproject/obs-studio) |
+| AI-767 | Demonstrate step-by-step calculations | L05 | [ManimCommunity/manim](https://github.com/ManimCommunity/manim); [excalidraw/excalidraw](https://github.com/excalidraw/excalidraw); [obsproject/obs-studio](https://github.com/obsproject/obs-studio) |
+| AI-768 | Build labelled instructional diagrams | L05 | [ManimCommunity/manim](https://github.com/ManimCommunity/manim); [excalidraw/excalidraw](https://github.com/excalidraw/excalidraw); [obsproject/obs-studio](https://github.com/obsproject/obs-studio) |
+| AI-769 | Validate software demonstration steps | L06 | [ManimCommunity/manim](https://github.com/ManimCommunity/manim); [excalidraw/excalidraw](https://github.com/excalidraw/excalidraw); [obsproject/obs-studio](https://github.com/obsproject/obs-studio) |
+| AI-770 | Prepare accessible lesson media | L06 | [ManimCommunity/manim](https://github.com/ManimCommunity/manim); [excalidraw/excalidraw](https://github.com/excalidraw/excalidraw); [obsproject/obs-studio](https://github.com/obsproject/obs-studio) |
+| AI-771 | Evaluate mastery using practical tasks | L06 | [moodle/moodle](https://github.com/moodle/moodle); [www.cast.org/](https://www.cast.org/) |
+| AI-772 | Track day-wise competency evidence | L06 | [moodle/moodle](https://github.com/moodle/moodle); [www.cast.org/](https://www.cast.org/) |
+| AI-773 | Assess accessibility of learning materials | L07 | [moodle/moodle](https://github.com/moodle/moodle); [www.cast.org/](https://www.cast.org/) |
+| AI-774 | Research adaptive teaching effectiveness | L07 | [moodle/moodle](https://github.com/moodle/moodle); [www.cast.org/](https://www.cast.org/) |
+| AI-775 | Prototype evidence-based lesson revision | L08 | [moodle/moodle](https://github.com/moodle/moodle); [www.cast.org/](https://www.cast.org/) |
+
+## 37. Documents and office productivity
+
+| ID | Skill | Target level | Candidate sources |
+|---|---|---|---|
+| AI-776 | Format paragraphs and tables | L01 | [python-openxml/python-docx](https://github.com/python-openxml/python-docx); [typst/typst](https://github.com/typst/typst) |
+| AI-777 | Create page headers | L01 | [python-openxml/python-docx](https://github.com/python-openxml/python-docx); [typst/typst](https://github.com/typst/typst) |
+| AI-778 | Add sequential page numbering | L01 | [python-openxml/python-docx](https://github.com/python-openxml/python-docx); [typst/typst](https://github.com/typst/typst) |
+| AI-779 | Build named text styles | L02 | [python-openxml/python-docx](https://github.com/python-openxml/python-docx); [typst/typst](https://github.com/typst/typst) |
+| AI-780 | Generate structured form documents | L02 | [python-openxml/python-docx](https://github.com/python-openxml/python-docx); [typst/typst](https://github.com/typst/typst) |
+| AI-781 | Create spreadsheet formulas | L02 | [openpyxl.readthedocs.io/](https://openpyxl.readthedocs.io/); [pandas-dev/pandas](https://github.com/pandas-dev/pandas) |
+| AI-782 | Apply cell validation | L03 | [openpyxl.readthedocs.io/](https://openpyxl.readthedocs.io/); [pandas-dev/pandas](https://github.com/pandas-dev/pandas) |
+| AI-783 | Build named spreadsheet ranges | L03 | [openpyxl.readthedocs.io/](https://openpyxl.readthedocs.io/); [pandas-dev/pandas](https://github.com/pandas-dev/pandas) |
+| AI-784 | Generate pivot-style summaries | L03 | [openpyxl.readthedocs.io/](https://openpyxl.readthedocs.io/); [pandas-dev/pandas](https://github.com/pandas-dev/pandas) |
+| AI-785 | Verify calculated totals | L03 | [openpyxl.readthedocs.io/](https://openpyxl.readthedocs.io/); [pandas-dev/pandas](https://github.com/pandas-dev/pandas) |
+| AI-786 | Create presentation layouts | L04 | [scanny/python-pptx](https://github.com/scanny/python-pptx); [marp-team/marp-cli](https://github.com/marp-team/marp-cli) |
+| AI-787 | Add speaker notes | L04 | [scanny/python-pptx](https://github.com/scanny/python-pptx); [marp-team/marp-cli](https://github.com/marp-team/marp-cli) |
+| AI-788 | Design consistent slide masters | L04 | [scanny/python-pptx](https://github.com/scanny/python-pptx); [marp-team/marp-cli](https://github.com/marp-team/marp-cli) |
+| AI-789 | Generate chart slides | L04 | [scanny/python-pptx](https://github.com/scanny/python-pptx); [marp-team/marp-cli](https://github.com/marp-team/marp-cli) |
+| AI-790 | Check slide text overflow | L05 | [scanny/python-pptx](https://github.com/scanny/python-pptx); [marp-team/marp-cli](https://github.com/marp-team/marp-cli) |
+| AI-791 | Detect document reading order | L05 | [docling-project/docling](https://github.com/docling-project/docling); [PaddlePaddle/PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR); [ocrmypdf/OCRmyPDF](https://github.com/ocrmypdf/OCRmyPDF) |
+| AI-792 | Extract tables with confidence | L05 | [docling-project/docling](https://github.com/docling-project/docling); [PaddlePaddle/PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR); [ocrmypdf/OCRmyPDF](https://github.com/ocrmypdf/OCRmyPDF) |
+| AI-793 | Review OCR corrections | L05 | [docling-project/docling](https://github.com/docling-project/docling); [PaddlePaddle/PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR); [ocrmypdf/OCRmyPDF](https://github.com/ocrmypdf/OCRmyPDF) |
+| AI-794 | Validate page-level text coverage | L06 | [docling-project/docling](https://github.com/docling-project/docling); [PaddlePaddle/PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR); [ocrmypdf/OCRmyPDF](https://github.com/ocrmypdf/OCRmyPDF) |
+| AI-795 | Preserve original document scans | L06 | [docling-project/docling](https://github.com/docling-project/docling); [PaddlePaddle/PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR); [ocrmypdf/OCRmyPDF](https://github.com/ocrmypdf/OCRmyPDF) |
+| AI-796 | Audit accessible document structure | L06 | [www.w3.org/WAI/](https://www.w3.org/WAI/); [MatthiasValvekens/pyHanko](https://github.com/MatthiasValvekens/pyHanko); [openpyxl.readthedocs.io/](https://openpyxl.readthedocs.io/) |
+| AI-797 | Validate digital signature chains | L06 | [www.w3.org/WAI/](https://www.w3.org/WAI/); [MatthiasValvekens/pyHanko](https://github.com/MatthiasValvekens/pyHanko); [openpyxl.readthedocs.io/](https://openpyxl.readthedocs.io/) |
+| AI-798 | Test spreadsheet financial formula accuracy | L07 | [www.w3.org/WAI/](https://www.w3.org/WAI/); [MatthiasValvekens/pyHanko](https://github.com/MatthiasValvekens/pyHanko); [openpyxl.readthedocs.io/](https://openpyxl.readthedocs.io/) |
+| AI-799 | Research multilingual document extraction | L07 | [www.w3.org/WAI/](https://www.w3.org/WAI/); [MatthiasValvekens/pyHanko](https://github.com/MatthiasValvekens/pyHanko); [openpyxl.readthedocs.io/](https://openpyxl.readthedocs.io/) |
+| AI-800 | Prototype document acceptance checklists | L08 | [www.w3.org/WAI/](https://www.w3.org/WAI/); [MatthiasValvekens/pyHanko](https://github.com/MatthiasValvekens/pyHanko); [openpyxl.readthedocs.io/](https://openpyxl.readthedocs.io/) |
+
+## 38. Programming and software engineering
+
+| ID | Skill | Target level | Candidate sources |
+|---|---|---|---|
+| AI-801 | Define variables and constants | L01 | [docs.python.org/3/tutorial/](https://docs.python.org/3/tutorial/); [developer.mozilla.org/](https://developer.mozilla.org/) |
+| AI-802 | Implement conditional logic | L01 | [docs.python.org/3/tutorial/](https://docs.python.org/3/tutorial/); [developer.mozilla.org/](https://developer.mozilla.org/) |
+| AI-803 | Write iteration constructs | L01 | [docs.python.org/3/tutorial/](https://docs.python.org/3/tutorial/); [developer.mozilla.org/](https://developer.mozilla.org/) |
+| AI-804 | Create reusable functions | L02 | [docs.python.org/3/tutorial/](https://docs.python.org/3/tutorial/); [developer.mozilla.org/](https://developer.mozilla.org/) |
+| AI-805 | Handle basic exceptions | L02 | [docs.python.org/3/tutorial/](https://docs.python.org/3/tutorial/); [developer.mozilla.org/](https://developer.mozilla.org/) |
+| AI-806 | Apply static type annotations | L02 | [docs.python.org/3/library/typing.html](https://docs.python.org/3/library/typing.html); [git-scm.com/doc](https://git-scm.com/doc) |
+| AI-807 | Write modular packages | L03 | [docs.python.org/3/library/typing.html](https://docs.python.org/3/library/typing.html); [git-scm.com/doc](https://git-scm.com/doc) |
+| AI-808 | Resolve version-control conflicts | L03 | [docs.python.org/3/library/typing.html](https://docs.python.org/3/library/typing.html); [git-scm.com/doc](https://git-scm.com/doc) |
+| AI-809 | Review source diffs | L03 | [docs.python.org/3/library/typing.html](https://docs.python.org/3/library/typing.html); [git-scm.com/doc](https://git-scm.com/doc) |
+| AI-810 | Manage dependency manifests | L03 | [docs.python.org/3/library/typing.html](https://docs.python.org/3/library/typing.html); [git-scm.com/doc](https://git-scm.com/doc) |
+| AI-811 | Validate request schemas | L04 | [pydantic/pydantic](https://github.com/pydantic/pydantic); [fastapi/fastapi](https://github.com/fastapi/fastapi); [sqlalchemy/sqlalchemy](https://github.com/sqlalchemy/sqlalchemy) |
+| AI-812 | Design typed service interfaces | L04 | [pydantic/pydantic](https://github.com/pydantic/pydantic); [fastapi/fastapi](https://github.com/fastapi/fastapi); [sqlalchemy/sqlalchemy](https://github.com/sqlalchemy/sqlalchemy) |
+| AI-813 | Implement transactional service methods | L04 | [pydantic/pydantic](https://github.com/pydantic/pydantic); [fastapi/fastapi](https://github.com/fastapi/fastapi); [sqlalchemy/sqlalchemy](https://github.com/sqlalchemy/sqlalchemy) |
+| AI-814 | Handle API error contracts | L04 | [pydantic/pydantic](https://github.com/pydantic/pydantic); [fastapi/fastapi](https://github.com/fastapi/fastapi); [sqlalchemy/sqlalchemy](https://github.com/sqlalchemy/sqlalchemy) |
+| AI-815 | Generate API schema documentation | L05 | [pydantic/pydantic](https://github.com/pydantic/pydantic); [fastapi/fastapi](https://github.com/fastapi/fastapi); [sqlalchemy/sqlalchemy](https://github.com/sqlalchemy/sqlalchemy) |
+| AI-816 | Build isolated test fixtures | L05 | [pytest-dev/pytest](https://github.com/pytest-dev/pytest); [HypothesisWorks/hypothesis](https://github.com/HypothesisWorks/hypothesis); [astral-sh/ruff](https://github.com/astral-sh/ruff) |
+| AI-817 | Design boundary-value tests | L05 | [pytest-dev/pytest](https://github.com/pytest-dev/pytest); [HypothesisWorks/hypothesis](https://github.com/HypothesisWorks/hypothesis); [astral-sh/ruff](https://github.com/astral-sh/ruff) |
+| AI-818 | Create stateful property tests | L05 | [pytest-dev/pytest](https://github.com/pytest-dev/pytest); [HypothesisWorks/hypothesis](https://github.com/HypothesisWorks/hypothesis); [astral-sh/ruff](https://github.com/astral-sh/ruff) |
+| AI-819 | Apply automated linting | L06 | [pytest-dev/pytest](https://github.com/pytest-dev/pytest); [HypothesisWorks/hypothesis](https://github.com/HypothesisWorks/hypothesis); [astral-sh/ruff](https://github.com/astral-sh/ruff) |
+| AI-820 | Profile software hot paths | L06 | [pytest-dev/pytest](https://github.com/pytest-dev/pytest); [HypothesisWorks/hypothesis](https://github.com/HypothesisWorks/hypothesis); [astral-sh/ruff](https://github.com/astral-sh/ruff) |
+| AI-821 | Evaluate automated patch correctness | L06 | [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands); [SWE-agent/SWE-agent](https://github.com/SWE-agent/SWE-agent); [git-scm.com/doc](https://git-scm.com/doc) |
+| AI-822 | Review migration backwards compatibility | L06 | [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands); [SWE-agent/SWE-agent](https://github.com/SWE-agent/SWE-agent); [git-scm.com/doc](https://git-scm.com/doc) |
+| AI-823 | Audit code-change side effects | L07 | [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands); [SWE-agent/SWE-agent](https://github.com/SWE-agent/SWE-agent); [git-scm.com/doc](https://git-scm.com/doc) |
+| AI-824 | Research software agent reliability | L07 | [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands); [SWE-agent/SWE-agent](https://github.com/SWE-agent/SWE-agent); [git-scm.com/doc](https://git-scm.com/doc) |
+| AI-825 | Prototype sandboxed repair-and-regression workflows | L08 | [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands); [SWE-agent/SWE-agent](https://github.com/SWE-agent/SWE-agent); [git-scm.com/doc](https://git-scm.com/doc) |
+
+## 39. Web, mobile and inclusive UI
+
+| ID | Skill | Target level | Candidate sources |
+|---|---|---|---|
+| AI-826 | Build semantic page structure | L01 | [developer.mozilla.org/](https://developer.mozilla.org/); [www.w3.org/WAI/](https://www.w3.org/WAI/) |
+| AI-827 | Create accessible form labels | L01 | [developer.mozilla.org/](https://developer.mozilla.org/); [www.w3.org/WAI/](https://www.w3.org/WAI/) |
+| AI-828 | Apply responsive grid layouts | L01 | [developer.mozilla.org/](https://developer.mozilla.org/); [www.w3.org/WAI/](https://www.w3.org/WAI/) |
+| AI-829 | Manage focus indicators | L02 | [developer.mozilla.org/](https://developer.mozilla.org/); [www.w3.org/WAI/](https://www.w3.org/WAI/) |
+| AI-830 | Implement keyboard navigation | L02 | [developer.mozilla.org/](https://developer.mozilla.org/); [www.w3.org/WAI/](https://www.w3.org/WAI/) |
+| AI-831 | Manage component state | L02 | [facebook/react](https://github.com/facebook/react); [storybookjs/storybook](https://github.com/storybookjs/storybook) |
+| AI-832 | Build reusable form components | L03 | [facebook/react](https://github.com/facebook/react); [storybookjs/storybook](https://github.com/storybookjs/storybook) |
+| AI-833 | Create loading and error states | L03 | [facebook/react](https://github.com/facebook/react); [storybookjs/storybook](https://github.com/storybookjs/storybook) |
+| AI-834 | Document component variants | L03 | [facebook/react](https://github.com/facebook/react); [storybookjs/storybook](https://github.com/storybookjs/storybook) |
+| AI-835 | Test visual design tokens | L03 | [facebook/react](https://github.com/facebook/react); [storybookjs/storybook](https://github.com/storybookjs/storybook) |
+| AI-836 | Verify viewport-specific rendering | L04 | [microsoft/playwright](https://github.com/microsoft/playwright); [GoogleChrome/lighthouse](https://github.com/GoogleChrome/lighthouse); [dequelabs/axe-core](https://github.com/dequelabs/axe-core) |
+| AI-837 | Test browser form workflows | L04 | [microsoft/playwright](https://github.com/microsoft/playwright); [GoogleChrome/lighthouse](https://github.com/GoogleChrome/lighthouse); [dequelabs/axe-core](https://github.com/dequelabs/axe-core) |
+| AI-838 | Measure web performance metrics | L04 | [microsoft/playwright](https://github.com/microsoft/playwright); [GoogleChrome/lighthouse](https://github.com/GoogleChrome/lighthouse); [dequelabs/axe-core](https://github.com/dequelabs/axe-core) |
+| AI-839 | Inspect accessibility violations | L04 | [microsoft/playwright](https://github.com/microsoft/playwright); [GoogleChrome/lighthouse](https://github.com/GoogleChrome/lighthouse); [dequelabs/axe-core](https://github.com/dequelabs/axe-core) |
+| AI-840 | Check focus restoration | L05 | [microsoft/playwright](https://github.com/microsoft/playwright); [GoogleChrome/lighthouse](https://github.com/GoogleChrome/lighthouse); [dequelabs/axe-core](https://github.com/dequelabs/axe-core) |
+| AI-841 | Manage adaptive app navigation | L05 | [flutter/flutter](https://github.com/flutter/flutter); [tauri-apps/tauri](https://github.com/tauri-apps/tauri); [developer.mozilla.org/](https://developer.mozilla.org/) |
+| AI-842 | Implement offline draft storage | L05 | [flutter/flutter](https://github.com/flutter/flutter); [tauri-apps/tauri](https://github.com/tauri-apps/tauri); [developer.mozilla.org/](https://developer.mozilla.org/) |
+| AI-843 | Integrate scoped native file selection | L05 | [flutter/flutter](https://github.com/flutter/flutter); [tauri-apps/tauri](https://github.com/tauri-apps/tauri); [developer.mozilla.org/](https://developer.mozilla.org/) |
+| AI-844 | Design safe application update flows | L06 | [flutter/flutter](https://github.com/flutter/flutter); [tauri-apps/tauri](https://github.com/tauri-apps/tauri); [developer.mozilla.org/](https://developer.mozilla.org/) |
+| AI-845 | Validate device permission prompts | L06 | [flutter/flutter](https://github.com/flutter/flutter); [tauri-apps/tauri](https://github.com/tauri-apps/tauri); [developer.mozilla.org/](https://developer.mozilla.org/) |
+| AI-846 | Test localised layout overflow | L06 | [WeblateOrg/weblate](https://github.com/WeblateOrg/weblate); [www.w3.org/WAI/](https://www.w3.org/WAI/); [microsoft/playwright](https://github.com/microsoft/playwright) |
+| AI-847 | Audit assistive-technology interactions | L06 | [WeblateOrg/weblate](https://github.com/WeblateOrg/weblate); [www.w3.org/WAI/](https://www.w3.org/WAI/); [microsoft/playwright](https://github.com/microsoft/playwright) |
+| AI-848 | Evaluate cross-device offline recovery | L07 | [WeblateOrg/weblate](https://github.com/WeblateOrg/weblate); [www.w3.org/WAI/](https://www.w3.org/WAI/); [microsoft/playwright](https://github.com/microsoft/playwright) |
+| AI-849 | Research accessible multimodal interfaces | L07 | [WeblateOrg/weblate](https://github.com/WeblateOrg/weblate); [www.w3.org/WAI/](https://www.w3.org/WAI/); [microsoft/playwright](https://github.com/microsoft/playwright) |
+| AI-850 | Prototype verified responsive design generation | L08 | [WeblateOrg/weblate](https://github.com/WeblateOrg/weblate); [www.w3.org/WAI/](https://www.w3.org/WAI/); [microsoft/playwright](https://github.com/microsoft/playwright) |
+
+## 40. Data engineering and analytics
+
+| ID | Skill | Target level | Candidate sources |
+|---|---|---|---|
+| AI-851 | Import CSV records | L01 | [pandas-dev/pandas](https://github.com/pandas-dev/pandas); [duckdb.org/docs/](https://duckdb.org/docs/) |
+| AI-852 | Inspect missing values | L01 | [pandas-dev/pandas](https://github.com/pandas-dev/pandas); [duckdb.org/docs/](https://duckdb.org/docs/) |
+| AI-853 | Identify duplicate rows | L01 | [pandas-dev/pandas](https://github.com/pandas-dev/pandas); [duckdb.org/docs/](https://duckdb.org/docs/) |
+| AI-854 | Filter structured datasets | L02 | [pandas-dev/pandas](https://github.com/pandas-dev/pandas); [duckdb.org/docs/](https://duckdb.org/docs/) |
+| AI-855 | Calculate descriptive summaries | L02 | [pandas-dev/pandas](https://github.com/pandas-dev/pandas); [duckdb.org/docs/](https://duckdb.org/docs/) |
+| AI-856 | Join tabular datasets | L02 | [pandas-dev/pandas](https://github.com/pandas-dev/pandas); [apache/arrow](https://github.com/apache/arrow) |
+| AI-857 | Validate data types | L03 | [pandas-dev/pandas](https://github.com/pandas-dev/pandas); [apache/arrow](https://github.com/apache/arrow) |
+| AI-858 | Reshape analytical tables | L03 | [pandas-dev/pandas](https://github.com/pandas-dev/pandas); [apache/arrow](https://github.com/apache/arrow) |
+| AI-859 | Write columnar data files | L03 | [pandas-dev/pandas](https://github.com/pandas-dev/pandas); [apache/arrow](https://github.com/apache/arrow) |
+| AI-860 | Manage schema evolution | L03 | [pandas-dev/pandas](https://github.com/pandas-dev/pandas); [apache/arrow](https://github.com/apache/arrow) |
+| AI-861 | Define data quality constraints | L04 | [great-expectations/great_expectations](https://github.com/great-expectations/great_expectations); [OpenLineage/OpenLineage](https://github.com/OpenLineage/OpenLineage) |
+| AI-862 | Validate dataset completeness | L04 | [great-expectations/great_expectations](https://github.com/great-expectations/great_expectations); [OpenLineage/OpenLineage](https://github.com/OpenLineage/OpenLineage) |
+| AI-863 | Track data pipeline provenance | L04 | [great-expectations/great_expectations](https://github.com/great-expectations/great_expectations); [OpenLineage/OpenLineage](https://github.com/OpenLineage/OpenLineage) |
+| AI-864 | Detect schema drift | L04 | [great-expectations/great_expectations](https://github.com/great-expectations/great_expectations); [OpenLineage/OpenLineage](https://github.com/OpenLineage/OpenLineage) |
+| AI-865 | Build reproducible transformation reports | L05 | [great-expectations/great_expectations](https://github.com/great-expectations/great_expectations); [OpenLineage/OpenLineage](https://github.com/OpenLineage/OpenLineage) |
+| AI-866 | Model analytical dimensions | L05 | [dbt-labs/dbt-core](https://github.com/dbt-labs/dbt-core); [apache/airflow](https://github.com/apache/airflow); [apache/superset](https://github.com/apache/superset) |
+| AI-867 | Orchestrate data transformation tasks | L05 | [dbt-labs/dbt-core](https://github.com/dbt-labs/dbt-core); [apache/airflow](https://github.com/apache/airflow); [apache/superset](https://github.com/apache/superset) |
+| AI-868 | Test reporting data dependencies | L05 | [dbt-labs/dbt-core](https://github.com/dbt-labs/dbt-core); [apache/airflow](https://github.com/apache/airflow); [apache/superset](https://github.com/apache/superset) |
+| AI-869 | Build role-scoped dashboards | L06 | [dbt-labs/dbt-core](https://github.com/dbt-labs/dbt-core); [apache/airflow](https://github.com/apache/airflow); [apache/superset](https://github.com/apache/superset) |
+| AI-870 | Monitor data pipeline failures | L06 | [dbt-labs/dbt-core](https://github.com/dbt-labs/dbt-core); [apache/airflow](https://github.com/apache/airflow); [apache/superset](https://github.com/apache/superset) |
+| AI-871 | Evaluate analytical bias | L06 | [OpenLineage/OpenLineage](https://github.com/OpenLineage/OpenLineage); [statsmodels/statsmodels](https://github.com/statsmodels/statsmodels); [great-expectations/great_expectations](https://github.com/great-expectations/great_expectations) |
+| AI-872 | Verify data lineage completeness | L06 | [OpenLineage/OpenLineage](https://github.com/OpenLineage/OpenLineage); [statsmodels/statsmodels](https://github.com/statsmodels/statsmodels); [great-expectations/great_expectations](https://github.com/great-expectations/great_expectations) |
+| AI-873 | Test forecast uncertainty calibration | L07 | [OpenLineage/OpenLineage](https://github.com/OpenLineage/OpenLineage); [statsmodels/statsmodels](https://github.com/statsmodels/statsmodels); [great-expectations/great_expectations](https://github.com/great-expectations/great_expectations) |
+| AI-874 | Research robust data quality monitoring | L07 | [OpenLineage/OpenLineage](https://github.com/OpenLineage/OpenLineage); [statsmodels/statsmodels](https://github.com/statsmodels/statsmodels); [great-expectations/great_expectations](https://github.com/great-expectations/great_expectations) |
+| AI-875 | Prototype evidence-linked business decision reports | L08 | [OpenLineage/OpenLineage](https://github.com/OpenLineage/OpenLineage); [statsmodels/statsmodels](https://github.com/statsmodels/statsmodels); [great-expectations/great_expectations](https://github.com/great-expectations/great_expectations) |
+
+## 41. Infrastructure and reliability
+
+| ID | Skill | Target level | Candidate sources |
+|---|---|---|---|
+| AI-876 | Inspect running service status | L01 | [docs.docker.com/](https://docs.docker.com/); [giampaolo/psutil](https://github.com/giampaolo/psutil) |
+| AI-877 | Measure available memory | L01 | [docs.docker.com/](https://docs.docker.com/); [giampaolo/psutil](https://github.com/giampaolo/psutil) |
+| AI-878 | Identify disk utilisation | L01 | [docs.docker.com/](https://docs.docker.com/); [giampaolo/psutil](https://github.com/giampaolo/psutil) |
+| AI-879 | Read service health endpoints | L02 | [docs.docker.com/](https://docs.docker.com/); [giampaolo/psutil](https://github.com/giampaolo/psutil) |
+| AI-880 | Record process resource usage | L02 | [docs.docker.com/](https://docs.docker.com/); [giampaolo/psutil](https://github.com/giampaolo/psutil) |
+| AI-881 | Build reproducible container images | L02 | [docs.docker.com/](https://docs.docker.com/); [ansible/ansible](https://github.com/ansible/ansible) |
+| AI-882 | Configure development environment variables | L03 | [docs.docker.com/](https://docs.docker.com/); [ansible/ansible](https://github.com/ansible/ansible) |
+| AI-883 | Validate service dependency startup | L03 | [docs.docker.com/](https://docs.docker.com/); [ansible/ansible](https://github.com/ansible/ansible) |
+| AI-884 | Manage persistent volumes | L03 | [docs.docker.com/](https://docs.docker.com/); [ansible/ansible](https://github.com/ansible/ansible) |
+| AI-885 | Automate scoped configuration changes | L03 | [docs.docker.com/](https://docs.docker.com/); [ansible/ansible](https://github.com/ansible/ansible) |
+| AI-886 | Collect service metrics | L04 | [prometheus/prometheus](https://github.com/prometheus/prometheus); [open-telemetry/opentelemetry-collector](https://github.com/open-telemetry/opentelemetry-collector) |
+| AI-887 | Correlate request traces | L04 | [prometheus/prometheus](https://github.com/prometheus/prometheus); [open-telemetry/opentelemetry-collector](https://github.com/open-telemetry/opentelemetry-collector) |
+| AI-888 | Measure service latency percentiles | L04 | [prometheus/prometheus](https://github.com/prometheus/prometheus); [open-telemetry/opentelemetry-collector](https://github.com/open-telemetry/opentelemetry-collector) |
+| AI-889 | Define actionable alert thresholds | L04 | [prometheus/prometheus](https://github.com/prometheus/prometheus); [open-telemetry/opentelemetry-collector](https://github.com/open-telemetry/opentelemetry-collector) |
+| AI-890 | Track background worker throughput | L05 | [prometheus/prometheus](https://github.com/prometheus/prometheus); [open-telemetry/opentelemetry-collector](https://github.com/open-telemetry/opentelemetry-collector) |
+| AI-891 | Test encrypted snapshot restoration | L05 | [restic/restic](https://github.com/restic/restic); [pgbackrest/pgbackrest](https://github.com/pgbackrest/pgbackrest); [opentofu/opentofu](https://github.com/opentofu/opentofu) |
+| AI-892 | Verify independent backup integrity | L05 | [restic/restic](https://github.com/restic/restic); [pgbackrest/pgbackrest](https://github.com/pgbackrest/pgbackrest); [opentofu/opentofu](https://github.com/opentofu/opentofu) |
+| AI-893 | Rehearse database migration rollback | L05 | [restic/restic](https://github.com/restic/restic); [pgbackrest/pgbackrest](https://github.com/pgbackrest/pgbackrest); [opentofu/opentofu](https://github.com/opentofu/opentofu) |
+| AI-894 | Validate infrastructure configuration plans | L06 | [restic/restic](https://github.com/restic/restic); [pgbackrest/pgbackrest](https://github.com/pgbackrest/pgbackrest); [opentofu/opentofu](https://github.com/opentofu/opentofu) |
+| AI-895 | Test service failover in staging | L06 | [restic/restic](https://github.com/restic/restic); [pgbackrest/pgbackrest](https://github.com/pgbackrest/pgbackrest); [opentofu/opentofu](https://github.com/opentofu/opentofu) |
+| AI-896 | Benchmark hardware-specific inference | L06 | [ray-project/ray](https://github.com/ray-project/ray); [openvinotoolkit/openvino](https://github.com/openvinotoolkit/openvino); [microsoft/onnxruntime](https://github.com/microsoft/onnxruntime) |
+| AI-897 | Evaluate resource scheduling fairness | L06 | [ray-project/ray](https://github.com/ray-project/ray); [openvinotoolkit/openvino](https://github.com/openvinotoolkit/openvino); [microsoft/onnxruntime](https://github.com/microsoft/onnxruntime) |
+| AI-898 | Test memory-pressure recovery | L07 | [ray-project/ray](https://github.com/ray-project/ray); [openvinotoolkit/openvino](https://github.com/openvinotoolkit/openvino); [microsoft/onnxruntime](https://github.com/microsoft/onnxruntime) |
+| AI-899 | Research accelerator utilisation trade-offs | L07 | [ray-project/ray](https://github.com/ray-project/ray); [openvinotoolkit/openvino](https://github.com/openvinotoolkit/openvino); [microsoft/onnxruntime](https://github.com/microsoft/onnxruntime) |
+| AI-900 | Prototype measured hardware-adaptive task routing | L08 | [ray-project/ray](https://github.com/ray-project/ray); [openvinotoolkit/openvino](https://github.com/openvinotoolkit/openvino); [microsoft/onnxruntime](https://github.com/microsoft/onnxruntime) |
+
+## 42. Defensive security and privacy
+
+| ID | Skill | Target level | Candidate sources |
+|---|---|---|---|
+| AI-901 | Identify sensitive data classes | L01 | [owasp.org/](https://owasp.org/); [www.nist.gov/privacy-framework](https://www.nist.gov/privacy-framework) |
+| AI-902 | Explain safe password practices | L01 | [owasp.org/](https://owasp.org/); [www.nist.gov/privacy-framework](https://www.nist.gov/privacy-framework) |
+| AI-903 | Recognise suspicious attachment indicators | L01 | [owasp.org/](https://owasp.org/); [www.nist.gov/privacy-framework](https://www.nist.gov/privacy-framework) |
+| AI-904 | Document least-privilege requirements | L02 | [owasp.org/](https://owasp.org/); [www.nist.gov/privacy-framework](https://www.nist.gov/privacy-framework) |
+| AI-905 | Classify security event severity | L02 | [owasp.org/](https://owasp.org/); [www.nist.gov/privacy-framework](https://www.nist.gov/privacy-framework) |
+| AI-906 | Validate trust-boundary input | L02 | [pydantic/pydantic](https://github.com/pydantic/pydantic); [open-policy-agent/opa](https://github.com/open-policy-agent/opa); [keycloak/keycloak](https://github.com/keycloak/keycloak) |
+| AI-907 | Define resource-scoped policy checks | L03 | [pydantic/pydantic](https://github.com/pydantic/pydantic); [open-policy-agent/opa](https://github.com/open-policy-agent/opa); [keycloak/keycloak](https://github.com/keycloak/keycloak) |
+| AI-908 | Test access denial behaviour | L03 | [pydantic/pydantic](https://github.com/pydantic/pydantic); [open-policy-agent/opa](https://github.com/open-policy-agent/opa); [keycloak/keycloak](https://github.com/keycloak/keycloak) |
+| AI-909 | Review session lifecycle configuration | L03 | [pydantic/pydantic](https://github.com/pydantic/pydantic); [open-policy-agent/opa](https://github.com/open-policy-agent/opa); [keycloak/keycloak](https://github.com/keycloak/keycloak) |
+| AI-910 | Validate least-privilege role mappings | L03 | [pydantic/pydantic](https://github.com/pydantic/pydantic); [open-policy-agent/opa](https://github.com/open-policy-agent/opa); [keycloak/keycloak](https://github.com/keycloak/keycloak) |
+| AI-911 | Review insecure code findings | L04 | [semgrep/semgrep](https://github.com/semgrep/semgrep); [aquasecurity/trivy](https://github.com/aquasecurity/trivy); [gitleaks/gitleaks](https://github.com/gitleaks/gitleaks) |
+| AI-912 | Triage dependency advisories | L04 | [semgrep/semgrep](https://github.com/semgrep/semgrep); [aquasecurity/trivy](https://github.com/aquasecurity/trivy); [gitleaks/gitleaks](https://github.com/gitleaks/gitleaks) |
+| AI-913 | Detect accidental secret exposure | L04 | [semgrep/semgrep](https://github.com/semgrep/semgrep); [aquasecurity/trivy](https://github.com/aquasecurity/trivy); [gitleaks/gitleaks](https://github.com/gitleaks/gitleaks) |
+| AI-914 | Verify remediation patches | L04 | [semgrep/semgrep](https://github.com/semgrep/semgrep); [aquasecurity/trivy](https://github.com/aquasecurity/trivy); [gitleaks/gitleaks](https://github.com/gitleaks/gitleaks) |
+| AI-915 | Produce defensive audit reports | L05 | [semgrep/semgrep](https://github.com/semgrep/semgrep); [aquasecurity/trivy](https://github.com/aquasecurity/trivy); [gitleaks/gitleaks](https://github.com/gitleaks/gitleaks) |
+| AI-916 | Correlate authorised security alerts | L05 | [wazuh/wazuh](https://github.com/wazuh/wazuh); [OWASP/ASVS](https://github.com/OWASP/ASVS); [NVIDIA/garak](https://github.com/NVIDIA/garak) |
+| AI-917 | Test prompt-injection containment | L05 | [wazuh/wazuh](https://github.com/wazuh/wazuh); [OWASP/ASVS](https://github.com/OWASP/ASVS); [NVIDIA/garak](https://github.com/NVIDIA/garak) |
+| AI-918 | Audit approval replay protection | L05 | [wazuh/wazuh](https://github.com/wazuh/wazuh); [OWASP/ASVS](https://github.com/OWASP/ASVS); [NVIDIA/garak](https://github.com/NVIDIA/garak) |
+| AI-919 | Evaluate incident response recovery | L06 | [wazuh/wazuh](https://github.com/wazuh/wazuh); [OWASP/ASVS](https://github.com/OWASP/ASVS); [NVIDIA/garak](https://github.com/NVIDIA/garak) |
+| AI-920 | Verify immutable audit record integrity | L06 | [wazuh/wazuh](https://github.com/wazuh/wazuh); [OWASP/ASVS](https://github.com/OWASP/ASVS); [NVIDIA/garak](https://github.com/NVIDIA/garak) |
+| AI-921 | Verify release provenance signatures | L06 | [sigstore/cosign](https://github.com/sigstore/cosign); [anchore/syft](https://github.com/anchore/syft); [www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework) |
+| AI-922 | Review component inventory completeness | L06 | [sigstore/cosign](https://github.com/sigstore/cosign); [anchore/syft](https://github.com/anchore/syft); [www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework) |
+| AI-923 | Evaluate AI risk-control effectiveness | L07 | [sigstore/cosign](https://github.com/sigstore/cosign); [anchore/syft](https://github.com/anchore/syft); [www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework) |
+| AI-924 | Research defensive security regression methods | L07 | [sigstore/cosign](https://github.com/sigstore/cosign); [anchore/syft](https://github.com/anchore/syft); [www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework) |
+| AI-925 | Prototype independent approval-gated security validation | L08 | [sigstore/cosign](https://github.com/sigstore/cosign); [anchore/syft](https://github.com/anchore/syft); [www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework) |
+
+## 43. Accounting and commercial planning
+
+| ID | Skill | Target level | Candidate sources |
+|---|---|---|---|
+| AI-926 | Classify accounting accounts | L01 | [www.gnucash.org/](https://www.gnucash.org/); [frappe/erpnext](https://github.com/frappe/erpnext) |
+| AI-927 | Record basic debit-credit entries | L01 | [www.gnucash.org/](https://www.gnucash.org/); [frappe/erpnext](https://github.com/frappe/erpnext) |
+| AI-928 | Calculate sales totals | L01 | [www.gnucash.org/](https://www.gnucash.org/); [frappe/erpnext](https://github.com/frappe/erpnext) |
+| AI-929 | Classify business expenses | L02 | [www.gnucash.org/](https://www.gnucash.org/); [frappe/erpnext](https://github.com/frappe/erpnext) |
+| AI-930 | Prepare simple cash summaries | L02 | [www.gnucash.org/](https://www.gnucash.org/); [frappe/erpnext](https://github.com/frappe/erpnext) |
+| AI-931 | Prepare purchase and sales vouchers | L02 | [frappe/erpnext](https://github.com/frappe/erpnext); [help.tallysolutions.com/](https://help.tallysolutions.com/) |
+| AI-932 | Reconcile invoice balances | L03 | [frappe/erpnext](https://github.com/frappe/erpnext); [help.tallysolutions.com/](https://help.tallysolutions.com/) |
+| AI-933 | Track subscription deferred revenue | L03 | [frappe/erpnext](https://github.com/frappe/erpnext); [help.tallysolutions.com/](https://help.tallysolutions.com/) |
+| AI-934 | Manage payment settlement records | L03 | [frappe/erpnext](https://github.com/frappe/erpnext); [help.tallysolutions.com/](https://help.tallysolutions.com/) |
+| AI-935 | Calculate inventory valuation examples | L03 | [frappe/erpnext](https://github.com/frappe/erpnext); [help.tallysolutions.com/](https://help.tallysolutions.com/) |
+| AI-936 | Retrieve current official tax guidance | L04 | [www.gst.gov.in/](https://www.gst.gov.in/); [www.incometax.gov.in/](https://www.incometax.gov.in/); [razorpay.com/docs/](https://razorpay.com/docs/) |
+| AI-937 | Validate invoice field completeness | L04 | [www.gst.gov.in/](https://www.gst.gov.in/); [www.incometax.gov.in/](https://www.incometax.gov.in/); [razorpay.com/docs/](https://razorpay.com/docs/) |
+| AI-938 | Reconcile payment gateway fees | L04 | [www.gst.gov.in/](https://www.gst.gov.in/); [www.incometax.gov.in/](https://www.incometax.gov.in/); [razorpay.com/docs/](https://razorpay.com/docs/) |
+| AI-939 | Check tax calculation scenarios | L04 | [www.gst.gov.in/](https://www.gst.gov.in/); [www.incometax.gov.in/](https://www.incometax.gov.in/); [razorpay.com/docs/](https://razorpay.com/docs/) |
+| AI-940 | Prepare draft compliance reports for review | L05 | [www.gst.gov.in/](https://www.gst.gov.in/); [www.incometax.gov.in/](https://www.incometax.gov.in/); [razorpay.com/docs/](https://razorpay.com/docs/) |
+| AI-941 | Calculate contribution margins | L05 | [pandas-dev/pandas](https://github.com/pandas-dev/pandas); [statsmodels/statsmodels](https://github.com/statsmodels/statsmodels); [frappe/erpnext](https://github.com/frappe/erpnext) |
+| AI-942 | Model budget variance | L05 | [pandas-dev/pandas](https://github.com/pandas-dev/pandas); [statsmodels/statsmodels](https://github.com/statsmodels/statsmodels); [frappe/erpnext](https://github.com/frappe/erpnext) |
+| AI-943 | Forecast cash requirements | L05 | [pandas-dev/pandas](https://github.com/pandas-dev/pandas); [statsmodels/statsmodels](https://github.com/statsmodels/statsmodels); [frappe/erpnext](https://github.com/frappe/erpnext) |
+| AI-944 | Estimate infrastructure cost per job | L06 | [pandas-dev/pandas](https://github.com/pandas-dev/pandas); [statsmodels/statsmodels](https://github.com/statsmodels/statsmodels); [frappe/erpnext](https://github.com/frappe/erpnext) |
+| AI-945 | Prepare procurement comparison reports | L06 | [pandas-dev/pandas](https://github.com/pandas-dev/pandas); [statsmodels/statsmodels](https://github.com/statsmodels/statsmodels); [frappe/erpnext](https://github.com/frappe/erpnext) |
+| AI-946 | Evaluate accounting control completeness | L06 | [frappe/erpnext](https://github.com/frappe/erpnext); [statsmodels/statsmodels](https://github.com/statsmodels/statsmodels); [www.rbi.org.in/](https://www.rbi.org.in/) |
+| AI-947 | Audit financial reconciliation discrepancies | L06 | [frappe/erpnext](https://github.com/frappe/erpnext); [statsmodels/statsmodels](https://github.com/statsmodels/statsmodels); [www.rbi.org.in/](https://www.rbi.org.in/) |
+| AI-948 | Stress-test business scenarios | L07 | [frappe/erpnext](https://github.com/frappe/erpnext); [statsmodels/statsmodels](https://github.com/statsmodels/statsmodels); [www.rbi.org.in/](https://www.rbi.org.in/) |
+| AI-949 | Research cost-efficient service operations | L07 | [frappe/erpnext](https://github.com/frappe/erpnext); [statsmodels/statsmodels](https://github.com/statsmodels/statsmodels); [www.rbi.org.in/](https://www.rbi.org.in/) |
+| AI-950 | Prototype approval-gated financial reporting workflows | L08 | [frappe/erpnext](https://github.com/frappe/erpnext); [statsmodels/statsmodels](https://github.com/statsmodels/statsmodels); [www.rbi.org.in/](https://www.rbi.org.in/) |
+
+## 44. Science and engineering simulation
+
+| ID | Skill | Target level | Candidate sources |
+|---|---|---|---|
+| AI-951 | Convert physical units | L01 | [numpy/numpy](https://github.com/numpy/numpy); [sympy/sympy](https://github.com/sympy/sympy) |
+| AI-952 | Check dimensional consistency | L01 | [numpy/numpy](https://github.com/numpy/numpy); [sympy/sympy](https://github.com/sympy/sympy) |
+| AI-953 | Solve symbolic equations | L01 | [numpy/numpy](https://github.com/numpy/numpy); [sympy/sympy](https://github.com/sympy/sympy) |
+| AI-954 | Calculate vector quantities | L02 | [numpy/numpy](https://github.com/numpy/numpy); [sympy/sympy](https://github.com/sympy/sympy) |
+| AI-955 | Generate mathematical plots | L02 | [numpy/numpy](https://github.com/numpy/numpy); [sympy/sympy](https://github.com/sympy/sympy) |
+| AI-956 | Fit scientific data models | L02 | [scipy/scipy](https://github.com/scipy/scipy); [matplotlib/matplotlib](https://github.com/matplotlib/matplotlib) |
+| AI-957 | Estimate measurement uncertainty | L03 | [scipy/scipy](https://github.com/scipy/scipy); [matplotlib/matplotlib](https://github.com/matplotlib/matplotlib) |
+| AI-958 | Integrate numerical functions | L03 | [scipy/scipy](https://github.com/scipy/scipy); [matplotlib/matplotlib](https://github.com/matplotlib/matplotlib) |
+| AI-959 | Solve differential equations | L03 | [scipy/scipy](https://github.com/scipy/scipy); [matplotlib/matplotlib](https://github.com/matplotlib/matplotlib) |
+| AI-960 | Visualise simulation results | L03 | [scipy/scipy](https://github.com/scipy/scipy); [matplotlib/matplotlib](https://github.com/matplotlib/matplotlib) |
+| AI-961 | Create parametric sketches | L04 | [FreeCAD/FreeCAD](https://github.com/FreeCAD/FreeCAD); [www.kicad.org/](https://www.kicad.org/); [ngspice.sourceforge.io/](https://ngspice.sourceforge.io/) |
+| AI-962 | Validate geometric constraints | L04 | [FreeCAD/FreeCAD](https://github.com/FreeCAD/FreeCAD); [www.kicad.org/](https://www.kicad.org/); [ngspice.sourceforge.io/](https://ngspice.sourceforge.io/) |
+| AI-963 | Prepare circuit simulation inputs | L04 | [FreeCAD/FreeCAD](https://github.com/FreeCAD/FreeCAD); [www.kicad.org/](https://www.kicad.org/); [ngspice.sourceforge.io/](https://ngspice.sourceforge.io/) |
+| AI-964 | Check basic electrical design rules | L04 | [FreeCAD/FreeCAD](https://github.com/FreeCAD/FreeCAD); [www.kicad.org/](https://www.kicad.org/); [ngspice.sourceforge.io/](https://ngspice.sourceforge.io/) |
+| AI-965 | Export engineering model previews | L05 | [FreeCAD/FreeCAD](https://github.com/FreeCAD/FreeCAD); [www.kicad.org/](https://www.kicad.org/); [ngspice.sourceforge.io/](https://ngspice.sourceforge.io/) |
+| AI-966 | Inspect coordinate reference systems | L05 | [qgis/QGIS](https://github.com/qgis/QGIS); [OSGeo/gdal](https://github.com/OSGeo/gdal); [pydata/xarray](https://github.com/pydata/xarray) |
+| AI-967 | Reproject spatial datasets | L05 | [qgis/QGIS](https://github.com/qgis/QGIS); [OSGeo/gdal](https://github.com/OSGeo/gdal); [pydata/xarray](https://github.com/pydata/xarray) |
+| AI-968 | Compare geospatial raster layers | L05 | [qgis/QGIS](https://github.com/qgis/QGIS); [OSGeo/gdal](https://github.com/OSGeo/gdal); [pydata/xarray](https://github.com/pydata/xarray) |
+| AI-969 | Calculate mapped area estimates | L06 | [qgis/QGIS](https://github.com/qgis/QGIS); [OSGeo/gdal](https://github.com/OSGeo/gdal); [pydata/xarray](https://github.com/pydata/xarray) |
+| AI-970 | Analyse time-series spatial data | L06 | [qgis/QGIS](https://github.com/qgis/QGIS); [OSGeo/gdal](https://github.com/OSGeo/gdal); [pydata/xarray](https://github.com/pydata/xarray) |
+| AI-971 | Evaluate simulation boundary conditions | L06 | [ros2/ros2](https://github.com/ros2/ros2); [google-deepmind/mujoco](https://github.com/google-deepmind/mujoco); [openfoam.org/](https://openfoam.org/) |
+| AI-972 | Test virtual robot task constraints | L06 | [ros2/ros2](https://github.com/ros2/ros2); [google-deepmind/mujoco](https://github.com/google-deepmind/mujoco); [openfoam.org/](https://openfoam.org/) |
+| AI-973 | Verify numerical convergence evidence | L07 | [ros2/ros2](https://github.com/ros2/ros2); [google-deepmind/mujoco](https://github.com/google-deepmind/mujoco); [openfoam.org/](https://openfoam.org/) |
+| AI-974 | Research validated engineering simulation methods | L07 | [ros2/ros2](https://github.com/ros2/ros2); [google-deepmind/mujoco](https://github.com/google-deepmind/mujoco); [openfoam.org/](https://openfoam.org/) |
+| AI-975 | Prototype sandboxed simulation-based design evaluation | L08 | [ros2/ros2](https://github.com/ros2/ros2); [google-deepmind/mujoco](https://github.com/google-deepmind/mujoco); [openfoam.org/](https://openfoam.org/) |
+
+## 45. AI model operations and self-development
+
+| ID | Skill | Target level | Candidate sources |
+|---|---|---|---|
+| AI-976 | Read model cards | L01 | [huggingface.co/learn](https://huggingface.co/learn); [huggingface/transformers](https://github.com/huggingface/transformers) |
+| AI-977 | Inspect tokenizer configuration | L01 | [huggingface.co/learn](https://huggingface.co/learn); [huggingface/transformers](https://github.com/huggingface/transformers) |
+| AI-978 | Identify input context limits | L01 | [huggingface.co/learn](https://huggingface.co/learn); [huggingface/transformers](https://github.com/huggingface/transformers) |
+| AI-979 | Compare model task categories | L02 | [huggingface.co/learn](https://huggingface.co/learn); [huggingface/transformers](https://github.com/huggingface/transformers) |
+| AI-980 | Record model-weight licence terms | L02 | [huggingface.co/learn](https://huggingface.co/learn); [huggingface/transformers](https://github.com/huggingface/transformers) |
+| AI-981 | Prepare versioned evaluation datasets | L02 | [huggingface/datasets](https://github.com/huggingface/datasets); [iterative/dvc](https://github.com/iterative/dvc); [mlflow/mlflow](https://github.com/mlflow/mlflow) |
+| AI-982 | Document dataset consent and origin | L03 | [huggingface/datasets](https://github.com/huggingface/datasets); [iterative/dvc](https://github.com/iterative/dvc); [mlflow/mlflow](https://github.com/mlflow/mlflow) |
+| AI-983 | Separate training and evaluation examples | L03 | [huggingface/datasets](https://github.com/huggingface/datasets); [iterative/dvc](https://github.com/iterative/dvc); [mlflow/mlflow](https://github.com/mlflow/mlflow) |
+| AI-984 | Track experiment configuration | L03 | [huggingface/datasets](https://github.com/huggingface/datasets); [iterative/dvc](https://github.com/iterative/dvc); [mlflow/mlflow](https://github.com/mlflow/mlflow) |
+| AI-985 | Compare reproducible evaluation runs | L03 | [huggingface/datasets](https://github.com/huggingface/datasets); [iterative/dvc](https://github.com/iterative/dvc); [mlflow/mlflow](https://github.com/mlflow/mlflow) |
+| AI-986 | Configure isolated adapter experiments | L04 | [huggingface/peft](https://github.com/huggingface/peft); [huggingface/trl](https://github.com/huggingface/trl); [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) |
+| AI-987 | Compare quantised model behaviour | L04 | [huggingface/peft](https://github.com/huggingface/peft); [huggingface/trl](https://github.com/huggingface/trl); [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) |
+| AI-988 | Measure model memory consumption | L04 | [huggingface/peft](https://github.com/huggingface/peft); [huggingface/trl](https://github.com/huggingface/trl); [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) |
+| AI-989 | Validate inference output schemas | L04 | [huggingface/peft](https://github.com/huggingface/peft); [huggingface/trl](https://github.com/huggingface/trl); [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) |
+| AI-990 | Detect training-evaluation data leakage | L05 | [huggingface/peft](https://github.com/huggingface/peft); [huggingface/trl](https://github.com/huggingface/trl); [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) |
+| AI-991 | Build task-specific evaluation suites | L05 | [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai); [EleutherAI/lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness); [confident-ai/deepeval](https://github.com/confident-ai/deepeval) |
+| AI-992 | Score agent tool-use reliability | L05 | [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai); [EleutherAI/lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness); [confident-ai/deepeval](https://github.com/confident-ai/deepeval) |
+| AI-993 | Evaluate multilingual capability regressions | L05 | [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai); [EleutherAI/lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness); [confident-ai/deepeval](https://github.com/confident-ai/deepeval) |
+| AI-994 | Compare candidate model acceptance criteria | L06 | [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai); [EleutherAI/lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness); [confident-ai/deepeval](https://github.com/confident-ai/deepeval) |
+| AI-995 | Audit model promotion evidence | L06 | [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai); [EleutherAI/lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness); [confident-ai/deepeval](https://github.com/confident-ai/deepeval) |
+| AI-996 | Validate skill package manifests | L06 | [agentskills/agentskills](https://github.com/agentskills/agentskills); [modelcontextprotocol.io/](https://modelcontextprotocol.io/); [sigstore/cosign](https://github.com/sigstore/cosign) |
+| AI-997 | Test capability gateway enforcement | L06 | [agentskills/agentskills](https://github.com/agentskills/agentskills); [modelcontextprotocol.io/](https://modelcontextprotocol.io/); [sigstore/cosign](https://github.com/sigstore/cosign) |
+| AI-998 | Rehearse signed model rollback | L07 | [agentskills/agentskills](https://github.com/agentskills/agentskills); [modelcontextprotocol.io/](https://modelcontextprotocol.io/); [sigstore/cosign](https://github.com/sigstore/cosign) |
+| AI-999 | Research safe skill acquisition methods | L07 | [agentskills/agentskills](https://github.com/agentskills/agentskills); [modelcontextprotocol.io/](https://modelcontextprotocol.io/); [sigstore/cosign](https://github.com/sigstore/cosign) |
+| AI-1000 | Prototype supervised evidence-based capability expansion | L08 | [agentskills/agentskills](https://github.com/agentskills/agentskills); [modelcontextprotocol.io/](https://modelcontextprotocol.io/); [sigstore/cosign](https://github.com/sigstore/cosign) |
 
 ## Permanent research sources
 
