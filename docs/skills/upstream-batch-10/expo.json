@@ -1,0 +1,667 @@
+{
+  "repository": "expo/skills",
+  "commit": "1223b9b2e3e2081f6728369472601990515d9c58",
+  "raw_skill_paths": 25,
+  "package_count": 25,
+  "license_paths": [
+    {
+      "path": "LICENSE",
+      "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f"
+    },
+    {
+      "path": "plugins/expo/LICENSE",
+      "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f"
+    },
+    {
+      "path": "plugins/expo/skills/expo-animation/LICENSE",
+      "blob": "57b46f1fd11dc62351ea548104a88aa3f659c11b"
+    }
+  ],
+  "entries": [
+    {
+      "candidate_id": "PKG-1012",
+      "repository": "expo/skills",
+      "commit": "1223b9b2e3e2081f6728369472601990515d9c58",
+      "path": "plugins/expo-experiments/skills/expo-mascot/SKILL.md",
+      "blob": "fd4a30554dcb9dfc69824f5dcd761c77ceedebd1",
+      "url": "https://github.com/expo/skills/blob/1223b9b2e3e2081f6728369472601990515d9c58/plugins/expo-experiments/skills/expo-mascot/SKILL.md",
+      "slug": "expo-mascot",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1013",
+      "repository": "expo/skills",
+      "commit": "1223b9b2e3e2081f6728369472601990515d9c58",
+      "path": "plugins/expo-experiments/skills/expo-migrate-module/SKILL.md",
+      "blob": "3624eb3ce1904668836d2b618e7155d6b39de8c0",
+      "url": "https://github.com/expo/skills/blob/1223b9b2e3e2081f6728369472601990515d9c58/plugins/expo-experiments/skills/expo-migrate-module/SKILL.md",
+      "slug": "expo-migrate-module",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1014",
+      "repository": "expo/skills",
+      "commit": "1223b9b2e3e2081f6728369472601990515d9c58",
+      "path": "plugins/expo/skills/eas-app-stores/SKILL.md",
+      "blob": "0361e4cce56893b942fa3673adead07d80a3a339",
+      "url": "https://github.com/expo/skills/blob/1223b9b2e3e2081f6728369472601990515d9c58/plugins/expo/skills/eas-app-stores/SKILL.md",
+      "slug": "eas-app-stores",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": true
+        },
+        {
+          "path": "plugins/expo/LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1015",
+      "repository": "expo/skills",
+      "commit": "1223b9b2e3e2081f6728369472601990515d9c58",
+      "path": "plugins/expo/skills/eas-hosting/SKILL.md",
+      "blob": "b216bfe58ba1d426607eb25c3f31a835d640bb57",
+      "url": "https://github.com/expo/skills/blob/1223b9b2e3e2081f6728369472601990515d9c58/plugins/expo/skills/eas-hosting/SKILL.md",
+      "slug": "eas-hosting",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": true
+        },
+        {
+          "path": "plugins/expo/LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1016",
+      "repository": "expo/skills",
+      "commit": "1223b9b2e3e2081f6728369472601990515d9c58",
+      "path": "plugins/expo/skills/eas-observe/SKILL.md",
+      "blob": "f3417971f7015988a8cf1f629b6bea0382f5d170",
+      "url": "https://github.com/expo/skills/blob/1223b9b2e3e2081f6728369472601990515d9c58/plugins/expo/skills/eas-observe/SKILL.md",
+      "slug": "eas-observe",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": true
+        },
+        {
+          "path": "plugins/expo/LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1017",
+      "repository": "expo/skills",
+      "commit": "1223b9b2e3e2081f6728369472601990515d9c58",
+      "path": "plugins/expo/skills/eas-simulator/SKILL.md",
+      "blob": "ea24aa31c97a71df5367b0d18cbf6ab4428687bf",
+      "url": "https://github.com/expo/skills/blob/1223b9b2e3e2081f6728369472601990515d9c58/plugins/expo/skills/eas-simulator/SKILL.md",
+      "slug": "eas-simulator",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": true
+        },
+        {
+          "path": "plugins/expo/LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1018",
+      "repository": "expo/skills",
+      "commit": "1223b9b2e3e2081f6728369472601990515d9c58",
+      "path": "plugins/expo/skills/eas-update-insights/SKILL.md",
+      "blob": "c1a13d9ebb3252a6852bb5c9fe50ce800b91b8a3",
+      "url": "https://github.com/expo/skills/blob/1223b9b2e3e2081f6728369472601990515d9c58/plugins/expo/skills/eas-update-insights/SKILL.md",
+      "slug": "eas-update-insights",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": true
+        },
+        {
+          "path": "plugins/expo/LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1019",
+      "repository": "expo/skills",
+      "commit": "1223b9b2e3e2081f6728369472601990515d9c58",
+      "path": "plugins/expo/skills/eas-update/SKILL.md",
+      "blob": "394f05050ea8666a8ee54042dff1db167b1686d0",
+      "url": "https://github.com/expo/skills/blob/1223b9b2e3e2081f6728369472601990515d9c58/plugins/expo/skills/eas-update/SKILL.md",
+      "slug": "eas-update",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": true
+        },
+        {
+          "path": "plugins/expo/LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1020",
+      "repository": "expo/skills",
+      "commit": "1223b9b2e3e2081f6728369472601990515d9c58",
+      "path": "plugins/expo/skills/eas-workflows/SKILL.md",
+      "blob": "520d85299beacc93ec2a59964bd2e8887996410e",
+      "url": "https://github.com/expo/skills/blob/1223b9b2e3e2081f6728369472601990515d9c58/plugins/expo/skills/eas-workflows/SKILL.md",
+      "slug": "eas-workflows",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": true
+        },
+        {
+          "path": "plugins/expo/LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1021",
+      "repository": "expo/skills",
+      "commit": "1223b9b2e3e2081f6728369472601990515d9c58",
+      "path": "plugins/expo/skills/expo-animation/SKILL.md",
+      "blob": "4fd970800ec372cbd926d80481d30d0eefc61a18",
+      "url": "https://github.com/expo/skills/blob/1223b9b2e3e2081f6728369472601990515d9c58/plugins/expo/skills/expo-animation/SKILL.md",
+      "slug": "expo-animation",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": true
+        },
+        {
+          "path": "plugins/expo/LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": false
+        },
+        {
+          "path": "plugins/expo/skills/expo-animation/LICENSE",
+          "blob": "57b46f1fd11dc62351ea548104a88aa3f659c11b",
+          "text_checked": true
+        }
+      ],
+      "content_review": "selected_sections_reviewed",
+      "proficiency_classification": "L05",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "initial declared requirements inspected",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1022",
+      "repository": "expo/skills",
+      "commit": "1223b9b2e3e2081f6728369472601990515d9c58",
+      "path": "plugins/expo/skills/expo-app-clip/SKILL.md",
+      "blob": "f34eca38d812bb8b55f6af54e92f40bfd754c229",
+      "url": "https://github.com/expo/skills/blob/1223b9b2e3e2081f6728369472601990515d9c58/plugins/expo/skills/expo-app-clip/SKILL.md",
+      "slug": "expo-app-clip",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": true
+        },
+        {
+          "path": "plugins/expo/LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1023",
+      "repository": "expo/skills",
+      "commit": "1223b9b2e3e2081f6728369472601990515d9c58",
+      "path": "plugins/expo/skills/expo-brownfield/SKILL.md",
+      "blob": "5129d01e2701a6b01b9cee00af5fb887b63e57d9",
+      "url": "https://github.com/expo/skills/blob/1223b9b2e3e2081f6728369472601990515d9c58/plugins/expo/skills/expo-brownfield/SKILL.md",
+      "slug": "expo-brownfield",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": true
+        },
+        {
+          "path": "plugins/expo/LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1024",
+      "repository": "expo/skills",
+      "commit": "1223b9b2e3e2081f6728369472601990515d9c58",
+      "path": "plugins/expo/skills/expo-data-fetching/SKILL.md",
+      "blob": "19c214e95dd7e061f39d0ee38970e683d5e2a967",
+      "url": "https://github.com/expo/skills/blob/1223b9b2e3e2081f6728369472601990515d9c58/plugins/expo/skills/expo-data-fetching/SKILL.md",
+      "slug": "expo-data-fetching",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": true
+        },
+        {
+          "path": "plugins/expo/LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1025",
+      "repository": "expo/skills",
+      "commit": "1223b9b2e3e2081f6728369472601990515d9c58",
+      "path": "plugins/expo/skills/expo-design-system/SKILL.md",
+      "blob": "dd3da25db22e56b5884b7813d5246f08d39b6f2e",
+      "url": "https://github.com/expo/skills/blob/1223b9b2e3e2081f6728369472601990515d9c58/plugins/expo/skills/expo-design-system/SKILL.md",
+      "slug": "expo-design-system",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": true
+        },
+        {
+          "path": "plugins/expo/LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1026",
+      "repository": "expo/skills",
+      "commit": "1223b9b2e3e2081f6728369472601990515d9c58",
+      "path": "plugins/expo/skills/expo-dev-client/SKILL.md",
+      "blob": "7382db35efcf2d388a2d47ceae62dcddadb36921",
+      "url": "https://github.com/expo/skills/blob/1223b9b2e3e2081f6728369472601990515d9c58/plugins/expo/skills/expo-dev-client/SKILL.md",
+      "slug": "expo-dev-client",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": true
+        },
+        {
+          "path": "plugins/expo/LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1027",
+      "repository": "expo/skills",
+      "commit": "1223b9b2e3e2081f6728369472601990515d9c58",
+      "path": "plugins/expo/skills/expo-dom/SKILL.md",
+      "blob": "27a3ab457a938091cf9d3cdbb1422b83d5794ebb",
+      "url": "https://github.com/expo/skills/blob/1223b9b2e3e2081f6728369472601990515d9c58/plugins/expo/skills/expo-dom/SKILL.md",
+      "slug": "expo-dom",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": true
+        },
+        {
+          "path": "plugins/expo/LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1028",
+      "repository": "expo/skills",
+      "commit": "1223b9b2e3e2081f6728369472601990515d9c58",
+      "path": "plugins/expo/skills/expo-examples/SKILL.md",
+      "blob": "977c588e0e83c4d3a5b66ad61cc27c01e7d3b8fe",
+      "url": "https://github.com/expo/skills/blob/1223b9b2e3e2081f6728369472601990515d9c58/plugins/expo/skills/expo-examples/SKILL.md",
+      "slug": "expo-examples",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": true
+        },
+        {
+          "path": "plugins/expo/LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1029",
+      "repository": "expo/skills",
+      "commit": "1223b9b2e3e2081f6728369472601990515d9c58",
+      "path": "plugins/expo/skills/expo-module/SKILL.md",
+      "blob": "6787eca48745d70a122cfc657a535d91e3a5e62f",
+      "url": "https://github.com/expo/skills/blob/1223b9b2e3e2081f6728369472601990515d9c58/plugins/expo/skills/expo-module/SKILL.md",
+      "slug": "expo-module",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": true
+        },
+        {
+          "path": "plugins/expo/LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1030",
+      "repository": "expo/skills",
+      "commit": "1223b9b2e3e2081f6728369472601990515d9c58",
+      "path": "plugins/expo/skills/expo-native-ui/SKILL.md",
+      "blob": "8d18f89a9f9074f9c24809cb6f5d29ab6676f635",
+      "url": "https://github.com/expo/skills/blob/1223b9b2e3e2081f6728369472601990515d9c58/plugins/expo/skills/expo-native-ui/SKILL.md",
+      "slug": "expo-native-ui",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": true
+        },
+        {
+          "path": "plugins/expo/LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1031",
+      "repository": "expo/skills",
+      "commit": "1223b9b2e3e2081f6728369472601990515d9c58",
+      "path": "plugins/expo/skills/expo-overview/SKILL.md",
+      "blob": "4cc7ab33771fc11df823deb08ae2f34e4a198c13",
+      "url": "https://github.com/expo/skills/blob/1223b9b2e3e2081f6728369472601990515d9c58/plugins/expo/skills/expo-overview/SKILL.md",
+      "slug": "expo-overview",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": true
+        },
+        {
+          "path": "plugins/expo/LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1032",
+      "repository": "expo/skills",
+      "commit": "1223b9b2e3e2081f6728369472601990515d9c58",
+      "path": "plugins/expo/skills/expo-project-structure/SKILL.md",
+      "blob": "6bd07379e3dd3516c0f692cc328f154dca1e1c18",
+      "url": "https://github.com/expo/skills/blob/1223b9b2e3e2081f6728369472601990515d9c58/plugins/expo/skills/expo-project-structure/SKILL.md",
+      "slug": "expo-project-structure",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": true
+        },
+        {
+          "path": "plugins/expo/LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1033",
+      "repository": "expo/skills",
+      "commit": "1223b9b2e3e2081f6728369472601990515d9c58",
+      "path": "plugins/expo/skills/expo-router/SKILL.md",
+      "blob": "37e6df8e7d046b2cd0ef0c29addf1ffe3e762704",
+      "url": "https://github.com/expo/skills/blob/1223b9b2e3e2081f6728369472601990515d9c58/plugins/expo/skills/expo-router/SKILL.md",
+      "slug": "expo-router",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": true
+        },
+        {
+          "path": "plugins/expo/LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1034",
+      "repository": "expo/skills",
+      "commit": "1223b9b2e3e2081f6728369472601990515d9c58",
+      "path": "plugins/expo/skills/expo-ui/SKILL.md",
+      "blob": "b533c3b5cbe791b3523000e3b21bf7164853e6de",
+      "url": "https://github.com/expo/skills/blob/1223b9b2e3e2081f6728369472601990515d9c58/plugins/expo/skills/expo-ui/SKILL.md",
+      "slug": "expo-ui",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": true
+        },
+        {
+          "path": "plugins/expo/LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1035",
+      "repository": "expo/skills",
+      "commit": "1223b9b2e3e2081f6728369472601990515d9c58",
+      "path": "plugins/expo/skills/expo-upgrade/SKILL.md",
+      "blob": "3d56818ed1b0dee395b51c7b5dd1fb857a6e43f7",
+      "url": "https://github.com/expo/skills/blob/1223b9b2e3e2081f6728369472601990515d9c58/plugins/expo/skills/expo-upgrade/SKILL.md",
+      "slug": "expo-upgrade",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": true
+        },
+        {
+          "path": "plugins/expo/LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1036",
+      "repository": "expo/skills",
+      "commit": "1223b9b2e3e2081f6728369472601990515d9c58",
+      "path": "plugins/expo/skills/expo-web-to-native/SKILL.md",
+      "blob": "fba45c0f6a4d164670118f48327c13cfd29f3be5",
+      "url": "https://github.com/expo/skills/blob/1223b9b2e3e2081f6728369472601990515d9c58/plugins/expo/skills/expo-web-to-native/SKILL.md",
+      "slug": "expo-web-to-native",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": true
+        },
+        {
+          "path": "plugins/expo/LICENSE",
+          "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    }
+  ]
+}

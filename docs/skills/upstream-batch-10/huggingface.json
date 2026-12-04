@@ -1,0 +1,413 @@
+{
+  "repository": "huggingface/skills",
+  "commit": "b76dfd959d2b2efdd4ccd385df702a962b659cf2",
+  "raw_skill_paths": 19,
+  "package_count": 19,
+  "license_paths": [
+    {
+      "path": "LICENSE",
+      "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+    }
+  ],
+  "entries": [
+    {
+      "candidate_id": "PKG-0993",
+      "repository": "huggingface/skills",
+      "commit": "b76dfd959d2b2efdd4ccd385df702a962b659cf2",
+      "path": "skills/hf-cli/SKILL.md",
+      "blob": "2a01cd0f144f19d283196b02f3d5726a37733293",
+      "url": "https://github.com/huggingface/skills/blob/b76dfd959d2b2efdd4ccd385df702a962b659cf2/skills/hf-cli/SKILL.md",
+      "slug": "hf-cli",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0994",
+      "repository": "huggingface/skills",
+      "commit": "b76dfd959d2b2efdd4ccd385df702a962b659cf2",
+      "path": "skills/hf-cloud-aws-context-discovery/SKILL.md",
+      "blob": "fbf62203595b187ea833904f67ca0ae2fdaf39a6",
+      "url": "https://github.com/huggingface/skills/blob/b76dfd959d2b2efdd4ccd385df702a962b659cf2/skills/hf-cloud-aws-context-discovery/SKILL.md",
+      "slug": "hf-cloud-aws-context-discovery",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0995",
+      "repository": "huggingface/skills",
+      "commit": "b76dfd959d2b2efdd4ccd385df702a962b659cf2",
+      "path": "skills/hf-cloud-python-env-setup/SKILL.md",
+      "blob": "462a6b99e7767576e1ba6c39c1456873d020de92",
+      "url": "https://github.com/huggingface/skills/blob/b76dfd959d2b2efdd4ccd385df702a962b659cf2/skills/hf-cloud-python-env-setup/SKILL.md",
+      "slug": "hf-cloud-python-env-setup",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "text_checked": true
+        }
+      ],
+      "content_review": "selected_sections_reviewed",
+      "proficiency_classification": "L04",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "initial declared requirements inspected",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0996",
+      "repository": "huggingface/skills",
+      "commit": "b76dfd959d2b2efdd4ccd385df702a962b659cf2",
+      "path": "skills/hf-cloud-sagemaker-deployment-planner/SKILL.md",
+      "blob": "c8e1b321698a3f6ede5cb607cf73cdd2dfc0e63a",
+      "url": "https://github.com/huggingface/skills/blob/b76dfd959d2b2efdd4ccd385df702a962b659cf2/skills/hf-cloud-sagemaker-deployment-planner/SKILL.md",
+      "slug": "hf-cloud-sagemaker-deployment-planner",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0997",
+      "repository": "huggingface/skills",
+      "commit": "b76dfd959d2b2efdd4ccd385df702a962b659cf2",
+      "path": "skills/hf-cloud-sagemaker-iam-preflight/SKILL.md",
+      "blob": "ca0fe8b8dfb0e7b307b1b3f0dc612f3da279750d",
+      "url": "https://github.com/huggingface/skills/blob/b76dfd959d2b2efdd4ccd385df702a962b659cf2/skills/hf-cloud-sagemaker-iam-preflight/SKILL.md",
+      "slug": "hf-cloud-sagemaker-iam-preflight",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0998",
+      "repository": "huggingface/skills",
+      "commit": "b76dfd959d2b2efdd4ccd385df702a962b659cf2",
+      "path": "skills/hf-cloud-sagemaker-production-defaults/SKILL.md",
+      "blob": "0161c21c4a12e0f79ff231d3e04871fa61e15bc7",
+      "url": "https://github.com/huggingface/skills/blob/b76dfd959d2b2efdd4ccd385df702a962b659cf2/skills/hf-cloud-sagemaker-production-defaults/SKILL.md",
+      "slug": "hf-cloud-sagemaker-production-defaults",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0999",
+      "repository": "huggingface/skills",
+      "commit": "b76dfd959d2b2efdd4ccd385df702a962b659cf2",
+      "path": "skills/hf-cloud-serving-image-selection/SKILL.md",
+      "blob": "1709fff53a6fe3005a3bc3120f91019482cd0e23",
+      "url": "https://github.com/huggingface/skills/blob/b76dfd959d2b2efdd4ccd385df702a962b659cf2/skills/hf-cloud-serving-image-selection/SKILL.md",
+      "slug": "hf-cloud-serving-image-selection",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1000",
+      "repository": "huggingface/skills",
+      "commit": "b76dfd959d2b2efdd4ccd385df702a962b659cf2",
+      "path": "skills/hf-mem/SKILL.md",
+      "blob": "d4dac3fd6a8901282affb33f2bf1892c71e24105",
+      "url": "https://github.com/huggingface/skills/blob/b76dfd959d2b2efdd4ccd385df702a962b659cf2/skills/hf-mem/SKILL.md",
+      "slug": "hf-mem",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1001",
+      "repository": "huggingface/skills",
+      "commit": "b76dfd959d2b2efdd4ccd385df702a962b659cf2",
+      "path": "skills/huggingface-datasets/SKILL.md",
+      "blob": "abafddcbe62bd6e549c095ee9ce23b921081fe22",
+      "url": "https://github.com/huggingface/skills/blob/b76dfd959d2b2efdd4ccd385df702a962b659cf2/skills/huggingface-datasets/SKILL.md",
+      "slug": "huggingface-datasets",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "text_checked": true
+        }
+      ],
+      "content_review": "selected_sections_reviewed",
+      "proficiency_classification": "L03",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "initial declared requirements inspected",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1002",
+      "repository": "huggingface/skills",
+      "commit": "b76dfd959d2b2efdd4ccd385df702a962b659cf2",
+      "path": "skills/huggingface-gradio/SKILL.md",
+      "blob": "638a69b1126dc7206974fc77899e5f83f5d3752b",
+      "url": "https://github.com/huggingface/skills/blob/b76dfd959d2b2efdd4ccd385df702a962b659cf2/skills/huggingface-gradio/SKILL.md",
+      "slug": "huggingface-gradio",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1003",
+      "repository": "huggingface/skills",
+      "commit": "b76dfd959d2b2efdd4ccd385df702a962b659cf2",
+      "path": "skills/huggingface-lora-space-builder/SKILL.md",
+      "blob": "c1d0cbbfa60999ced1f97e136af5010ab86c814c",
+      "url": "https://github.com/huggingface/skills/blob/b76dfd959d2b2efdd4ccd385df702a962b659cf2/skills/huggingface-lora-space-builder/SKILL.md",
+      "slug": "huggingface-lora-space-builder",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1004",
+      "repository": "huggingface/skills",
+      "commit": "b76dfd959d2b2efdd4ccd385df702a962b659cf2",
+      "path": "skills/huggingface-papers/SKILL.md",
+      "blob": "e65fc90acabc30208883238ec89a27c4cdc1b57e",
+      "url": "https://github.com/huggingface/skills/blob/b76dfd959d2b2efdd4ccd385df702a962b659cf2/skills/huggingface-papers/SKILL.md",
+      "slug": "huggingface-papers",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1005",
+      "repository": "huggingface/skills",
+      "commit": "b76dfd959d2b2efdd4ccd385df702a962b659cf2",
+      "path": "skills/huggingface-spaces/SKILL.md",
+      "blob": "bbae4511df2dac10581bf2ab5ef7eb4d8ecb9f22",
+      "url": "https://github.com/huggingface/skills/blob/b76dfd959d2b2efdd4ccd385df702a962b659cf2/skills/huggingface-spaces/SKILL.md",
+      "slug": "huggingface-spaces",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1006",
+      "repository": "huggingface/skills",
+      "commit": "b76dfd959d2b2efdd4ccd385df702a962b659cf2",
+      "path": "skills/huggingface-trackio/SKILL.md",
+      "blob": "df231aa06d661bf031aaad00dfa286ca83df4940",
+      "url": "https://github.com/huggingface/skills/blob/b76dfd959d2b2efdd4ccd385df702a962b659cf2/skills/huggingface-trackio/SKILL.md",
+      "slug": "huggingface-trackio",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1007",
+      "repository": "huggingface/skills",
+      "commit": "b76dfd959d2b2efdd4ccd385df702a962b659cf2",
+      "path": "skills/huggingface-vision-trainer/SKILL.md",
+      "blob": "7c1e16fcbde64948effbba85259e3472e3c5a106",
+      "url": "https://github.com/huggingface/skills/blob/b76dfd959d2b2efdd4ccd385df702a962b659cf2/skills/huggingface-vision-trainer/SKILL.md",
+      "slug": "huggingface-vision-trainer",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1008",
+      "repository": "huggingface/skills",
+      "commit": "b76dfd959d2b2efdd4ccd385df702a962b659cf2",
+      "path": "skills/huggingface-zerogpu/SKILL.md",
+      "blob": "7171d2b71c94eab597cbd8a4b38ba5ca489276af",
+      "url": "https://github.com/huggingface/skills/blob/b76dfd959d2b2efdd4ccd385df702a962b659cf2/skills/huggingface-zerogpu/SKILL.md",
+      "slug": "huggingface-zerogpu",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1009",
+      "repository": "huggingface/skills",
+      "commit": "b76dfd959d2b2efdd4ccd385df702a962b659cf2",
+      "path": "skills/train-sentence-transformers/SKILL.md",
+      "blob": "e7d1b49f0907be1d41aeed7b0b00dbb2df622643",
+      "url": "https://github.com/huggingface/skills/blob/b76dfd959d2b2efdd4ccd385df702a962b659cf2/skills/train-sentence-transformers/SKILL.md",
+      "slug": "train-sentence-transformers",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1010",
+      "repository": "huggingface/skills",
+      "commit": "b76dfd959d2b2efdd4ccd385df702a962b659cf2",
+      "path": "skills/transformers-js/SKILL.md",
+      "blob": "bc62aa1a63bc31ea9aea9456fed65b334e5010bd",
+      "url": "https://github.com/huggingface/skills/blob/b76dfd959d2b2efdd4ccd385df702a962b659cf2/skills/transformers-js/SKILL.md",
+      "slug": "transformers-js",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1011",
+      "repository": "huggingface/skills",
+      "commit": "b76dfd959d2b2efdd4ccd385df702a962b659cf2",
+      "path": "skills/trl-training/SKILL.md",
+      "blob": "9046f03f975bcc061234266e70cb56ab43892526",
+      "url": "https://github.com/huggingface/skills/blob/b76dfd959d2b2efdd4ccd385df702a962b659cf2/skills/trl-training/SKILL.md",
+      "slug": "trl-training",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    }
+  ]
+}

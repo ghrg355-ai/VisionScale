@@ -1,0 +1,1128 @@
+{
+  "repository": "openai/skills",
+  "commit": "49f948faa9258a0c61caceaf225e179651397431",
+  "raw_skill_paths": 44,
+  "package_count": 44,
+  "license_paths": [
+    {
+      "path": "skills/.curated/aspnet-core/LICENSE.txt",
+      "blob": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835"
+    },
+    {
+      "path": "skills/.curated/chatgpt-apps/LICENSE.txt",
+      "blob": "145d9443e3e7da910ac0b1e7c8afda86cfefde3a"
+    },
+    {
+      "path": "skills/.curated/cli-creator/LICENSE.txt",
+      "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352"
+    },
+    {
+      "path": "skills/.curated/cloudflare-deploy/LICENSE.txt",
+      "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352"
+    },
+    {
+      "path": "skills/.curated/define-goal/LICENSE.txt",
+      "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352"
+    },
+    {
+      "path": "skills/.curated/figma-code-connect-components/LICENSE.TXT",
+      "blob": "61ff4a8ed958746367201cbedaf4a0d5dc407e42"
+    },
+    {
+      "path": "skills/.curated/figma-create-design-system-rules/LICENSE.TXT",
+      "blob": "61ff4a8ed958746367201cbedaf4a0d5dc407e42"
+    },
+    {
+      "path": "skills/.curated/figma-create-new-file/LICENSE.TXT",
+      "blob": "61ff4a8ed958746367201cbedaf4a0d5dc407e42"
+    },
+    {
+      "path": "skills/.curated/figma-generate-design/LICENSE.TXT",
+      "blob": "61ff4a8ed958746367201cbedaf4a0d5dc407e42"
+    },
+    {
+      "path": "skills/.curated/figma-generate-library/LICENSE.TXT",
+      "blob": "61ff4a8ed958746367201cbedaf4a0d5dc407e42"
+    },
+    {
+      "path": "skills/.curated/figma-implement-design/LICENSE.txt",
+      "blob": "61ff4a8ed958746367201cbedaf4a0d5dc407e42"
+    },
+    {
+      "path": "skills/.curated/figma-use/LICENSE.TXT",
+      "blob": "61ff4a8ed958746367201cbedaf4a0d5dc407e42"
+    },
+    {
+      "path": "skills/.curated/figma/LICENSE.txt",
+      "blob": "61ff4a8ed958746367201cbedaf4a0d5dc407e42"
+    },
+    {
+      "path": "skills/.curated/gh-address-comments/LICENSE.txt",
+      "blob": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835"
+    },
+    {
+      "path": "skills/.curated/gh-fix-ci/LICENSE.txt",
+      "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352"
+    },
+    {
+      "path": "skills/.curated/hatch-pet/LICENSE.txt",
+      "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352"
+    },
+    {
+      "path": "skills/.curated/jupyter-notebook/LICENSE.txt",
+      "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352"
+    },
+    {
+      "path": "skills/.curated/linear/LICENSE.txt",
+      "blob": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835"
+    },
+    {
+      "path": "skills/.curated/migrate-to-codex/LICENSE.txt",
+      "blob": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835"
+    },
+    {
+      "path": "skills/.curated/netlify-deploy/LICENSE.txt",
+      "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352"
+    },
+    {
+      "path": "skills/.curated/notion-knowledge-capture/LICENSE.txt",
+      "blob": "08717083b66cc66a7d45267fd9a6998e79bddf04"
+    },
+    {
+      "path": "skills/.curated/notion-meeting-intelligence/LICENSE.txt",
+      "blob": "08717083b66cc66a7d45267fd9a6998e79bddf04"
+    },
+    {
+      "path": "skills/.curated/notion-research-documentation/LICENSE.txt",
+      "blob": "08717083b66cc66a7d45267fd9a6998e79bddf04"
+    },
+    {
+      "path": "skills/.curated/notion-spec-to-implementation/LICENSE.txt",
+      "blob": "08717083b66cc66a7d45267fd9a6998e79bddf04"
+    },
+    {
+      "path": "skills/.curated/openai-docs/LICENSE.txt",
+      "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352"
+    },
+    {
+      "path": "skills/.curated/pdf/LICENSE.txt",
+      "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352"
+    },
+    {
+      "path": "skills/.curated/playwright-interactive/LICENSE.txt",
+      "blob": "cefe596afef12e19a8e5e923f1a04c7da3188760"
+    },
+    {
+      "path": "skills/.curated/playwright-interactive/NOTICE.txt",
+      "blob": "aa622cea6ab0bbab8f7eb538598a48bf0f8e4cf1"
+    },
+    {
+      "path": "skills/.curated/playwright/LICENSE.txt",
+      "blob": "cefe596afef12e19a8e5e923f1a04c7da3188760"
+    },
+    {
+      "path": "skills/.curated/playwright/NOTICE.txt",
+      "blob": "f3a1933ff01c4402bc4210aa30ae4a52aa23c05f"
+    },
+    {
+      "path": "skills/.curated/render-deploy/LICENSE.txt",
+      "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352"
+    },
+    {
+      "path": "skills/.curated/screenshot/LICENSE.txt",
+      "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352"
+    },
+    {
+      "path": "skills/.curated/security-best-practices/LICENSE.txt",
+      "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352"
+    },
+    {
+      "path": "skills/.curated/security-ownership-map/LICENSE.txt",
+      "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352"
+    },
+    {
+      "path": "skills/.curated/security-threat-model/LICENSE.txt",
+      "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352"
+    },
+    {
+      "path": "skills/.curated/sentry/LICENSE.txt",
+      "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352"
+    },
+    {
+      "path": "skills/.curated/speech/LICENSE.txt",
+      "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352"
+    },
+    {
+      "path": "skills/.curated/transcribe/LICENSE.txt",
+      "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352"
+    },
+    {
+      "path": "skills/.curated/vercel-deploy/LICENSE.txt",
+      "blob": "94df5bf89dbb6210a707fb4edbf3aade96bc4318"
+    },
+    {
+      "path": "skills/.curated/winui-app/LICENSE.txt",
+      "blob": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835"
+    },
+    {
+      "path": "skills/.curated/yeet/LICENSE.txt",
+      "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352"
+    },
+    {
+      "path": "skills/.system/imagegen/LICENSE.txt",
+      "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352"
+    },
+    {
+      "path": "skills/.system/openai-docs/LICENSE.txt",
+      "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352"
+    },
+    {
+      "path": "skills/.system/plugin-creator/LICENSE.txt",
+      "blob": "b20752a137cd5e8d89b63bcdadbc2ff5fcbf246a"
+    },
+    {
+      "path": "skills/.system/skill-creator/LICENSE.txt",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "skills/.system/skill-installer/LICENSE.txt",
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    }
+  ],
+  "entries": [
+    {
+      "candidate_id": "PKG-0949",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/aspnet-core/SKILL.md",
+      "blob": "c71ed6e705c44038fbcd2e37a3e12c3a81683fdf",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/aspnet-core/SKILL.md",
+      "slug": "aspnet-core",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.curated/aspnet-core/LICENSE.txt",
+          "blob": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0950",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/chatgpt-apps/SKILL.md",
+      "blob": "6280a08c57db44ab622dcccbd853e01005edfcbd",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/chatgpt-apps/SKILL.md",
+      "slug": "chatgpt-apps",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.curated/chatgpt-apps/LICENSE.txt",
+          "blob": "145d9443e3e7da910ac0b1e7c8afda86cfefde3a",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0951",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/cli-creator/SKILL.md",
+      "blob": "60e5a9a03f89cf66a60aa798bfc6f3c3fa5ed8c4",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/cli-creator/SKILL.md",
+      "slug": "cli-creator",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.curated/cli-creator/LICENSE.txt",
+          "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+          "text_checked": true
+        }
+      ],
+      "content_review": "selected_sections_reviewed",
+      "proficiency_classification": "L05",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "initial declared requirements inspected",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0952",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/cloudflare-deploy/SKILL.md",
+      "blob": "e2d73abb7e5a550af3d9e40797a28259bddba97d",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/cloudflare-deploy/SKILL.md",
+      "slug": "cloudflare-deploy",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.curated/cloudflare-deploy/LICENSE.txt",
+          "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0953",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/define-goal/SKILL.md",
+      "blob": "87f111bd700e0d993465f7ac741847b5daee57d6",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/define-goal/SKILL.md",
+      "slug": "define-goal",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.curated/define-goal/LICENSE.txt",
+          "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+          "text_checked": true
+        }
+      ],
+      "content_review": "selected_sections_reviewed",
+      "proficiency_classification": "L02",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "initial declared requirements inspected",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0954",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/figma-code-connect-components/SKILL.md",
+      "blob": "d417e16baf15bad3f1dd147d562c8b2578e4b4bd",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/figma-code-connect-components/SKILL.md",
+      "slug": "figma-code-connect-components",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.curated/figma-code-connect-components/LICENSE.TXT",
+          "blob": "61ff4a8ed958746367201cbedaf4a0d5dc407e42",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0955",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/figma-create-design-system-rules/SKILL.md",
+      "blob": "42cc4ce838276cb68a14bbb29c5a6f1e19b6e50d",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/figma-create-design-system-rules/SKILL.md",
+      "slug": "figma-create-design-system-rules",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.curated/figma-create-design-system-rules/LICENSE.TXT",
+          "blob": "61ff4a8ed958746367201cbedaf4a0d5dc407e42",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0956",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/figma-create-new-file/SKILL.md",
+      "blob": "8f74967b9bb4c26b3b8e2a8d102f004d6962ae0d",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/figma-create-new-file/SKILL.md",
+      "slug": "figma-create-new-file",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.curated/figma-create-new-file/LICENSE.TXT",
+          "blob": "61ff4a8ed958746367201cbedaf4a0d5dc407e42",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0957",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/figma-generate-design/SKILL.md",
+      "blob": "f71d7e71600e84e95639ca2b3e2b8578ac50c3ea",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/figma-generate-design/SKILL.md",
+      "slug": "figma-generate-design",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.curated/figma-generate-design/LICENSE.TXT",
+          "blob": "61ff4a8ed958746367201cbedaf4a0d5dc407e42",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0958",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/figma-generate-library/SKILL.md",
+      "blob": "0c162901c29dba36094c324cd9ffabd2a6b33498",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/figma-generate-library/SKILL.md",
+      "slug": "figma-generate-library",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.curated/figma-generate-library/LICENSE.TXT",
+          "blob": "61ff4a8ed958746367201cbedaf4a0d5dc407e42",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0959",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/figma-implement-design/SKILL.md",
+      "blob": "9aacde6657a913db819d7938f3fd1888ff643c6a",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/figma-implement-design/SKILL.md",
+      "slug": "figma-implement-design",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.curated/figma-implement-design/LICENSE.txt",
+          "blob": "61ff4a8ed958746367201cbedaf4a0d5dc407e42",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0960",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/figma-use/SKILL.md",
+      "blob": "4b0e23f53d8160e1623177f518535d1588a53c69",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/figma-use/SKILL.md",
+      "slug": "figma-use",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.curated/figma-use/LICENSE.TXT",
+          "blob": "61ff4a8ed958746367201cbedaf4a0d5dc407e42",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0961",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/figma/SKILL.md",
+      "blob": "b4f18d2969fe827778b13b5a0fb08a158ec091b1",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/figma/SKILL.md",
+      "slug": "figma",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.curated/figma/LICENSE.txt",
+          "blob": "61ff4a8ed958746367201cbedaf4a0d5dc407e42",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0962",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/gh-address-comments/SKILL.md",
+      "blob": "0ee19e080dc9f0b082157080d1e65511ddc49e7e",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/gh-address-comments/SKILL.md",
+      "slug": "gh-address-comments",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.curated/gh-address-comments/LICENSE.txt",
+          "blob": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0963",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/gh-fix-ci/SKILL.md",
+      "blob": "76bdeb6a7bff93cbe924c0652f1fd7a3c3ffc46c",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/gh-fix-ci/SKILL.md",
+      "slug": "gh-fix-ci",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.curated/gh-fix-ci/LICENSE.txt",
+          "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0964",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/hatch-pet/SKILL.md",
+      "blob": "5f6e79a444d2a1ccb38cec02fa6830c7bb2521ba",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/hatch-pet/SKILL.md",
+      "slug": "hatch-pet",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.curated/hatch-pet/LICENSE.txt",
+          "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0965",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/jupyter-notebook/SKILL.md",
+      "blob": "e1d1748cac9e9313c8229763751714628d1f6853",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/jupyter-notebook/SKILL.md",
+      "slug": "jupyter-notebook",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.curated/jupyter-notebook/LICENSE.txt",
+          "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0966",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/linear/SKILL.md",
+      "blob": "6982ccbe4835ed207f6c7c0b2f011d903dbe2960",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/linear/SKILL.md",
+      "slug": "linear",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.curated/linear/LICENSE.txt",
+          "blob": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0967",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/migrate-to-codex/SKILL.md",
+      "blob": "b1c001b70e8cf326b8196e153b87811a43b23d48",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/migrate-to-codex/SKILL.md",
+      "slug": "migrate-to-codex",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.curated/migrate-to-codex/LICENSE.txt",
+          "blob": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0968",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/netlify-deploy/SKILL.md",
+      "blob": "52075090a6644b104fc34837c9923b403d949369",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/netlify-deploy/SKILL.md",
+      "slug": "netlify-deploy",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.curated/netlify-deploy/LICENSE.txt",
+          "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0969",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/notion-knowledge-capture/SKILL.md",
+      "blob": "5d347f66e6b494328a81f3ecb4fd7865f95b0067",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/notion-knowledge-capture/SKILL.md",
+      "slug": "notion-knowledge-capture",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.curated/notion-knowledge-capture/LICENSE.txt",
+          "blob": "08717083b66cc66a7d45267fd9a6998e79bddf04",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0970",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/notion-meeting-intelligence/SKILL.md",
+      "blob": "efc716839ee614cf57efb3858fcfb538e0c4a8d9",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/notion-meeting-intelligence/SKILL.md",
+      "slug": "notion-meeting-intelligence",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.curated/notion-meeting-intelligence/LICENSE.txt",
+          "blob": "08717083b66cc66a7d45267fd9a6998e79bddf04",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0971",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/notion-research-documentation/SKILL.md",
+      "blob": "4bd40dbe0eb8d9d8920e3a4d705b38b4887623c7",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/notion-research-documentation/SKILL.md",
+      "slug": "notion-research-documentation",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.curated/notion-research-documentation/LICENSE.txt",
+          "blob": "08717083b66cc66a7d45267fd9a6998e79bddf04",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0972",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/notion-spec-to-implementation/SKILL.md",
+      "blob": "d6a0a0e0fb358f56e1d4893c54a25c6c2e04fc65",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/notion-spec-to-implementation/SKILL.md",
+      "slug": "notion-spec-to-implementation",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.curated/notion-spec-to-implementation/LICENSE.txt",
+          "blob": "08717083b66cc66a7d45267fd9a6998e79bddf04",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0973",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/openai-docs/SKILL.md",
+      "blob": "ec6a2b06e4bca7b08e27c7be3ae512bc97008e8c",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/openai-docs/SKILL.md",
+      "slug": "openai-docs",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.curated/openai-docs/LICENSE.txt",
+          "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0974",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/pdf/SKILL.md",
+      "blob": "fd5d56058f10202e4f50a30bc2906f39696024a1",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/pdf/SKILL.md",
+      "slug": "pdf",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.curated/pdf/LICENSE.txt",
+          "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0975",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/playwright-interactive/SKILL.md",
+      "blob": "7d85f8284014c8c2690918a596a4b5bef7cb86e1",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright-interactive/SKILL.md",
+      "slug": "playwright-interactive",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.curated/playwright-interactive/LICENSE.txt",
+          "blob": "cefe596afef12e19a8e5e923f1a04c7da3188760",
+          "text_checked": false
+        },
+        {
+          "path": "skills/.curated/playwright-interactive/NOTICE.txt",
+          "blob": "aa622cea6ab0bbab8f7eb538598a48bf0f8e4cf1",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0976",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/playwright/SKILL.md",
+      "blob": "77c01afb31aa602d0b002ae2438c2b67f0335fcb",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright/SKILL.md",
+      "slug": "playwright",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.curated/playwright/LICENSE.txt",
+          "blob": "cefe596afef12e19a8e5e923f1a04c7da3188760",
+          "text_checked": false
+        },
+        {
+          "path": "skills/.curated/playwright/NOTICE.txt",
+          "blob": "f3a1933ff01c4402bc4210aa30ae4a52aa23c05f",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0977",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/render-deploy/SKILL.md",
+      "blob": "a0f78c13b07df3def82c16bccf4a1c17c4d8e30d",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/render-deploy/SKILL.md",
+      "slug": "render-deploy",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.curated/render-deploy/LICENSE.txt",
+          "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0978",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/screenshot/SKILL.md",
+      "blob": "1d967bfb1d7d38874147b5810f2a19677bc3161b",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/screenshot/SKILL.md",
+      "slug": "screenshot",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.curated/screenshot/LICENSE.txt",
+          "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0979",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/security-best-practices/SKILL.md",
+      "blob": "45ccbd8d671c4c4cc3e7e0645a16a3f80ec50de7",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-best-practices/SKILL.md",
+      "slug": "security-best-practices",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.curated/security-best-practices/LICENSE.txt",
+          "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0980",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/security-ownership-map/SKILL.md",
+      "blob": "0164d0d8809825dc5bccc99e87cafb8345a6be72",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-ownership-map/SKILL.md",
+      "slug": "security-ownership-map",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.curated/security-ownership-map/LICENSE.txt",
+          "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0981",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/security-threat-model/SKILL.md",
+      "blob": "abd3c1c95d49c4e0e0664f198f4bf168c6291aec",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-threat-model/SKILL.md",
+      "slug": "security-threat-model",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.curated/security-threat-model/LICENSE.txt",
+          "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0982",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/sentry/SKILL.md",
+      "blob": "c94f7efa9d513f381d5fcd07912d56581ec3dc2a",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/sentry/SKILL.md",
+      "slug": "sentry",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.curated/sentry/LICENSE.txt",
+          "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0983",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/speech/SKILL.md",
+      "blob": "54727b1f84831739e7262b4db8271ada026d20c7",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/speech/SKILL.md",
+      "slug": "speech",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.curated/speech/LICENSE.txt",
+          "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0984",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/transcribe/SKILL.md",
+      "blob": "757576f9bbd1782f14fcc28ca85159139a2b8fa5",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/transcribe/SKILL.md",
+      "slug": "transcribe",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.curated/transcribe/LICENSE.txt",
+          "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0985",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/vercel-deploy/SKILL.md",
+      "blob": "a7e6faf3b999d31e8224e232d39fbf58952b7a5b",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/vercel-deploy/SKILL.md",
+      "slug": "vercel-deploy",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.curated/vercel-deploy/LICENSE.txt",
+          "blob": "94df5bf89dbb6210a707fb4edbf3aade96bc4318",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0986",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/winui-app/SKILL.md",
+      "blob": "28e67e8677f0ab74ac921ec85dd80888f7d53fa7",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/winui-app/SKILL.md",
+      "slug": "winui-app",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.curated/winui-app/LICENSE.txt",
+          "blob": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0987",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/yeet/SKILL.md",
+      "blob": "acce5634f720e0a26c65c5e6048e0b43f6a3abd8",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/yeet/SKILL.md",
+      "slug": "yeet",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.curated/yeet/LICENSE.txt",
+          "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0988",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.system/imagegen/SKILL.md",
+      "blob": "88195882efdedbfab56e0eb2570dd4fd6d9e8610",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.system/imagegen/SKILL.md",
+      "slug": "imagegen",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.system/imagegen/LICENSE.txt",
+          "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0989",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.system/openai-docs/SKILL.md",
+      "blob": "df395fb442746703eefcc1d0cb9183efa39d9e66",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.system/openai-docs/SKILL.md",
+      "slug": "openai-docs",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.system/openai-docs/LICENSE.txt",
+          "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0990",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.system/plugin-creator/SKILL.md",
+      "blob": "5108f549a7d6f93eb4b80dc9990bbd966157330a",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.system/plugin-creator/SKILL.md",
+      "slug": "plugin-creator",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.system/plugin-creator/LICENSE.txt",
+          "blob": "b20752a137cd5e8d89b63bcdadbc2ff5fcbf246a",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0991",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.system/skill-creator/SKILL.md",
+      "blob": "72bc0b97e7a6476254a9d5c424c9971748402ec3",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.system/skill-creator/SKILL.md",
+      "slug": "skill-creator",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.system/skill-creator/LICENSE.txt",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-0992",
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.system/skill-installer/SKILL.md",
+      "blob": "8ca23bf833379d2272a0a67e0026c2709b8823f1",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.system/skill-installer/SKILL.md",
+      "slug": "skill-installer",
+      "ancestor_licence_candidates": [
+        {
+          "path": "skills/.system/skill-installer/LICENSE.txt",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    }
+  ]
+}

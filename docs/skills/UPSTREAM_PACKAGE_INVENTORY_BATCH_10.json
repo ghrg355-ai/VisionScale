@@ -1,0 +1,271 @@
+{
+  "schema_version": 1,
+  "baseline": "1ce03467cb99677db7e19bf97fa91d2af5dba987",
+  "previous_package_count": 948,
+  "new_package_count": 216,
+  "cumulative_package_count": 1164,
+  "catalogue_blob": "e72bb99e429995b164131c7f086b4717b7faa804",
+  "previous_batch_blob": "b04ded9394d0689dd2308ce85bd6d473434744f7",
+  "index": [
+    {
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "docs/skills/upstream-batch-10/openai.json",
+      "count": 44
+    },
+    {
+      "repository": "huggingface/skills",
+      "commit": "b76dfd959d2b2efdd4ccd385df702a962b659cf2",
+      "path": "docs/skills/upstream-batch-10/huggingface.json",
+      "count": 19
+    },
+    {
+      "repository": "expo/skills",
+      "commit": "1223b9b2e3e2081f6728369472601990515d9c58",
+      "path": "docs/skills/upstream-batch-10/expo.json",
+      "count": 25
+    },
+    {
+      "repository": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "path": "docs/skills/upstream-batch-10/sentry.json",
+      "count": 31
+    },
+    {
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "docs/skills/upstream-batch-10/trailofbits.json",
+      "count": 97
+    }
+  ],
+  "excluded": [
+    {
+      "repository": "trailofbits/skills",
+      "path": "plugins/code-improver/tests/fixtures/pr-review-toolkit/skills/review-pr/SKILL.md",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "reason": "test fixture"
+    },
+    {
+      "repository": "trailofbits/skills",
+      "path": "plugins/code-improver/tests/fixtures/review-panel/skills/panel-review/SKILL.md",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "reason": "test fixture"
+    }
+  ],
+  "licence_evidence": [
+    {
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/define-goal/LICENSE.txt",
+      "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+      "finding": "Apache-2.0",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/define-goal/LICENSE.txt",
+      "package_clearance": false
+    },
+    {
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/cli-creator/LICENSE.txt",
+      "blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+      "finding": "Apache-2.0",
+      "url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/cli-creator/LICENSE.txt",
+      "package_clearance": false
+    },
+    {
+      "repository": "huggingface/skills",
+      "commit": "b76dfd959d2b2efdd4ccd385df702a962b659cf2",
+      "path": "LICENSE",
+      "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "finding": "Apache-2.0",
+      "url": "https://github.com/huggingface/skills/blob/b76dfd959d2b2efdd4ccd385df702a962b659cf2/LICENSE",
+      "package_clearance": false
+    },
+    {
+      "repository": "expo/skills",
+      "commit": "1223b9b2e3e2081f6728369472601990515d9c58",
+      "path": "plugins/expo/skills/expo-animation/LICENSE",
+      "blob": "57b46f1fd11dc62351ea548104a88aa3f659c11b",
+      "finding": "MIT",
+      "url": "https://github.com/expo/skills/blob/1223b9b2e3e2081f6728369472601990515d9c58/plugins/expo/skills/expo-animation/LICENSE",
+      "package_clearance": false
+    },
+    {
+      "repository": "expo/skills",
+      "commit": "1223b9b2e3e2081f6728369472601990515d9c58",
+      "path": "LICENSE",
+      "blob": "548fbcb6e0cc27e99b2cd341feb421a67eafdd2f",
+      "finding": "MIT",
+      "url": "https://github.com/expo/skills/blob/1223b9b2e3e2081f6728369472601990515d9c58/LICENSE",
+      "package_clearance": false
+    },
+    {
+      "repository": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "path": "LICENSE",
+      "blob": "753a6c03c60a9232405d05170bd3ad3cab49a1ef",
+      "finding": "Apache-2.0",
+      "url": "https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/LICENSE",
+      "package_clearance": false
+    },
+    {
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "LICENSE",
+      "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+      "finding": "CC-BY-SA-4.0",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/LICENSE",
+      "package_clearance": false
+    }
+  ],
+  "instruction_reviews": [
+    {
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/define-goal/SKILL.md",
+      "blob": "87f111bd700e0d993465f7ac741847b5daee57d6",
+      "proposed_level": "L02",
+      "summary": "Measurable outcomes, explicit evidence, scope and stop conditions before execution.",
+      "dependency": "No install dependency identified in inspected section; host goal-tool is not a VisionScale capability.",
+      "comparison": "AI-429 goal decomposition is related but not equivalent; propose goal acceptance criteria as a narrower distinct candidate.",
+      "scope": "front matter, opening sections and headings inspected; linked resources and complete instructions not fully audited",
+      "installation_approved": false
+    },
+    {
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/cli-creator/SKILL.md",
+      "blob": "60e5a9a03f89cf66a60aa798bfc6f3c3fa5ed8c4",
+      "proposed_level": "L05",
+      "summary": "Build reusable command line tools with stable JSON contracts and authentication.",
+      "dependency": "Rust, Node or Python toolchain chosen according to workload; actual toolchain, package versions and credentials unverified.",
+      "comparison": "Potential overlap with programming skills; reusable CLI contract validation warrants separate review.",
+      "scope": "front matter, opening sections and headings inspected; linked resources and complete instructions not fully audited",
+      "installation_approved": false
+    },
+    {
+      "repository": "huggingface/skills",
+      "commit": "b76dfd959d2b2efdd4ccd385df702a962b659cf2",
+      "path": "skills/huggingface-datasets/SKILL.md",
+      "blob": "abafddcbe62bd6e549c095ee9ce23b921081fe22",
+      "proposed_level": "L03",
+      "summary": "Read dataset subsets, splits, pages, filters, parquet links and statistics.",
+      "dependency": "Network Dataset Viewer API; gated data needs authorised token. Later upload-related sections were not approved.",
+      "comparison": "AI-854, AI-862, AI-982 overlap; propose dataset split metadata inspection, no upload.",
+      "scope": "front matter, opening sections and headings inspected; linked resources and complete instructions not fully audited",
+      "installation_approved": false
+    },
+    {
+      "repository": "huggingface/skills",
+      "commit": "b76dfd959d2b2efdd4ccd385df702a962b659cf2",
+      "path": "skills/hf-cloud-python-env-setup/SKILL.md",
+      "blob": "462a6b99e7767576e1ba6c39c1456873d020de92",
+      "proposed_level": "L04",
+      "summary": "Isolate environment for cloud ML and check interpreter and SDK versions.",
+      "dependency": "Upstream guidance favours 3.10–3.12, avoids 3.13+, uses boto3 and recommends latest packages. VisionScale requires reproducible pins and supports 3.12/3.13. No blind adoption.",
+      "comparison": "AI-810 and AI-882 related; use only as research on isolated environment preflight.",
+      "scope": "front matter, opening sections and headings inspected; linked resources and complete instructions not fully audited",
+      "installation_approved": false
+    },
+    {
+      "repository": "expo/skills",
+      "commit": "1223b9b2e3e2081f6728369472601990515d9c58",
+      "path": "plugins/expo/skills/expo-animation/SKILL.md",
+      "blob": "4fd970800ec372cbd926d80481d30d0eefc61a18",
+      "proposed_level": "L05",
+      "summary": "Mobile UI motion, gestures, reduced-motion and real-device performance.",
+      "dependency": "React Native/Expo, Reanimated, Gesture Handler, Expo Router and haptics; no native runtime tested.",
+      "comparison": "AI-694 related; mobile reduced-motion and gesture handoff are distinct candidate tests.",
+      "scope": "front matter, opening sections and headings inspected; linked resources and complete instructions not fully audited",
+      "installation_approved": false
+    },
+    {
+      "repository": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "path": "skills/django-access-review/SKILL.md",
+      "blob": "6e05d9bf372ba614c1fb520beb13e062e159da8c",
+      "proposed_level": "L05",
+      "summary": "Trace object authorization, ownership and tenant scope in authorised Django code.",
+      "dependency": "Django/DRF code required; manifest refers to LICENSE, inspected header attributes OWASP CC BY-SA material; package licence scope unresolved.",
+      "comparison": "AI-332/904/911 related; retain as defensive review method, not a new broad security skill.",
+      "scope": "front matter, opening sections and headings inspected; linked resources and complete instructions not fully audited",
+      "installation_approved": false
+    },
+    {
+      "repository": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "path": "skills/code-review/SKILL.md",
+      "blob": "621007b4da6639b9574e3e0a18054df73a5de807",
+      "proposed_level": "L04",
+      "summary": "Review regressions, performance, tests, architecture and security.",
+      "dependency": "Requires scoped source access; no execution dependency established from inspected sections.",
+      "comparison": "AI-809 and AI-332 overlap; prefer enrichment of existing review rather than new generic ID.",
+      "scope": "front matter, opening sections and headings inspected; linked resources and complete instructions not fully audited",
+      "installation_approved": false
+    },
+    {
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/audit-context-building/skills/audit-context-building/SKILL.md",
+      "blob": "5f25f70751c688685e22f40ddae125d9411d2b77",
+      "proposed_level": "L05",
+      "summary": "Map function assumptions, guarantees and dependencies before defensive audit.",
+      "dependency": "Host workflow/subagent tools are not verified in VisionScale; root CC BY-SA obligations require review.",
+      "comparison": "AI-332 and AI-407 related; candidate pre-audit assumption inventory, restricted to authorised repositories.",
+      "scope": "front matter, opening sections and headings inspected; linked resources and complete instructions not fully audited",
+      "installation_approved": false
+    }
+  ],
+  "source_supplement": [
+    {
+      "url": "https://github.com/openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "scope": "public repository identity and pinned complete tree retrieved",
+      "installation_approved": false,
+      "existing_register_entry": false
+    },
+    {
+      "url": "https://github.com/huggingface/skills",
+      "commit": "b76dfd959d2b2efdd4ccd385df702a962b659cf2",
+      "scope": "public repository identity and pinned complete tree retrieved",
+      "installation_approved": false,
+      "existing_register_entry": false
+    },
+    {
+      "url": "https://github.com/expo/skills",
+      "commit": "1223b9b2e3e2081f6728369472601990515d9c58",
+      "scope": "public repository identity and pinned complete tree retrieved",
+      "installation_approved": false,
+      "existing_register_entry": false
+    },
+    {
+      "url": "https://github.com/getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "scope": "public repository identity and pinned complete tree retrieved",
+      "installation_approved": false,
+      "existing_register_entry": false
+    },
+    {
+      "url": "https://github.com/trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "scope": "public repository identity and pinned complete tree retrieved",
+      "installation_approved": false,
+      "existing_register_entry": false
+    }
+  ],
+  "additional_source_urls": [
+    "https://github.com/openai/skills",
+    "https://github.com/huggingface/skills",
+    "https://github.com/expo/skills",
+    "https://github.com/getsentry/skills",
+    "https://github.com/trailofbits/skills"
+  ],
+  "comparison_summary": {
+    "paths_compared": 1164,
+    "master_targets": 1000,
+    "expansion_targets": 40,
+    "exact_master_name_paths": 3,
+    "nonempty_lexical_shortlists": 650,
+    "duplicate_slug_groups": 33
+  },
+  "fully_approved_packages": 0
+}

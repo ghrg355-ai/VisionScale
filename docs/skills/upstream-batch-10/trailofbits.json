@@ -1,0 +1,2051 @@
+{
+  "repository": "trailofbits/skills",
+  "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+  "raw_skill_paths": 99,
+  "package_count": 97,
+  "license_paths": [
+    {
+      "path": "LICENSE",
+      "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5"
+    }
+  ],
+  "entries": [
+    {
+      "candidate_id": "PKG-1068",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/agentic-actions-auditor/skills/agentic-actions-auditor/SKILL.md",
+      "blob": "efdeacdf470d5bd1d714ca231d6276f086214971",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/agentic-actions-auditor/skills/agentic-actions-auditor/SKILL.md",
+      "slug": "agentic-actions-auditor",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1069",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/audit-context-building/skills/audit-context-building/SKILL.md",
+      "blob": "5f25f70751c688685e22f40ddae125d9411d2b77",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/audit-context-building/skills/audit-context-building/SKILL.md",
+      "slug": "audit-context-building",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "selected_sections_reviewed",
+      "proficiency_classification": "L05",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "initial declared requirements inspected",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1070",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/building-secure-contracts/skills/algorand-vulnerability-scanner/SKILL.md",
+      "blob": "e18375eea4d3cc749021e023922c63dd0580ddaa",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/building-secure-contracts/skills/algorand-vulnerability-scanner/SKILL.md",
+      "slug": "algorand-vulnerability-scanner",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1071",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/building-secure-contracts/skills/audit-prep-assistant/SKILL.md",
+      "blob": "f0fb3bbe809a395a5bf13ae31048a1c8cee413d4",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/building-secure-contracts/skills/audit-prep-assistant/SKILL.md",
+      "slug": "audit-prep-assistant",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1072",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/building-secure-contracts/skills/cairo-vulnerability-scanner/SKILL.md",
+      "blob": "88889ab994ab953744e46c47a5c468b5396566e7",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/building-secure-contracts/skills/cairo-vulnerability-scanner/SKILL.md",
+      "slug": "cairo-vulnerability-scanner",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1073",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/building-secure-contracts/skills/code-maturity-assessor/SKILL.md",
+      "blob": "ba1eba1c849823dfcf1f0b918b13a8642407194b",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/building-secure-contracts/skills/code-maturity-assessor/SKILL.md",
+      "slug": "code-maturity-assessor",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1074",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/building-secure-contracts/skills/cosmos-vulnerability-scanner/SKILL.md",
+      "blob": "840a45d2d412d32ab064eea845b01d4ef73c76a4",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/building-secure-contracts/skills/cosmos-vulnerability-scanner/SKILL.md",
+      "slug": "cosmos-vulnerability-scanner",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1075",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/building-secure-contracts/skills/guidelines-advisor/SKILL.md",
+      "blob": "c48f4cbf39ae4be33dfbdfbcd3374aede5a932ed",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/building-secure-contracts/skills/guidelines-advisor/SKILL.md",
+      "slug": "guidelines-advisor",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1076",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/building-secure-contracts/skills/secure-workflow-guide/SKILL.md",
+      "blob": "607b6699f64e6d0f855d75302f92fecbafab4a6f",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/building-secure-contracts/skills/secure-workflow-guide/SKILL.md",
+      "slug": "secure-workflow-guide",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1077",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/building-secure-contracts/skills/solana-vulnerability-scanner/SKILL.md",
+      "blob": "291fc7522c2363fe01fe78b59f9e30b9005026ed",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/building-secure-contracts/skills/solana-vulnerability-scanner/SKILL.md",
+      "slug": "solana-vulnerability-scanner",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1078",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/building-secure-contracts/skills/substrate-vulnerability-scanner/SKILL.md",
+      "blob": "c9810d51b4cf4a85ebcc87d5276efaa9454bcbc1",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/building-secure-contracts/skills/substrate-vulnerability-scanner/SKILL.md",
+      "slug": "substrate-vulnerability-scanner",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1079",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/building-secure-contracts/skills/token-integration-analyzer/SKILL.md",
+      "blob": "d7b33bae635327d85230f422bc7f5168c871b54c",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/building-secure-contracts/skills/token-integration-analyzer/SKILL.md",
+      "slug": "token-integration-analyzer",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1080",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/building-secure-contracts/skills/ton-vulnerability-scanner/SKILL.md",
+      "blob": "7055d4b91d09f21ce4b89913dbd35f107d1f458f",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/building-secure-contracts/skills/ton-vulnerability-scanner/SKILL.md",
+      "slug": "ton-vulnerability-scanner",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1081",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/burpsuite-project-parser/skills/burpsuite-project-parser/SKILL.md",
+      "blob": "6bd5e5c00fe409b0a6fd1e1e199d65eb71cdb659",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/burpsuite-project-parser/skills/burpsuite-project-parser/SKILL.md",
+      "slug": "burpsuite-project-parser",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1082",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/c-review/skills/c-review/SKILL.md",
+      "blob": "709884da1ceac854354900817cefed491c9e9957",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/c-review/skills/c-review/SKILL.md",
+      "slug": "c-review",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1083",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/chrome-mcp-troubleshooting/skills/chrome-mcp-troubleshooting/SKILL.md",
+      "blob": "84905d16a5e238c5fff525e0e8205eff6ef3997b",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/chrome-mcp-troubleshooting/skills/chrome-mcp-troubleshooting/SKILL.md",
+      "slug": "chrome-mcp-troubleshooting",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1084",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/code-improver/skills/code-improver/SKILL.md",
+      "blob": "56622aa9b6e4178de6466bebc887ccc16afd15de",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/code-improver/skills/code-improver/SKILL.md",
+      "slug": "code-improver",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1085",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/code-improver/skills/pr-improver/SKILL.md",
+      "blob": "da7fdbe02c2108e9ac268b97d203ca5b8d3118cc",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/code-improver/skills/pr-improver/SKILL.md",
+      "slug": "pr-improver",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1086",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/code-improver/skills/skill-improver/SKILL.md",
+      "blob": "ebeee9274729c8df896834af379b78dbd2f576ce",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/code-improver/skills/skill-improver/SKILL.md",
+      "slug": "skill-improver",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1087",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/constant-time-analysis/skills/constant-time-analysis/SKILL.md",
+      "blob": "48c41b3b812b5924713c374031b7b328c81d9de0",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/constant-time-analysis/skills/constant-time-analysis/SKILL.md",
+      "slug": "constant-time-analysis",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1088",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/culture-index/skills/interpreting-culture-index/SKILL.md",
+      "blob": "946466ca10d4eed196f5dda55f02ddf490495c55",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/culture-index/skills/interpreting-culture-index/SKILL.md",
+      "slug": "interpreting-culture-index",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1089",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/cvss-scoring/skills/cvss-scoring/SKILL.md",
+      "blob": "4cc7674100691480336d4bec619308e7585996ab",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/cvss-scoring/skills/cvss-scoring/SKILL.md",
+      "slug": "cvss-scoring",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1090",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/devcontainer-setup/skills/devcontainer-setup/SKILL.md",
+      "blob": "7e00563a8557433e768ae46427e768f54d3702eb",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/devcontainer-setup/skills/devcontainer-setup/SKILL.md",
+      "slug": "devcontainer-setup",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1091",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/differential-review/skills/differential-review/SKILL.md",
+      "blob": "536e9258092876017b098f1712a92e7d06bb1480",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/differential-review/skills/differential-review/SKILL.md",
+      "slug": "differential-review",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1092",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/dimensional-analysis/skills/dimensional-analysis/SKILL.md",
+      "blob": "798f491df9368060674afeb13452d72265998577",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/dimensional-analysis/skills/dimensional-analysis/SKILL.md",
+      "slug": "dimensional-analysis",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1093",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/dwarf-expert/skills/dwarf-expert/SKILL.md",
+      "blob": "4c89189f2dae6240eef156df3521f0272f07b1c9",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/dwarf-expert/skills/dwarf-expert/SKILL.md",
+      "slug": "dwarf-expert",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1094",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/entry-point-analyzer/skills/entry-point-analyzer/SKILL.md",
+      "blob": "a9807fe70afc4149acc8b0cd7474096341c129de",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/entry-point-analyzer/skills/entry-point-analyzer/SKILL.md",
+      "slug": "entry-point-analyzer",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1095",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/firebase-apk-scanner/skills/firebase-apk-scanner/SKILL.md",
+      "blob": "6ed04d515e91adea932a12c652142a0a54518266",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/firebase-apk-scanner/skills/firebase-apk-scanner/SKILL.md",
+      "slug": "firebase-apk-scanner",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1096",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/fp-check/skills/fp-check/SKILL.md",
+      "blob": "b7e7278cbae101f948f39890e5dcc088248d789d",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/fp-check/skills/fp-check/SKILL.md",
+      "slug": "fp-check",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1097",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/gh-cli/skills/gh-cli/SKILL.md",
+      "blob": "de7c27e695ef8d18483168a2ca36905dd8529a2b",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/gh-cli/skills/gh-cli/SKILL.md",
+      "slug": "gh-cli",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1098",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/github-triage/skills/github-triage/SKILL.md",
+      "blob": "526d882df6fb8eb27a9ea16ccc973772cfe58854",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/github-triage/skills/github-triage/SKILL.md",
+      "slug": "github-triage",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1099",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/goal-prompt/skills/goal-prompt/SKILL.md",
+      "blob": "a93e49d38fa66cf1e07d3d998f1f809322e0bf5c",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/goal-prompt/skills/goal-prompt/SKILL.md",
+      "slug": "goal-prompt",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1100",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/let-fate-decide/skills/let-fate-decide/SKILL.md",
+      "blob": "f515da195a5beab2e525d56e73352e133a09d6ae",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/let-fate-decide/skills/let-fate-decide/SKILL.md",
+      "slug": "let-fate-decide",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1101",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/modern-cpp/skills/modern-cpp/SKILL.md",
+      "blob": "eeb43ab697f52acd07e01ba986a034deb7638983",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/modern-cpp/skills/modern-cpp/SKILL.md",
+      "slug": "modern-cpp",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1102",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/modern-python/skills/modern-python/SKILL.md",
+      "blob": "cf5e416095b166547d383e96515377695827defd",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/modern-python/skills/modern-python/SKILL.md",
+      "slug": "modern-python",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1103",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/mutation-testing/skills/mutation-testing/SKILL.md",
+      "blob": "f4e993352968b9b188feb991e7e38a81372d2be3",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/mutation-testing/skills/mutation-testing/SKILL.md",
+      "slug": "mutation-testing",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1104",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/open-sourcing/skills/open-sourcing/SKILL.md",
+      "blob": "39a73ebe36f5521f6d9057a0be7a76279463dbba",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/open-sourcing/skills/open-sourcing/SKILL.md",
+      "slug": "open-sourcing",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1105",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/patching-bugs/skills/implement-patch/SKILL.md",
+      "blob": "2a224f14a7f68e9ef6e5a38d3c8cf6e1def6ce9e",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/patching-bugs/skills/implement-patch/SKILL.md",
+      "slug": "implement-patch",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1106",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/patching-bugs/skills/patching-bugs/SKILL.md",
+      "blob": "589f8384014404bc699adb99a742c748c99edc24",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/patching-bugs/skills/patching-bugs/SKILL.md",
+      "slug": "patching-bugs",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1107",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/patching-bugs/skills/prove-patch/SKILL.md",
+      "blob": "320d4f0e104daf4e91abb28866aa08f5d1c128a9",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/patching-bugs/skills/prove-patch/SKILL.md",
+      "slug": "prove-patch",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1108",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/patching-bugs/skills/reproduce-bug/SKILL.md",
+      "blob": "1f40f0031afebb4a78a8d632c2bba0d4e68bf66a",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/patching-bugs/skills/reproduce-bug/SKILL.md",
+      "slug": "reproduce-bug",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1109",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/patching-bugs/skills/validate-bug/SKILL.md",
+      "blob": "c8d91e17f20aff0c11c7e43b536644314f46c3e7",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/patching-bugs/skills/validate-bug/SKILL.md",
+      "slug": "validate-bug",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1110",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/post-patch-validation/skills/post-patch-validation/SKILL.md",
+      "blob": "fff1346bc3b8a58caf26e2ad2c9569d4a9f55acd",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/post-patch-validation/skills/post-patch-validation/SKILL.md",
+      "slug": "post-patch-validation",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1111",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/property-based-testing/skills/property-based-testing/SKILL.md",
+      "blob": "1cc39d8d8cba5955bf9c8d7c9a2aef348722a55e",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/property-based-testing/skills/property-based-testing/SKILL.md",
+      "slug": "property-based-testing",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1112",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/regression-hunt/skills/adjudicate-regression/SKILL.md",
+      "blob": "200ab2eba725c595ab4144019f38601708a07c84",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/regression-hunt/skills/adjudicate-regression/SKILL.md",
+      "slug": "adjudicate-regression",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1113",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/regression-hunt/skills/hunt-regressions/SKILL.md",
+      "blob": "94de364ae8ace4ebe40391f585b2fd722377048d",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/regression-hunt/skills/hunt-regressions/SKILL.md",
+      "slug": "hunt-regressions",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1114",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/regression-hunt/skills/prepare-regression/SKILL.md",
+      "blob": "fd92fdbe962ad5a3f3e8e9d21a87bdc6ad7d899e",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/regression-hunt/skills/prepare-regression/SKILL.md",
+      "slug": "prepare-regression",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1115",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/regression-hunt/skills/regression-hunt/SKILL.md",
+      "blob": "b76d396a093c078dace9acb80007f92bd18e4360",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/regression-hunt/skills/regression-hunt/SKILL.md",
+      "slug": "regression-hunt",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1116",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/regression-hunt/skills/replay-regression/SKILL.md",
+      "blob": "adca20f89691b7d5e0a71ce4509ca7192f85d149",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/regression-hunt/skills/replay-regression/SKILL.md",
+      "slug": "replay-regression",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1117",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/regression-hunt/skills/report-regressions/SKILL.md",
+      "blob": "0cbc7ff6516953d5207e8c13ea796f4c5f6a0b58",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/regression-hunt/skills/report-regressions/SKILL.md",
+      "slug": "report-regressions",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1118",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/regression-hunt/skills/reproduce-regression/SKILL.md",
+      "blob": "ad4d59c011733f5c4cc26b4a52f54dfcb1bdc182",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/regression-hunt/skills/reproduce-regression/SKILL.md",
+      "slug": "reproduce-regression",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1119",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/review-walkthrough/skills/review-walkthrough/SKILL.md",
+      "blob": "fff168a0e0edd2d80843a07e516c749e11da7b1e",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/review-walkthrough/skills/review-walkthrough/SKILL.md",
+      "slug": "review-walkthrough",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1120",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/rust-review/skills/rust-review/SKILL.md",
+      "blob": "f32c03a536c2f45f5b8b81af67dc2499c3554e65",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/rust-review/skills/rust-review/SKILL.md",
+      "slug": "rust-review",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1121",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/second-opinion/skills/second-opinion/SKILL.md",
+      "blob": "097c58848b5fec073008f55dc3f20c696f176e89",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/second-opinion/skills/second-opinion/SKILL.md",
+      "slug": "second-opinion",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1122",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/semgrep-rule-creator/skills/semgrep-rule-creator/SKILL.md",
+      "blob": "c938b948a94fc7fa1ff62faaf6ecb020cc291b7a",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/semgrep-rule-creator/skills/semgrep-rule-creator/SKILL.md",
+      "slug": "semgrep-rule-creator",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1123",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/semgrep-rule-variant-creator/skills/semgrep-rule-variant-creator/SKILL.md",
+      "blob": "1bac00f1245b74695f4e535d553a60ed5c5df6ef",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/semgrep-rule-variant-creator/skills/semgrep-rule-variant-creator/SKILL.md",
+      "slug": "semgrep-rule-variant-creator",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1124",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/sharp-edges/skills/sharp-edges/SKILL.md",
+      "blob": "44ea7876d7e5f3b5599c64684eb1a02c1500cb7a",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/sharp-edges/skills/sharp-edges/SKILL.md",
+      "slug": "sharp-edges",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1125",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/spec-to-code-compliance/skills/spec-to-code-compliance/SKILL.md",
+      "blob": "b10d8a081c39dd8f89bdc0559da3074f367ec869",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/spec-to-code-compliance/skills/spec-to-code-compliance/SKILL.md",
+      "slug": "spec-to-code-compliance",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1126",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/static-analysis/skills/codeql/SKILL.md",
+      "blob": "79856ae812a9c6bedbbf0cb410aa474e1091f701",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/static-analysis/skills/codeql/SKILL.md",
+      "slug": "codeql",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1127",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/static-analysis/skills/sarif-parsing/SKILL.md",
+      "blob": "f61b06f9ad50bace183edb70eb378eb44dbb9756",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/static-analysis/skills/sarif-parsing/SKILL.md",
+      "slug": "sarif-parsing",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1128",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/static-analysis/skills/semgrep/SKILL.md",
+      "blob": "a0ddf79af047e843605121e8d5db17e65a42da01",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/static-analysis/skills/semgrep/SKILL.md",
+      "slug": "semgrep",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1129",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/supply-chain-risk-auditor/skills/supply-chain-risk-auditor/SKILL.md",
+      "blob": "83affaaf2841182c5eb610338256f7f540b270aa",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/supply-chain-risk-auditor/skills/supply-chain-risk-auditor/SKILL.md",
+      "slug": "supply-chain-risk-auditor",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1130",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/testing-handbook-skills/skills/address-sanitizer/SKILL.md",
+      "blob": "d63e7624542dff969568452c2e4e072cf75e5b85",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/testing-handbook-skills/skills/address-sanitizer/SKILL.md",
+      "slug": "address-sanitizer",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1131",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/testing-handbook-skills/skills/aflpp/SKILL.md",
+      "blob": "cdd213aaead14deb5f86ee3712ea1ad08a3df1e6",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/testing-handbook-skills/skills/aflpp/SKILL.md",
+      "slug": "aflpp",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1132",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/testing-handbook-skills/skills/atheris/SKILL.md",
+      "blob": "4127c8954893466acec88622c526590baef187eb",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/testing-handbook-skills/skills/atheris/SKILL.md",
+      "slug": "atheris",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1133",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/testing-handbook-skills/skills/cargo-fuzz/SKILL.md",
+      "blob": "79f9d57933fca6e4da7225488850263f9c29a4eb",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/testing-handbook-skills/skills/cargo-fuzz/SKILL.md",
+      "slug": "cargo-fuzz",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1134",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/testing-handbook-skills/skills/constant-time-testing/SKILL.md",
+      "blob": "41cc342315628844f42777cb45dd62081934e745",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/testing-handbook-skills/skills/constant-time-testing/SKILL.md",
+      "slug": "constant-time-testing",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1135",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/testing-handbook-skills/skills/coverage-analysis/SKILL.md",
+      "blob": "7e171db0ccb636a40c7ae3683f91fee1c6a91272",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/testing-handbook-skills/skills/coverage-analysis/SKILL.md",
+      "slug": "coverage-analysis",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1136",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/testing-handbook-skills/skills/fuzzing-dictionary/SKILL.md",
+      "blob": "17eb319cd9a8ced92444bf8bd534c01d09b21d97",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/testing-handbook-skills/skills/fuzzing-dictionary/SKILL.md",
+      "slug": "fuzzing-dictionary",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1137",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/testing-handbook-skills/skills/fuzzing-obstacles/SKILL.md",
+      "blob": "f3a4cb1215b51a2a91b30e9774f889a4d8e83749",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/testing-handbook-skills/skills/fuzzing-obstacles/SKILL.md",
+      "slug": "fuzzing-obstacles",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1138",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/testing-handbook-skills/skills/harness-writing/SKILL.md",
+      "blob": "7b497d2d41c17466c7d77350ddfe75fab686bff1",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/testing-handbook-skills/skills/harness-writing/SKILL.md",
+      "slug": "harness-writing",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1139",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/testing-handbook-skills/skills/libafl/SKILL.md",
+      "blob": "a959c2a56bfbddc8295f12494b83b6f1074fb3b3",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/testing-handbook-skills/skills/libafl/SKILL.md",
+      "slug": "libafl",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1140",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/testing-handbook-skills/skills/libfuzzer/SKILL.md",
+      "blob": "6ab7664a36232a9b1d7953c286d8643e1e747645",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/testing-handbook-skills/skills/libfuzzer/SKILL.md",
+      "slug": "libfuzzer",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1141",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/testing-handbook-skills/skills/ossfuzz/SKILL.md",
+      "blob": "4055f467ccb59519b7ad4f38e6cd1bdfc4a86652",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/testing-handbook-skills/skills/ossfuzz/SKILL.md",
+      "slug": "ossfuzz",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1142",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/testing-handbook-skills/skills/ruzzy/SKILL.md",
+      "blob": "ab0334dd01e39a3aff253a4ab201b3ba124dcfc7",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/testing-handbook-skills/skills/ruzzy/SKILL.md",
+      "slug": "ruzzy",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1143",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/testing-handbook-skills/skills/testing-handbook-generator/SKILL.md",
+      "blob": "6f2b4fa89c07911cb6a9325c7f7ca0a5a6f7b4f1",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/testing-handbook-skills/skills/testing-handbook-generator/SKILL.md",
+      "slug": "testing-handbook-generator",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1144",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/testing-handbook-skills/skills/wycheproof/SKILL.md",
+      "blob": "0b5dedceb2a3bd2f109321574ff34d7bb363264f",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/testing-handbook-skills/skills/wycheproof/SKILL.md",
+      "slug": "wycheproof",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1145",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/trailmark/skills/audit-augmentation/SKILL.md",
+      "blob": "b44301785f09d681a6d094972bab64bbe039262e",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/trailmark/skills/audit-augmentation/SKILL.md",
+      "slug": "audit-augmentation",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1146",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/trailmark/skills/crypto-protocol-diagram/SKILL.md",
+      "blob": "f117f3f2402f208e8473ea4c29df7ed748ac01f5",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/trailmark/skills/crypto-protocol-diagram/SKILL.md",
+      "slug": "crypto-protocol-diagram",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1147",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/trailmark/skills/diagramming-code/SKILL.md",
+      "blob": "a605a8b94a352799104d8999172387c10330b2bd",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/trailmark/skills/diagramming-code/SKILL.md",
+      "slug": "diagramming-code",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1148",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/trailmark/skills/genotoxic/SKILL.md",
+      "blob": "13e2c0af76bdb1ac80f243f2555f5bd0237d5e2e",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/trailmark/skills/genotoxic/SKILL.md",
+      "slug": "genotoxic",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1149",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/trailmark/skills/graph-evolution/SKILL.md",
+      "blob": "b135d861559c18eba68cd0b381bfacc950fff0ea",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/trailmark/skills/graph-evolution/SKILL.md",
+      "slug": "graph-evolution",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1150",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/trailmark/skills/mermaid-to-proverif/SKILL.md",
+      "blob": "d7a69cde8d930744d514fc5104a0ba62df74c6c8",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/trailmark/skills/mermaid-to-proverif/SKILL.md",
+      "slug": "mermaid-to-proverif",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1151",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/trailmark/skills/slicing-code-context/SKILL.md",
+      "blob": "4483ffb03b1402da2f888772a09308baf18cfa54",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/trailmark/skills/slicing-code-context/SKILL.md",
+      "slug": "slicing-code-context",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1152",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/trailmark/skills/taint-trace/SKILL.md",
+      "blob": "8d4e1eecd416ebb18088e9c01101a1b392c72ef2",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/trailmark/skills/taint-trace/SKILL.md",
+      "slug": "taint-trace",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1153",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/trailmark/skills/trailmark-finding-triage/SKILL.md",
+      "blob": "05ecc4e193d2bca2b4d6b93c1bd17eb349098d11",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/trailmark/skills/trailmark-finding-triage/SKILL.md",
+      "slug": "trailmark-finding-triage",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1154",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/trailmark/skills/trailmark-review-gate/SKILL.md",
+      "blob": "96f3216cc3207453bcd0d89e0681f80839882307",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/trailmark/skills/trailmark-review-gate/SKILL.md",
+      "slug": "trailmark-review-gate",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1155",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/trailmark/skills/trailmark-structural/SKILL.md",
+      "blob": "b55cf13499b21eba947636eab66460dca655dae7",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/trailmark/skills/trailmark-structural/SKILL.md",
+      "slug": "trailmark-structural",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1156",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/trailmark/skills/trailmark-summary/SKILL.md",
+      "blob": "6fb854ad418ecef4512cb4b37a60d77b9134b6f1",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/trailmark/skills/trailmark-summary/SKILL.md",
+      "slug": "trailmark-summary",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1157",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/trailmark/skills/trailmark-variant-neighborhood/SKILL.md",
+      "blob": "11307325968bab473229f596fa973f7ab34f97ab",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/trailmark/skills/trailmark-variant-neighborhood/SKILL.md",
+      "slug": "trailmark-variant-neighborhood",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1158",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/trailmark/skills/trailmark/SKILL.md",
+      "blob": "87012bfd6bb21d9449e48e4890a90e694820fd78",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/trailmark/skills/trailmark/SKILL.md",
+      "slug": "trailmark",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1159",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/trailmark/skills/vector-forge/SKILL.md",
+      "blob": "f939bd28b83dc8952fbf3c3077166d8f90d31846",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/trailmark/skills/vector-forge/SKILL.md",
+      "slug": "vector-forge",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1160",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/variant-analysis/skills/variant-analysis/SKILL.md",
+      "blob": "8f58f54b1883110f1a38a51c9360d4b9d1b195a8",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/variant-analysis/skills/variant-analysis/SKILL.md",
+      "slug": "variant-analysis",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1161",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/vulnerability-triage-brocards/skills/vulnerability-triage-brocards/SKILL.md",
+      "blob": "a0761213e3a0ab76b50c56648a3760f84f93e57c",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/vulnerability-triage-brocards/skills/vulnerability-triage-brocards/SKILL.md",
+      "slug": "vulnerability-triage-brocards",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1162",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/writing-lean-proofs/skills/writing-lean-proofs/SKILL.md",
+      "blob": "b81ac8009576ae1c7c74c00563ce64f7e0383a71",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/writing-lean-proofs/skills/writing-lean-proofs/SKILL.md",
+      "slug": "writing-lean-proofs",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1163",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/yara-authoring/skills/yara-rule-authoring/SKILL.md",
+      "blob": "fb2072f6ea4a88fee4a729abbb14b1c29129b265",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/yara-authoring/skills/yara-rule-authoring/SKILL.md",
+      "slug": "yara-rule-authoring",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1164",
+      "repository": "trailofbits/skills",
+      "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/zeroize-audit/skills/zeroize-audit/SKILL.md",
+      "blob": "9e05ea671eb77f7d9133ad067b76da72f2731e0c",
+      "url": "https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/zeroize-audit/skills/zeroize-audit/SKILL.md",
+      "slug": "zeroize-audit",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    }
+  ]
+}

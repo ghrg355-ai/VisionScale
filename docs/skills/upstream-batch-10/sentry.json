@@ -1,0 +1,683 @@
+{
+  "repository": "getsentry/skills",
+  "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+  "raw_skill_paths": 31,
+  "package_count": 31,
+  "license_paths": [
+    {
+      "path": "LICENSE",
+      "blob": "753a6c03c60a9232405d05170bd3ad3cab49a1ef"
+    },
+    {
+      "path": "skills/django-perf-review/LICENSE",
+      "blob": "5c9a43ce299f7ab8e7c32177dc2d898c58216885"
+    },
+    {
+      "path": "skills/security-review/LICENSE",
+      "blob": "45d290bd539a284149f9a6efc8da050d763881e2"
+    }
+  ],
+  "entries": [
+    {
+      "candidate_id": "PKG-1037",
+      "repository": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "path": "skills/agents-md/SKILL.md",
+      "blob": "bd92e4a9df47f63bd943bc3d5011da0b3d6e04ff",
+      "url": "https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/agents-md/SKILL.md",
+      "slug": "agents-md",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "753a6c03c60a9232405d05170bd3ad3cab49a1ef",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1038",
+      "repository": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "path": "skills/blog-writing-guide/SKILL.md",
+      "blob": "6c6d3624f2e4c6a2583f0a747faa0251c45764a4",
+      "url": "https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/blog-writing-guide/SKILL.md",
+      "slug": "blog-writing-guide",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "753a6c03c60a9232405d05170bd3ad3cab49a1ef",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1039",
+      "repository": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "path": "skills/brand-guidelines/SKILL.md",
+      "blob": "2f974141c88b155d7ed20de89c54e5e88c85e181",
+      "url": "https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/brand-guidelines/SKILL.md",
+      "slug": "brand-guidelines",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "753a6c03c60a9232405d05170bd3ad3cab49a1ef",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1040",
+      "repository": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "path": "skills/browse-local-sentry/SKILL.md",
+      "blob": "94f361961d90ec654aa1f8c1a7090d09ef0dee35",
+      "url": "https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/browse-local-sentry/SKILL.md",
+      "slug": "browse-local-sentry",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "753a6c03c60a9232405d05170bd3ad3cab49a1ef",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1041",
+      "repository": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "path": "skills/claude-settings-audit/SKILL.md",
+      "blob": "ae7d0b3539a98374cddd69b902d314d7501a9533",
+      "url": "https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/claude-settings-audit/SKILL.md",
+      "slug": "claude-settings-audit",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "753a6c03c60a9232405d05170bd3ad3cab49a1ef",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1042",
+      "repository": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "path": "skills/code-review/SKILL.md",
+      "blob": "621007b4da6639b9574e3e0a18054df73a5de807",
+      "url": "https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/code-review/SKILL.md",
+      "slug": "code-review",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "753a6c03c60a9232405d05170bd3ad3cab49a1ef",
+          "text_checked": true
+        }
+      ],
+      "content_review": "selected_sections_reviewed",
+      "proficiency_classification": "L04",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "initial declared requirements inspected",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1043",
+      "repository": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "path": "skills/code-simplifier/SKILL.md",
+      "blob": "a8c66eb86aa4902814a28192055acef2322257f9",
+      "url": "https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/code-simplifier/SKILL.md",
+      "slug": "code-simplifier",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "753a6c03c60a9232405d05170bd3ad3cab49a1ef",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1044",
+      "repository": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "path": "skills/commit/SKILL.md",
+      "blob": "f50eadfa6611aa5f69708e3959323c9738625636",
+      "url": "https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/commit/SKILL.md",
+      "slug": "commit",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "753a6c03c60a9232405d05170bd3ad3cab49a1ef",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1045",
+      "repository": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "path": "skills/create-branch/SKILL.md",
+      "blob": "c56a2167f446fa988b549db9002ab1ecd939a52e",
+      "url": "https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/create-branch/SKILL.md",
+      "slug": "create-branch",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "753a6c03c60a9232405d05170bd3ad3cab49a1ef",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1046",
+      "repository": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "path": "skills/django-access-review/SKILL.md",
+      "blob": "6e05d9bf372ba614c1fb520beb13e062e159da8c",
+      "url": "https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/django-access-review/SKILL.md",
+      "slug": "django-access-review",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "753a6c03c60a9232405d05170bd3ad3cab49a1ef",
+          "text_checked": true
+        }
+      ],
+      "content_review": "selected_sections_reviewed",
+      "proficiency_classification": "L05",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "initial declared requirements inspected",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1047",
+      "repository": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "path": "skills/django-perf-review/SKILL.md",
+      "blob": "ffc264e0b02ce0110d55cfbece839b1f525da310",
+      "url": "https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/django-perf-review/SKILL.md",
+      "slug": "django-perf-review",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "753a6c03c60a9232405d05170bd3ad3cab49a1ef",
+          "text_checked": true
+        },
+        {
+          "path": "skills/django-perf-review/LICENSE",
+          "blob": "5c9a43ce299f7ab8e7c32177dc2d898c58216885",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1048",
+      "repository": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "path": "skills/doc-coauthoring/SKILL.md",
+      "blob": "af42063d76699a7a77bba08ee874ad8a074df9ed",
+      "url": "https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/doc-coauthoring/SKILL.md",
+      "slug": "doc-coauthoring",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "753a6c03c60a9232405d05170bd3ad3cab49a1ef",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1049",
+      "repository": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "path": "skills/document-api-endpoint/SKILL.md",
+      "blob": "9ddfd1c10b787b15394b4918796276e797b18d7b",
+      "url": "https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/document-api-endpoint/SKILL.md",
+      "slug": "document-api-endpoint",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "753a6c03c60a9232405d05170bd3ad3cab49a1ef",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1050",
+      "repository": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "path": "skills/find-bugs/SKILL.md",
+      "blob": "490a181b1a47537cd19eacbdd8f2c46740a268db",
+      "url": "https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/find-bugs/SKILL.md",
+      "slug": "find-bugs",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "753a6c03c60a9232405d05170bd3ad3cab49a1ef",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1051",
+      "repository": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "path": "skills/gh-review-requests/SKILL.md",
+      "blob": "58bd37203e6246413de7c13f9729bfcbb279d523",
+      "url": "https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/gh-review-requests/SKILL.md",
+      "slug": "gh-review-requests",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "753a6c03c60a9232405d05170bd3ad3cab49a1ef",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1052",
+      "repository": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "path": "skills/gha-security-review/SKILL.md",
+      "blob": "7ef6c6ed67a57539e62e6465acf5a8a45fab12d0",
+      "url": "https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/gha-security-review/SKILL.md",
+      "slug": "gha-security-review",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "753a6c03c60a9232405d05170bd3ad3cab49a1ef",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1053",
+      "repository": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "path": "skills/iterate-pr/SKILL.md",
+      "blob": "679e17ee1c6036ed2b4ffc2402a2733875b37245",
+      "url": "https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/iterate-pr/SKILL.md",
+      "slug": "iterate-pr",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "753a6c03c60a9232405d05170bd3ad3cab49a1ef",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1054",
+      "repository": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "path": "skills/pr-link-issue/SKILL.md",
+      "blob": "08841032058e8ed15a44bfe6a6a70159de7c6c57",
+      "url": "https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/pr-link-issue/SKILL.md",
+      "slug": "pr-link-issue",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "753a6c03c60a9232405d05170bd3ad3cab49a1ef",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1055",
+      "repository": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "path": "skills/pr-screenshots/SKILL.md",
+      "blob": "8ddd91c0c5d4a3196fa4f21ca08740295cb78804",
+      "url": "https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/pr-screenshots/SKILL.md",
+      "slug": "pr-screenshots",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "753a6c03c60a9232405d05170bd3ad3cab49a1ef",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1056",
+      "repository": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "path": "skills/pr-writer/SKILL.md",
+      "blob": "ce4da4c91a7308fa61b40b838aeee559cad2fd41",
+      "url": "https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/pr-writer/SKILL.md",
+      "slug": "pr-writer",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "753a6c03c60a9232405d05170bd3ad3cab49a1ef",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1057",
+      "repository": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "path": "skills/presentation-creator/SKILL.md",
+      "blob": "d1c97d718867fa012850d42d198b0b24edd3d4c0",
+      "url": "https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/presentation-creator/SKILL.md",
+      "slug": "presentation-creator",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "753a6c03c60a9232405d05170bd3ad3cab49a1ef",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1058",
+      "repository": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "path": "skills/prompt-optimizer/SKILL.md",
+      "blob": "b8132d287dbb6b3eac120514e9b5728dd431f7fc",
+      "url": "https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/prompt-optimizer/SKILL.md",
+      "slug": "prompt-optimizer",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "753a6c03c60a9232405d05170bd3ad3cab49a1ef",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1059",
+      "repository": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "path": "skills/secret-serialization/SKILL.md",
+      "blob": "030e3c0a0c158e9d7d5acf5962d52f3a17e7f43b",
+      "url": "https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/secret-serialization/SKILL.md",
+      "slug": "secret-serialization",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "753a6c03c60a9232405d05170bd3ad3cab49a1ef",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1060",
+      "repository": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "path": "skills/security-model/SKILL.md",
+      "blob": "a1cc5a33ac409ac48b90c128b83d3e831900add9",
+      "url": "https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/security-model/SKILL.md",
+      "slug": "security-model",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "753a6c03c60a9232405d05170bd3ad3cab49a1ef",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1061",
+      "repository": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "path": "skills/security-review/SKILL.md",
+      "blob": "63d362f046e78729cd3ac563d20238b2da2e7392",
+      "url": "https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/security-review/SKILL.md",
+      "slug": "security-review",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "753a6c03c60a9232405d05170bd3ad3cab49a1ef",
+          "text_checked": true
+        },
+        {
+          "path": "skills/security-review/LICENSE",
+          "blob": "45d290bd539a284149f9a6efc8da050d763881e2",
+          "text_checked": false
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1062",
+      "repository": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "path": "skills/skill-scanner/SKILL.md",
+      "blob": "c4faa021ceb71271bfc1c379eb7f8510da1cf5d4",
+      "url": "https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/skill-scanner/SKILL.md",
+      "slug": "skill-scanner",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "753a6c03c60a9232405d05170bd3ad3cab49a1ef",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1063",
+      "repository": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "path": "skills/skill-writer/SKILL.md",
+      "blob": "8aba371f5f4d8005fcbcf3ab3aa68550c5687d53",
+      "url": "https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/skill-writer/SKILL.md",
+      "slug": "skill-writer",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "753a6c03c60a9232405d05170bd3ad3cab49a1ef",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1064",
+      "repository": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "path": "skills/sred-project-organizer/SKILL.md",
+      "blob": "d1ddc5031c0101109c14275403131177c4c3e3ab",
+      "url": "https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/sred-project-organizer/SKILL.md",
+      "slug": "sred-project-organizer",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "753a6c03c60a9232405d05170bd3ad3cab49a1ef",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1065",
+      "repository": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "path": "skills/sred-work-summary/SKILL.md",
+      "blob": "dde48210c6588ff3806ab10f788b773690222a5b",
+      "url": "https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/sred-work-summary/SKILL.md",
+      "slug": "sred-work-summary",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "753a6c03c60a9232405d05170bd3ad3cab49a1ef",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1066",
+      "repository": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "path": "skills/triage-frontend-issues/SKILL.md",
+      "blob": "b4b8fbe9ecc2422b8aa0ee8521702491d15f7e6a",
+      "url": "https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/triage-frontend-issues/SKILL.md",
+      "slug": "triage-frontend-issues",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "753a6c03c60a9232405d05170bd3ad3cab49a1ef",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_id": "PKG-1067",
+      "repository": "getsentry/skills",
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "path": "skills/typing-exclusion-worker/SKILL.md",
+      "blob": "5ea2dcc4bfbbfaaff69851cf34a6d9903a43413b",
+      "url": "https://github.com/getsentry/skills/blob/a582c51ee29d0f35e6ac321340796f77d43da733/skills/typing-exclusion-worker/SKILL.md",
+      "slug": "typing-exclusion-worker",
+      "ancestor_licence_candidates": [
+        {
+          "path": "LICENSE",
+          "blob": "753a6c03c60a9232405d05170bd3ad3cab49a1ef",
+          "text_checked": true
+        }
+      ],
+      "content_review": "pending",
+      "proficiency_classification": "pending",
+      "licence_review": "full package clearance pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    }
+  ]
+}
