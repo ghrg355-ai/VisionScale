@@ -1,0 +1,1696 @@
+{
+  "schema_version": 1,
+  "catalogue_blob": "e72bb99e429995b164131c7f086b4717b7faa804",
+  "total_urls": 323,
+  "pinned_root_license_reviews": 9,
+  "covered_skill_rows": 119,
+  "entries": [
+    {
+      "candidate_url": "https://arxiv.org/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://c4model.com/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://comfy.org/hub/workflows/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://creativecommons.org/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://datatracker.ietf.org/doc/html/rfc4791",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://dev.mysql.com/doc/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://developer.mozilla.org/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://developer.nvidia.com/management-library-nvml",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://developers.google.com/fact-check/tools/api",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://doc.rust-lang.org/book/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://docs.blender.org/manual/en/latest/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://docs.docker.com/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://docs.github.com/en/actions",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://docs.github.com/en/rest",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://docs.python.org/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://docs.python.org/3/library/email.html",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://docs.python.org/3/library/typing.html",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://docs.python.org/3/tutorial/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://docs.pytorch.org/docs/stable/profiler.html",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://duckdb.org/docs/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://en.cppreference.com/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://exiftool.org/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://ffmpeg.org/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://fountain.io/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://gazebosim.org/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://git-scm.com/doc",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/AI4Bharat",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/AI4Bharat/IndicTrans2",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/AR-js-org/AR.js",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/AcademySoftwareFoundation/OpenColorIO",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/AcademySoftwareFoundation/OpenTimelineIO",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/AcademySoftwareFoundation/openexr",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/Acly/krita-ai-diffusion",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/Aider-AI/aider",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/BerriAI/litellm",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/Breakthrough/PySceneDetect",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/Cisco-Talos/clamav",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/Comfy-Org/ComfyUI",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/DepthAnything/Depth-Anything-V2",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/EleutherAI/lm-evaluation-harness",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/Exiv2/exiv2",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/FluidSynth/fluidsynth",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/FreeCAD/FreeCAD",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/GoogleChrome/lighthouse",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/GrapesJS/grapesjs",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/HandBrake/HandBrake",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/HypothesisWorks/hypothesis",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/IfcOpenShell/IfcOpenShell",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/ImageMagick/ImageMagick",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/KwaiVGI/LivePortrait",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/Lightricks/LTX-Video",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/MTG/essentia",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/ManimCommunity/manim",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/MatthiasValvekens/pyHanko",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/MediaArea/MediaInfoLib",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/NVIDIA/garak",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/OISF/suricata",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/OSGeo/gdal",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/OWASP/ASVS",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/OpenHands/OpenHands",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/OpenLineage/OpenLineage",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/OpenTalker/SadTalker",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/PaddlePaddle/PaddleOCR",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/PixarAnimationStudios/OpenUSD",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/QwenLM/Qwen3-TTS",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/RVC-Boss/GPT-SoVITS",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/ReFirmLabs/binwalk",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/Rikorose/DeepFilterNet",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/SWE-agent/SWE-agent",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/SWivid/F5-TTS",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/SYSTRAN/faster-whisper",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/Stability-AI/stable-audio-tools",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/SubtitleEdit/subtitleedit",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/TMElyralab/MuseTalk",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/Tencent-Hunyuan/HunyuanVideo",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/TencentARC/GFPGAN",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/UKPLab/sentence-transformers",
+      "upstream": "https://github.com/huggingface/sentence-transformers",
+      "commit": "8dd46a1d98917739e4ef9503483ded1b5ae46d2a",
+      "license_path": "LICENSE",
+      "license_blob": "8e5d3560eeeb3e6bb8f233d0ff7cee7372cca397",
+      "license_finding": "Apache-2.0",
+      "license_url": "https://github.com/huggingface/sentence-transformers/blob/8dd46a1d98917739e4ef9503483ded1b5ae46d2a/LICENSE",
+      "status": "root_code_license_reviewed_only",
+      "model_and_data_review": "pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/ValveSoftware/steam-audio",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/Wan-Video/Wan2.2",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/WeblateOrg/weblate",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/WerWolv/ImHex",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/ZhengPeng7/BiRefNet",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/aboutcode-org/scancode-toolkit",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/ace-step/ACE-Step",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/ace-step/ACE-Step-1.5",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/adbar/trafilatura",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/advimman/lama",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/aframevr/aframe",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/agentskills/agentskills",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/agronholm/apscheduler",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/alphacep/vosk-api",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/anchore/syft",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/ansible/ansible",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/apache/airflow",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/apache/arrow",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/apache/superset",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/aquasecurity/trivy",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/astral-sh/ruff",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/audacity/audacity",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/black-forest-labs/flux",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/bmaltais/kohya_ss",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/browser-use/browser-use",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/caiyuanhao1998/Retinexformer",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/camelot-dev/camelot",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/chaofengc/IQA-PyTorch",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/citation-style-language/styles",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/colmap/colmap",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/colour-science/colour",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/confident-ai/deepeval",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/contentauth/c2pa-rs",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/dbt-labs/dbt-core",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/deepset-ai/haystack",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/dequelabs/axe-core",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/directus/directus",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/django/django",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/docling-project/docling",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/dscripka/openWakeWord",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/eclipse-mosquitto/mosquitto",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/emscripten-core/emscripten",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/excalidraw/excalidraw",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/explodinggradients/ragas",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/facebook/react",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/facebookresearch/audiocraft",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/facebookresearch/demucs",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/facebookresearch/sam2",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/facefusion/facefusion",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/fastapi/fastapi",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/file/file",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/flutter/flutter",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/frappe/erpnext",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/ggml-org/llama.cpp",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/giampaolo/psutil",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/gitleaks/gitleaks",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/godotengine/godot",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/google-ai-edge/mediapipe",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/google-deepmind/mujoco",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/google/diff-match-patch",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/google/or-tools",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/grafana/k6",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/graphdeco-inria/gaussian-splatting",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/great-expectations/great_expectations",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/guoyww/AnimateDiff",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/h5p/h5p-php-library",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/haotian-liu/LLaVA",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/home-assistant/core",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/huggingface/agents-course",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/huggingface/datasets",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/huggingface/diffusers",
+      "upstream": "https://github.com/huggingface/diffusers",
+      "commit": "eeac7c817dc16f5b65ab3bcbedd05f3c98a3055b",
+      "license_path": "LICENSE",
+      "license_blob": "038e32f6445e8f265bde482613cf0d2f43d86dbc",
+      "license_finding": "Apache-2.0",
+      "license_url": "https://github.com/huggingface/diffusers/blob/eeac7c817dc16f5b65ab3bcbedd05f3c98a3055b/LICENSE",
+      "status": "root_code_license_reviewed_only",
+      "model_and_data_review": "pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/huggingface/peft",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/huggingface/smolagents",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/huggingface/transformers",
+      "upstream": "https://github.com/huggingface/transformers",
+      "commit": "58ce8a787d82f3713681921ccd7af29cf2c1d038",
+      "license_path": "LICENSE",
+      "license_blob": "68b7d66c97d66c58de883ed0c451af2b3183e6f3",
+      "license_finding": "Apache-2.0",
+      "license_url": "https://github.com/huggingface/transformers/blob/58ce8a787d82f3713681921ccd7af29cf2c1d038/LICENSE",
+      "status": "root_code_license_reviewed_only",
+      "model_and_data_review": "pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/huggingface/trl",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/hustvl/ViTMatte",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/hzwer/ECCV2022-RIFE",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/ifzhang/ByteTrack",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/iterative/dvc",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/jgm/pandoc",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/keycloak/keycloak",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/kovidgoyal/calibre",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/langchain-ai/langgraph",
+      "upstream": "https://github.com/langchain-ai/langgraph",
+      "commit": "6ebd394d4281792d71f4beee720aeb6ef206a9a1",
+      "license_path": "LICENSE",
+      "license_blob": "fc0602feecdd6748623c852ab534e1ca612673c7",
+      "license_finding": "MIT",
+      "license_url": "https://github.com/langchain-ai/langgraph/blob/6ebd394d4281792d71f4beee720aeb6ef206a9a1/LICENSE",
+      "status": "root_code_license_reviewed_only",
+      "model_and_data_review": "pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/laravel/laravel",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/learningequality/kolibri",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/librosa/librosa",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/libvips/libvips",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/livekit/agents",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/lllyasviel/ControlNet",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/log2timeline/plaso",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/lukas-blecher/LaTeX-OCR",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/magenta/magenta",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/marp-team/marp-cli",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/matomo-org/matomo",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/matplotlib/matplotlib",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/megvii-research/NAFNet",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/mem0ai/mem0",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/mendableai/firecrawl",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/microsoft/TypeScript",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/microsoft/autogen",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/microsoft/graphrag",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/microsoft/markitdown",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/microsoft/onnxruntime",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/microsoft/playwright",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/microsoft/presidio",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/mifi/lossless-cut",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/mixxxdj/mixxx",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/mjs/imapclient",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/mkdocs/mkdocs",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/mlflow/mlflow",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/mm2/Little-CMS",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/moodle/moodle",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/mozilla/mozjpeg",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/mozilla/pdf.js",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/mrdoob/three.js",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/musescore/MuseScore",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/myshell-ai/OpenVoice",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/n8n-io/n8n",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/nerfstudio-project/nerfstudio",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/node-red/node-red",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/numpy/numpy",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/obsproject/obs-studio",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/ocrmypdf/OCRmyPDF",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/ollama/ollama",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/open-mmlab/mmpose",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/open-policy-agent/opa",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/open-telemetry/opentelemetry-collector",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/openai/whisper",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/opencv/opencv",
+      "upstream": "https://github.com/opencv/opencv",
+      "commit": "44d43ef1f13720e987e328bec2886b4e1182c7ad",
+      "license_path": "LICENSE",
+      "license_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "license_finding": "Apache-2.0",
+      "license_url": "https://github.com/opencv/opencv/blob/44d43ef1f13720e987e328bec2886b4e1182c7ad/LICENSE",
+      "status": "root_code_license_reviewed_only",
+      "model_and_data_review": "pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/openedx/edx-platform",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/opensearch-project/OpenSearch",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/openssl/openssl",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/opentofu/opentofu",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/opentoonz/opentoonz",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/openvinotoolkit/openvino",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/pandas-dev/pandas",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/penpot/penpot",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/pgbackrest/pgbackrest",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/piddnad/DDColor",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/pikepdf/pikepdf",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/pipecat-ai/pipecat",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/plotly/plotly.py",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/princeton-vl/RAFT",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/prometheus/prometheus",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/prusa3d/PrusaSlicer",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/pyannote/pyannote-audio",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/pyca/cryptography",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/pydantic/pydantic",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/pydantic/pydantic-ai",
+      "upstream": "https://github.com/pydantic/pydantic-ai",
+      "commit": "761c66c8a3cdfc108d79ab732b4810f20b6cfecd",
+      "license_path": "LICENSE",
+      "license_blob": "1bf1f55e6d1736b499ded961ec6b94bfebb17aec",
+      "license_finding": "MIT",
+      "license_url": "https://github.com/pydantic/pydantic-ai/blob/761c66c8a3cdfc108d79ab732b4810f20b6cfecd/LICENSE",
+      "status": "root_code_license_reviewed_only",
+      "model_and_data_review": "pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/pydata/xarray",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/pytest-dev/pytest",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/python-openxml/python-docx",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/python-pillow/Pillow",
+      "upstream": "https://github.com/python-pillow/Pillow",
+      "commit": "740b0b312ff7106cd359c6628d4df3e964d756cd",
+      "license_path": "LICENSE",
+      "license_blob": "c011511a4ab6bd2bc901608e6b4c0fad95fc410f",
+      "license_finding": "MIT-CMU",
+      "license_url": "https://github.com/python-pillow/Pillow/blob/740b0b312ff7106cd359c6628d4df3e964d756cd/LICENSE",
+      "status": "root_code_license_reviewed_only",
+      "model_and_data_review": "pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/pytorch/pytorch",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/qdrant/qdrant",
+      "upstream": "https://github.com/qdrant/qdrant",
+      "commit": "0e7061a7ad2e0660ca7507ad154eb2e95e6f51c6",
+      "license_path": "LICENSE",
+      "license_blob": "456fb05e0e936f439cf42c517b19797dafd53ff9",
+      "license_finding": "Apache-2.0",
+      "license_url": "https://github.com/qdrant/qdrant/blob/0e7061a7ad2e0660ca7507ad154eb2e95e6f51c6/LICENSE",
+      "status": "root_code_license_reviewed_only",
+      "model_and_data_review": "pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/qgis/QGIS",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/ray-project/ray",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/rclone/rclone",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/remotion-dev/remotion",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/renpy/renpy",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/resemble-ai/chatterbox",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/restic/restic",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/ros2/ros2",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/salesagility/SuiteCRM",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/scanny/python-pptx",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/scikit-learn/scikit-learn",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/scipy/scipy",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/sczhou/CodeFormer",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/sczhou/ProPainter",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/searxng/searxng",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/semgrep/semgrep",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/shssoichiro/oxipng",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/sigstore/cosign",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/sleuthkit/autopsy",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/sleuthkit/sleuthkit",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/snakers4/silero-vad",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/spotify/basic-pitch",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/sqlalchemy/alembic",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/sqlalchemy/sqlalchemy",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/statsmodels/statsmodels",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/storybookjs/storybook",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/swz30/Restormer",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/sympy/sympy",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/tailwindlabs/tailwindcss",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/tauri-apps/tauri",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/tencent-ailab/IP-Adapter",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/tesseract-ocr/tesseract",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/tox-dev/pipdeptree",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/tree-sitter/tree-sitter",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/twbs/bootstrap",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/typst/typst",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/unicode-org/icu",
+      "upstream": "https://github.com/unicode-org/icu",
+      "commit": "ea0e582a10b74554900fff20216e25cb5cdb3821",
+      "license_path": "LICENSE",
+      "license_blob": "fec99457b941a38283b6b2f6e128470182c73dc0",
+      "license_finding": "Unicode License V3 (root notice; third-party notices require review)",
+      "license_url": "https://github.com/unicode-org/icu/blob/ea0e582a10b74554900fff20216e25cb5cdb3821/LICENSE",
+      "status": "root_code_license_reviewed_only",
+      "model_and_data_review": "pending",
+      "dependency_review": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/vllm-project/vllm",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/volatilityfoundation/volatility3",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/wazuh/wazuh",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/xinntao/Real-ESRGAN",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/zaproxy/zaproxy",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://github.com/zotero/zotero",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://go.dev/doc/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://help.tallysolutions.com/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://huggingface.co/Qwen",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://huggingface.co/learn",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://inkscape.org/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://kdenlive.org/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://kotlinlang.org/docs/home.html",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://krita.org/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://modelcontextprotocol.io/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://nginx.org/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://ngspice.sourceforge.io/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://openalex.org/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://openfoam.org/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://openjdk.org/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://openpyxl.readthedocs.io/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://owasp.org/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://phet.colorado.edu/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://razorpay.com/docs/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://sqlite.org/docs.html",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://vikunja.io/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://www.blender.org/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://www.cast.org/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://www.cgsecurity.org/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://www.ghostscript.com/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://www.gnucash.org/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://www.gst.gov.in/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://www.incometax.gov.in/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://www.khanacademy.org/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://www.khronos.org/gltf/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://www.kicad.org/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://www.nist.gov/privacy-framework",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://www.php.net/docs.php",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://www.plainlanguage.gov/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://www.postgresql.org/docs/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://www.rbi.org.in/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://www.reportlab.com/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://www.swift.org/documentation/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://www.w3.org/TR/epub-33/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://www.w3.org/TR/prov-overview/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://www.w3.org/TR/webgpu/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://www.w3.org/WAI/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://www.w3.org/WAI/standards-guidelines/wcag/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://www.wireshark.org/",
+      "status": "pending",
+      "installation_approved": false
+    },
+    {
+      "candidate_url": "https://www.zotero.org/",
+      "status": "pending",
+      "installation_approved": false
+    }
+  ]
+}
