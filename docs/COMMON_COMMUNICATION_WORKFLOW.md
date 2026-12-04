@@ -25,6 +25,16 @@ The switch lives on the existing chat page and is saved separately for each conv
 8. Execute only the approved scope. Female implements approved Male updates and Male implements approved Female updates; both cooperate on Admin/shared-system tasks.
 9. Isolated testing, independent verification, backup, explicit activation and rollback remain mandatory. Save results in common chat. Research approval is not implementation or production activation approval.
 
+### Admin-controlled updates proposed by both AIs
+
+A discussion or peer review can produce a draft, never permission to research, write, install, or activate an update. A proposal identifies what would change, whom it affects, why it is useful, the alternative of making no change, and the risks.
+
+1. **Set the boundaries.** Admin may reject the draft, request revisions, approve a limited investigation, or use existing restrictions without adding new ones. Admin may set permitted tools and data, affected components, prohibited actions, time and cost limits, and required tests. Existing permissions, approvals, and safety limits always remain in force.
+2. **Return for review.** After an authorized investigation, the AIs return to the same conversation with the findings and an exact versioned development plan: requested changes, affected files or components, evidence, acceptance tests, risks, and rollback. Admin can ask them to revise it again, reject it, or explicitly approve that exact plan. Research approval, a chat message, or one AI agreeing with the other does not grant development approval.
+3. **Develop only after approval.** Allow only the approved work in an isolated test environment. Material changes to the proposed work or its limits invalidate that approval and go back to Admin. Admin can pause or revoke approval. Present tests, changes and rollback steps in the same chat; deployment, activation, permission changes and model replacement are not implied by permission to develop.
+
+Wire this into the existing S06–S08 proposal, approval, and staging controls rather than inventing a second approval channel. The review-to-development flow above is a requirement; the new chat integration is not yet implemented.
+
 ## 3. Admin-originated requirements
 Admin states a task in the common timeline and addresses either AI. That AI may involve its peer. An explicit Admin instruction to research authorizes only the stated research scope, subject to capability policies; if scope is unclear or a new protected tool, external access or permission is needed, ask for scoped approval first. The two AIs discuss, research, compare evidence and prepare a joint report. The Admin reviews the report and separately approves any proposed implementation after research. Pure information requests can be answered without inventing an implementation step. Any action outside the approved scope requires fresh permission. Admin can pause, cancel, revise, reject or revoke at any point.
 
