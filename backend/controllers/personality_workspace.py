@@ -2,7 +2,7 @@
 from contextlib import closing
 import re
 from flask import jsonify, request, g
-from private_ai.personalities import workspace as w, collaboration as collab, upgrade_drafts as upgrades
+from private_ai.personalities import workspace as w, collaboration as collab, upgrade_drafts as upgrades, upgrade_development as development
 from private_ai.personalities.common_chat import active, cancel_active
 from private_ai.memory import shared_retention as shared
 
@@ -83,6 +83,41 @@ def install(app,db,admin,selected_model):
             return jsonify(error=str(exc)),400
         except PermissionError:
             return jsonify(error="Research unavailable"),403
+
+    @app.post("/api/conversations/<cid>/upgrade-drafts/<did>/development")
+    @admin
+    def prepare_upgrade_development(cid,did):
+        d=request.get_json(silent=True)
+        if not isinstance(d,dict) or set(d)!={"digest","files","changes","tests","rollback"}:
+            return jsonify(error="Invalid development plan"),400
+        account=g.identity[0]
+        try:
+            with closing(db()) as con, con:
+                con.execute("BEGIN IMMEDIATE")
+                if not collab.owned(con,cid,account):
+                    return jsonify(error="Conversation unavailable"),404
+                plan=development.create(con,cid,account,did,**d)
+                return jsonify(plan=plan),201
+        except ValueError as exc:
+            return jsonify(error=str(exc)),400
+
+    @app.post("/api/conversations/<cid>/upgrade-drafts/<did>/development/<pid>/decision")
+    @admin
+    def review_upgrade_development(cid,did,pid):
+        d=request.get_json(silent=True)
+        if not isinstance(d,dict) or set(d)!={"digest","decision","confirm"} or d["confirm"] is not True or d["decision"] not in ("approve","revoke"):
+            return jsonify(error="Explicit development decision required"),400
+        account=g.identity[0]
+        try:
+            with closing(db()) as con, con:
+                con.execute("BEGIN IMMEDIATE")
+                if not collab.owned(con,cid,account) or not con.execute(
+                    "SELECT 1 FROM ai_upgrade_chat_drafts WHERE id=? AND conversation_id=? AND account_id=?",(did,cid,account)).fetchone():
+                    return jsonify(error="Draft unavailable"),404
+                plan=development.decide(con,cid,account,did,pid,d["digest"],d["decision"])
+                return jsonify(plan=plan,execution_queued=False)
+        except ValueError as exc:
+            return jsonify(error=str(exc)),400
 
     @app.get("/api/ai/personality-workspace")
     @admin

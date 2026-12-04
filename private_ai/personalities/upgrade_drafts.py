@@ -8,6 +8,8 @@ from urllib.parse import urlsplit
 TARGETS=("male","female","website","admin_dashboard")
 
 def schema(con):
+    from private_ai.personalities import upgrade_development
+    upgrade_development.schema(con)
     con.execute("""CREATE TABLE IF NOT EXISTS ai_upgrade_chat_drafts (
         id TEXT PRIMARY KEY, conversation_id TEXT NOT NULL REFERENCES conversations(id),
         account_id INTEGER NOT NULL REFERENCES auth_accounts(id),
@@ -30,7 +32,11 @@ def list_drafts(con,cid,account):
     drafts=[decode(row) for row in con.execute("""SELECT id,payload,digest,created_at
         FROM ai_upgrade_chat_drafts WHERE conversation_id=? AND account_id=?
         ORDER BY rowid DESC LIMIT 40""",(cid,account))]
+    from private_ai.personalities import upgrade_development
     for draft in drafts:
+        plan=upgrade_development.latest_plan(con,draft['id'],account)
+        if plan:
+            draft['development']=plan
         row=con.execute("""SELECT j.id,j.status,j.draft_id,s.topic,s.hosts FROM ai_upgrade_research_scope s
             JOIN private_research_jobs j ON j.id=s.job_id WHERE s.draft_id=? AND j.owner_id=?""",
             (draft["id"],str(account))).fetchone()

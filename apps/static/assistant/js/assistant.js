@@ -2,7 +2,7 @@ const q=s=>document.querySelector(s);let cid=null,busy=false,conversations=[],pi
 function personalityLabel(p){return p==='male'?'Male AI':p==='female'?'Female AI':'Legacy AI'}
 async function queuedChat(prompt,conversation,personality){if(!['male','female'].includes(personality))throw Error('Select Male AI or Female AI');const who=await api('/api/auth/me');const key='vision-pending:'+who.id+':'+conversation;let pending;try{pending=JSON.parse(localStorage.getItem(key)||'null')}catch(e){}if(!pending||typeof pending.client_id!=='string'||pending.prompt!==undefined){pending={client_id:crypto.randomUUID()};localStorage.setItem(key,JSON.stringify(pending))}const {job}=await api('/api/messaging/jobs','POST',{conversation_id:conversation,client_id:pending.client_id,prompt,personality});return new Promise((resolve,reject)=>{const preview=document.createElement('div');preview.className='bubble';const output=document.createElement('div');const stop=document.createElement('button');stop.textContent='Stop generation';stop.onclick=()=>api('/api/messaging/jobs/'+job.id+'/cancel','POST',{}).catch(fail);const label=document.createElement('strong');label.textContent=personalityLabel(job.personality);preview.append(label,output,stop);q('#messages').append(preview);const stream=new EventSource('/api/messaging/jobs/'+job.id+'/events');const timeout=setTimeout(()=>{stream.close();preview.remove();reject(Error('Message still pending; resend the same text to reconnect.'))},120000);stream.addEventListener('message_status',e=>{const j=JSON.parse(e.data);output.textContent=j.response||'';q('#status').textContent=j.status==='processing'?'AI is typing…':j.status;if(!['queued','processing'].includes(j.status)){clearTimeout(timeout);stream.close();preview.remove();localStorage.removeItem(key);resolve(j)}});stream.onerror=()=>{q('#status').textContent='Reconnecting…'}})}
 
-let syncing=false;setInterval(async()=>{if(busy||syncing||!cid||document.hidden)return;const id=cid,revision=chatRevision;syncing=true;try{const d=await api('/api/conversations/'+id+'/messages');if(busy||cid!==id||revision!==chatRevision)return;const signature=JSON.stringify(d.messages),changed=collabEnabled!==(d.collaboration_enabled===true);renderCollaboration(d.collaboration_enabled);if(signature!==syncSignature||changed){syncSignature=signature;q('#messages').replaceChildren();for(const m of d.messages){renderExchange(m)}}await renderProposals(id)}catch(e){fail(e)}finally{syncing=false}},5000);let syncSignature='';
+let syncing=false;setInterval(async()=>{if(busy||syncing||!cid||document.hidden)return;const id=cid,revision=chatRevision;syncing=true;try{const d=await api('/api/conversations/'+id+'/messages');if(busy||cid!==id||revision!==chatRevision)return;const signature=JSON.stringify(d.messages),changed=collabEnabled!==(d.collaboration_enabled===true);renderCollaboration(d.collaboration_enabled);if(signature!==syncSignature||changed){syncSignature=signature;q('#messages').replaceChildren();for(const m of d.messages){renderExchange(m)}}await renderProposals(id);await refreshUpgradeDrafts(id)}catch(e){fail(e)}finally{syncing=false}},5000);let syncSignature='';
 
 // Remove legacy plaintext outbox entries; preserve only opaque identifiers.
 try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.startsWith('vision-pending:')){try{const v=JSON.parse(localStorage.getItem(k));if(!v||typeof v.client_id!=='string'||'prompt' in v)localStorage.removeItem(k)}catch(e){localStorage.removeItem(k)}}}}catch(e){}
@@ -165,6 +165,32 @@ async function refreshUpgradeDrafts(id){
       for(const source of result.sources){const p=document.createElement('p');p.textContent=source.title+' · '+source.url+' — '+source.text.slice(0,1200);evidence.append(p)}
       const old=detail.querySelector('.upgrade-research-evidence');if(old)old.remove();evidence.className='upgrade-research-evidence';detail.append(evidence)
    });
+   const basePlan='/api/conversations/'+id+'/upgrade-drafts/'+d.id+'/development';
+   if(d.research?.status==='completed'&&d.research.report_id)control(d.development?'Revise development plan':'Prepare development plan',async()=>{
+      const prior=d.development;
+      const changes=window.prompt('Proposed changes',prior?.changes||'');if(changes===null)return;
+      const paths=window.prompt('Exact repository-relative file paths, separated by commas',prior?.files.join(', ')||'');if(paths===null)return;
+      const tests=window.prompt('Tests and data-preservation checks',prior?.tests||'');if(tests===null)return;
+      const rollback=window.prompt('Backup and rollback steps',prior?.rollback||'');if(rollback===null||cid!==id)return;
+      await api(basePlan,'POST',{digest:d.digest,files:paths.split(',').map(s=>s.trim()).filter(Boolean),changes,tests,rollback});
+      if(cid===id){await refreshUpgradeDrafts(id);q('#status').textContent='Plan saved. No coding authorized.'}
+   });
+   if(d.development){
+      const plan=d.development;
+      for(const [label,value] of [['Development plan',plan.status.replaceAll('_',' ')],['Proposed changes',plan.changes],['Exact files',plan.files.join(', ')],['Tests and data checks',plan.tests],['Backup and rollback',plan.rollback],['Plan fingerprint',plan.digest]]){
+        const line=document.createElement('p');line.textContent=label+': '+value;detail.append(line);
+      }
+      if(plan.status==='awaiting_review')control('Approve exact development plan',async()=>{
+        if(cid!==id||!window.confirm('Approve this exact plan for private staging only? No code will run and nothing will go live from this approval.'))return;
+        await api(basePlan+'/'+plan.id+'/decision','POST',{digest:plan.digest,decision:'approve',confirm:true});
+        if(cid===id){await refreshUpgradeDrafts(id);q('#status').textContent='Plan approved for staging. No code was run.'}
+      });
+      if(['approved_for_staging','expired'].includes(plan.status))control('Revoke development approval',async()=>{
+        if(cid!==id||!window.confirm('Revoke this development approval?'))return;
+        await api(basePlan+'/'+plan.id+'/decision','POST',{digest:plan.digest,decision:'revoke',confirm:true});
+        if(cid===id){await refreshUpgradeDrafts(id);q('#status').textContent='Development approval revoked.'}
+      });
+   }
    row.append(detail);list.append(row);
  }
 }
