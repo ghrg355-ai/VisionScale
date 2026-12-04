@@ -21,7 +21,7 @@ Select a personality and an **Everyday skill** in the single chat page. These se
 - **Internet research:** use the existing Research controls or research-only approval on an update draft; both are separate from advisory planning. Verify the real provider on a local installation.
 - **Documents and photos:** attachment and export workflows have scoped verification; full OCR and visual interpretation are different features. Inspect their own evidence before claiming support.
 - **Voice:** on-device dictation and local playback are initial browser features, not audio rendering.
-- **Narrated video generation:** first produce one short private fixture using a vetted local narration engine, approved visuals, a renderer, and an audio/video sync check. No video or audio generator was added by this advisory skill release.
+- **Narrated video rendering:** [local renderer](NARRATED_VIDEO.md) combines timed stills, narration, and optional music into MP4. Admin-chat job and private-download integration, generated artwork, advanced multilingual voices, and voice cloning remain separate.
 - **Next everyday candidates:** translation and language practice, document summarization, accessibility checks, spreadsheet imports and charts, and guided basic computer maintenance. Prefer existing private APIs and separately approve any new dependency, network tool or destructive operation.
 
 Requirements used: [master scope](MASTER_PROJECT_REQUIREMENTS.md), [teaching](TEACHING_EDUCATION_INTELLIGENCE.md), [voice](ADVANCED_ASSISTANT_VOICE.md), [professional skill roadmap](PROFESSIONAL_AGENT_SKILLS.md), [scope and verification checklist](PROJECT_COMPLETION_CHECKLIST.md), and [root catalogue](../SKILL.md).
