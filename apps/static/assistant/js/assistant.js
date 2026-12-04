@@ -43,6 +43,23 @@ async function drawAttachments(id){const d=await api('/api/attachments?conversat
   attachmentNode('small','Normalized PNG SHA-256: '+d.source.normalized_sha256)
  );
 });visualButton.hidden=true;
+add('Teach from this file',async()=>{
+ if(!reviewed)throw Error('Inspect and review the extracted text first');
+ const personality=q('#personality-choice').value;
+ if(!['male','female'].includes(personality))throw Error('Select the AI for this lesson first');
+ const language=window.prompt('Lesson language: en for English, bn for Bengali, hi for Hindi','bn');if(language===null)return;
+ const level=window.prompt('Learner level: beginner, intermediate, or advanced','beginner');if(level===null||cid!==id)return;
+ if(!['en','bn','hi'].includes(language.trim().toLowerCase())||!['beginner','intermediate','advanced'].includes(level.trim().toLowerCase()))throw Error('Choose one of the listed languages and levels');
+ const lesson={personality,language:language.trim().toLowerCase(),level:level.trim().toLowerCase()};
+ if(!window.confirm('Allow '+personalityLabel(personality)+' to use only the reviewed text for one '+lesson.level+' lesson?'))return;
+ const grant=await api(url+'/authorize-analysis','POST',{confirm_reviewed_text:true,lesson});
+ token=null;result.replaceChildren();q('#attachment-status').textContent='Preparing a local lesson…';
+ const d=await api(url+'/analyze','POST',{token:grant.token,mode:'lesson',question:question.value,lesson});
+ if(cid!==id)return;
+ result.replaceChildren(attachmentNode('strong',personalityLabel(personality)+' · Lesson'),attachmentNode('p',d.answer),attachmentNode('small','Source: '+d.source.filename));
+ for(const c of d.citations)result.append(attachmentNode('small','Excerpt '+c.id+' · characters '+c.start+'–'+c.end));
+ q('#attachment-status').textContent='Lesson saved in this chat.';
+});
 add('Summarize',()=>analyze('summary'));add('Ask question',()=>analyze('question'));add('Retention',async()=>{const days=window.prompt('Retention days (1–365)','30');if(days===null)return;await api(url,'PATCH',{retention_days:Number(days)});q('#attachment-status').textContent='Retention updated'});add('Delete attachment',async()=>{if(!window.confirm('Delete this attachment?'))return;await api(url,'DELETE');await drawAttachments(id)});card.append(controls,extraction,preview,question,result);panel.append(card)}}
 q('#attach').onclick=async()=>{if(busy||!cid){fail(Error('Select a conversation first'));return}busy=true;q('#attachment-file').disabled=true;q('#attachment-panel').hidden=false;try{await drawAttachments(cid);q('#attachment-status').textContent='Ready to upload'}catch(e){fail(e)}finally{busy=false;q('#attachment-file').disabled=false}};
 q('#attachment-file').onchange=async()=>{const f=q('#attachment-file').files[0],id=cid;q('#attachment-file').value='';if(!f||!id||busy){if(f)q('#attachment-status').textContent='Workspace busy; select file again';return}busy=true;q('#attachment-file').disabled=true;q('#attachment-progress').value=0;try{q('#attachment-status').textContent='Uploading…';await uploadFile(f,id);if(cid===id){q('#attachment-status').textContent='Upload complete; quarantined';await drawAttachments(id)}}catch(e){if(cid===id)q('#attachment-status').textContent=e.message}finally{busy=false;q('#attachment-file').disabled=false}};

@@ -12,9 +12,15 @@ from pathlib import Path
 from backend.services.document_inspection import IMAGE_SUFFIXES
 import urllib.request,os
 
+from backend.services import document_lesson as lesson
+from private_ai.personalities.common_chat import active as personality_active
+from private_ai.personalities.model_routing import selected_model
+from security.approval_binding import revision
+
+
 def active(con,uid,aid):
     return con.execute("SELECT 1 FROM attachments a JOIN conversation_metadata m ON m.conversation_id=a.conversation_id JOIN conversations c ON c.id=a.conversation_id JOIN attachment_retention r ON r.id=a.id JOIN main_admin_identity ma ON ma.account_id=a.owner_account_id JOIN auth_accounts u ON u.id=ma.account_id WHERE a.id=? AND a.owner_account_id=? AND m.owner_account_id=? AND m.deleted_at IS NULL AND c.archived=0 AND r.expires_at>CURRENT_TIMESTAMP AND u.disabled=0 AND u.role='admin' AND EXISTS(SELECT 1 FROM ai_control WHERE id=1 AND paused=0) AND EXISTS(SELECT 1 FROM departments WHERE name='Communication' AND enabled=1)",(aid,uid,uid)).fetchone()
-def reviewed_excerpt(con, aid, digest, excerpt_digest, filename):
+def reviewed_excerpt(con, aid, digest, excerpt_digest, filename, *, exact=False):
     review = con.execute(
         "SELECT excerpt_digest FROM attachment_reviews WHERE attachment_id=? AND digest=?",
         (aid, digest),
@@ -22,7 +28,7 @@ def reviewed_excerpt(con, aid, digest, excerpt_digest, filename):
     if not review:
         return False
     if review[0] is None:
-        return Path(filename).suffix.lower() not in IMAGE_SUFFIXES
+        return not exact and Path(filename).suffix.lower() not in IMAGE_SUFFIXES
     return review[0] == excerpt_digest
 
 def audit(con,uid,aid,event):
@@ -85,17 +91,23 @@ def install_analysis(app,db,admin,owned,intact):
         uid=g.identity[0];d=request.get_json(silent=True)
         visual = d == {"confirm_visual_analysis": True} and d["confirm_visual_analysis"] is True
         confirm_text = d == {"confirm_reviewed_text": True} and d["confirm_reviewed_text"] is True
+        choice = d.get("lesson") if isinstance(d,dict) else None
+        confirm_lesson = isinstance(d,dict) and set(d)=={"lesson","confirm_reviewed_text"} and d["confirm_reviewed_text"] is True and lesson.valid_options(choice)
+        if isinstance(d,dict) and "lesson" in d and not confirm_lesson:
+            return jsonify(error="Invalid lesson authorization"),400
         with closing(db()) as con,con:
             con.execute("BEGIN IMMEDIATE")
             row=owned(con,uid,aid)
             if not row or not active(con,uid,aid): return jsonify(error="Unavailable"),404
-            if not (visual or confirm_text) or (visual and (not os.environ.get("VISION_VISUAL_MODEL") or Path(row[0]).suffix.lower() not in IMAGE_SUFFIXES)) or not intact(row) or not eligible(con,uid,aid,row[3]) or not con.execute("SELECT 1 FROM attachment_reviews WHERE attachment_id=? AND digest=?",(aid,row[2])).fetchone():
+            lesson_model=selected_model(con) if confirm_lesson and personality_active(con,uid) else None
+            if confirm_lesson and not lesson_model: return jsonify(error="Local AI lesson unavailable"),409
+            if not (visual or confirm_text or confirm_lesson) or (visual and (not os.environ.get("VISION_VISUAL_MODEL") or Path(row[0]).suffix.lower() not in IMAGE_SUFFIXES)) or not intact(row) or not eligible(con,uid,aid,row[3]) or not con.execute("SELECT 1 FROM attachment_reviews WHERE attachment_id=? AND digest=?",(aid,row[2])).fetchone():
                 audit(con,uid,aid,"analysis_authorization_denied");return jsonify(error="Review required"),409
             token=uuid.uuid4().hex
             con.execute("DELETE FROM attachment_analysis_grants WHERE attachment_id=?",(aid,))
-            con.execute("INSERT INTO attachment_analysis_grants(id,attachment_id,owner_account_id,digest,expires_at) VALUES (?,?,?,?,datetime('now','+5 minutes'))",(grant_key(token, visual),aid,uid,row[2]))
+            con.execute("INSERT INTO attachment_analysis_grants(id,attachment_id,owner_account_id,digest,expires_at) VALUES (?,?,?,?,datetime('now','+5 minutes'))",(lesson.grant_key(token,choice,lesson_model,revision(con)) if confirm_lesson else grant_key(token, visual),aid,uid,row[2]))
             audit(con,uid,aid,"analysis_authorized")
-            return jsonify(token=token,scope="normalized_image_only" if visual else "extracted_text_only",expires_in=300)
+            return jsonify(token=token,scope="reviewed_text_lesson" if confirm_lesson else "normalized_image_only" if visual else "extracted_text_only",expires_in=300)
     @app.post("/api/attachments/<aid>/revoke-analysis")
     @admin
     def revoke_attachment_analysis(aid):
@@ -110,7 +122,10 @@ def install_analysis(app,db,admin,owned,intact):
     @admin
     def analyze_attachment_document(aid):
         uid=g.identity[0];d=request.get_json(silent=True)
-        if not isinstance(d,dict) or set(d)!={"token","mode","question"} or not isinstance(d["token"],str) or len(d["token"])!=32 or d["mode"] not in ("summary","question","visual") or not isinstance(d["question"],str) or len(d["question"])>1000 or (d["mode"]=="question" and not d["question"].strip()): return jsonify(error="Invalid analysis request"),400
+        wants_lesson=isinstance(d,dict) and d.get("mode")=="lesson"
+        shape={"token","mode","question","lesson"} if wants_lesson else {"token","mode","question"}
+        if not isinstance(d,dict) or set(d)!=shape or not isinstance(d["token"],str) or len(d["token"])!=32 or d["mode"] not in ("summary","question","visual","lesson") or not isinstance(d["question"],str) or len(d["question"])>1000 or (d["mode"]=="question" and not d["question"].strip()) or (wants_lesson and not lesson.valid_options(d["lesson"])):
+            return jsonify(error="Invalid analysis request"),400
         visual = d["mode"] == "visual"
         visual_model = os.environ.get("VISION_VISUAL_MODEL")
         if visual and not visual_model:
@@ -120,6 +135,13 @@ def install_analysis(app,db,admin,owned,intact):
             con.execute("BEGIN IMMEDIATE")
             row=owned(con,uid,aid)
             if not row or not active(con,uid,aid): return jsonify(error="Unavailable"),404
+            lesson_model=None
+            lesson_revision=None
+            if wants_lesson:
+                lesson_model=selected_model(con) if personality_active(con,uid) else None
+                if not lesson_model: return jsonify(error="Local AI lesson unavailable"),409
+                lesson_revision=revision(con)
+                key=lesson.grant_key(d["token"],d["lesson"],lesson_model,lesson_revision)
             if not intact(row) or not eligible(con,uid,aid,row[3]) or con.execute("UPDATE attachment_analysis_grants SET consumed=1 WHERE id=? AND attachment_id=? AND owner_account_id=? AND digest=? AND consumed=0 AND expires_at>CURRENT_TIMESTAMP",(key,aid,uid,row[2])).rowcount!=1:
                 audit(con,uid,aid,"analysis_denied");return jsonify(error="Authorization required"),403
             audit(con,uid,aid,"analysis_started")
@@ -135,11 +157,15 @@ def install_analysis(app,db,admin,owned,intact):
                 if not excerpt.strip():
                     raise ValueError("No text")
             with closing(db()) as con:
-                if not visual and not reviewed_excerpt(con, aid, row[2], excerpt_digest, row[0]):
+                if not visual and not reviewed_excerpt(con, aid, row[2], excerpt_digest, row[0], exact=wants_lesson):
                     raise ValueError("Review changed")
                 current=owned(con,uid,aid)
                 if not current or current[2]!=row[2] or not intact(current) or not eligible(con,uid,aid,current[3]) or not active(con,uid,aid) or not con.execute("SELECT 1 FROM attachment_analysis_grants WHERE id=? AND consumed=1 AND expires_at>CURRENT_TIMESTAMP",(key,)).fetchone(): raise ValueError("Unavailable")
-            if visual:
+                if wants_lesson and (not personality_active(con,uid) or selected_model(con)!=lesson_model or revision(con)!=lesson_revision):
+                    raise ValueError("Lesson authorization changed")
+            if wants_lesson:
+                answer,citations=lesson.generate(lesson_model,excerpt,d["question"],d["lesson"])
+            elif visual:
                 answer = generate_visual(visual_model, pixels, d["question"])
             else:
                 answer = generate(excerpt, "Summarize the excerpt." if d["mode"] == "summary" else d["question"])
@@ -155,13 +181,18 @@ def install_analysis(app,db,admin,owned,intact):
                 audit(con,uid,aid,"analysis_result_denied");return jsonify(error="Unavailable"),404
             if not con.execute("SELECT 1 FROM attachment_analysis_grants WHERE id=? AND attachment_id=? AND owner_account_id=? AND consumed=1 AND expires_at>CURRENT_TIMESTAMP",(key,aid,uid)).fetchone():
                 audit(con,uid,aid,"analysis_result_revoked");return jsonify(error="Authorization expired or revoked"),403
-            if not visual and not reviewed_excerpt(con, aid, row[2], excerpt_digest, row[0]):
+            if not visual and not reviewed_excerpt(con, aid, row[2], excerpt_digest, row[0], exact=wants_lesson):
                 audit(con,uid,aid,"analysis_result_denied")
                 return jsonify(error="Review changed"),409
+            if wants_lesson and (not personality_active(con,uid) or selected_model(con)!=lesson_model or revision(con)!=lesson_revision):
+                audit(con,uid,aid,"analysis_result_revoked");return jsonify(error="Lesson authorization changed"),403
             rid=uuid.uuid4().hex
             cid=con.execute("SELECT conversation_id FROM attachments WHERE id=?",(aid,)).fetchone()[0]
             # Keep provenance readable in conversation history without storing the excerpt or grant token.
-            task = "Summary" if d["mode"] == "summary" else d["question"]
+            task = "Summary" if d["mode"] == "summary" else "Document lesson" if wants_lesson else d["question"]
+            if wants_lesson:
+                cited="; ".join(f"Excerpt {x['id']}: characters {x['start']}–{x['end']}" for x in citations)
+                task=f"Document lesson ({d['lesson']['language']}, {d['lesson']['level']}). References: {cited}."
             if visual:
                 prompt = (
                     f"Attachment visual analysis (SHA-256: {row[2]}). "
@@ -175,7 +206,8 @@ def install_analysis(app,db,admin,owned,intact):
                     f"Extraction: {extraction} | Excerpt characters: 0–{len(excerpt)} | Excerpt SHA-256: {excerpt_digest}\n"
                     f"{task}"
                 )
-            con.execute("INSERT INTO communications(request_id,prompt,response,department,model,status,duration_ms) VALUES (?,?,?,?,?,?,?)",(rid,prompt,answer,"Communication",(visual_model if visual else os.environ.get("VISION_MODEL") or "document-analysis"),"ok",0))
+            con.execute("INSERT INTO communications(request_id,prompt,response,department,model,status,duration_ms,personality) VALUES (?,?,?,?,?,?,?,?)",
+                        (rid,prompt,answer,"Communication",lesson_model if wants_lesson else visual_model if visual else os.environ.get("VISION_MODEL") or "document-analysis","ok",0,d["lesson"]["personality"] if wants_lesson else None))
             con.execute("INSERT INTO conversation_messages VALUES (?,?)",(cid,rid))
             audit(con,uid,aid,"analysis_completed")
         if visual:
@@ -184,4 +216,4 @@ def install_analysis(app,db,admin,owned,intact):
                 source={"attachment_id": aid, "filename": row[0], "sha256": row[2],
                         "scope": "normalized image", "normalized_sha256": pixels_digest},
             )
-        return jsonify(request_id=rid,conversation_id=cid,answer=answer,source={"attachment_id":aid,"filename":row[0],"sha256":row[2],"scope":"bounded extracted text","characters":len(excerpt),"offset_start":0,"offset_end":len(excerpt),"excerpt_sha256":excerpt_digest,"text_extraction":extraction},status="quarantined",advisory=True)
+        return jsonify(request_id=rid,conversation_id=cid,answer=answer,source={"attachment_id":aid,"filename":row[0],"sha256":row[2],"scope":"bounded extracted text","characters":len(excerpt),"offset_start":0,"offset_end":len(excerpt),"excerpt_sha256":excerpt_digest,"text_extraction":extraction},status="quarantined",advisory=True,**({"lesson":d["lesson"],"citations":citations} if wants_lesson else {}))

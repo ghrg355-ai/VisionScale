@@ -30,3 +30,7 @@ Requirements used: [master scope](MASTER_PROJECT_REQUIREMENTS.md), [teaching](TE
 ## Learn a reusable workflow from completed chat work
 
 From a completed reply, choose **Prepare reusable skill**. Review the proposed text, remove one-off or private details, and record what worked. The draft itself grants no capability. The signed-in Admin reviews and approves the exact steps separately. Both AIs can then select them in Everyday skill as advisory text only. Revocation stops outstanding jobs using those steps and removes the skill from selection without deleting conversations. This is reusable guidance, not model retraining or an external skill installation.
+
+## Teach from a reviewed attachment
+
+Scan and inspect an attachment, choose a personality, then choose **Teach from this file**. Choose English, Bengali, or Hindi and the learner level. The signed-in Admin grants one lesson from the currently reviewed extracted text. VisionScale uses the existing local model and validates the cited excerpt identifiers before saving the response. Character offsets identify text from the named file, not page numbers. OCR and spreadsheet reading depend on existing extractor support; this change adds no external service. A changed review, model, or authorization invalidates the lesson, and the original file is not modified.
