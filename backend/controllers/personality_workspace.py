@@ -65,6 +65,25 @@ def install(app,db,admin,selected_model):
                 return jsonify(error=str(exc)),400
             return (jsonify(draft=draft),201) if draft else (jsonify(error="Peer review unavailable"),404)
 
+    @app.post("/api/conversations/<cid>/upgrade-drafts/<did>/research")
+    @admin
+    def approve_upgrade_research(cid,did):
+        d=request.get_json(silent=True)
+        if not isinstance(d,dict) or set(d)!={"digest","topic","hosts","confirm"} or d["confirm"] is not True:
+            return jsonify(error="Explicit research-only confirmation required"),400
+        account=g.identity[0]
+        try:
+            with closing(db()) as con, con:
+                con.execute("BEGIN IMMEDIATE")
+                if not collab.owned(con,cid,account):
+                    return jsonify(error="Conversation unavailable"),404
+                job=upgrades.approve_research(con,cid,account,did,d["digest"],d["topic"],d["hosts"])
+                return (jsonify(job_id=job,authorization="research_only"),202) if job else (jsonify(error="Draft unavailable"),404)
+        except ValueError as exc:
+            return jsonify(error=str(exc)),400
+        except PermissionError:
+            return jsonify(error="Research unavailable"),403
+
     @app.get("/api/ai/personality-workspace")
     @admin
     def personality_workspace():

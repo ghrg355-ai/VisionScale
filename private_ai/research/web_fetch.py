@@ -68,7 +68,7 @@ class _PinnedHTTPS(http.client.HTTPSConnection):
             raw.close()
             raise
 
-def fetch_page(url: str) -> PageEvidence:
+def fetch_page(url: str, *, url_allowed=None) -> PageEvidence:
     """Fetch public HTML without proxy, cookies, credentials or script execution.
 
     Socket operations have an inactivity timeout; DNS and slow response headers
@@ -77,6 +77,8 @@ def fetch_page(url: str) -> PageEvidence:
     """
     deadline = time.monotonic() + 30
     for hop in range(MAX_REDIRECTS + 1):
+        if url_allowed is not None and not url_allowed(url):
+            raise ValueError('Research source not approved')
         host, path = _target(url)
         address = _resolve(host)
         remaining = deadline - time.monotonic()

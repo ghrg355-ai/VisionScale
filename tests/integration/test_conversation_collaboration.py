@@ -83,6 +83,8 @@ def test_scoped_collaboration_and_revocation(tmp_path,monkeypatch):
         shared=c.post(drafts,json={**body,"target":"admin_dashboard"},headers=H).get_json()["draft"]
         assert (shared["proposer"],shared["reviewer"],shared["implementer"])==(sender,target,sender)
         assert len(c.get("/api/messaging/jobs?conversation_id="+cid).get_json()["jobs"])==jobs_before
+        if sender=="male":
+            check_research_approval(c,cid,other,drafts,saved)
     queued_source=send("male","Queue a review")
     queued=c.post(setting+"/review",json={"request_id":queued_source},headers=H).get_json()["job"]["id"]
     assert c.put(setting,json={"enabled":False},headers=H).get_json()["cancelled_jobs"]==1
@@ -104,3 +106,45 @@ def test_scoped_collaboration_and_revocation(tmp_path,monkeypatch):
     assert c.post(drafts,json=body,headers=H).status_code==409
     send("female","Orchid again")
     assert "EARLY-MARKER" not in calls[-1][1] and "Review the peer response." not in calls[-1][1]
+
+
+def check_research_approval(c,cid,other,drafts,draft):
+    from private_ai.research.job_queue import run_one
+    from private_ai.research.search_provider import SearchResult
+    from private_ai.research.html_extract import PageEvidence
+    route=drafts+"/"+draft["id"]+"/research"
+    data={"digest":draft["digest"],"topic":"Accessible theme contrast","hosts":["w3.org"],"confirm":True}
+    assert c.get("/api/research/jobs").get_json()["jobs"]==[]
+    assert c.post(route,json={**data,"confirm":False},headers=H).status_code==400
+    assert c.post(route,json={**data,"digest":"wrong"},headers=H).status_code==400
+    assert c.post(route,json={**data,"hosts":["http://w3.org/path"]},headers=H).status_code==400
+    assert app.test_client().post(route,json=data,headers=H).status_code in (401,403)
+    assert c.post(f"/api/conversations/{other}/upgrade-drafts/{draft['id']}/research",json=data,headers=H).status_code==404
+    result=c.post(route,json=data,headers=H)
+    assert result.status_code==202 and result.get_json()["authorization"]=="research_only"
+    jid=result.get_json()["job_id"]
+    assert c.post(route,json=data,headers=H).get_json()["job_id"]==jid
+    assert c.post(route,json={**data,"topic":"Different"},headers=H).status_code==400
+    calls=[]
+    class Provider:
+        def search(self,q,n):
+            calls.append(("search",q,n))
+            return [SearchResult("Rejected","https://example.com/deny",""),
+                    SearchResult("Redirect","https://w3.org/redirect",""),
+                    SearchResult("Approved","https://w3.org/contrast","")]
+    def fetch(url, *, url_allowed):
+        calls.append(("fetch",url))
+        assert url_allowed(url)
+        assert not url_allowed("https://example.com/redirect-target")
+        if url.endswith("/redirect"):
+            raise ValueError("Redirect rejected")
+        return PageEvidence(url,"Published colour standard","Contrast guidance can improve readable interface design.")
+    assert calls==[]
+    with closing(db()) as con:
+        assert run_one(con,provider=Provider(),fetcher=fetch,allow_network=True)==jid
+        assert con.execute("SELECT COUNT(*) FROM ai_admin_approvals").fetchone()[0]==0
+    assert calls==[("search","Accessible theme contrast",5),("fetch","https://w3.org/redirect"),("fetch","https://w3.org/contrast")]
+    saved=next(x for x in c.get(drafts).get_json()["drafts"] if x["id"]==draft["id"])
+    assert saved["status"]=="draft" and saved["research"]["status"]=="completed"
+    evidence=c.get("/api/research/drafts/"+saved["research"]["report_id"]).get_json()["result"]["sources"]
+    assert [item["url"] for item in evidence]==["https://w3.org/contrast"]

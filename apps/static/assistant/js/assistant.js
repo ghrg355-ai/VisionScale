@@ -112,7 +112,7 @@ q('#ai-collaboration').onchange=async e=>{const id=cid;if(!id){renderCollaborati
   renderAvatars();
 })();
 
-let upgradeSource=null;
+let upgradeSource=null,upgradeDraftSignature='';
 const upgradeTitle=target=>({male:'Male AI',female:'Female AI',website:'Private website',admin_dashboard:'Admin dashboard'}[target]||'Update');
 function closeUpgradeForm(){upgradeSource=null;q('#ai-upgrade-form').hidden=true;q('#ai-upgrade-limits').value=''}
 function showUpgradeForm(message){
@@ -128,14 +128,43 @@ function showUpgradeForm(message){
 async function refreshUpgradeDrafts(id){
  const {drafts}=await api('/api/conversations/'+id+'/upgrade-drafts');
  if(cid!==id)return;
- const list=q('#ai-upgrade-list');list.replaceChildren();
+ const list=q('#ai-upgrade-list');
  q('#ai-upgrade-drafts').hidden=!drafts.length&&!upgradeSource;
+ const signature=JSON.stringify([id,drafts]);
+ if(signature===upgradeDraftSignature)return;
+ const expanded=new Set([...list.querySelectorAll('details[open]')].map(item=>item.dataset.draftId));
+ upgradeDraftSignature=signature;list.replaceChildren();
  for(const d of drafts){
    const row=document.createElement('li'), detail=document.createElement('details'), title=document.createElement('summary');
+   detail.dataset.draftId=d.id;detail.open=expanded.has(d.id);
    title.textContent=upgradeTitle(d.target)+' · Draft only';
    detail.append(title);
    const entries=[['Proposed by',personalityLabel(d.proposer)],['Reviewed by',personalityLabel(d.reviewer)],['Designated implementer',personalityLabel(d.implementer)],['Limits',d.limits||'Existing restrictions; no additional limits entered'],['Proposal excerpt',d.proposal_excerpt],['Peer review excerpt',d.review_excerpt],['Draft fingerprint',d.digest]];
    for(const [label,value] of entries){const p=document.createElement('p');p.style.overflowWrap='anywhere';p.textContent=label+': '+value;detail.append(p)}
+   const research=document.createElement('p');research.textContent=d.research?'Research only: '+d.research.status+' · '+d.research.topic:'No research approved';
+   detail.append(research);
+   function control(label,action){const button=document.createElement('button');button.type='button';button.textContent=label;button.onclick=()=>action().catch(fail);detail.append(button)}
+   if(!d.research)control('Approve research only',async()=>{
+      const topic=window.prompt('Enter the public search topic. Do not include private information.');if(topic===null)return;
+      const input=window.prompt('Allowed domains separated by commas, for example: w3.org, developer.mozilla.org');if(input===null)return;
+      const hosts=input.split(',').map(v=>v.trim()).filter(Boolean);
+      if(cid!==id||!topic.trim()||!hosts.length)return;
+      if(!window.confirm('Approve research only?\n\nPublic search: '+topic.trim()+'\nAllowed sites: '+hosts.join(', ')+'\n\nNo development or deployment will be authorized.'))return;
+      await api('/api/conversations/'+id+'/upgrade-drafts/'+d.id+'/research','POST',{digest:d.digest,topic,hosts,confirm:true});
+      if(cid===id){await refreshUpgradeDrafts(id);q('#status').textContent='Research queued. No update authorized.'}
+   });
+   if(d.research&&['queued','running'].includes(d.research.status))control('Stop research',async()=>{
+      if(cid!==id||!window.confirm('Stop this research job?'))return;
+      await api('/api/research/jobs/'+d.research.job_id+'/stop','POST',{confirm:true});
+      if(cid===id)await refreshUpgradeDrafts(id);
+   });
+   if(d.research?.report_id)control('Read research evidence',async()=>{
+      const {result}=await api('/api/research/drafts/'+d.research.report_id);
+      if(cid!==id||!detail.isConnected)return;
+      const evidence=document.createElement('div');evidence.textContent='Research evidence for review. No changes authorized.';
+      for(const source of result.sources){const p=document.createElement('p');p.textContent=source.title+' · '+source.url+' — '+source.text.slice(0,1200);evidence.append(p)}
+      const old=detail.querySelector('.upgrade-research-evidence');if(old)old.remove();evidence.className='upgrade-research-evidence';detail.append(evidence)
+   });
    row.append(detail);list.append(row);
  }
 }
