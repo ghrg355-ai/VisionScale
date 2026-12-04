@@ -19,7 +19,7 @@ q('#specialized').onclick=async()=>{if(busy)return;try{const d=await api('/api/s
 
 async function renderProposals(id){const d=await api('/api/administration/conversation-proposals/'+id);if(cid!==id)return;const previous=q('#chat-proposals');if(previous)previous.remove();const panel=document.createElement('div');panel.id='chat-proposals';for(const p of d.proposals){const card=document.createElement('div');card.className='bubble';const label=document.createElement('p');label.textContent='AI proposal #'+p.id+' · '+p.status+' · '+p.instruction;card.append(label);if(p.result){const pre=document.createElement('pre');pre.textContent=p.result;card.append(pre)}if(p.status==='pending')for(const decision of ['approved','rejected']){const b=document.createElement('button');b.textContent=decision==='approved'?'Approve diagnostics':'Reject';b.onclick=async()=>{if(cid!==id||busy)return;try{await api('/api/administration/approvals/'+p.id,'PATCH',{status:decision});await renderProposals(id)}catch(e){fail(e)}};card.append(b)}panel.append(card)}q('#messages').append(panel)}
 
-function resetAttachments(){q('#attachment-panel').hidden=true;q('#attachment-cards').replaceChildren();q('#attachment-status').textContent='';q('#attachment-progress').value=0}
+function resetAttachments(){window.visionCamera?.stop();q('#attachment-panel').hidden=true;q('#attachment-cards').replaceChildren();q('#attachment-status').textContent='';q('#attachment-progress').value=0}
 function attachmentNode(tag,content){const n=document.createElement(tag);n.textContent=content;return n}
 function uploadFile(file,id){return new Promise((resolve,reject)=>{const xhr=new XMLHttpRequest(),data=new FormData(),bar=q('#attachment-progress');data.append('file',file);data.append('conversation_id',id);xhr.upload.addEventListener('progress',e=>{if(cid===id&&e.lengthComputable)bar.value=100*e.loaded/e.total});xhr.open('POST','/api/attachments');xhr.setRequestHeader('X-Vision-Request','1');xhr.timeout=60000;xhr.onload=()=>{if(xhr.status===201){if(cid===id)bar.value=100;resolve()}else reject(Error('Upload rejected: '+xhr.status))};xhr.onerror=xhr.ontimeout=xhr.onabort=()=>reject(Error('Upload interrupted'));xhr.send(data)})}
 function inspectionDescription(inspection) {
@@ -204,3 +204,13 @@ q('#ai-upgrade-form').onsubmit=async event=>{
   if(cid===source.cid){closeUpgradeForm();await refreshUpgradeDrafts(source.cid);q('#status').textContent='Draft saved. No work authorized.'}
  }catch(e){fail(e)}
 };
+
+window.visionCameraBridge=Object.freeze({
+ currentConversation:()=>cid,
+ async attach(file,id){
+   if(!id||cid!==id||busy)throw Error('Select this conversation and wait until it is ready.');
+   busy=true;q('#attachment-file').disabled=true;q('#attachment-panel').hidden=false;q('#attachment-progress').value=0;
+   try{q('#attachment-status').textContent='Uploading photo…';await uploadFile(file,id);q('#attachment-status').textContent='Photo attached; waiting for safety checks.';await drawAttachments(id)}
+   finally{busy=false;q('#attachment-file').disabled=false}
+ }
+});

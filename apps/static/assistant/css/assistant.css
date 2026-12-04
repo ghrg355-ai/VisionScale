@@ -83,3 +83,9 @@ body.light .ai-avatar-card{background:#172535;color:#edf5ff}
 #ai-upgrade-drafts{margin:8px 12px;padding:10px 12px;border:1px solid #40505a;border-radius:10px}
 #ai-upgrade-form[hidden],#ai-upgrade-drafts[hidden]{display:none}
 #ai-upgrade-list{padding-inline-start:1.2rem;overflow-wrap:anywhere}
+
+.camera-panel{margin:8px 12px;padding:12px 16px;border:1px solid #40505a;border-radius:12px;min-width:0}
+.camera-panel h2{font-size:1rem;margin:0 0 .4rem}.camera-panel p{font-size:.85rem;margin:.45rem 0}
+.camera-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.camera-panel[hidden],.camera-panel video[hidden],.camera-panel canvas[hidden]{display:none}
+.camera-panel video,.camera-panel canvas{display:block;max-width:100%;max-height:45vh;background:#111;border-radius:8px}

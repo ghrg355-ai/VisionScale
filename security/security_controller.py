@@ -43,10 +43,10 @@ def install(app,db,admin):
         response.headers["X-Content-Type-Options"]="nosniff"
         response.headers["X-Frame-Options"]="DENY"
         response.headers["Referrer-Policy"]="no-referrer"
-        local_voice=(request.path=="/assistant" and response.status_code==200
+        local_media=(request.path=="/assistant" and response.status_code==200
                      and response.mimetype=="text/html" and getattr(g,"identity",None) is not None)
-        audio_scope="(self)" if local_voice else "()"
-        response.headers["Permissions-Policy"]=f"camera=(), microphone={audio_scope}, geolocation=(), on-device-speech-recognition={audio_scope}"
+        media_scope="(self)" if local_media else "()"
+        response.headers["Permissions-Policy"]=f"camera={media_scope}, microphone={media_scope}, geolocation=(), on-device-speech-recognition={media_scope}"
         response.headers["Cache-Control"]="no-store"
         if request.is_secure: response.headers["Strict-Transport-Security"]="max-age=31536000"
         if response.status_code in (401,403,413,415,429):

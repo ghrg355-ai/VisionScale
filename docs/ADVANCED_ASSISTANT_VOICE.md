@@ -10,6 +10,12 @@ Select either avatar to address that AI in the single chat. The Voice panel stay
 
 Physical speech quality, distinct profile voices, streaming audio, wake words and hands-free conversation are not part of this initial implementation.
 
+## Optional camera photo attachment
+
+Only the authenticated chat page can request camera permission. Select a conversation, open **Camera**, and explicitly press **Start camera**. Front/rear is a preference; use an existing photo attachment if camera access is unavailable or denied. The preview has no microphone track and is never streamed or recorded. Taking a JPEG stops the camera; only **Attach photo** sends the still image to the local app’s existing attachment and quarantine path. It does not send the photo to a model or authorize image analysis. Closing the panel, changing conversations, hiding the tab or the preview timeout releases live tracks and discards an unsaved capture.
+
+Chromium and WebKit were tested with a simulated camera at a narrow viewport. Physical camera and device-specific permissions still require verification.
+
 ## Local architecture
 Microphone capture (browser permission and secure context) -> bounded audio transport -> voice activity detection -> local ASR -> editable transcript -> existing authenticated conversation queue with immutable recipient -> local model -> sentence-buffered TTS -> cancellable audio playback. Interruption cancels playback and requests generation cancellation; late chunks fenced by session/job identity. No independent chat endpoint or bypass of approvals.
 Candidate technologies, not selected dependencies: Web Audio/AudioWorklet, WebRTC audio processing, faster-whisper/whisper.cpp, Silero VAD, local multilingual TTS such as Piper or other licensed models after Bengali/Hindi/English quality evaluation. Compare CPU/GPU resource use and offline model availability. No external provider required.
