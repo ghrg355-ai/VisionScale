@@ -63,7 +63,7 @@ def call(client,method,path,status,body=None):
 def test_research_command_and_schedule(clients):
     _,admin,_=clients
     with closing(application.db()) as con:
-        assert [tuple(row) for row in con.execute("SELECT version FROM schema_migrations ORDER BY version")]==[(i,) for i in range(1,18)]
+        assert [tuple(row) for row in con.execute("SELECT version FROM schema_migrations ORDER BY version")]==[(i,) for i in range(1,19)]
     path="/api/research/command"
     data={"message":"/research text normalization"}
     assert call(admin,"POST",path,200,data)["status"]=="confirmation_required"

@@ -19,7 +19,9 @@ def test_equal_advisory_skill_access_without_execution(tmp_path,monkeypatch):
     assert c.patch("/api/administration/ai",json={"enabled":True,"permissions":{"conversation_assistance":True}},headers=H).status_code==200
     cid=c.post("/api/conversations",json={"title":"Everyday skills"},headers=H).get_json()["id"]
     items=c.get("/api/ai/everyday-skills").get_json()["skills"]
-    assert [s["id"] for s in items]==["study","technician","teaching-script","narrated-video","office","writing","research-evidence","research-ideas","research-plan","release-evidence","feature-acceptance"]
+    assert [s["id"] for s in items]==["study","technician","teaching-script","narrated-video","office","writing","research-evidence","research-ideas","research-plan","release-evidence","feature-acceptance","competitor-analysis","approval-brief","upload-preflight"]
+    assert [(s.get("catalogue_id"), s.get("manifest_revision")) for s in items[-3:]] == [
+        ("AI-1001",1), ("AI-1002",1), ("AI-1003",1)]
     calls=[]
     def fake(prompt,model,checkpoint,personality=None):
         calls.append((prompt,model,personality))
@@ -60,6 +62,13 @@ def test_equal_advisory_skill_access_without_execution(tmp_path,monkeypatch):
                 assert "the behavior that must stay intact" in prompt
                 assert "the smallest safe check that could fail" in prompt
                 assert "tests not yet run from observed results" in prompt
+            if skill=="competitor-analysis":
+                assert "using only public excerpts the admin supplied" in prompt
+                assert "mark missing or outdated evidence" in prompt
+            if skill=="approval-brief":
+                assert "label the brief Not approved" in prompt and "Do not approve, revoke, execute" in prompt
+            if skill=="upload-preflight":
+                assert "label the output Draft only" in prompt and "upload, publish, schedule" in prompt
             if skill=="narrated-video":
                 assert "start time and duration, framing or motion" in prompt
                 assert "otherwise mark synchronization unverified" in prompt
@@ -69,3 +78,7 @@ def test_equal_advisory_skill_access_without_execution(tmp_path,monkeypatch):
     with closing(db()) as con:
         assert con.execute("SELECT COUNT(*) FROM private_research_jobs").fetchone()[0]==0
         assert con.execute("SELECT COUNT(*) FROM ai_admin_approvals").fetchone()[0]==0
+        for table in ("private_research_schedules", "ai_upgrade_development_reviews",
+                      "assistant_requests", "assistant_intents", "generated_documents", "media_jobs"):
+            assert con.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]==0
+        assert con.execute("SELECT COUNT(*) FROM skill_registry_versions").fetchone()[0]==5

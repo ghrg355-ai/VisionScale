@@ -9,6 +9,7 @@ from flask import request, jsonify, g, Response, stream_with_context
 from backend.repositories.message_repository import enqueue, read
 from private_ai.communication.conversational_intelligence import interpret
 from private_ai.personalities.common_chat import active
+from private_ai.learning.versioned_skill_registry import sync_bundled
 from private_ai.personalities import everyday_skills as everyday, reusable_skills as reusable
 
 def install(app,db,admin,process_chat):
@@ -18,7 +19,11 @@ def install(app,db,admin,process_chat):
         with closing(db()) as con:
             approved=[dict(id=x["id"],name=x["name"],hint="Admin-approved reusable steps · advisory only")
                       for x in reusable.records(con,g.identity[0]) if x["status"]=="approved"]
-            return jsonify(skills=everyday.visible()+approved)
+            with con:
+                con.execute("BEGIN IMMEDIATE")
+                registry=sync_bundled(con,everyday.SKILLS)
+            visible=[dict(item,**registry.get(item["id"],{})) for item in everyday.visible()]
+            return jsonify(skills=visible+approved)
 
     @app.post("/api/messaging/jobs")
     @admin

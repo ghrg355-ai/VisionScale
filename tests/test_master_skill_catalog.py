@@ -30,7 +30,7 @@ def test_contract_preserves_existing_catalogue_and_authority():
 @pytest.mark.parametrize("old,new", [
     ("| AI-002 |", "| AI-001 |"),
     ("| AI-426 |", "| AI-4260 |"),
-    ("| L01 |", "| L99 |"),
+    ("| AI-426 | Identify task intent | L01 |", "| AI-426 | Identify task intent | L99 |"),
     ("## 45.", "## 46."),
 ])
 def test_malformed_catalogue_rejected(old, new):

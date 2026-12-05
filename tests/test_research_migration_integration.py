@@ -15,14 +15,14 @@ def test_research_migration_upgrade(tmp_path):
         for n in range(1,6):
             (root/f"{n:03d}_baseline.sql").write_text(f"CREATE TABLE baseline_{n}(id INTEGER PRIMARY KEY);\n")
         migrate(con,root)
-        for n in range(6,18):
+        for n in range(6,19):
             source=next(ROOT.glob(f"{n:03d}_*.sql"))
             shutil.copyfile(source,root/source.name)
             migrate(con,root)
             assert con.execute("SELECT max(version) FROM schema_migrations").fetchone()[0]==n
         migrate(con,root)
         assert not con.execute("PRAGMA foreign_key_check").fetchall()
-        assert con.execute("SELECT count(*) FROM schema_migrations").fetchone()[0]==17
+        assert con.execute("SELECT count(*) FROM schema_migrations").fetchone()[0]==18
         fresh=sqlite3.connect(":memory:")
         try:
             fresh.execute("PRAGMA foreign_keys=ON")

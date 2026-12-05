@@ -1336,6 +1336,9 @@ The following are implemented as advisory chat modes, tested with a simulated mo
 - [LLM evaluation harness](https://github.com/Orchestra-Research/AI-Research-SKILLs/blob/773a52944ba4747a18bd4ae9ade53fff041adcbc/11-evaluation/lm-evaluation-harness/SKILL.md) · candidate only: describes benchmark selection and model evaluation. No software or datasets installed.
 - [License](https://github.com/Orchestra-Research/AI-Research-SKILLs/blob/773a52944ba4747a18bd4ae9ade53fff041adcbc/LICENSE) · MIT at the reviewed revision. Source links are pinned; upstream changes are not pulled automatically.
 
+
+[Batch 11: source audit and versioned extensions](docs/BATCH_11_SOURCE_AUDIT.md)
+
 ## Upstream packages by GitHub repository
 
 Every item below is a discovered candidate, not an accepted VisionScale skill. Follow the link for the exact upstream package at its pinned commit. Some entries overlap with each other or with internal targets. All are subject to individual licence, dependency, safety, and runtime review.
