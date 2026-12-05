@@ -27,9 +27,9 @@ Paths and thread count are examples; choose according to actual hardware. Use a 
 |---|---|---|
 | .01 | Source audit | Initial audit complete |
 | .02 | Benchmark technology research | Initial research complete |
-| .03 | Hardware detection | Workspace checked; target pending |
-| .04 | Base model and licence | Pending |
-| .05 | Quantized model provenance and integrity | Partial: hashing implemented |
+| .03 | Hardware detection | Linux preflight implemented; target pending |
+| .04 | Base model and licence | Candidate selected; pinned revision and Admin review pending |
+| .05 | Quantized model provenance and integrity | Standalone preflight implemented; real artifacts and runner binding pending |
 | .06 | Automated benchmark runner | Implemented; synthetic smoke pass |
 | .07 | 4-bit live benchmark | Blocked |
 | .08 | 5-bit live benchmark | Blocked |
@@ -42,3 +42,12 @@ Paths and thread count are examples; choose according to actual hardware. Use a 
 | .15 | Formal acceptance | Pending |
 
 Acceptance requires all three real benchmark records, quality evaluation, comparable settings, memory measurements, personality-path regression and Admin review. No speed or accuracy claims yet.
+
+## Phase 02 — hardware and model preflight
+- Initial candidate: Qwen2.5-1.5B-Instruct; both official base and GGUF cards declare Apache-2.0. Sources: https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct and https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF . Alternative SmolLM2-1.7B-Instruct: https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct-GGUF . Defer Qwen2.5-3B due to Qwen Research licence: https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF . No production model selected or approved.
+- GGUF metadata codes 15, 17, 7 checked against https://github.com/ggml-org/ggml/blob/master/docs/gguf.md . Header declarations are not proof of tensor contents or common ancestry.
+- Preflight source b0fea540ca7c5ac8861780a5252ca7351e3f5e77; regression tests d53fd2440e5260860a261d9dadffe1c85040598b. Seven local synthetic tests passed and both uploaded blob IDs match the tested source. No CI acceptance claimed.
+- Linux workspace: 5 available logical CPUs, 6236819456 bytes reported RAM, 4294967296-byte cgroup memory limit. No llama-bench or Ollama in PATH; NVIDIA query unavailable. Windows/AMD/Intel GPU/NPU detection and target hardware verification remain pending.
+- Run hardware-only: `python scripts/benchmark_preflight.py`. Run fixture tests: `python scripts/test_benchmark_preflight.py`.
+- Copy exp001-model-manifest.example.json outside the repository, fill pinned upstream commits and hashes from independently reviewed source evidence and review reference; never use placeholder values. Run `python scripts/benchmark_preflight.py --manifest /approved/manifest.json --model-dir /approved/models` before the benchmark. Standalone validation checks local hashes and bounded little-endian GGUF v3 metadata; it does not authenticate the review, verify all tensors, establish model ancestry or bind approval to runner execution. Keep artifacts read-only and independently verify licence/provenance and executable. Runner integration remains pending.
+- Next: integrate mandatory manifest validation and executable hash pinning into runner, add regression cases and cross-platform hardware support. Prepare actual approved model files and runtime on isolated target. No model downloads or installations performed.
