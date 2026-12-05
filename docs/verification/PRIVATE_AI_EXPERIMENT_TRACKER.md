@@ -27,7 +27,7 @@ Scope: local LLM inference, independent and shared memory, approval-based tool e
 
 ## EXP-001 progress
 
-Initial source audit and benchmark runner implemented; synthetic smoke tests passed. Live Q4/Q5/Q8 measurements blocked by missing local runtime and approved model artifacts. See [EXP-001 implementation record](EXP-001_LOCAL_INFERENCE.md). The checkbox remains unchecked.
+Initial source audit, benchmark runner and standalone hardware/GGUF manifest preflight implemented; seven preflight regression tests and earlier synthetic runner smoke tests passed. Qwen2.5-1.5B-Instruct is the proposed benchmark candidate; pinned upstream revisions, approved artifacts and mandatory runner-manifest binding remain pending. Live Q4/Q5/Q8 measurements blocked by missing local runtime and approved model artifacts. See [EXP-001 implementation record](EXP-001_LOCAL_INFERENCE.md). The checkbox remains unchecked.
 
 ## Evidence and acceptance
 
