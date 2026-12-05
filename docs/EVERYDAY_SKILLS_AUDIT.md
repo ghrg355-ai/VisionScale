@@ -4,7 +4,7 @@ Audit of private main at `2b263c0c4944fd3b79333f8878fc3832cd55f48e`: **152 Markd
 
 ## Connected to private chat
 
-Select a personality and an **Everyday skill** in the single chat page. These nine choices use the existing local model and Communication department. They are advisory text only: selecting a skill does not use a tool, start network research, alter a file, create a media file, or grant approval. Both personalities have equal access under ordinary admin and model settings.
+Select a personality and an **Everyday skill** in the single chat page. These ten choices use the existing local model and Communication department. They are advisory text only: selecting a skill does not use a tool, start network research, alter a file, create a media file, or grant approval. Both personalities have equal access under ordinary admin and model settings.
 
 | Skill | Typical task |
 | --- | --- |
@@ -17,6 +17,9 @@ Select a personality and an **Everyday skill** in the single chat page. These ni
 | Research evidence review | Compare an editable draft of saved cited excerpts; do not browse or promote claims |
 | Research idea brainstormer | Compare testable AI/software ideas, baselines, and small experiments; no browsing or experiments run. See [source notes](../SKILL.md#orchestra-research-source-notes) |
 | Research planner | Prepare a public question and a source/evidence plan; no browsing |
+| Release evidence review | Match completion claims to supplied test evidence; distinguish verified scope from failures and gaps |
+
+The release review uses original VisionScale guidance based on the general approach in [Coco's verification skill](https://github.com/coco-research/coco/blob/0a2f5230582fdbc47440549747f737cc55f253aa/skills/verification-before-completion/SKILL.md). The [upstream notice](https://github.com/coco-research/coco/blob/0a2f5230582fdbc47440549747f737cc55f253aa/NOTICE) describes mixed component licensing. VisionScale did not copy upstream files or install commands, hooks, subagents, or packages. [Code verification](https://github.com/coco-research/coco/blob/0a2f5230582fdbc47440549747f737cc55f253aa/skills/code-verification/SKILL.md) and [document sync](https://github.com/coco-research/coco/blob/0a2f5230582fdbc47440549747f737cc55f253aa/skills/doc-sync/SKILL.md) remain references, not integrations.
 
 ## Existing routes and remaining work
 
