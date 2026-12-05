@@ -11,13 +11,15 @@ Select a personality and an **Everyday skill** in the single chat page. These te
 | Study coach | A beginner explanation, example, and short quiz |
 | Everyday tech help | Safe, reversible troubleshooting on an owned device |
 | Teaching script writer | A learner-specific lesson with narration, visual cues, and assessment |
-| Narrated video planner | Storyboard, timing, narration, and production checklist; no actual rendering |
+| Narrated video planner | Timed shots, framing and motion, transitions, optional narration and audio cues, and an asset review checklist; no actual rendering |
 | Office and spreadsheet helper | Explain document formatting or an Excel formula with an example |
 | Everyday writing | Draft a message, letter, summary, or checklist; no sending |
 | Research evidence review | Compare an editable draft of saved cited excerpts; do not browse or promote claims |
 | Research idea brainstormer | Compare testable AI/software ideas, baselines, and small experiments; no browsing or experiments run. See [source notes](../SKILL.md#orchestra-research-source-notes) |
 | Research planner | Prepare a public question and a source/evidence plan; no browsing |
 | Release evidence review | Match completion claims to supplied test evidence; distinguish verified scope from failures and gaps |
+
+The video planner uses original VisionScale guidance inspired by [Video Shotcraft's shot planning and audio workflow](https://github.com/Vincentwei1021/video-shotcraft/blob/c358f0c84e17d731fd4b16a96b4389675c8dc4bd/SKILL.md). It works from the admin's brief and supplied timing; it does not capture pages, align to measured music, fetch assets, or render. The upstream [music notes](https://github.com/Vincentwei1021/video-shotcraft/blob/c358f0c84e17d731fd4b16a96b4389675c8dc4bd/assets/audio/ATTRIBUTION.md) and [sound-effect notes](https://github.com/Vincentwei1021/video-shotcraft/blob/c358f0c84e17d731fd4b16a96b4389675c8dc4bd/template/public/audio/ATTRIBUTION.md) distinguish media licensing from the code license. No upstream assets, scripts, templates, or Remotion dependencies were imported.
 
 The release review uses original VisionScale guidance based on the general approach in [Coco's verification skill](https://github.com/coco-research/coco/blob/0a2f5230582fdbc47440549747f737cc55f253aa/skills/verification-before-completion/SKILL.md). The [upstream notice](https://github.com/coco-research/coco/blob/0a2f5230582fdbc47440549747f737cc55f253aa/NOTICE) describes mixed component licensing. VisionScale did not copy upstream files or install commands, hooks, subagents, or packages. [Code verification](https://github.com/coco-research/coco/blob/0a2f5230582fdbc47440549747f737cc55f253aa/skills/code-verification/SKILL.md) and [document sync](https://github.com/coco-research/coco/blob/0a2f5230582fdbc47440549747f737cc55f253aa/skills/doc-sync/SKILL.md) remain references, not integrations.
 

@@ -56,7 +56,12 @@ def test_equal_advisory_skill_access_without_execution(tmp_path,monkeypatch):
                 assert "Verified in stated scope, Failed, or Not checked" in prompt
                 assert "Do not generalize mock or partial results" in prompt
                 assert "do not execute commands" in prompt
-            if skill=="narrated-video": assert "not a generated video or audio file" in prompt
+            if skill=="narrated-video":
+                assert "start time and duration, framing or motion" in prompt
+                assert "otherwise mark synchronization unverified" in prompt
+                assert "Respect requests to omit narration or subtitles" in prompt
+                assert "flag assets needing permission or attribution" in prompt
+                assert "not a generated video or audio file" in prompt
     with closing(db()) as con:
         assert con.execute("SELECT COUNT(*) FROM private_research_jobs").fetchone()[0]==0
         assert con.execute("SELECT COUNT(*) FROM ai_admin_approvals").fetchone()[0]==0

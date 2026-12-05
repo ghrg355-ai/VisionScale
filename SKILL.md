@@ -1317,7 +1317,7 @@ The following are implemented as advisory chat modes, tested with a simulated mo
 - Everyday tech help · suggests safe, reversible checks without touching the device.
 - Teaching script writer · turns a topic into a lesson, narration and visual cues.
 - Teach from a reviewed file · one authorized lesson with excerpt citations in the private chat.
-- Narrated video planner · writes a storyboard and timing, without rendering media.
+- Narrated video planner · writes timed shots, motion, and audio cues without rendering. Source: [Video Shotcraft](https://github.com/Vincentwei1021/video-shotcraft/blob/c358f0c84e17d731fd4b16a96b4389675c8dc4bd/SKILL.md) (planning only; no code or media imported).
 - Office and spreadsheet helper · explains document steps and formulas with examples.
 - Everyday writing · drafts or revises text without sending it.
 - Research planner (no live browsing in this mode)
