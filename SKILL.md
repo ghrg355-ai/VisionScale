@@ -1321,10 +1321,18 @@ The following are implemented as advisory chat modes, tested with a simulated mo
 - Office and spreadsheet helper · explains document steps and formulas with examples.
 - Everyday writing · drafts or revises text without sending it.
 - Research planner (no live browsing in this mode)
+- Research idea brainstormer · turns an AI/software topic into testable options; see [Orchestra Research source notes](#orchestra-research-source-notes).
 - Research evidence review · compares saved, cited excerpts without browsing or approving claims.
 - Admin-approved reusable workflows are managed in chat; they are advisory, not executable installs.
 
 [Hermes Agent](https://github.com/NousResearch/hermes-agent) is a candidate reference for reusable skill learning, not an installed component. [VisionScale's evaluation plan](docs/AI_AGENTS_PLUGINS_SKILLS_RESEARCH.md) records the approval boundary.
+
+### Orchestra Research source notes
+
+- [Brainstorming research ideas](https://github.com/Orchestra-Research/AI-Research-SKILLs/blob/773a52944ba4747a18bd4ae9ade53fff041adcbc/21-research-ideation/brainstorming-research-ideas/SKILL.md) · integrated as original advisory guidance using problem-led and technique-led ideation. Gives comparison baselines, small checks and reasons an idea might fail. No package installed.
+- [ML paper writing](https://github.com/Orchestra-Research/AI-Research-SKILLs/blob/773a52944ba4747a18bd4ae9ade53fff041adcbc/20-ml-paper-writing/ml-paper-writing/SKILL.md) · candidate only: helps structure papers and verify references. No citation service enabled.
+- [LLM evaluation harness](https://github.com/Orchestra-Research/AI-Research-SKILLs/blob/773a52944ba4747a18bd4ae9ade53fff041adcbc/11-evaluation/lm-evaluation-harness/SKILL.md) · candidate only: describes benchmark selection and model evaluation. No software or datasets installed.
+- [License](https://github.com/Orchestra-Research/AI-Research-SKILLs/blob/773a52944ba4747a18bd4ae9ade53fff041adcbc/LICENSE) · MIT at the reviewed revision. Source links are pinned; upstream changes are not pulled automatically.
 
 ## Upstream packages by GitHub repository
 

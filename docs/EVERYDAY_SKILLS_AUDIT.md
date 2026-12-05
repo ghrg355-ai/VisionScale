@@ -4,7 +4,7 @@ Audit of private main at `2b263c0c4944fd3b79333f8878fc3832cd55f48e`: **152 Markd
 
 ## Connected to private chat
 
-Select a personality and an **Everyday skill** in the single chat page. These eight choices use the existing local model and Communication department. They are advisory text only: selecting a skill does not use a tool, start network research, alter a file, create a media file, or grant approval. Both personalities have equal access under ordinary admin and model settings.
+Select a personality and an **Everyday skill** in the single chat page. These nine choices use the existing local model and Communication department. They are advisory text only: selecting a skill does not use a tool, start network research, alter a file, create a media file, or grant approval. Both personalities have equal access under ordinary admin and model settings.
 
 | Skill | Typical task |
 | --- | --- |
@@ -15,6 +15,7 @@ Select a personality and an **Everyday skill** in the single chat page. These ei
 | Office and spreadsheet helper | Explain document formatting or an Excel formula with an example |
 | Everyday writing | Draft a message, letter, summary, or checklist; no sending |
 | Research evidence review | Compare an editable draft of saved cited excerpts; do not browse or promote claims |
+| Research idea brainstormer | Compare testable AI/software ideas, baselines, and small experiments; no browsing or experiments run. See [source notes](../SKILL.md#orchestra-research-source-notes) |
 | Research planner | Prepare a public question and a source/evidence plan; no browsing |
 
 ## Existing routes and remaining work

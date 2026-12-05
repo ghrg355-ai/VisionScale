@@ -19,7 +19,7 @@ def test_equal_advisory_skill_access_without_execution(tmp_path,monkeypatch):
     assert c.patch("/api/administration/ai",json={"enabled":True,"permissions":{"conversation_assistance":True}},headers=H).status_code==200
     cid=c.post("/api/conversations",json={"title":"Everyday skills"},headers=H).get_json()["id"]
     items=c.get("/api/ai/everyday-skills").get_json()["skills"]
-    assert [s["id"] for s in items]==["study","technician","teaching-script","narrated-video","office","writing","research-evidence","research-plan"]
+    assert [s["id"] for s in items]==["study","technician","teaching-script","narrated-video","office","writing","research-evidence","research-ideas","research-plan"]
     calls=[]
     def fake(prompt,model,checkpoint,personality=None):
         calls.append((prompt,model,personality))
@@ -49,6 +49,9 @@ def test_equal_advisory_skill_access_without_execution(tmp_path,monkeypatch):
             assert "Department: Communication" in prompt and "Do not run tools, access the internet" in prompt
             assert d["prompt"] in prompt
             if skill=="research-evidence": assert "Never assume republished text is independent" in prompt
+            if skill=="research-ideas":
+                assert "a simple baseline" in prompt and "a result that would count against the idea" in prompt
+                assert "Label novelty as unverified" in prompt and "do not invent citations" in prompt
             if skill=="narrated-video": assert "not a generated video or audio file" in prompt
     with closing(db()) as con:
         assert con.execute("SELECT COUNT(*) FROM private_research_jobs").fetchone()[0]==0
