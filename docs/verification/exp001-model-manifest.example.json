@@ -1,0 +1,22 @@
+{
+  "base_repository": "Qwen/Qwen2.5-1.5B-Instruct",
+  "artifact_repository": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+  "base_revision": "REPLACE_WITH_REVIEWED_COMMIT",
+  "artifact_revision": "REPLACE_WITH_REVIEWED_COMMIT",
+  "license": "Apache-2.0",
+  "review_reference": "REPLACE_WITH_ADMIN_REVIEW_REFERENCE",
+  "models": {
+    "q4": {
+      "file": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "sha256": "REPLACE_WITH_REVIEWED_SHA256"
+    },
+    "q5": {
+      "file": "qwen2.5-1.5b-instruct-q5_k_m.gguf",
+      "sha256": "REPLACE_WITH_REVIEWED_SHA256"
+    },
+    "q8": {
+      "file": "qwen2.5-1.5b-instruct-q8_0.gguf",
+      "sha256": "REPLACE_WITH_REVIEWED_SHA256"
+    }
+  }
+}
