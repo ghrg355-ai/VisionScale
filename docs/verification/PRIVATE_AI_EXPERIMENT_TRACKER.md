@@ -7,7 +7,7 @@ Scope: local LLM inference, independent and shared memory, approval-based tool e
 ## Progress
 
 - User-reported checked: 1 of 12 (8.33%).
-- Pending: 11 of 12.
+- Unchecked: 11 of 12 (EXP-001 in progress; 10 others pending).
 - Independent formal acceptance: not established. EXP-002 is checked as supplied by the user; runtime evidence, model configuration, and CI results have not been independently verified for this tracker.
 
 ## Checklist
@@ -24,6 +24,10 @@ Scope: local LLM inference, independent and shared memory, approval-based tool e
 - [ ] EXP-010 — LoRA fine-tuning: Compare base and adapted model accuracy.
 - [ ] EXP-011 — Catastrophic forgetting: Retest existing skills after training.
 - [ ] EXP-012 — Recovery testing: Restore the previous verified model and configuration.
+
+## EXP-001 progress
+
+Initial source audit and benchmark runner implemented; synthetic smoke tests passed. Live Q4/Q5/Q8 measurements blocked by missing local runtime and approved model artifacts. See [EXP-001 implementation record](EXP-001_LOCAL_INFERENCE.md). The checkbox remains unchecked.
 
 ## Evidence and acceptance
 
