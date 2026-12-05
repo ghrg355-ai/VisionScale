@@ -4,7 +4,7 @@ Audit of private main at `2b263c0c4944fd3b79333f8878fc3832cd55f48e`: **152 Markd
 
 ## Connected to private chat
 
-Select a personality and an **Everyday skill** in the single chat page. These ten choices use the existing local model and Communication department. They are advisory text only: selecting a skill does not use a tool, start network research, alter a file, create a media file, or grant approval. Both personalities have equal access under ordinary admin and model settings.
+Select a personality and an **Everyday skill** in the single chat page. These eleven choices use the existing local model and Communication department. They are advisory text only: selecting a skill does not use a tool, start network research, alter a file, create a media file, or grant approval. Both personalities have equal access under ordinary admin and model settings.
 
 | Skill | Typical task |
 | --- | --- |
@@ -18,6 +18,9 @@ Select a personality and an **Everyday skill** in the single chat page. These te
 | Research idea brainstormer | Compare testable AI/software ideas, baselines, and small experiments; no browsing or experiments run. See [source notes](../SKILL.md#orchestra-research-source-notes) |
 | Research planner | Prepare a public question and a source/evidence plan; no browsing |
 | Release evidence review | Match completion claims to supplied test evidence; distinguish verified scope from failures and gaps |
+| Feature acceptance planner | Before development, draft checks that could disprove the expected behavior without executing them |
+
+The feature acceptance planner adapts the method in [100x Engineer's Prove It](https://github.com/DeadInternetStudios/100x-engineer-skill/blob/b147169877c1f0036d773163e085feeeb9616174/standalone/prove-it/SKILL.md) as original VisionScale advice. It complements release evidence review: one defines checks before development, the other evaluates results afterward. VisionScale does not install the CLI, run background jobs or subagents, change model access, or provide formal verification through this skill.
 
 The video planner uses original VisionScale guidance inspired by [Video Shotcraft's shot planning and audio workflow](https://github.com/Vincentwei1021/video-shotcraft/blob/c358f0c84e17d731fd4b16a96b4389675c8dc4bd/SKILL.md). It works from the admin's brief and supplied timing; it does not capture pages, align to measured music, fetch assets, or render. The upstream [music notes](https://github.com/Vincentwei1021/video-shotcraft/blob/c358f0c84e17d731fd4b16a96b4389675c8dc4bd/assets/audio/ATTRIBUTION.md) and [sound-effect notes](https://github.com/Vincentwei1021/video-shotcraft/blob/c358f0c84e17d731fd4b16a96b4389675c8dc4bd/template/public/audio/ATTRIBUTION.md) distinguish media licensing from the code license. No upstream assets, scripts, templates, or Remotion dependencies were imported.
 

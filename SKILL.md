@@ -1324,6 +1324,7 @@ The following are implemented as advisory chat modes, tested with a simulated mo
 - Research idea brainstormer · turns an AI/software topic into testable options; see [Orchestra Research source notes](#orchestra-research-source-notes).
 - Research evidence review · compares saved, cited excerpts without browsing or approving claims.
 - Release evidence review · checks completion claims against supplied results. Inspired by [Coco: verification before completion](https://github.com/coco-research/coco/blob/0a2f5230582fdbc47440549747f737cc55f253aa/skills/verification-before-completion/SKILL.md); [scope and source notes](docs/EVERYDAY_SKILLS_AUDIT.md). No installer or permissions added.
+- Feature acceptance planner · drafts testable checks before development. Source: [100x Engineer](https://github.com/DeadInternetStudios/100x-engineer-skill/blob/b147169877c1f0036d773163e085feeeb9616174/standalone/prove-it/SKILL.md).
 - Admin-approved reusable workflows are managed in chat; they are advisory, not executable installs.
 
 [Hermes Agent](https://github.com/NousResearch/hermes-agent) is a candidate reference for reusable skill learning, not an installed component. [VisionScale's evaluation plan](docs/AI_AGENTS_PLUGINS_SKILLS_RESEARCH.md) records the approval boundary.

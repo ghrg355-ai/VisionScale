@@ -19,7 +19,7 @@ def test_equal_advisory_skill_access_without_execution(tmp_path,monkeypatch):
     assert c.patch("/api/administration/ai",json={"enabled":True,"permissions":{"conversation_assistance":True}},headers=H).status_code==200
     cid=c.post("/api/conversations",json={"title":"Everyday skills"},headers=H).get_json()["id"]
     items=c.get("/api/ai/everyday-skills").get_json()["skills"]
-    assert [s["id"] for s in items]==["study","technician","teaching-script","narrated-video","office","writing","research-evidence","research-ideas","research-plan","release-evidence"]
+    assert [s["id"] for s in items]==["study","technician","teaching-script","narrated-video","office","writing","research-evidence","research-ideas","research-plan","release-evidence","feature-acceptance"]
     calls=[]
     def fake(prompt,model,checkpoint,personality=None):
         calls.append((prompt,model,personality))
@@ -56,6 +56,10 @@ def test_equal_advisory_skill_access_without_execution(tmp_path,monkeypatch):
                 assert "Verified in stated scope, Failed, or Not checked" in prompt
                 assert "Do not generalize mock or partial results" in prompt
                 assert "do not execute commands" in prompt
+            if skill=="feature-acceptance":
+                assert "the behavior that must stay intact" in prompt
+                assert "the smallest safe check that could fail" in prompt
+                assert "tests not yet run from observed results" in prompt
             if skill=="narrated-video":
                 assert "start time and duration, framing or motion" in prompt
                 assert "otherwise mark synchronization unverified" in prompt
