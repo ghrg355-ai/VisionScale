@@ -12,9 +12,9 @@ Status: In progress (2026-12-06).
 ## Procedure
 Use Python 3.11+ and an approved local llama-bench executable. Run as an unprivileged Admin-operated process on an isolated machine with no sensitive data or network access. Do not run untrusted binaries. The tool itself does not enforce an OS sandbox.
 ```sh
-python scripts/benchmark_local_llm.py --bench /approved/llama-bench --q4 /models/q4.gguf --q5 /models/q5.gguf --q8 /models/q8.gguf --base-revision APPROVED_REVISION --threads 4 --gpu-layers 0 --prompt 512 --generation 128 --repeats 5 --output exp001-cpu.json
+python scripts/benchmark_local_llm.py --bench /approved/llama-bench --bench-sha256 REVIEWED_EXECUTABLE_SHA256 --manifest /approved/manifest.json --manifest-sha256 REVIEWED_MANIFEST_SHA256 --model-dir /approved/models --threads 4 --gpu-layers 0 --prompt 512 --generation 128 --repeats 5 --order q4,q5,q8 --output exp001-cpu.json
 ```
-Paths and thread count are examples; choose according to actual hardware. Use a new output path for each run; discard incomplete/empty output after failure. Preserve error logs. Use identical settings and runtime build for each variant. Repeat with rotated model order manually for order/thermal effects; initial runner uses fixed Q4/Q5/Q8 order. Record CPU/GPU/driver, available RAM/VRAM, power mode, context/batch configuration, and actual offload. Measure peak RAM/VRAM separately. Collect quality with a fixed held-out evaluation set, identical prompts and scoring; do not infer quality from speed.
+Paths and thread count are examples; choose according to actual hardware. Use a new output path on a filesystem supporting hard links; schema-2 output is published only after success and does not overwrite existing output. Preserve error logs. Use identical settings and runtime build for each variant. Repeat with rotated order using --order q5,q8,q4 and --order q8,q4,q5 to reduce order effects. Replace hash placeholders with independently reviewed hashes. Record CPU/GPU/driver, available RAM/VRAM, power mode, context/batch configuration, and actual offload. Measure peak RAM/VRAM separately. Collect quality with a fixed held-out evaluation set, identical prompts and scoring; do not infer quality from speed.
 
 ## Verification
 - Runner commit: 340b7761b8cbf82eb0bee1590d3592fe1cb5bdb5.
@@ -29,8 +29,8 @@ Paths and thread count are examples; choose according to actual hardware. Use a 
 | .02 | Benchmark technology research | Initial research complete |
 | .03 | Hardware detection | Linux preflight implemented; target pending |
 | .04 | Base model and licence | Candidate selected; pinned revision and Admin review pending |
-| .05 | Quantized model provenance and integrity | Standalone preflight implemented; real artifacts and runner binding pending |
-| .06 | Automated benchmark runner | Implemented; synthetic smoke pass |
+| .05 | Quantized model provenance and integrity | Mandatory manifest and executable hash checks implemented; real provenance pending |
+| .06 | Automated benchmark runner | Schema 2 implemented; eight mocked orchestration tests passed |
 | .07 | 4-bit live benchmark | Blocked |
 | .08 | 5-bit live benchmark | Blocked |
 | .09 | 8-bit live benchmark | Blocked |
@@ -51,3 +51,10 @@ Acceptance requires all three real benchmark records, quality evaluation, compar
 - Run hardware-only: `python scripts/benchmark_preflight.py`. Run fixture tests: `python scripts/test_benchmark_preflight.py`.
 - Copy exp001-model-manifest.example.json outside the repository, fill pinned upstream commits and hashes from independently reviewed source evidence and review reference; never use placeholder values. Run `python scripts/benchmark_preflight.py --manifest /approved/manifest.json --model-dir /approved/models` before the benchmark. Standalone validation checks local hashes and bounded little-endian GGUF v3 metadata; it does not authenticate the review, verify all tensors, establish model ancestry or bind approval to runner execution. Keep artifacts read-only and independently verify licence/provenance and executable. Runner integration remains pending.
 - Next: integrate mandatory manifest validation and executable hash pinning into runner, add regression cases and cross-platform hardware support. Prepare actual approved model files and runtime on isolated target. No model downloads or installations performed.
+
+## Phase 03 — manifest-bound runner and report integrity
+- Reviewed upstream llama-bench JSON and sample timing schema: https://github.com/ggml-org/llama.cpp/blob/master/tools/llama-bench/README.md . Reference subprocess behavior: https://docs.python.org/3.13/library/subprocess.html . No external code vendored.
+- Runner commit a18e502df951220f9c1e4504a398fafd4d492fb6, test commit ab3efb4eaecf1732febae8e1acdb5465c12e1574. Mandatory manifest path and independently supplied manifest/executable SHA-256; model paths derived from manifest rather than independent CLI paths. Recheck artifacts before/after runs and preflight before publication. Six permitted order permutations in CLI, record hardware and per-model prompt/generation throughput. Verify sample counts and positive finite samples; publish complete JSON without overwriting on hard-link-capable filesystems.
+- Local compilation passed and 8/8 orchestration tests passed. Tested runner blob 8b178c6ba2ffb930176960f5eeeec86405b59448 and test blob 3d533fac4e30851f20364d447fe59c9e283b0a5e match repository. Local test used a stand-in for preflight dependency; preflight, hardware and subprocess calls mocked. This is not real GGUF/inference integration or CI acceptance. Run from repository: python scripts/test_benchmark_runner.py .
+- CLI breaking change: prior --q4/--q5/--q8/--base-revision arguments replaced with manifest and hash flags. Manifest review claims not authenticated by hashes alone; Admin must independently obtain and protect expected hashes, use read-only files, approved executable and dependencies, isolated unprivileged host. Hash checks do not eliminate concurrent modification races, validate executable dependencies, authenticate lineage, or provide OS sandboxing. Windows execution and hard-link compatibility not tested. No hardware detection extension, live quality tests, tokenizer parity or peak resource monitoring implemented in this phase. Real runtime/model availability remains blocked; no downloads or installations.
+- Next: actual integrated preflight tests, CI, model provenance/tokenizer verification, target hardware detection, peak RAM/VRAM measurement, and real Q4/Q5/Q8 runs.
